@@ -15,6 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Install pinned dependencies
+        run: npm install --no-audit --no-fund
       - name: Check JavaScript syntax
         run: node --check app.js
       - name: Validate required app files
@@ -26,5 +28,13 @@ jobs:
           test -s sw.js
           test -s engine/stockfish-loader.js
           test -s assets/icon.svg
+      - name: Build offline web bundle
+        run: npm run build:web
+      - name: Verify bundled offline assets
+        run: |
+          test -s www/vendor/chess.js
+          test -s www/engine/vendor/stockfish-19-lite-single.js
+          test -s www/engine/vendor/stockfish-19-lite-single.wasm
+          test -s www/THIRD_PARTY_NOTICES.txt
       - name: Validate manifest JSON
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8'))"
