@@ -20,19 +20,20 @@
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');engine.postMessage('setoption name Skill Level value '+skill);engine.postMessage('isready');return;}
         if(line==='readyok'){engineReady=true;status('Stockfish 19 · آماده',true);if(enginePending){enginePending=false;requestEngineMove();}return;}
         if(line.startsWith('info ')){const depth=line.match(/\bdepth (\d+)/);if(depth&&engineThinking)status('Stockfish 19 · عمق '+depth[1],true);return;}
-        if(line.startsWith('bestmove ')){engineThinking=false;if(searchEpoch!==gameEpoch)return;const uci=line.split(/\s+/)[1];if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};selected=null;legal=[];render();message.textContent=game.game_over()?result.san+'؛ بازی به پایان رسید.':'حرکت حریف انجام شد؛ نوبت شماست.';}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
+        if(line.startsWith('bestmove ')){engineThinking=false;if(searchEpoch!==gameEpoch)return;const uci=line.split(/\s+/)[1];if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};persistGame();selected=null;legal=[];render();message.textContent=game.game_over()?result.san+'؛ بازی به پایان رسید.':'حرکت حریف انجام شد؛ نوبت شماست.';}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
       };
       engine.onerror=()=>{engineReady=false;engineThinking=false;status('خطا در بارگذاری موتور');message.textContent='موتور بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';};
       engine.postMessage('uci');status('در حال بارگذاری Stockfish 19…');
     }catch(e){status('موتور در دسترس نیست');}
   }
+  function persistGame(){if(!game)return;if(savePrefs&&game.history().length)localStorage.setItem('royal.pgn',game.pgn());else localStorage.removeItem('royal.pgn');}
   function requestEngineMove(){
     if(!game||game.turn()!=='b'||game.game_over())return;
     if(!engine||!engineReady){enginePending=true;status('در انتظار آماده‌شدن موتور…');return;}
     engineThinking=true;searchEpoch=gameEpoch;status('Stockfish 19 · در حال فکرکردن',true);
     engine.postMessage('position fen '+game.fen());engine.postMessage('go movetime '+(skill>=16?1400:skill>=12?1100:900));
   }
-  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح: '+(difficultyName[skill]||'متوسط');render();initEngine();}
+  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح: '+(difficultyName[skill]||'متوسط');render();initEngine();}
   function squareName(r,c){return files[c]+(8-r);}
   function render(){
     boardEl.innerHTML='';const rows=[0,1,2,3,4,5,6,7],cols=[0,1,2,3,4,5,6,7];if(flipped){rows.reverse();cols.reverse();}
@@ -54,18 +55,18 @@
     if(selected&&legal.some(m=>m.to===sq)){
       const piece=game.get(selected);let promotion='q';
       if(piece&&piece.type==='p'&&(sq.endsWith('8')||sq.endsWith('1'))){const choice=window.prompt('ترفیع پیاده: q وزیر، r رخ، b فیل، n اسب','q');if(choice&&'qrbn'.includes(choice.toLowerCase()))promotion=choice.toLowerCase();}
-      const result=game.move({from:selected,to:sq,promotion});if(result){lastMove={from:result.from,to:result.to};selected=null;legal=[];render();if(!game.game_over())requestEngineMove();return;}
+      const result=game.move({from:selected,to:sq,promotion});if(result){lastMove={from:result.from,to:result.to};persistGame();selected=null;legal=[];render();if(!game.game_over())requestEngineMove();return;}
     }
     const p=game.get(sq);if(p&&p.color===game.turn()&&game.turn()==='w'){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
     else{selected=null;legal=[];message.textContent=game.turn()==='b'?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.';}render();
   }
-  function fresh(){gameEpoch++;enginePending=false;engineThinking=false;if(engine){engine.postMessage('stop');engine.postMessage('ucinewgame');}game.reset();selected=null;legal=[];lastMove=null;render();message.textContent='بازی تازه آغاز شد؛ شما با مهره سفید بازی می‌کنید.';}
+  function fresh(){gameEpoch++;enginePending=false;engineThinking=false;if(engine){engine.postMessage('stop');engine.postMessage('ucinewgame');}game.reset();selected=null;legal=[];lastMove=null;persistGame();render();message.textContent='بازی تازه آغاز شد؛ شما با مهره سفید بازی می‌کنید.';}
   $('newGame').addEventListener('click',fresh);
-  $('undoMove').addEventListener('click',()=>{if(engineThinking&&engine){engine.postMessage('stop');engineThinking=false;}let undone=game.undo();if(undone&&game.turn()==='b')game.undo();if(undone){gameEpoch++;enginePending=false;selected=null;legal=[];lastMove=null;if(engine)engine.postMessage('ucinewgame');render();message.textContent='آخرین نوبت بازگردانده شد.';}else message.textContent='حرکتی برای بازگشت وجود ندارد.';});
+  $('undoMove').addEventListener('click',()=>{if(engineThinking&&engine){engine.postMessage('stop');engineThinking=false;}let undone=game.undo();if(undone&&game.turn()==='b')game.undo();if(undone){gameEpoch++;enginePending=false;selected=null;legal=[];lastMove=null;if(engine)engine.postMessage('ucinewgame');persistGame();render();message.textContent='آخرین نوبت بازگردانده شد.';}else message.textContent='حرکتی برای بازگشت وجود ندارد.';});
   $('flipBoard').addEventListener('click',()=>{flipped=!flipped;render();});
   $('journeyBtn').addEventListener('click',()=>{message.textContent='نقشه ۱۰۰ مرحله‌ای در برنامه توسعه است؛ هنوز مرحله‌ای برای بازکردن منتشر نشده است.';document.querySelector('#arena').scrollIntoView({behavior:'smooth'});});
   const modal=$('settingsModal');$('settingsOpen').addEventListener('click',()=>{modal.hidden=false;$('difficulty').value=String(skill);});$('settingsClose').addEventListener('click',()=>modal.hidden=true);modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true;});
-  $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.skill',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.skill');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح: '+(difficultyName[skill]||'متوسط');if(engine&&engineReady)engine.postMessage('setoption name Skill Level value '+skill);modal.hidden=true;message.textContent='تنظیمات ذخیره شد؛ قدرت حریف برای بازی بعدی اعمال می‌شود.';});
+  $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.skill',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح: '+(difficultyName[skill]||'متوسط');if(engine&&engineReady)engine.postMessage('setoption name Skill Level value '+skill);modal.hidden=true;message.textContent='تنظیمات ذخیره شد؛ قدرت حریف برای بازی بعدی اعمال می‌شود.';});
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installApp').hidden=false;});
   $('installApp').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installApp').hidden=true;});
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
