@@ -1,1 +1,18 @@
-{"name":"ROYAL CHESS","short_name":"Royal Chess","lang":"fa","dir":"rtl","start_url":"./","display":"standalone","background_color":"#071713","theme_color":"#071713","description":"شطرنج سلطنتی، بدون تبلیغات","icons":[]}
+{
+  "id":"./",
+  "name":"ROYAL CHESS — شطرنج سلطنتی",
+  "short_name":"ROYAL CHESS",
+  "lang":"fa",
+  "dir":"rtl",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"any",
+  "background_color":"#06140f",
+  "theme_color":"#071713",
+  "description":"شطرنج سلطنتی، فارسی و بدون تبلیغات",
+  "categories":["games","entertainment"],
+  "icons":[
+    {"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
