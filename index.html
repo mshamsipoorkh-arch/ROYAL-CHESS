@@ -27,7 +27,7 @@
       <span class="landing-kicker">A CLASSIC CHESS EXPERIENCE</span>
       <h1>هنرِ اندیشیدن،<br><em>شکوهِ پیروزی.</em></h1>
       <p>یک صفحه، سی‌ودو مهره و بی‌نهایت امکان. به میدان شطرنج خوش آمدید.</p>
-      <button class="primary-btn start-game-btn" id="enterArena">شروع بازی <span>♜</span></button>
+      <button class="primary-btn start-game-btn" id="enterArena">شروع بازی <span>♜</span></button>\n      <button class="academy-entry" id="openAcademy">ورود به باغ جاودانگان <span>✦</span></button>
       <button class="install-link" id="installApp" hidden>نصب روی دستگاه ↓</button>
       <div class="landing-promises"><span>♙ بدون تبلیغات</span><i></i><span>♘ بازی آفلاین</span><i></i><span>♕ ۱۰۰ سطح قدرت</span></div>
     </div>
@@ -41,7 +41,17 @@
   <footer class="landing-footer"><span>ROYAL CHESS</span><span>ساخته‌شده برای عشق به شطرنج</span><span>بدون تبلیغات · همیشه</span></footer>
 </main>
 
-<!-- Dedicated full-screen chess arena -->
+
+<section id="academyScreen" class="academy-screen" hidden>
+ <header class="academy-header"><button id="academyHome" class="icon-btn">⌂</button><div><b>THE GARDEN OF IMMORTALS</b><small>آکادمی ۱۰۰ مرحله‌ای شطرنج</small></div><span class="academy-crown">♛</span></header>
+ <div id="academyMap" class="academy-map">
+  <p class="academy-kicker">YOUR STRATEGIC JOURNEY</p><h1>باغ جاودانگان</h1><p class="academy-intro">از نخستین گام تا آزمون استادان؛ هر مرحله، یک قدم به درک عمیق‌تر شطرنج.</p>
+  <div id="academyProgress" class="academy-progress"></div><div id="academyGrid" class="academy-grid"></div>
+  <button id="academyMapBack" class="academy-back">بازگشت به تالار اصلی</button>
+ </div>
+ <div id="academyLesson" class="academy-lesson" hidden><span id="academyChapter" class="academy-kicker"></span><h2 id="academyStageTitle"></h2><div class="academy-question-card"><p id="academyQuestion"></p><div id="academyAnswers" class="academy-answers"></div><div id="academyFeedback" class="academy-feedback" aria-live="polite"></div></div><button id="academyNext" class="primary-btn" hidden>مرحله بعد</button></div>
+ <footer class="academy-footer">پیشرفت و امتیازها فقط روی همین دستگاه ذخیره می‌شوند · بدون تبلیغات</footer>
+</section>\n<!-- Dedicated full-screen chess arena -->
 <main id="gameScreen" class="game-screen" hidden>
   <header class="arena-topbar">
     <button class="arena-back" id="backToHome" aria-label="بازگشت به خانه">‹ <span>خانه</span></button>
@@ -93,6 +103,6 @@
   </section>
 </div>
 <script src="./vendor/chess.js"></script>
-<script src="./app.js"></script>
+<script src="./app.js"></script>\n<script src="./academy.js"></script>
 </body>
 </html>
