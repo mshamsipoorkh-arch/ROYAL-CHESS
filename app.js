@@ -7,9 +7,11 @@
   const files='abcdefgh';
   let game=null,selected=null,legal=[],flipped=false,lastMove=null;
   let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1;
-  let skill=Number(localStorage.getItem('royal.skill')||8);if(!Number.isInteger(skill)||skill<1||skill>20)skill=8;let savePrefs=localStorage.getItem('royal.save')!=='false';
+  let skill=Number(localStorage.getItem('royal.level')||((Number(localStorage.getItem('royal.skill')||8)-1)*5+1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';
   let deferredInstall=null;
   const difficultyName={1:'تازه‌کار',2:'مبتدی',3:'مبتدی',4:'آموزشی',5:'آموزشی',6:'نوآموز',7:'نوآموز',8:'متوسط',9:'متوسط',10:'متوسط',11:'باتجربه',12:'باتجربه',13:'پیشرفته',14:'پیشرفته',15:'حرفه‌ای',16:'حرفه‌ای',17:'استاد',18:'استاد',19:'بزرگ‌استاد',20:'بزرگ‌استاد'};
+  function engineSkill(){return Math.max(0,Math.min(20,Math.ceil(skill/5)));}
+  function levelTitle(n){const band=Math.min(20,Math.ceil(n/5));return difficultyName[band]||'پیشرفته';}
   function status(text,ok=false){engineStatus.textContent=text;engineStatus.dataset.ready=ok?'true':'false';}
   function initEngine(){
     if(!('Worker'in window)){status('مرورگر از موتور پشتیبانی نمی‌کند');return;}
@@ -17,7 +19,7 @@
       engine=new Worker(new URL('./engine/stockfish-loader.js',document.baseURI),{type:'classic'});
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
-        if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');engine.postMessage('setoption name Skill Level value '+skill);engine.postMessage('isready');return;}
+        if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');engine.postMessage('setoption name Skill Level value '+engineSkill());engine.postMessage('isready');return;}
         if(line==='readyok'){engineReady=true;status('Stockfish 19 · آماده',true);if(enginePending){enginePending=false;requestEngineMove();}return;}
         if(line.startsWith('info ')){
           const depth=line.match(/\bdepth (\d+)/),cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/);
@@ -40,9 +42,9 @@
     if(!game||game.turn()!=='b'||game.game_over())return;
     if(!engine||!engineReady){enginePending=true;status('در انتظار آماده‌شدن موتور…');return;}
     engineThinking=true;searchEpoch=gameEpoch;status('Stockfish 19 · در حال فکرکردن',true);
-    engine.postMessage('position fen '+game.fen());engine.postMessage('go movetime '+(300+skill*75));
+    engine.postMessage('position fen '+game.fen());engine.postMessage('go movetime '+(250+skill*95));
   }
-  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح: '+(difficultyName[skill]||'متوسط');render();initEngine();}
+  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();initEngine();}
   function squareName(r,c){return files[c]+(8-r);}
   function render(){
     boardEl.innerHTML='';const rows=[0,1,2,3,4,5,6,7],cols=[0,1,2,3,4,5,6,7];if(flipped){rows.reverse();cols.reverse();}
@@ -81,7 +83,7 @@
   $('settingsClose').addEventListener('click',closeSettings);
   modal.addEventListener('click',e=>{if(e.target===modal)closeSettings();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSettings();});
-  $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.skill',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح: '+(difficultyName[skill]||'متوسط');if(engine&&engineReady)engine.postMessage('setoption name Skill Level value '+skill);closeSettings();message.textContent='تنظیمات ذخیره شد؛ قدرت حریف برای بازی بعدی اعمال می‌شود.';});
+  $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.level');localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(engine&&engineReady)engine.postMessage('setoption name Skill Level value '+engineSkill());closeSettings();message.textContent='تنظیمات ذخیره شد؛ قدرت حریف برای بازی بعدی اعمال می‌شود.';});
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installApp').hidden=false;});
   $('installApp').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installApp').hidden=true;});
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
