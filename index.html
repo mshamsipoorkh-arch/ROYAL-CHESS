@@ -41,6 +41,11 @@
         <div class="turn-row"><span class="turn-indicator"></span><b id="turnLabel">نوبت سفید</b><span id="difficultyLabel">سطح: متوسط</span></div>
         <div class="game-controls"><button class="control-btn" id="newGame"><span>↻</span> بازی تازه</button><button class="control-btn" id="undoMove"><span>↶</span> بازگشت</button><button class="control-btn" id="flipBoard"><span>⇅</span> چرخش</button></div>
         <div class="game-message" id="gameMessage" aria-live="polite">با مهره‌های سفید بازی را آغاز کنید؛ خانه‌های مجاز روشن می‌شوند.</div>
+        <section class="engine-insight" aria-live="polite" aria-label="تحلیل زنده موتور">
+          <div class="insight-head"><span class="insight-icon">♜</span><div><b>دیدبانِ میدان</b><small>تحلیل زندهٔ Stockfish</small></div><span class="insight-depth" id="engineDepth">آماده‌به‌کار</span></div>
+          <div class="evaluation-row"><span id="evaluationText">۰٫۰</span><div class="evaluation-track"><i id="evaluationFill"></i></div><span>ارزیابی</span></div>
+          <div class="best-line"><span>بهترین ادامه</span><b id="bestLine">پس از آغاز بازی نمایش داده می‌شود</b></div>
+        </section>
       </section>
       <div class="arena-note"><span>✦</span> هر حرکت شما با قوانین کامل شطرنج بررسی می‌شود.</div>
     </div>
