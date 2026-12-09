@@ -19,8 +19,8 @@
         const line=String(e.data||'').trim();
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');engine.postMessage('setoption name Skill Level value '+skill);engine.postMessage('isready');return;}
         if(line==='readyok'){engineReady=true;status('Stockfish 19 · آماده',true);if(enginePending){enginePending=false;requestEngineMove();}return;}
-        if(line.startsWith('info ')){const depth=line.match(/\\bdepth (\\d+)/);if(depth&&engineThinking)status('Stockfish 19 · عمق '+depth[1],true);return;}
-        if(line.startsWith('bestmove ')){engineThinking=false;if(searchEpoch!==gameEpoch)return;const uci=line.split(/\\s+/)[1];if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};selected=null;legal=[];render();message.textContent=game.game_over()?result.san+'؛ بازی به پایان رسید.':'حرکت حریف انجام شد؛ نوبت شماست.';}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
+        if(line.startsWith('info ')){const depth=line.match(/\bdepth (\d+)/);if(depth&&engineThinking)status('Stockfish 19 · عمق '+depth[1],true);return;}
+        if(line.startsWith('bestmove ')){engineThinking=false;if(searchEpoch!==gameEpoch)return;const uci=line.split(/\s+/)[1];if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};selected=null;legal=[];render();message.textContent=game.game_over()?result.san+'؛ بازی به پایان رسید.':'حرکت حریف انجام شد؛ نوبت شماست.';}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
       };
       engine.onerror=()=>{engineReady=false;engineThinking=false;status('خطا در بارگذاری موتور');message.textContent='موتور بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';};
       engine.postMessage('uci');status('در حال بارگذاری Stockfish 19…');
