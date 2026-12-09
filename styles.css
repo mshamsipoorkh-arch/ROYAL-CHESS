@@ -16,3 +16,112 @@ footer{border-top:1px solid var(--line);padding:20px clamp(18px,5vw,82px);displa
 .engine-insight{margin-top:13px;padding:13px 14px;border:1px solid #d6b46d26;border-radius:10px;background:linear-gradient(120deg,#0b2018,#10271d)}
 .insight-head{display:flex;align-items:center;gap:10px}.insight-icon{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;color:var(--gold);font-size:19px}.insight-head>div{display:flex;flex-direction:column;gap:2px;flex:1}.insight-head b{font-size:10px;color:var(--gold2)}.insight-head small{font-size:8px;color:var(--muted)}.insight-depth{font:9px Georgia;color:#9eb19f}.evaluation-row{display:flex;align-items:center;gap:9px;margin-top:13px;font-size:9px;color:var(--muted)}.evaluation-row>span:first-child{min-width:34px;color:var(--gold2);font:12px Georgia;text-align:center}.evaluation-row>span:last-child{white-space:nowrap}.evaluation-track{height:6px;flex:1;border-radius:8px;background:#d9d0bc;overflow:hidden;direction:ltr}.evaluation-track i{display:block;width:50%;height:100%;background:#c5a35e;transition:width .25s}.best-line{display:flex;gap:12px;align-items:flex-start;margin-top:11px;padding-top:10px;border-top:1px solid #ffffff0c;font-size:9px}.best-line span{color:var(--muted);white-space:nowrap}.best-line b{color:#d8e0d9;font-weight:500;line-height:1.8;direction:ltr;text-align:left;overflow-wrap:anywhere}
 @media(max-width:680px){.engine-insight{padding:11px}.best-line{font-size:8px}}
+
+
+/* ROYAL CHESS — light classic arena redesign (2026-12) */
+:root{
+  color-scheme:light;
+  --bg:#f3f5f7;--panel:#ffffff;--panel2:#f5f7fa;
+  --gold:#b58a36;--gold2:#d1ad63;--text:#202a35;
+  --muted:#687789;--line:rgba(181,138,54,.25);
+  --ivory:#f4f1eb;--forest:#a9adb2;
+}
+body{
+  background:linear-gradient(145deg,#f7f9fc 0%,#e9eef4 52%,#f8f8f6 100%);
+  color:var(--text);
+}
+.ambient{opacity:.035}
+.topbar{
+  background:rgba(250,251,253,.94);
+  border-bottom:1px solid #dce2e9;
+  box-shadow:0 3px 16px #26364a12;
+}
+.brand{color:#202a35}
+.brand small{color:#748295}
+.topnav a{color:#637184}
+.topnav a.active,.topnav a:hover{color:#9b742c}
+.icon-btn{background:#f4f7fb;color:#8d6b2c;border-color:#d9e0e9}
+.hero-art:before{background:radial-gradient(circle,#d5b56b24,transparent 68%)}
+.sigil-ring{border-color:#b58a3650}
+.sigil-crown,.sigil-word{color:#9b742c;text-shadow:none}
+.sigil-sub{color:#778596}
+.hero-copy>p{color:#647386}
+.hero-metrics small{color:#718093}
+.hero-metrics b{color:#9b742c}
+.content-grid{align-items:start}
+.game-shell,.feature-card{
+  background:linear-gradient(145deg,#fff,#f2f5f8);
+  border:1px solid #d8c18d;
+  box-shadow:0 12px 34px #26364a12,inset 0 1px #fff;
+}
+.player-strip{background:#eaf1fa;border:1px solid #d7e3f2;color:#26364a}
+.player-info small{color:#68798c}
+.rating{color:#718093}
+.rating b{color:#96702e}
+.board-frame{width:min(100%,720px)}
+.board{
+  border:4px solid #b58a36;
+  outline:1px solid #fff;
+  box-shadow:0 8px 24px #26364a20,0 0 0 4px #b58a3618;
+}
+.square.light{background:#f3f1ed}
+.square.dark{background:#aeb2b7}
+.piece{filter:drop-shadow(0 2px 1px #0004)}
+.turn-row{color:#8c692d}
+.turn-row #difficultyLabel{color:#687789}
+.control-btn{
+  background:#f4f7fb;border:1px solid #d6dfeb;color:#344256;
+}
+.control-btn:hover{border-color:#b58a36;color:#805f27;background:#fff}
+.game-message,.arena-note{color:#687789}
+.engine-insight{background:#f4f7fb;border-color:#dce3ec;color:#26364a}
+.engine-insight small,.best-line span{color:#6d7d90}
+.principle-card{background:#f5f7fa;border-color:#d9e1eb;color:#405064}
+footer{color:#6b7a8c;border-top-color:#dce2e9}
+.modal-backdrop{background:#18253666}
+.settings-modal{background:#fff;color:#26364a;border:1px solid #d8c18d;box-shadow:0 20px 60px #1b2a3b30}
+.settings-modal label{color:#344256}
+.settings-modal small{color:#718093}
+.settings-modal select{background:#f5f7fa;color:#26364a;border-color:#d7e0ea}
+@media(max-width:760px){
+  html{scroll-padding-top:0}
+  body{background:#f1f4f8}
+  .topbar{height:58px;padding:0 14px;position:relative}
+  .topnav,.top-actions .status-text,.top-actions .online-dot{display:none}
+  .brand-mark{font-size:30px}
+  .hero{min-height:0;padding:24px 18px 12px;grid-template-columns:1fr;gap:0}
+  .hero-copy{padding:0;text-align:center}
+  .hero h1{font-size:34px;line-height:1.35;margin:8px 0}
+  .hero-copy>p{font-size:12px;margin:6px auto;max-width:360px}
+  .hero-actions{justify-content:center;margin-top:14px}
+  .hero-metrics{justify-content:center;margin:16px auto 4px;padding-top:12px;gap:13px}
+  .hero-metrics b{font-size:20px}
+  .hero-metrics small{font-size:8px}
+  .hero-art{display:none}
+  .content-grid{display:block;padding:8px 0 28px}
+  .arena-column{width:100%}
+  .section-heading{padding:0 16px;margin:8px 0}
+  .section-heading h2{font-size:18px}
+  .mode-chip{font-size:8px}
+  .game-shell{
+    border-radius:0;border-left:0;border-right:0;
+    padding:10px 8px 12px;box-shadow:none;
+  }
+  .player-strip{border-radius:12px;padding:8px 10px;gap:8px}
+  .avatar{width:34px;height:34px}
+  .board-frame{width:100%;max-width:none;margin:12px auto 10px;padding:0 14px 14px 0}
+  .board{border-width:3px}
+  .piece{font-size:clamp(27px,9.2vw,54px)}
+  .board-coords{font-size:9px}
+  .turn-row{padding:8px 4px 0}
+  .game-controls{gap:6px;margin-top:8px}
+  .control-btn{padding:10px 3px;font-size:9px}
+  .game-message{font-size:9px;min-height:24px;padding-top:8px}
+  .engine-insight{padding:10px;border-radius:10px}
+  .right-rail{padding:12px 14px;gap:10px}
+  .feature-card{padding:14px}
+  footer{padding:16px;gap:8px;flex-wrap:wrap}
+}
+@media(min-width:761px){
+  .board-frame{width:min(100%,680px)}
+}
