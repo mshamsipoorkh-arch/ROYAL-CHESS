@@ -7,9 +7,9 @@
   const files='abcdefgh';
   let game=null,selected=null,legal=[],flipped=false,lastMove=null;
   let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1;
-  let skill=Number(localStorage.getItem('royal.skill')||8),savePrefs=localStorage.getItem('royal.save')!=='false';
+  let skill=Number(localStorage.getItem('royal.skill')||8);if(!Number.isInteger(skill)||skill<1||skill>20)skill=8;let savePrefs=localStorage.getItem('royal.save')!=='false';
   let deferredInstall=null;
-  const difficultyName={3:'آسان',8:'متوسط',12:'دشوار',16:'استاد',20:'بزرگ‌استاد'};
+  const difficultyName={1:'تازه‌کار',2:'مبتدی',3:'مبتدی',4:'آموزشی',5:'آموزشی',6:'نوآموز',7:'نوآموز',8:'متوسط',9:'متوسط',10:'متوسط',11:'باتجربه',12:'باتجربه',13:'پیشرفته',14:'پیشرفته',15:'حرفه‌ای',16:'حرفه‌ای',17:'استاد',18:'استاد',19:'بزرگ‌استاد',20:'بزرگ‌استاد'};
   function status(text,ok=false){engineStatus.textContent=text;engineStatus.dataset.ready=ok?'true':'false';}
   function initEngine(){
     if(!('Worker'in window)){status('مرورگر از موتور پشتیبانی نمی‌کند');return;}
@@ -38,7 +38,7 @@
     if(!game||game.turn()!=='b'||game.game_over())return;
     if(!engine||!engineReady){enginePending=true;status('در انتظار آماده‌شدن موتور…');return;}
     engineThinking=true;searchEpoch=gameEpoch;status('Stockfish 19 · در حال فکرکردن',true);
-    engine.postMessage('position fen '+game.fen());engine.postMessage('go movetime '+(skill>=16?1400:skill>=12?1100:900));
+    engine.postMessage('position fen '+game.fen());engine.postMessage('go movetime '+(300+skill*75));
   }
   function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح: '+(difficultyName[skill]||'متوسط');render();initEngine();}
   function squareName(r,c){return files[c]+(8-r);}
