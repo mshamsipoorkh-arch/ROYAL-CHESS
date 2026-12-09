@@ -14,7 +14,7 @@
   function initEngine(){
     if(!('Worker'in window)){status('مرورگر از موتور پشتیبانی نمی‌کند');return;}
     try{
-      engine=new Worker(new URL('./engine/vendor/stockfish-19-lite-single.js',document.baseURI),{type:'classic'});
+      engine=new Worker(new URL('./engine/stockfish-loader.js',document.baseURI),{type:'classic'});
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');engine.postMessage('setoption name Skill Level value '+skill);engine.postMessage('isready');return;}
