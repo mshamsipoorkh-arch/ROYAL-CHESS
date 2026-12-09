@@ -5,7 +5,7 @@ import { join } from 'node:path';
 const root = process.cwd();
 const out = join(root, 'www');
 await mkdir(out, { recursive: true });
-for (const file of ['index.html', 'styles.css', 'app.js', 'manifest.json']) {
+for (const file of ['index.html', 'styles.css', 'app.js', 'academy.js', 'manifest.json', 'sw.js']) {
   await cp(join(root, file), join(out, file));
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
