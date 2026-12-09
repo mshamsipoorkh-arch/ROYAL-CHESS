@@ -10,8 +10,15 @@ for (const file of ['index.html', 'styles.css', 'app.js', 'manifest.json']) {
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 await mkdir(join(out, 'engine/vendor'), { recursive: true });
-// The Web Worker entry point must be copied into the Capacitor web bundle.
+// Keep the worker same-origin, but point the generated Capacitor bundle at its local engine files.
 await cp(join(root, 'engine/stockfish-loader.js'), join(out, 'engine/stockfish-loader.js'));
+await writeFile(join(out, 'engine/stockfish-loader.js'), `/* Generated local Stockfish.js 19.0.1 worker bootstrap. */
+'use strict';
+const ENGINE_BASE = new URL('./vendor/', self.location.href).toString();
+self.Module = self.Module || {};
+self.Module.locateFile = function (path) { return new URL(path, ENGINE_BASE).toString(); };
+importScripts(ENGINE_BASE + 'stockfish-19-lite-single.js');
+`, 'utf8');
 await mkdir(join(out, 'vendor'), { recursive: true });
 
 const chess = join(root, 'node_modules/chess.js/chess.js');
@@ -43,4 +50,12 @@ chess.js 0.10.3
 License: BSD-2-Clause. The upstream license is included as THIRD_PARTY_CHESSJS_LICENSE.txt when provided by the npm package.
 `;
 await writeFile(join(out, 'THIRD_PARTY_NOTICES.txt'), notices, 'utf8');
+
+// The source service worker must not precache generated files that are absent from GitHub Pages.
+// In the Capacitor bundle, both engine files exist locally and can be safely precached.
+const swPath = join(out, 'sw.js');
+const sw = await readFile(swPath, 'utf8');
+const precacheNeedle = "'./engine/stockfish-loader.js','./vendor/chess.js'";
+if (!sw.includes(precacheNeedle)) throw new Error('Could not locate service-worker precache list');
+await writeFile(swPath, sw.replace(precacheNeedle, "'./engine/stockfish-loader.js','./engine/vendor/stockfish-19-lite-single.js','./engine/vendor/stockfish-19-lite-single.wasm','./vendor/chess.js'"), 'utf8');
 console.log('Built local-first web bundle in ./www');
