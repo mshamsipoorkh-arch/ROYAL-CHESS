@@ -233,7 +233,7 @@ body.light-classic{color-scheme:light;background:#f1f4f8}
   .player-strip{min-height:48px;padding:6px 9px;border-radius:11px}
   .avatar{width:34px;height:34px;font-size:21px}
   .player-info b{font-size:11px}.player-info small{font-size:9px}
-  .board-frame{width:min(calc(100vw - 26px),calc(100svh - 290px));max-width:720px;margin:12px auto 11px;padding:0 13px 13px 0}
+  .board-frame{width:min(calc(100vw - 13px),calc(100svh - 277px));max-width:720px;margin:12px auto 11px;padding:0 13px 13px 0}
   .board{border-width:2px}
   .piece{font-size:clamp(27px,9.4vw,62px)}
   .top-coords{top:-12px;right:13px;font-size:9px}
