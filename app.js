@@ -72,8 +72,14 @@
   $('undoMove').addEventListener('click',()=>{if(engineThinking&&engine){engine.postMessage('stop');engineThinking=false;}let undone=game.undo();if(undone&&game.turn()==='b')game.undo();if(undone){gameEpoch++;enginePending=false;selected=null;legal=[];lastMove=null;if(engine)engine.postMessage('ucinewgame');persistGame();render();message.textContent='آخرین نوبت بازگردانده شد.';}else message.textContent='حرکتی برای بازگشت وجود ندارد.';});
   $('flipBoard').addEventListener('click',()=>{flipped=!flipped;render();});
   // The journey/map button is not part of this build; do not bind to a missing DOM node.
-  const modal=$('settingsModal');$('settingsOpen').addEventListener('click',()=>{modal.hidden=false;$('difficulty').value=String(skill);});$('settingsClose').addEventListener('click',()=>modal.hidden=true);modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true;});
-  $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.skill',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح: '+(difficultyName[skill]||'متوسط');if(engine&&engineReady)engine.postMessage('setoption name Skill Level value '+skill);modal.hidden=true;message.textContent='تنظیمات ذخیره شد؛ قدرت حریف برای بازی بعدی اعمال می‌شود.';});
+  const modal=$('settingsModal');
+  function openSettings(){modal.hidden=false;modal.setAttribute('aria-hidden','false');$('difficulty').value=String(skill);$('saveSettings').checked=savePrefs;requestAnimationFrame(()=>$('difficulty').focus());}
+  function closeSettings(){modal.hidden=true;modal.setAttribute('aria-hidden','true');}
+  $('settingsOpen').addEventListener('click',openSettings);
+  $('settingsClose').addEventListener('click',closeSettings);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeSettings();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSettings();});
+  $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.skill',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح: '+(difficultyName[skill]||'متوسط');if(engine&&engineReady)engine.postMessage('setoption name Skill Level value '+skill);closeSettings();message.textContent='تنظیمات ذخیره شد؛ قدرت حریف برای بازی بعدی اعمال می‌شود.';});
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installApp').hidden=false;});
   $('installApp').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installApp').hidden=true;});
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
@@ -96,7 +102,7 @@
   }
   $('enterArena').addEventListener('click',enterArena);
   $('backToHome').addEventListener('click',leaveArena);
-  $('arenaSettings').addEventListener('click',()=>{$('settingsOpen').click();});
+  $('arenaSettings').addEventListener('click',openSettings);
   $('fullscreenBtn').addEventListener('click',async()=>{
     try{
       if(document.fullscreenElement){await document.exitFullscreen();}
