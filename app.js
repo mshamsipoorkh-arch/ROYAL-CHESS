@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
-  const boardEl=$('board'),message=$('gameMessage'),turnLabel=$('turnLabel'),engineStatus=$('engineStatus');
+  const boardEl=$('board'),message=$('gameMessage'),turnLabel=$('turnLabel'),engineStatus=$('engineStatus'),engineDepth=$('engineDepth'),evaluationText=$('evaluationText'),evaluationFill=$('evaluationFill'),bestLine=$('bestLine');
   const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
   const files='abcdefgh';
   let game=null,selected=null,legal=[],flipped=false,lastMove=null;
@@ -20,7 +20,7 @@
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');engine.postMessage('setoption name Skill Level value '+skill);engine.postMessage('isready');return;}
         if(line==='readyok'){engineReady=true;status('Stockfish 19 · آماده',true);if(enginePending){enginePending=false;requestEngineMove();}return;}
         if(line.startsWith('info ')){const depth=line.match(/\bdepth (\d+)/);if(depth&&engineThinking)status('Stockfish 19 · عمق '+depth[1],true);return;}
-        if(line.startsWith('bestmove ')){engineThinking=false;if(searchEpoch!==gameEpoch)return;const uci=line.split(/\s+/)[1];if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};persistGame();selected=null;legal=[];render();message.textContent=game.game_over()?result.san+'؛ بازی به پایان رسید.':'حرکت حریف انجام شد؛ نوبت شماست.';}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
+        if(line.startsWith('bestmove ')){engineThinking=false;engineDepth.textContent='حرکت انجام شد';if(searchEpoch!==gameEpoch)return;const uci=line.split(/\s+/)[1];if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};persistGame();selected=null;legal=[];render();message.textContent=game.game_over()?result.san+'؛ بازی به پایان رسید.':'حرکت حریف انجام شد؛ نوبت شماست.';}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
       };
       engine.onerror=()=>{engineReady=false;engineThinking=false;status('خطا در بارگذاری موتور');message.textContent='موتور بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';};
       engine.postMessage('uci');status('در حال بارگذاری Stockfish 19…');
@@ -55,12 +55,12 @@
     if(selected&&legal.some(m=>m.to===sq)){
       const piece=game.get(selected);let promotion='q';
       if(piece&&piece.type==='p'&&(sq.endsWith('8')||sq.endsWith('1'))){const choice=window.prompt('ترفیع پیاده: q وزیر، r رخ، b فیل، n اسب','q');if(choice&&'qrbn'.includes(choice.toLowerCase()))promotion=choice.toLowerCase();}
-      const result=game.move({from:selected,to:sq,promotion});if(result){lastMove={from:result.from,to:result.to};persistGame();selected=null;legal=[];render();if(!game.game_over())requestEngineMove();return;}
+      const result=game.move({from:selected,to:sq,promotion});if(result){lastMove={from:result.from,to:result.to};bestLine.textContent='در انتظار ارزیابی موقعیت…';engineDepth.textContent='در حال تحلیل';persistGame();selected=null;legal=[];render();if(!game.game_over())requestEngineMove();return;}
     }
     const p=game.get(sq);if(p&&p.color===game.turn()&&game.turn()==='w'){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
     else{selected=null;legal=[];message.textContent=game.turn()==='b'?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.';}render();
   }
-  function fresh(){gameEpoch++;enginePending=false;engineThinking=false;if(engine){engine.postMessage('stop');engine.postMessage('ucinewgame');}game.reset();selected=null;legal=[];lastMove=null;persistGame();render();message.textContent='بازی تازه آغاز شد؛ شما با مهره سفید بازی می‌کنید.';}
+  function fresh(){engineDepth.textContent='آماده‌به‌کار';evaluationText.textContent='۰٫۰';evaluationFill.style.width='50%';bestLine.textContent='پس از آغاز بازی نمایش داده می‌شود';gameEpoch++;enginePending=false;engineThinking=false;if(engine){engine.postMessage('stop');engine.postMessage('ucinewgame');}game.reset();selected=null;legal=[];lastMove=null;persistGame();render();message.textContent='بازی تازه آغاز شد؛ شما با مهره سفید بازی می‌کنید.';}
   $('newGame').addEventListener('click',fresh);
   $('undoMove').addEventListener('click',()=>{if(engineThinking&&engine){engine.postMessage('stop');engineThinking=false;}let undone=game.undo();if(undone&&game.turn()==='b')game.undo();if(undone){gameEpoch++;enginePending=false;selected=null;legal=[];lastMove=null;if(engine)engine.postMessage('ucinewgame');persistGame();render();message.textContent='آخرین نوبت بازگردانده شد.';}else message.textContent='حرکتی برای بازگشت وجود ندارد.';});
   $('flipBoard').addEventListener('click',()=>{flipped=!flipped;render();});
