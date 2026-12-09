@@ -3,68 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#071713">
-  <meta name="description" content="ROYAL CHESS؛ شطرنج سلطنتی، فارسی و بدون تبلیغات">
+  <meta name="theme-color" content="#f1f4f8">
+  <meta name="description" content="ROYAL CHESS؛ شطرنج کلاسیک، فارسی و بدون تبلیغات">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
-  <title>ROYAL CHESS | تاجِ استراتژی</title>
+  <title>ROYAL CHESS | شطرنج سلطنتی</title>
 </head>
-<body>
+<body class="light-classic">
 <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-<header class="topbar">
-  <a class="brand" href="#" aria-label="Royal Chess"><span class="brand-mark">♛</span><span><b>ROYAL <i>CHESS</i></b><small>THE CROWN OF STRATEGY</small></span></a>
-  <nav class="topnav" aria-label="ناوبری اصلی"><a class="active" href="#home">خانه</a><a href="#arena">میدان بازی</a><a href="#realms">قلمروها</a><a href="#academy">آکادمی</a></nav>
-  <div class="top-actions"><span class="online-dot"></span><span class="status-text">بدون تبلیغات</span><button class="icon-btn" id="settingsOpen" aria-label="تنظیمات" title="تنظیمات">⚙</button></div>
-</header>
-<main id="home">
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow"><span></span> THE CROWN OF STRATEGY</div>
-      <h1>تاجِ پیروزی،<br><em>از آنِ ذهن توست.</em></h1>
-      <p>در قلمرویی که هر تصمیم سرنوشت‌ساز است، هوش و آرامش خود را به آزمون بگذار.</p>
-      <div class="hero-actions"><a class="primary-btn" href="#arena">ورود به میدان <span>♜</span></a><button class="quiet-btn" id="installApp" hidden>نصب روی دستگاه <span>↓</span></button></div>
-      <div class="hero-metrics"><div><b>۱۰۰</b><small>مرحله در مسیر قهرمانی</small></div><i></i><div><b>۰</b><small>تبلیغ؛ برای همیشه</small></div><i></i><div><b>∞</b><small>حرکت برای آموختن</small></div></div>
+
+<!-- Independent welcome screen -->
+<main id="landingScreen" class="landing-screen">
+  <header class="landing-header">
+    <div class="landing-brand"><span class="landing-crown">♛</span><span><b>ROYAL CHESS</b><small>THE CROWN OF STRATEGY</small></span></div>
+    <button class="icon-btn" id="settingsOpen" aria-label="تنظیمات" title="تنظیمات">⚙</button>
+  </header>
+  <section class="landing-content">
+    <div class="landing-copy">
+      <span class="landing-kicker">A CLASSIC CHESS EXPERIENCE</span>
+      <h1>هنرِ اندیشیدن،<br><em>شکوهِ پیروزی.</em></h1>
+      <p>یک صفحه، سی‌ودو مهره و بی‌نهایت امکان. به میدان شطرنج خوش آمدید.</p>
+      <button class="primary-btn start-game-btn" id="enterArena">شروع بازی <span>♜</span></button>
+      <button class="install-link" id="installApp" hidden>نصب روی دستگاه ↓</button>
+      <div class="landing-promises"><span>♙ بدون تبلیغات</span><i></i><span>♘ بازی آفلاین</span><i></i><span>♕ ۲۰ سطح قدرت</span></div>
     </div>
-    <div class="hero-art" aria-label="نشان شاه شطرنج"><div class="sigil-ring ring-one"></div><div class="sigil-ring ring-two"></div><div class="sigil-crown">♛</div><div class="sigil-word">ROYAL<br><strong>CHESS</strong></div><div class="sigil-sub">PLAY WITH PURPOSE</div></div>
-  </section>
-  <section class="content-grid" id="arena">
-    <div class="arena-column">
-      <div class="section-heading"><div><span class="section-kicker">ROYAL ARENA</span><h2>میدان نبرد</h2></div><span class="mode-chip"><i></i> بازی با هوش مصنوعی</span></div>
-      <section class="game-shell">
-        <div class="player-strip opponent-strip"><div class="avatar dark-avatar">♚</div><div class="player-info"><b>استادِ سیاه</b><small id="engineStatus" data-ready="false">در انتظار اتصال به Stockfish…</small></div><span class="rating">ENGINE <b>19</b></span></div>
-        <div class="board-frame"><div class="board-coords top-coords"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div><div class="board" id="board" role="grid" aria-label="صفحه شطرنج"></div><div class="board-coords side-coords"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div></div>
-        <div class="player-strip user-strip"><div class="avatar light-avatar">♔</div><div class="player-info"><b>فرمانده سفید</b><small>بازیکن · شما</small></div><span class="rating">YOU <b id="ratingLabel">1000</b></span></div>
-        <div class="turn-row"><span class="turn-indicator"></span><b id="turnLabel">نوبت سفید</b><span id="difficultyLabel">سطح: متوسط</span></div>
-        <div class="game-controls"><button class="control-btn" id="newGame"><span>↻</span> بازی تازه</button><button class="control-btn" id="undoMove"><span>↶</span> بازگشت</button><button class="control-btn" id="flipBoard"><span>⇅</span> چرخش</button></div>
-        <div class="game-message" id="gameMessage" aria-live="polite">با مهره‌های سفید بازی را آغاز کنید؛ خانه‌های مجاز روشن می‌شوند.</div>
-        <section class="engine-insight" aria-live="polite" aria-label="تحلیل زنده موتور">
-          <div class="insight-head"><span class="insight-icon">♜</span><div><b>دیدبانِ میدان</b><small>تحلیل زندهٔ Stockfish</small></div><span class="insight-depth" id="engineDepth">آماده‌به‌کار</span></div>
-          <div class="evaluation-row"><span id="evaluationText">۰٫۰</span><div class="evaluation-track"><i id="evaluationFill"></i></div><span>ارزیابی</span></div>
-          <div class="best-line"><span>بهترین ادامه</span><b id="bestLine">پس از آغاز بازی نمایش داده می‌شود</b></div>
-        </section>
-      </section>
-      <div class="arena-note"><span>✦</span> هر حرکت شما با قوانین کامل شطرنج بررسی می‌شود.</div>
+    <div class="landing-art" aria-hidden="true">
+      <div class="landing-halo"></div>
+      <div class="landing-queen">♛</div>
+      <div class="landing-art-title">ROYAL<br><b>CHESS</b></div>
+      <div class="landing-art-caption">THINK. PLAN. PREVAIL.</div>
     </div>
-    <aside class="right-rail">
-      <section class="feature-card journey-card" id="realms"><div class="card-topline"><span>THE ROYAL JOURNEY</span><span class="card-emblem">♕</span></div><h3>مسیر قهرمانی</h3><p>صد قلمرو؛ از نخستین گام تا دشوارترین نبردهای ذهنی.</p><div class="journey-progress"><div><b>مرحله آغازین</b><span>۰ از ۱۰۰</span></div><div class="progress-track"><i></i></div></div><button class="outline-btn" id="journeyBtn">مشاهده نقشه راه <span>←</span></button></section>
-      <section class="feature-card academy-card" id="academy"><div class="card-topline"><span>ROYAL ACADEMY</span><span class="card-emblem">♞</span></div><h3>آکادمی ذهن</h3><div class="academy-row"><span class="mini-emblem">⌘</span><div><b>معماهای شطرنج</b><small>تمرین تاکتیک و پیش‌بینی</small></div><span class="coming">به‌زودی</span></div><div class="academy-row"><span class="mini-emblem">◈</span><div><b>تحلیل فارسی بازی</b><small>شناخت اشتباه و فرصت</small></div><span class="coming">به‌زودی</span></div><div class="academy-row"><span class="mini-emblem">♜</span><div><b>دوئل آنلاین</b><small>رقابت با دیگر بازیکنان</small></div><span class="coming">به‌زودی</span></div></section>
-      <section class="principle-card"><span>“</span><p>برنده کسی نیست که سریع‌تر حرکت می‌کند؛ کسی است که پیش از حرکت، بهتر می‌اندیشد.</p><small>THE ROYAL CODE</small></section>
-    </aside>
   </section>
+  <footer class="landing-footer"><span>ROYAL CHESS</span><span>ساخته‌شده برای عشق به شطرنج</span><span>بدون تبلیغات · همیشه</span></footer>
 </main>
-<footer><span class="footer-brand">♛ ROYAL CHESS</span><span>ساخته‌شده برای عشق به شطرنج</span><span>بدون تبلیغات · همیشه</span></footer>
+
+<!-- Dedicated full-screen chess arena -->
+<main id="gameScreen" class="game-screen" hidden>
+  <header class="arena-topbar">
+    <button class="arena-back" id="backToHome" aria-label="بازگشت به خانه">‹ <span>خانه</span></button>
+    <div class="arena-brand"><span>♛</span><b>ROYAL CHESS</b></div>
+    <button class="icon-btn arena-settings" id="arenaSettings" aria-label="تنظیمات">⚙</button>
+  </header>
+  <section class="arena-layout" id="arena">
+    <div class="player-strip opponent-strip">
+      <div class="avatar dark-avatar">♚</div>
+      <div class="player-info"><b>استادِ سیاه</b><small id="engineStatus" data-ready="false">در انتظار اتصال به Stockfish…</small></div>
+      <span class="rating">ENGINE <b>19</b></span>
+    </div>
+    <div class="board-frame">
+      <div class="board-coords top-coords" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+      <div class="board" id="board" role="grid" aria-label="صفحه شطرنج"></div>
+      <div class="board-coords side-coords" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+    </div>
+    <div class="player-strip user-strip">
+      <div class="avatar light-avatar">♔</div>
+      <div class="player-info"><b>فرمانده سفید</b><small>بازیکن · شما</small></div>
+      <span class="rating">YOU <b id="ratingLabel">1000</b></span>
+    </div>
+    <div class="turn-row"><span class="turn-indicator"></span><b id="turnLabel">نوبت سفید</b><span id="difficultyLabel">سطح: متوسط</span></div>
+    <div class="game-controls">
+      <button class="control-btn" id="newGame"><span>↻</span> بازی تازه</button>
+      <button class="control-btn" id="undoMove"><span>↶</span> بازگشت</button>
+      <button class="control-btn" id="flipBoard"><span>⇅</span> چرخش</button>
+      <button class="control-btn" id="fullscreenBtn"><span>⛶</span> تمام‌صفحه</button>
+    </div>
+    <div class="game-message" id="gameMessage" aria-live="polite">با مهره‌های سفید بازی را آغاز کنید؛ خانه‌های مجاز روشن می‌شوند.</div>
+    <details class="engine-insight">
+      <summary><span class="insight-icon">♜</span><span><b>دیدبانِ میدان</b><small>تحلیل زندهٔ Stockfish</small></span><span class="insight-depth" id="engineDepth">آماده‌به‌کار</span></summary>
+      <div class="evaluation-row"><span id="evaluationText">۰٫۰</span><div class="evaluation-track"><i id="evaluationFill"></i></div><span>ارزیابی</span></div>
+      <div class="best-line"><span>بهترین ادامه</span><b id="bestLine">پس از آغاز بازی نمایش داده می‌شود</b></div>
+    </details>
+  </section>
+  <div class="arena-bottom-note"><span>✦</span> هر حرکت با قوانین کامل شطرنج بررسی می‌شود.</div>
+</main>
+
 <div class="modal-backdrop" id="settingsModal" hidden>
   <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <button class="modal-close" id="settingsClose" aria-label="بستن">×</button><span class="section-kicker">PERSONALIZE YOUR ARENA</span><h2 id="settingsTitle">تنظیمات میدان</h2>
-    <label for="difficulty">قدرت حریف هوشمند</label><select id="difficulty" aria-label="قدرت حریف هوشمند"><option value="1">سطح 1 · تازه‌کار</option><option value="2">سطح 2 · مبتدی</option><option value="3">سطح 3 · مبتدی</option><option value="4">سطح 4 · آموزشی</option><option value="5">سطح 5 · آموزشی</option><option value="6">سطح 6 · نوآموز</option><option value="7">سطح 7 · نوآموز</option><option value="8">سطح 8 · متوسط</option><option value="9">سطح 9 · متوسط</option><option value="10">سطح 10 · متوسط</option><option value="11">سطح 11 · باتجربه</option><option value="12">سطح 12 · باتجربه</option><option value="13">سطح 13 · پیشرفته</option><option value="14">سطح 14 · پیشرفته</option><option value="15">سطح 15 · حرفه‌ای</option><option value="16">سطح 16 · حرفه‌ای</option><option value="17">سطح 17 · استاد</option><option value="18">سطح 18 · استاد</option><option value="19">سطح 19 · بزرگ‌استاد</option><option value="20">سطح 20 · بزرگ‌استاد</option></select>
+    <button class="modal-close" id="settingsClose" aria-label="بستن">×</button>
+    <span class="section-kicker">PERSONALIZE YOUR ARENA</span><h2 id="settingsTitle">تنظیمات میدان</h2>
+    <label for="difficulty">قدرت حریف هوشمند</label>
+    <select id="difficulty" aria-label="قدرت حریف هوشمند">
+      <option value="1">سطح 1 · تازه‌کار</option><option value="2">سطح 2 · مبتدی</option><option value="3">سطح 3 · مبتدی</option><option value="4">سطح 4 · آموزشی</option><option value="5">سطح 5 · آموزشی</option><option value="6">سطح 6 · نوآموز</option><option value="7">سطح 7 · نوآموز</option><option value="8">سطح 8 · متوسط</option><option value="9">سطح 9 · متوسط</option><option value="10">سطح 10 · متوسط</option><option value="11">سطح 11 · باتجربه</option><option value="12">سطح 12 · باتجربه</option><option value="13">سطح 13 · پیشرفته</option><option value="14">سطح 14 · پیشرفته</option><option value="15">سطح 15 · حرفه‌ای</option><option value="16">سطح 16 · حرفه‌ای</option><option value="17">سطح 17 · استاد</option><option value="18">سطح 18 · استاد</option><option value="19">سطح 19 · بزرگ‌استاد</option><option value="20">سطح 20 · بزرگ‌استاد</option>
+    </select>
     <label class="switch-row"><span><b>ذخیره تنظیمات</b><small>تنظیمات روی همین دستگاه نگهداری می‌شود.</small></span><input id="saveSettings" type="checkbox" checked></label>
     <button class="primary-btn modal-save" id="settingsSave">ذخیره تنظیمات</button>
   </section>
 </div>
 <script src="./vendor/chess.js"></script>
 <script src="./app.js"></script>
-</body></html>
+</body>
+</html>
