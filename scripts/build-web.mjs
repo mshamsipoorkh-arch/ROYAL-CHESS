@@ -10,6 +10,8 @@ for (const file of ['index.html', 'styles.css', 'app.js', 'manifest.json']) {
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 await mkdir(join(out, 'engine/vendor'), { recursive: true });
+// The Web Worker entry point must be copied into the Capacitor web bundle.
+await cp(join(root, 'engine/stockfish-loader.js'), join(out, 'engine/stockfish-loader.js'));
 await mkdir(join(out, 'vendor'), { recursive: true });
 
 const chess = join(root, 'node_modules/chess.js/chess.js');
