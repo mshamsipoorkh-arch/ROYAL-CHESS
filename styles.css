@@ -451,3 +451,21 @@ body{
 }
 @keyframes royalGlow{0%,100%{filter:drop-shadow(0 8px 4px #0009) drop-shadow(0 0 22px #c59a3d35)}50%{filter:drop-shadow(0 8px 4px #0009) drop-shadow(0 0 38px #d7b65d88)}}
 @keyframes royalOrbit{to{transform:rotate(360deg)}}
+
+/* Academy — Garden of Immortals */
+.academy-entry{display:block;margin:13px auto 0;padding:10px 18px;border:1px solid #9a7a3d;border-radius:12px;background:linear-gradient(145deg,#172d22,#09130e);color:#e6c878;font-weight:700;cursor:pointer}
+.academy-screen{min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#174b35 0,transparent 48%),linear-gradient(145deg,#050b08,#101b14 58%,#17170f);color:#f2ead6;padding:env(safe-area-inset-top) 18px 28px}
+.academy-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #b9944a55;max-width:1050px;margin:auto}
+.academy-header>div{text-align:center}.academy-header b{font:700 13px Georgia;letter-spacing:2px;color:#e5c779;display:block}.academy-header small{display:block;color:#aeb9a8;margin-top:5px}.academy-crown{font-size:35px;color:#dfbd69}
+.academy-map,.academy-lesson{max-width:1000px;margin:35px auto 0;text-align:center}
+.academy-kicker{color:#d7b45f;font:700 11px Georgia;letter-spacing:3px}
+.academy-map h1{font-size:clamp(34px,6vw,54px);margin:10px 0;color:#f5ebd2}
+.academy-intro{color:#b8c2b5;line-height:2}.academy-progress{margin:22px auto;padding:13px;border:1px solid #92733b;border-radius:12px;max-width:450px;color:#e5c779;background:#12241a}
+.academy-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:28px auto;max-width:900px}
+.academy-stage{min-width:0;min-height:68px;border:1px solid #65552f;border-radius:10px;background:linear-gradient(145deg,#1a2c20,#0b150f);color:#d9c99f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.academy-stage small,.academy-stage span{font-size:9px;color:#aeb9a8}.academy-stage b{font:700 20px Georgia;color:#f1dfae}.academy-stage.current{border-color:#f0d17b;box-shadow:0 0 18px #c89d3e40}.academy-stage.completed{background:linear-gradient(145deg,#315a3e,#14281b);border-color:#9bbf82}.academy-stage.completed span{color:#c7e5a5}.academy-stage:disabled{opacity:.42;cursor:not-allowed}
+.academy-back{padding:11px 20px;border:1px solid #8a713d;border-radius:12px;background:#17271d;color:#e2c577}
+.academy-lesson{max-width:720px}.academy-lesson h2{color:#f3e5c5}.academy-question-card{margin:25px auto;padding:clamp(18px,4vw,32px);border:1px solid #92743d;border-radius:20px;background:linear-gradient(145deg,#182b20,#09130e);box-shadow:0 18px 50px #0007}.academy-question-card>p{font-size:clamp(18px,3vw,23px);line-height:1.9;color:#f3e8ce}
+.academy-answers{display:grid;gap:10px;margin-top:25px}.academy-answer{padding:14px 16px;text-align:right;border:1px solid #586c51;border-radius:12px;background:#0d1b13;color:#e6e1d2;cursor:pointer}.academy-answer:disabled{cursor:default}.academy-answer.correct{border-color:#a6c984;background:#203d29}.academy-answer.wrong{border-color:#b56e60;background:#43251f}
+.academy-feedback{margin-top:20px;color:#d9c17f;line-height:2;min-height:45px}.academy-lesson>.primary-btn{min-width:190px}.academy-footer{text-align:center;color:#8f9b8b;font-size:10px;margin:35px auto 0}
+@media(max-width:650px){.academy-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.academy-stage{min-height:60px}.academy-stage b{font-size:18px}.academy-header b{font-size:10px;letter-spacing:1px}}
