@@ -12,9 +12,9 @@ await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 await mkdir(join(out, 'engine/vendor'), { recursive: true });
 await mkdir(join(out, 'vendor'), { recursive: true });
 
-const chess = join(root, 'node_modules/chess.js/chess.min.js');
+const chess = join(root, 'node_modules/chess.js/chess.js');
 if (!existsSync(chess)) throw new Error('Pinned chess.js browser bundle not found');
-await cp(chess, join(out, 'vendor/chess.min.js'));
+await cp(chess, join(out, 'vendor/chess.js'));
 
 const sfDir = join(root, 'node_modules/stockfish/bin');
 for (const file of ['stockfish-19-lite-single.js', 'stockfish-19-lite-single.wasm']) {
