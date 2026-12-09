@@ -1,0 +1,10 @@
+{
+  "appId": "com.royalchess.app",
+  "appName": "ROYAL CHESS",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#06140f",
+  "android": {
+    "allowMixedContent": false
+  }
+}
