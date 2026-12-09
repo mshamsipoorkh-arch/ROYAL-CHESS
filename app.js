@@ -77,5 +77,36 @@
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installApp').hidden=false;});
   $('installApp').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installApp').hidden=true;});
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  // Independent welcome screen and dedicated arena navigation.
+  const landingScreen=$('landingScreen'),gameScreen=$('gameScreen');
+  async function enterArena(){
+    landingScreen.hidden=true;
+    gameScreen.hidden=false;
+    document.body.classList.add('arena-active');
+    window.scrollTo({top:0,behavior:'instant'});
+    message.textContent='میدان آماده است؛ شما با مهره‌های سفید بازی می‌کنید.';
+    try{if(gameScreen.requestFullscreen && !document.fullscreenElement)await gameScreen.requestFullscreen({navigationUI:'hide'});}catch(_){/* Fullscreen is optional; the arena remains fully usable. */}
+  }
+  async function leaveArena(){
+    if(document.fullscreenElement && document.exitFullscreen){try{await document.exitFullscreen();}catch(_){}}
+    gameScreen.hidden=true;
+    landingScreen.hidden=false;
+    document.body.classList.remove('arena-active');
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  $('enterArena').addEventListener('click',enterArena);
+  $('backToHome').addEventListener('click',leaveArena);
+  $('arenaSettings').addEventListener('click',()=>{$('settingsOpen').click();});
+  $('fullscreenBtn').addEventListener('click',async()=>{
+    try{
+      if(document.fullscreenElement){await document.exitFullscreen();}
+      else if(gameScreen.requestFullscreen){await gameScreen.requestFullscreen({navigationUI:'hide'});}
+      else{message.textContent='تمام‌صفحه در این مرورگر پشتیبانی نمی‌شود؛ برای نمایش بزرگ‌تر، گوشی را افقی کنید.';}
+    }catch(_){message.textContent='مرورگر اجازه تمام‌صفحه شدن نداد؛ می‌توانید از حالت نصب‌شده استفاده کنید.';}
+  });
+  document.addEventListener('fullscreenchange',()=>{
+    const b=$('fullscreenBtn');if(b)b.innerHTML=document.fullscreenElement?'<span>⛶</span> خروج از تمام‌صفحه':'<span>⛶</span> تمام‌صفحه';
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement){/* Browser exits fullscreen; keep arena open. */}});
   init();
 })();
