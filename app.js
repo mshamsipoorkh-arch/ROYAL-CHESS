@@ -19,7 +19,14 @@
         const line=String(e.data||'').trim();
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');engine.postMessage('setoption name Skill Level value '+skill);engine.postMessage('isready');return;}
         if(line==='readyok'){engineReady=true;status('Stockfish 19 · آماده',true);if(enginePending){enginePending=false;requestEngineMove();}return;}
-        if(line.startsWith('info ')){const depth=line.match(/\bdepth (\d+)/);if(depth&&engineThinking)status('Stockfish 19 · عمق '+depth[1],true);return;}
+        if(line.startsWith('info ')){
+          const depth=line.match(/\bdepth (\d+)/),cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/);
+          if(depth&&engineThinking){status('Stockfish 19 · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
+          if(cp||mate){const numeric=cp?Number(cp[1])/100*(game.turn()==='w'?-1:1):(Number(mate[1])>0?-10:10);evaluationText.textContent=mate?'#'+mate[1]:(numeric>0?'+':'')+numeric.toFixed(2);evaluationFill.style.width=(Math.max(3,Math.min(97,50+numeric*5)))+'%';}
+          const pvMatch=line.match(/\bpv (.*)$/);
+          if(pvMatch){const probe=new Chess(game.fen()),moves=[];for(const u of pvMatch[1].split(/\s+/).slice(0,5)){const m=probe.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;moves.push(m.san);}if(moves.length)bestLine.textContent=moves.join(' · ');}
+          return;
+        }
         if(line.startsWith('bestmove ')){engineThinking=false;engineDepth.textContent='حرکت انجام شد';if(searchEpoch!==gameEpoch)return;const uci=line.split(/\s+/)[1];if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};persistGame();selected=null;legal=[];render();message.textContent=game.game_over()?result.san+'؛ بازی به پایان رسید.':'حرکت حریف انجام شد؛ نوبت شماست.';}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
       };
       engine.onerror=()=>{engineReady=false;engineThinking=false;status('خطا در بارگذاری موتور');message.textContent='موتور بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';};
