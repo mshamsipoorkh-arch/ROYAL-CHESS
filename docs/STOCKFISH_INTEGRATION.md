@@ -2,26 +2,22 @@
 
 ## Engine selection
 - Engine: Stockfish.js 19.0.1, lite, single-threaded WASM build.
-- Distribution: `stockfish@19.0.1`, pinned to an exact version.
-- Worker: `engine/stockfish-loader.js`.
+- Worker entry: same-origin `engine/stockfish-loader.js`.
+- Engine payload: pinned jsDelivr package files `stockfish-19-lite-single.js` and `stockfish-19-lite-single.wasm`.
 - Protocol: UCI.
-- Runtime settings: Threads=1, Hash=32 MB, Skill Level=8, search budget=900 ms per reply.
+- Runtime settings: Threads=1, Hash=32 MB, Skill Level=1–20.
 
-The lite single-threaded build is deliberately selected for mobile browsers and ordinary static hosting. It avoids SharedArrayBuffer and cross-origin-isolation header requirements. The matching WASM binary is approximately 1.85 MB; the engine JavaScript loader is approximately 28 KB. A full build is much larger and is not appropriate as the default for the target tablet.
+## Runtime loading
+The app creates a same-origin Web Worker from `engine/stockfish-loader.js`. That bootstrap loads the exact Stockfish 19.0.1 JavaScript file from jsDelivr and resolves the matching WASM file from the same pinned package directory. The app must not point directly at `engine/vendor/` in a GitHub Pages deployment because those generated files are not committed to the repository.
 
-## Current connection behavior
-The player controls White. After each legal player move, the app sends the current FEN to Stockfish in a Web Worker and applies the returned UCI bestmove as Black. The board remains responsive while the engine searches. New Game and Undo invalidate an in-flight result so a stale engine move cannot be applied to a changed position.
+For Capacitor builds, `scripts/build-web.mjs` copies the pinned npm package JS/WASM files into `www/engine/vendor`. The loader can be switched to local assets for a fully self-contained APK build; the current web deployment uses the CDN bootstrap. The service worker precache contains only files that exist in the repository, so installation is not rejected by missing generated engine files.
 
 ## Network and offline note
-The small loader is stored in this repository. The pinned engine JS and matching WASM are currently fetched from jsDelivr on first use; the service worker caches successful same-origin/CORS GET responses where the browser permits it. Therefore the engine is not guaranteed to work on a first launch without internet. A fully self-contained offline release requires committing the exact JS/WASM binaries and their corresponding source/license materials into the project or hosting them on the same origin. Do not describe this integration as fully offline until that packaging step and an offline test are complete.
+The direct GitHub Pages build needs internet on the first engine launch to fetch the JS/WASM pair. Once available, browser caching may help subsequent launches, but offline first-run behavior is not guaranteed. The Capacitor build script packages the matching engine files locally. Do not claim offline operation until the packaged build is tested with network disabled.
 
 ## Licensing and provenance
-Stockfish.js is GPL-3.0. The upstream project and exact release:
-- https://github.com/nmrugg/stockfish.js
-- https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.1
-- https://github.com/official-stockfish/Stockfish
-
-Any redistribution of the engine binaries must comply with GPL-3.0, including providing the corresponding source and license notices. The engine is not bundled as binary content in this initial integration commit; it is loaded from the pinned upstream npm release.
+Stockfish.js is GPL-3.0. Exact release: https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.1
+The npm package is pinned to `stockfish@19.0.1`. Any redistribution of the engine binaries must comply with GPL-3.0, including providing the corresponding source and license notices.
 
 ## Verification still required
-A real browser test must confirm worker startup, `uciok`, `readyok`, legal AI replies, promotion handling, reset/undo while searching, and offline behavior. GitHub source updates alone do not prove runtime success.
+A real browser/device test must confirm worker startup (`uciok`, `readyok`), legal AI replies, promotion handling, reset/undo while searching, and offline behavior. Repository commits alone do not prove runtime success.
