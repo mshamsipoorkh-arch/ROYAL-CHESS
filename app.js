@@ -14,7 +14,7 @@
   function initEngine(){
     if(!('Worker'in window)){status('مرورگر از موتور پشتیبانی نمی‌کند');return;}
     try{
-      engine=new Worker('./engine/stockfish-loader.js');
+      engine=new Worker(new URL('./engine/vendor/stockfish-19-lite-single.js',document.baseURI),{type:'classic'});
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');engine.postMessage('setoption name Skill Level value '+skill);engine.postMessage('isready');return;}
@@ -29,8 +29,10 @@
         }
         if(line.startsWith('bestmove ')){engineThinking=false;engineDepth.textContent='حرکت انجام شد';if(searchEpoch!==gameEpoch)return;const uci=line.split(/\s+/)[1];if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};persistGame();selected=null;legal=[];render();message.textContent=game.game_over()?result.san+'؛ بازی به پایان رسید.':'حرکت حریف انجام شد؛ نوبت شماست.';}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
       };
-      engine.onerror=()=>{engineReady=false;engineThinking=false;status('خطا در بارگذاری موتور');message.textContent='موتور بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';};
-      engine.postMessage('uci');status('در حال بارگذاری Stockfish 19…');
+      engine.onerror=e=>{engineReady=false;engineThinking=false;status('خطا در اجرای Stockfish');message.textContent='بارگذاری موتور ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
+      engine.onmessageerror=()=>{engineReady=false;status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با موتور شطرنج قطع شد.';};
+      engine.postMessage('uci');status('در حال بارگذاری مستقیم Stockfish 19…');
+      window.setTimeout(()=>{if(!engineReady){status('موتور پاسخ نمی‌دهد');message.textContent='Stockfish در مهلت مقرر آماده نشد؛ فایل موتور یا WASM بارگذاری نشده است.';}},20000);
     }catch(e){status('موتور در دسترس نیست');}
   }
   function persistGame(){if(!game)return;if(savePrefs&&game.history().length)localStorage.setItem('royal.pgn',game.pgn());else localStorage.removeItem('royal.pgn');}
