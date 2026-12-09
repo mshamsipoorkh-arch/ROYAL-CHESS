@@ -3,7 +3,7 @@
   "appName": "ROYAL CHESS",
   "webDir": "www",
   "bundledWebRuntime": false,
-  "backgroundColor": "#06140f",
+  "backgroundColor": "#f1f4f8",
   "android": {
     "allowMixedContent": false
   }
