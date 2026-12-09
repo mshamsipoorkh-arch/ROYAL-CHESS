@@ -18,12 +18,15 @@ jobs:
       - name: Install pinned dependencies
         run: npm install --no-audit --no-fund
       - name: Check JavaScript syntax
-        run: |\n          node --check app.js\n          node --check academy.js
+        run: |
+          node --check app.js
+          node --check academy.js
       - name: Validate required app files
         run: |
           test -s index.html
           test -s styles.css
-          test -s app.js\n          test -s academy.js
+          test -s app.js
+          test -s academy.js
           test -s manifest.json
           test -s sw.js
           test -s engine/stockfish-loader.js
