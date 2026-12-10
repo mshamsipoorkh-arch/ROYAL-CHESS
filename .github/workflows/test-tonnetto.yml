@@ -1,0 +1,55 @@
+name: Test Tonnetto Engine
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'scripts/test-tonnetto.mjs'
+      - '.github/workflows/test-tonnetto.yml'
+  push:
+    branches:
+      - experiment/tonnetto-benchmark
+    paths:
+      - 'scripts/test-tonnetto.mjs'
+      - '.github/workflows/test-tonnetto.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
+      - name: Checkout pinned Tonnetto source
+        uses: actions/checkout@v4
+        with:
+          repository: marcobuontempo/tonnetto
+          ref: 5b48e10891a709c6d987943c0a8c2c76a5b582f9
+          path: tonnetto-src
+      - name: Build Tonnetto 1.0.2 from source
+        working-directory: tonnetto-src
+        run: |
+          npm install --no-audit --no-fund
+          rollup_version=$(node -p "require('./node_modules/rollup/package.json').version")
+          npm install --no-save --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@$rollup_version"
+          npm run build
+      - name: Run legal-move and latency smoke tests
+        run: node scripts/test-tonnetto.mjs
+      - name: Upload benchmark report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tonnetto-benchmark-report
+          path: tonnetto-report.json
+          if-no-files-found: ignore
