@@ -39,5 +39,7 @@ jobs:
           test -s www/engine/vendor/stockfish-19-lite-single.js
           test -s www/engine/vendor/stockfish-19-lite-single.wasm
           test -s www/THIRD_PARTY_NOTICES.txt
+      - name: Exercise chess rules and Stockfish UCI engine
+        run: npm run test:engine
       - name: Validate manifest JSON
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8'))"
