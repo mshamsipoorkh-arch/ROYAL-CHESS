@@ -682,3 +682,8 @@ html[lang="en"] .home-card-arrow{transform:scaleX(-1)}
 html[lang="en"] .arena-layout{text-align:left}
 html[lang="en"] .player-info{text-align:left}
 html[lang="en"] .landing-footer{direction:ltr}
+
+/* Keep chessboard file order identical in Persian and English layouts. */
+.board,.board-coords{direction:rtl}
+html[lang="en"] .settings-modal,html[lang="en"] .feature-dialog,html[lang="en"] .puzzle-dialog{direction:ltr;text-align:left}
+html[lang="en"] .puzzle-toolbar,html[lang="en"] .puzzle-actions{direction:ltr}
