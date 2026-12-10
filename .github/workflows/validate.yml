@@ -22,6 +22,7 @@ jobs:
           node --check app.js
           node --check royal-enhancements.js
           node --check academy.js
+          node --check scripts/build-web.mjs
       - name: Validate required app files
         run: |
           test -s index.html
@@ -39,12 +40,35 @@ jobs:
       - name: Verify bundled offline assets
         run: |
           test -s www/royal-enhancements.js
+          test -s www/PUZZLE_DATA_NOTICE.md
           test -s www/puzzles/lichess-starter-300.csv
           test -s www/vendor/chess.js
           test -s www/engine/vendor/stockfish-18-lite-single.js
           test -s www/engine/vendor/stockfish-18-lite-single.wasm
           test -s www/THIRD_PARTY_NOTICES.txt
           ! grep -R "Stockfish.js 19\|stockfish-19" www package.json scripts engine app.js sw.js index.html
+      - name: Validate expanded 1,000-puzzle selection when bundled
+        run: |
+          if [ -s www/puzzles/lichess-balanced-1000.csv ]; then
+            node <<'NODE'
+            const fs = require('fs');
+            const { Chess } = require('./vendor/chess.js');
+            const lines = fs.readFileSync('./www/puzzles/lichess-balanced-1000.csv','utf8').trim().split(/\r?\n/);
+            if (lines.length !== 1001) throw new Error('Expected 1,000 balanced puzzles, found ' + (lines.length - 1));
+            for (const [i,line] of lines.slice(1).entries()) {
+              const c=line.split(',');
+              if(c.length!==13) throw new Error('Unexpected column count at row '+(i+2));
+              const game=new Chess(c[1]);
+              for(const uci of c[2].split(/\s+/)) {
+                const move=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});
+                if(!move) throw new Error('Illegal move '+uci+' in '+c[0]);
+              }
+            }
+            console.log('Validated all 1,000 balanced Lichess puzzle lines.');
+            NODE
+          else
+            echo "Expanded source unavailable during build; offline starter fallback retained."
+          fi
       - name: Verify Stockfish 18 Lite engine files
         run: |
           test -s node_modules/stockfish/bin/stockfish-18-lite-single.js
