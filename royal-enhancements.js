@@ -95,11 +95,9 @@
       if (!loaded.load_pgn(pgn)) return out;
       const history = loaded.history({verbose:true});
       history.forEach((m, i) => {
-        const before = new Chess();
-        history.slice(0, i).forEach(x => before.move({from:x.from,to:x.to,promotion:x.promotion}));
-        const after = new Chess(before.fen());
-        const played = after.move({from:m.from,to:m.to,promotion:m.promotion});
-        if (played) out.push({before:before.fen(),after:after.fen(),from:m.from,to:m.to,san:played.san,color:played.color,uci:m.from+m.to+(m.promotion||''),number:Math.floor(i/2)+1});
+        const before = cursor.fen();
+        const played = cursor.move({from:m.from,to:m.to,promotion:m.promotion});
+        if (played) out.push({before,after:cursor.fen(),from:m.from,to:m.to,san:played.san,color:played.color,uci:m.from+m.to+(m.promotion||''),number:Math.floor(i/2)+1});
       });
     } catch (_) { return []; }
     return out;
