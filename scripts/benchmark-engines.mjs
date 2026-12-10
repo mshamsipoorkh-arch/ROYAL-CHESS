@@ -1,5 +1,6 @@
 import TonnettoEngine from '../tonnetto-src/dist/index.js';
 import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
 import { writeFile, appendFile } from 'node:fs/promises';
 
 const require = createRequire(import.meta.url);
@@ -15,48 +16,60 @@ const positions = [
 
 const lines = [];
 let waiters = [];
-const stockfish = require('stockfish')('lite-single', (line) => {
-  const value = String(line).trim();
-  lines.push(value);
-  waiters = waiters.filter((waiter) => {
-    if (waiter.test(value)) { waiter.resolve(value); return false; }
-    return true;
-  });
+let stdoutBuffer = '';
+const stockfishPath = require('stockfish').findEngine('lite-single');
+const stockfish = spawn(process.execPath, [stockfishPath], { stdio: ['pipe', 'pipe', 'pipe'] });
+stockfish.stdout.setEncoding('utf8');
+stockfish.stdout.on('data', (chunk) => {
+  stdoutBuffer += chunk;
+  const parts = stdoutBuffer.split(/\\r?\\n/);
+  stdoutBuffer = parts.pop() || '';
+  for (const raw of parts) {
+    const value = raw.trim();
+    if (!value) continue;
+    let matched = false;
+    waiters = waiters.filter((waiter) => {
+      if (!matched && waiter.test(value)) {
+        matched = true;
+        waiter.resolve(value);
+        return false;
+      }
+      return true;
+    });
+    if (!matched) lines.push(value);
+  }
 });
+stockfish.stderr.on('data', () => {});
+function send(command) {
+  stockfish.stdin.write(command + '\\n');
+}
 function waitFor(test, timeoutMs = 30000) {
   const index = lines.findIndex(test);
   if (index >= 0) return Promise.resolve(lines.splice(index, 1)[0]);
   return new Promise((resolve, reject) => {
-    const waiter = { test, resolve };
-    waiters.push(waiter);
+    const waiter = { test, resolve: (line) => { clearTimeout(timer); resolve(line); } };
     const timer = setTimeout(() => {
       waiters = waiters.filter((item) => item !== waiter);
       reject(new Error('Timed out waiting for Stockfish UCI response'));
     }, timeoutMs);
-    const original = waiter.resolve;
-    waiter.resolve = (line) => { clearTimeout(timer); original(line); };
+    waiters.push(waiter);
   });
 }
 async function stockfishMove(fen) {
-  stockfish.processCommand('ucinewgame');
-  stockfish.processCommand('isready');
-  await waitFor((line) => line === 'readyok');
-  stockfish.processCommand('position fen ' + fen);
-  stockfish.processCommand('isready');
-  await waitFor((line) => line === 'readyok');
-  const response = waitFor((line) => /^bestmove\s+\S+/.test(line));
-  stockfish.processCommand('go depth ' + depth);
+  send('position fen ' + fen);
+  const response = waitFor((line) => /^bestmove\\s+\\S+/.test(line));
+  send('go depth ' + depth);
   const line = await response;
-  const match = line.match(/^bestmove\s+([a-h][1-8][a-h][1-8][qrbn]?)/i);
+  const match = line.match(/^bestmove\\s+([a-h][1-8][a-h][1-8][qrbn]?)/i);
   return match?.[1] || null;
 }
 
 const games = [];
 const totals = { tonnetto: 0, stockfish: 0, draws: 0, capped: 0, errors: 0 };
 try {
-  stockfish.processCommand('uci');
+  send('uci');
   await waitFor((line) => line === 'uciok');
-  stockfish.processCommand('isready');
+  send('isready');
   await waitFor((line) => line === 'readyok');
 
   for (let index = 0; index < positions.length * 2; index++) {
@@ -126,7 +139,7 @@ try {
     console.log('[GAME ' + record.game + '] ' + record.position + ' | Tonnetto ' + record.tonnettoColor + ' | ' + record.result + ' (' + record.reason + ') | ' + record.plies + ' plies');
   }
 } finally {
-  stockfish.terminate();
+  stockfish.kill();
 }
 
 const report = {
