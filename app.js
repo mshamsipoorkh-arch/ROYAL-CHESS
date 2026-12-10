@@ -53,7 +53,7 @@
       if(lastMove&&(lastMove.from===name||lastMove.to===name))sq.classList.add('last-move');
       if(selected===name)sq.classList.add('selected');
       if(legal.some(m=>m.to===name))sq.classList.add(game.get(name)?'capture':'legal');
-      const p=matrix[r][c];if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white':'black');span.textContent=glyph[p.color+p.type];sq.appendChild(span);}
+      const p=matrix[r][c];if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white':'black');span.setAttribute('aria-hidden','true');const set=window.ChessmenPieceSets&&window.ChessmenPieceSets['classic-staunton'];const art=set&&set.pieces[(p.color==='w'?'w':'b')+p.type.toUpperCase()];if(art){span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+art.viewBox+'" role="presentation" focusable="false">'+art.body+'</svg>';}else{span.textContent=glyph[p.color+p.type];}sq.appendChild(span);}
       sq.addEventListener('click',()=>onSquare(name));boardEl.appendChild(sq);
     }));
     turnLabel.textContent=game.turn()==='w'?'نوبت سفید':'نوبت سیاه';document.querySelector('.turn-indicator').style.background=game.turn()==='w'?'#eee8d8':'#7b9b89';
