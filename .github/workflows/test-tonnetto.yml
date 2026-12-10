@@ -39,7 +39,11 @@ jobs:
           path: tonnetto-src
       - name: Build Tonnetto 1.0.2 from source
         working-directory: tonnetto-src
-        run: npm install --no-audit --no-fund && npm run build
+        run: |
+          npm install --no-audit --no-fund
+          rollup_version=$(node -p "require('./node_modules/rollup/package.json').version")
+          npm install --no-save --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@$rollup_version"
+          npm run build
       - name: Run legal-move and latency smoke tests
         run: node scripts/test-tonnetto.mjs
       - name: Upload benchmark report
