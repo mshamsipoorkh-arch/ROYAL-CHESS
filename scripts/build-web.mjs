@@ -16,7 +16,10 @@ await writeFile(join(out, 'engine/stockfish-loader.js'), `/* Generated local Sto
 'use strict';
 const ENGINE_BASE = new URL('./vendor/', self.location.href).toString();
 self.Module = self.Module || {};
-self.Module.locateFile = function (path) { return new URL(path, ENGINE_BASE).toString(); };
+self.Module.locateFile = function (path) {
+  if (String(path).endsWith('.wasm')) return new URL('stockfish-19-lite-single.wasm', ENGINE_BASE).toString();
+  return new URL(path, ENGINE_BASE).toString();
+};
 importScripts(ENGINE_BASE + 'stockfish-19-lite-single.js');
 `, 'utf8');
 await mkdir(join(out, 'vendor'), { recursive: true });
