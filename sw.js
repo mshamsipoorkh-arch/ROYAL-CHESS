@@ -1,4 +1,4 @@
-const CACHE='royal-chess-shell-v14';
+const CACHE='royal-chess-shell-v15';
 const FILES=['./','./index.html','./styles.css','./app.js','./academy.js','./manifest.json','./assets/icon.svg','./engine/stockfish-loader.js','./vendor/chess.js','./assets/royal-chess/classic-staunton.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('royal-chess-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
