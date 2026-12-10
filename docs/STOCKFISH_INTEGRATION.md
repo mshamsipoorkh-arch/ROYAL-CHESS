@@ -6,12 +6,12 @@
 - Matching WASM binary: `engine/vendor/stockfish-18-lite-single.wasm`.
 - Protocol: UCI.
 - Runtime baseline: Threads=1, Hash=32 MB.
-- Difficulty: 100 selectable steps grouped into 20 actual tiers.
+- Difficulty: 100 selectable steps with continuous scaling and 20 named difficulty bands.
 
 ## Difficulty model
-- Tiers 1–8 are intentionally beginner-oriented. They combine Stockfish's Skill Level setting with a controlled probability of choosing a random legal move, because Stockfish's UCI Elo limiter has a minimum rating around 1320 and cannot represent a true beginner by itself.
-- Tiers 9–20 use `UCI_LimitStrength=true` and a gradually increasing `UCI_Elo` target from 1320 to 3190, alongside the corresponding Skill Level.
-- Each five UI steps map to one of the 20 tiers. The engine options are re-applied before searches and after a new game so stale settings do not carry over.
+- Levels 1–40 are intentionally beginner-oriented. They combine Stockfish's Skill Level setting with a gradually decreasing probability of choosing a random legal move, because Stockfish's UCI Elo limiter has a minimum rating around 1320 and cannot represent a true beginner by itself. Every selector step changes the random-move probability and/or search time.
+- Levels 41–100 use `UCI_LimitStrength=true` and a gradually increasing `UCI_Elo` target from 1320 to 3190, alongside the corresponding Skill Level.
+- The 100 UI values are grouped into 20 named bands for readability, but each individual value changes the underlying difficulty configuration. Engine options are re-applied before searches and after a new game so stale settings do not carry over.
 - The random beginner move selection uses the legal-move list supplied by chess.js; it cannot make an illegal move, but it can make strategically poor moves by design.
 
 ## Runtime loading and packaging
