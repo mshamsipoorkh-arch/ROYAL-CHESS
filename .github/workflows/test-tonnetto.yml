@@ -1,6 +1,12 @@
 name: Test Tonnetto Engine
 
 on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'scripts/test-tonnetto.mjs'
+      - '.github/workflows/test-tonnetto.yml'
   push:
     branches:
       - experiment/tonnetto-benchmark
