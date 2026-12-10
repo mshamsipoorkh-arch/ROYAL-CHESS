@@ -114,7 +114,7 @@
     const outcome=game.in_checkmate()?(game.turn()==='w'?'loss':'win'):'draw';
     records.unshift({date:new Date().toISOString(),outcome,pgn:game.pgn(),moves:game.history().length,level:skill});
     localStorage.setItem('royal.records',JSON.stringify(records.slice(0,100)));
-    $('openAnalysis').disabled=false;setTimeout(openPostGameAnalysis,350);
+    $('openAnalysis').disabled=false;
   }
   function showFeature(title,description){$('featureTitle').textContent=title;$('featureText').textContent=description;$('featureModal').hidden=false;}
   function closeFeature(){$('featureModal').hidden=true;}
@@ -275,5 +275,8 @@
   $('backToHome').addEventListener('click',leaveArena);
   $('arenaSettings').addEventListener('click',openSettings);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement){/* Browser exits fullscreen; keep arena open. */}});
+  // Public read-only hook for the independent review module.
+  window.RoyalChess=window.RoyalChess||{};
+  window.RoyalChess.getPGN=()=>game?game.pgn():'';
   init();
 })();

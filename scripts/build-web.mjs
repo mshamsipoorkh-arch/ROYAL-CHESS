@@ -7,10 +7,11 @@ const out = join(root, 'www');
 // Always rebuild from a clean output directory so removed engine versions cannot survive in stale bundles.
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-for (const file of ['index.html', 'styles.css', 'app.js', 'academy.js', 'manifest.json', 'sw.js']) {
+for (const file of ['index.html', 'styles.css', 'app.js', 'royal-enhancements.js', 'academy.js', 'manifest.json', 'sw.js']) {
   await cp(join(root, file), join(out, file));
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
+await cp(join(root, 'puzzles'), join(out, 'puzzles'), { recursive: true });
 await mkdir(join(out, 'engine/vendor'), { recursive: true });
 // Keep the worker same-origin, but point the generated Capacitor bundle at its local engine files.
 await cp(join(root, 'engine/stockfish-loader.js'), join(out, 'engine/stockfish-loader.js'));
