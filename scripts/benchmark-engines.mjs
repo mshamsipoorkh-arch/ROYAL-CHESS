@@ -39,6 +39,8 @@ function waitFor(test, timeoutMs = 30000) {
 }
 async function stockfishMove(fen) {
   stockfish.processCommand('position fen ' + fen);
+  stockfish.processCommand('isready');
+  await waitFor((line) => line === 'readyok');
   const response = waitFor((line) => /^bestmove\s+\S+/.test(line));
   stockfish.processCommand('go depth ' + depth);
   const line = await response;
