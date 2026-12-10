@@ -21,7 +21,7 @@
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');engine.postMessage('setoption name Skill Level value '+engineSkill());engine.postMessage('isready');return;}
-        if(line==='readyok'){engineReady=true;status('Stockfish 18 · آماده',true);if(enginePending){enginePending=false;requestEngineMove();}return;}
+        if(line==='readyok'){engineReady=true;status('Stockfish 18 · آماده',true);if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
         if(line.startsWith('info ')){
           const depth=line.match(/\bdepth (\d+)/),cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/);
           if(depth&&engineThinking){status('Stockfish 18 · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
