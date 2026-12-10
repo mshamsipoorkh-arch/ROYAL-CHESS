@@ -29,13 +29,33 @@
           if(pvMatch){const probe=new Chess(game.fen()),moves=[];for(const u of pvMatch[1].split(/\s+/).slice(0,5)){const m=probe.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;moves.push(m.san);}if(moves.length)bestLine.textContent=moves.join(' · ');}
           return;
         }
-        if(line.startsWith('bestmove ')){engineThinking=false;engineDepth.textContent='حرکت انجام شد';if(searchEpoch!==gameEpoch)return;const uci=line.split(/\s+/)[1];if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};persistGame();selected=null;legal=[];render();announcePosition(result.san);}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
+        if(line.startsWith('bestmove ')){engineThinking=false;engineDepth.textContent='حرکت انجام شد';if(searchEpoch!==gameEpoch)return;const uci=line.split(/\s+/)[1];if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};persistGame();saveFinishedGame();selected=null;legal=[];render();announcePosition(result.san);}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
       };
       engine.onerror=e=>{engineReady=false;engineThinking=false;status('خطا در اجرای Stockfish');message.textContent='بارگذاری موتور ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
       engine.onmessageerror=()=>{engineReady=false;status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با موتور شطرنج قطع شد.';};
       engine.postMessage('uci');status('در حال بارگذاری مستقیم Stockfish 18…');
       window.setTimeout(()=>{if(!engineReady){status('موتور پاسخ نمی‌دهد');message.textContent='Stockfish در مهلت مقرر آماده نشد؛ فایل موتور یا WASM بارگذاری نشده است.';}},20000);
     }catch(e){status('موتور در دسترس نیست');}
+  }
+  function readGameRecords(){try{return JSON.parse(localStorage.getItem('royal.records')||'[]');}catch(_){return[];}}
+  let recordedEpoch=-1;
+  function saveFinishedGame(){
+    if(!game||!game.game_over()||recordedEpoch===gameEpoch)return;
+    recordedEpoch=gameEpoch;
+    const records=readGameRecords();
+    const outcome=game.in_checkmate()?(game.turn()==='w'?'loss':'win'):'draw';
+    records.unshift({date:new Date().toISOString(),outcome,pgn:game.pgn(),moves:game.history().length,level:skill});
+    localStorage.setItem('royal.records',JSON.stringify(records.slice(0,100)));
+  }
+  function showFeature(title,description){$('featureTitle').textContent=title;$('featureText').textContent=description;$('featureModal').hidden=false;}
+  function closeFeature(){$('featureModal').hidden=true;}
+  function showProfile(){
+    const records=readGameRecords(),wins=records.filter(x=>x.outcome==='win').length,losses=records.filter(x=>x.outcome==='loss').length,draws=records.filter(x=>x.outcome==='draw').length,total=records.length;
+    $('profileStats').innerHTML=[[''+total,'کل بازی‌ها'],[''+wins,'پیروزی'],[''+losses,'شکست'],[''+draws,'مساوی'],[(total?Math.round(wins/total*100):0)+'٪','درصد پیروزی'],[''+(records.reduce((m,x)=>Math.max(m,x.moves||0),0)),'بیشترین تعداد حرکت']].map(x=>'<div class="profile-stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
+    const badges=[['♛','اولین پیروزی',wins>=1],['⚔','ده پیروزی',wins>=10],['🔥','سه برد پیاپی',false],['🧠','استاد معماها',false],['🏆','قهرمان تورنمنت',false],['♜','صد بازی',total>=100]];
+    $('achievementGrid').innerHTML=badges.map(x=>'<div class="achievement '+(x[2]?'':'locked')+'"><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
+    $('profileRecent').innerHTML=records.slice(0,8).map(x=>'<div class="recent-game"><span>'+({win:'پیروزی',loss:'شکست',draw:'مساوی'}[x.outcome])+' · سطح '+x.level+'</span><span>'+new Date(x.date).toLocaleDateString('fa-IR')+'</span></div>').join('')||'<p class="muted">هنوز بازی پایان‌یافته‌ای ثبت نشده است.</p>';
+    $('profileModal').hidden=false;
   }
   function persistGame(){if(!game)return;if(savePrefs&&game.history().length)localStorage.setItem('royal.pgn',game.pgn());else localStorage.removeItem('royal.pgn');}
   function requestEngineMove(){
@@ -78,7 +98,7 @@
     if(selected&&legal.some(m=>m.to===sq)){
       const piece=game.get(selected);let promotion='q';
       if(piece&&piece.type==='p'&&(sq.endsWith('8')||sq.endsWith('1'))){const choice=window.prompt('ترفیع پیاده: q وزیر، r رخ، b فیل، n اسب','q');if(choice&&'qrbn'.includes(choice.toLowerCase()))promotion=choice.toLowerCase();}
-      const result=game.move({from:selected,to:sq,promotion});if(result){lastMove={from:result.from,to:result.to};bestLine.textContent='در انتظار ارزیابی موقعیت…';engineDepth.textContent='در حال تحلیل';persistGame();selected=null;legal=[];render();if(!game.game_over())requestEngineMove();return;}
+      const result=game.move({from:selected,to:sq,promotion});if(result){lastMove={from:result.from,to:result.to};bestLine.textContent='در انتظار ارزیابی موقعیت…';engineDepth.textContent='در حال تحلیل';persistGame();saveFinishedGame();selected=null;legal=[];render();if(!game.game_over())requestEngineMove();return;}
     }
     const p=game.get(sq);if(p&&p.color===game.turn()&&game.turn()==='w'){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
     else{selected=null;legal=[];message.textContent=game.turn()==='b'?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.';}render();
@@ -96,6 +116,29 @@
   modal.addEventListener('click',e=>{if(e.target===modal)closeSettings();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSettings();});
   $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.level');localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(engine&&engineReady)engine.postMessage('setoption name Skill Level value '+engineSkill());closeSettings();message.textContent='تنظیمات ذخیره شد؛ قدرت حریف برای بازی بعدی اعمال می‌شود.';});
+  $('settingsOpenTile').addEventListener('click',openSettings);
+  $('openOnline').addEventListener('click',()=>showFeature('بازی آنلاین','بخش بازی آنلاین در طراحی قرار گرفته است؛ اتصال سرور و ساخت اتاق مسابقه در مرحلهٔ بعد پیاده‌سازی می‌شود.'));
+  $('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث','برای بازی دونفرهٔ واقعی باید کشف دستگاه، جفت‌سازی و تبادل حرکت‌ها پیاده‌سازی و روی دو گوشی آزمایش شود.'));
+  $('openTournament').addEventListener('click',()=>showFeature('تورنمنت','زیرساخت مسابقات و سرور در مرحلهٔ بعد اضافه می‌شود. هیچ مسابقهٔ آنلاین فعالی در این نسخه ادعا نمی‌شود.'));
+  $('openPuzzles').addEventListener('click',()=>showFeature('۱۰۰۰ معمای شطرنجی','بخش معما آمادهٔ ورود به مرحلهٔ ساخت بانک معماهای معتبر دو و سه‌حرکتی است.'));
+  $('openHistory').addEventListener('click',()=>showProfile());
+  $('openProfile').addEventListener('click',showProfile);
+  $('featureClose').addEventListener('click',closeFeature);$('featureOk').addEventListener('click',closeFeature);
+  $('featureModal').addEventListener('click',e=>{if(e.target===$('featureModal'))closeFeature();});
+  $('profileClose').addEventListener('click',()=>$('profileModal').hidden=true);
+  $('profileModal').addEventListener('click',e=>{if(e.target===$('profileModal'))$('profileModal').hidden=true;});
+  $('boardStyle').value=localStorage.getItem('royal.boardStyle')||'classic';$('pieceStyle').value=localStorage.getItem('royal.pieceStyle')||'classic';$('darkMode').checked=localStorage.getItem('royal.dark')==='true';$('musicEnabled').checked=localStorage.getItem('royal.music')==='true';$('languageSelect').value='fa';
+  document.body.classList.toggle('royal-dark',$('darkMode').checked);
+  function applyVisualPrefs(){
+    const board=$('board');if(board){board.classList.remove('theme-emerald','theme-midnight');if($('boardStyle').value!=='classic')board.classList.add('theme-'+$('boardStyle').value);}
+    document.body.classList.toggle('royal-dark',$('darkMode').checked);
+    document.querySelectorAll('.piece').forEach(p=>{p.classList.remove('style-soft','style-dramatic');if($('pieceStyle').value!=='classic')p.classList.add('style-'+$('pieceStyle').value);});
+  }
+  $('boardStyle').addEventListener('change',()=>{localStorage.setItem('royal.boardStyle',$('boardStyle').value);applyVisualPrefs();});
+  $('pieceStyle').addEventListener('change',()=>{localStorage.setItem('royal.pieceStyle',$('pieceStyle').value);applyVisualPrefs();});
+  $('darkMode').addEventListener('change',()=>{localStorage.setItem('royal.dark',String($('darkMode').checked));applyVisualPrefs();});
+  $('musicEnabled').addEventListener('change',()=>{localStorage.setItem('royal.music',String($('musicEnabled').checked));if($('musicEnabled').checked)showFeature('موسیقی محیط','کنترل موسیقی ذخیره شد؛ فایل موسیقی و پخش‌کننده در مرحلهٔ بعد اضافه می‌شوند.');});
+  $('languageSelect').addEventListener('change',()=>{if($('languageSelect').value!=='fa'){showFeature('زبان انگلیسی','زیرساخت چندزبانه در مرحلهٔ بعد تکمیل می‌شود.');$('languageSelect').value='fa';}});
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installApp').hidden=false;});
   $('installApp').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installApp').hidden=true;});
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
