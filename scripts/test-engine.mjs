@@ -53,7 +53,7 @@ const result = await new Promise((resolve, reject) => {
     if (error) reject(error); else resolve(value);
   };
 
-  const send = command => engine.stdin.write(command + '\\n');
+  const send = command => engine.stdin.write(command + '\n');
   timer = setTimeout(() => finish(new Error('Stockfish UCI handshake/search timed out. stderr: ' + stderr)), timeoutMs);
 
   engine.once('error', error => finish(error));
@@ -62,7 +62,7 @@ const result = await new Promise((resolve, reject) => {
   engine.stdout.setEncoding('utf8');
   engine.stdout.on('data', chunk => {
     buffer += chunk;
-    const lines = buffer.split(/\\r?\\n/);
+    const lines = buffer.split(/\r?\n/);
     buffer = lines.pop() ?? '';
     for (const raw of lines) {
       const line = raw.trim();
@@ -72,7 +72,7 @@ const result = await new Promise((resolve, reject) => {
         send('position startpos');
         send('go depth 8');
       } else if (line.startsWith('bestmove ')) {
-        const uci = line.split(/\\s+/)[1];
+        const uci = line.split(/\s+/)[1];
         if (!uci || uci === '(none)') {
           finish(new Error('Stockfish returned no move: ' + line));
           return;
