@@ -20,10 +20,10 @@
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');engine.postMessage('setoption name Skill Level value '+engineSkill());engine.postMessage('isready');return;}
-        if(line==='readyok'){engineReady=true;status('Stockfish 19 · آماده',true);if(enginePending){enginePending=false;requestEngineMove();}return;}
+        if(line==='readyok'){engineReady=true;status('Stockfish 18 · آماده',true);if(enginePending){enginePending=false;requestEngineMove();}return;}
         if(line.startsWith('info ')){
           const depth=line.match(/\bdepth (\d+)/),cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/);
-          if(depth&&engineThinking){status('Stockfish 19 · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
+          if(depth&&engineThinking){status('Stockfish 18 · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
           if(cp||mate){const numeric=cp?Number(cp[1])/100*(game.turn()==='w'?-1:1):(Number(mate[1])>0?-10:10);evaluationText.textContent=mate?'#'+mate[1]:(numeric>0?'+':'')+numeric.toFixed(2);evaluationFill.style.width=(Math.max(3,Math.min(97,50+numeric*5)))+'%';}
           const pvMatch=line.match(/\bpv (.*)$/);
           if(pvMatch){const probe=new Chess(game.fen()),moves=[];for(const u of pvMatch[1].split(/\s+/).slice(0,5)){const m=probe.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;moves.push(m.san);}if(moves.length)bestLine.textContent=moves.join(' · ');}
@@ -33,7 +33,7 @@
       };
       engine.onerror=e=>{engineReady=false;engineThinking=false;status('خطا در اجرای Stockfish');message.textContent='بارگذاری موتور ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
       engine.onmessageerror=()=>{engineReady=false;status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با موتور شطرنج قطع شد.';};
-      engine.postMessage('uci');status('در حال بارگذاری مستقیم Stockfish 19…');
+      engine.postMessage('uci');status('در حال بارگذاری مستقیم Stockfish 18…');
       window.setTimeout(()=>{if(!engineReady){status('موتور پاسخ نمی‌دهد');message.textContent='Stockfish در مهلت مقرر آماده نشد؛ فایل موتور یا WASM بارگذاری نشده است.';}},20000);
     }catch(e){status('موتور در دسترس نیست');}
   }
@@ -41,7 +41,7 @@
   function requestEngineMove(){
     if(!game||game.turn()!=='b'||game.game_over())return;
     if(!engine||!engineReady){enginePending=true;status('در انتظار آماده‌شدن موتور…');return;}
-    engineThinking=true;searchEpoch=gameEpoch;status('Stockfish 19 · در حال فکرکردن',true);
+    engineThinking=true;searchEpoch=gameEpoch;status('Stockfish 18 · در حال فکرکردن',true);
     engine.postMessage('position fen '+game.fen());engine.postMessage('go movetime '+(250+skill*95));
   }
   function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();initEngine();}
