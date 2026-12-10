@@ -177,7 +177,6 @@
           if (active) { active.result = {best:best[1] === '(none)' ? '' : best[1], score:currentEval}; }
           reviewAt = Math.min(reviewAt, review.length-1);
           paintReview();
-          reviewWorker.postMessage('isready');
           reviewBusy = false;
           setTimeout(finishReviewPosition, 30);
         }
