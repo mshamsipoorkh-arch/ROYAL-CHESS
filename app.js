@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
-  const boardEl=$('board'),message=$('gameMessage'),turnLabel=$('turnLabel'),engineStatus=$('engineStatus'),engineDepth=$('engineDepth'),evaluationText=$('evaluationText'),evaluationFill=$('evaluationFill'),bestLine=$('bestLine');
+  const boardEl=$('board'),message=$('gameMessage'),turnLabel=$('turnLabel'),engineStatus=$('engineStatus'),engineDepth=$('engineDepth'),evaluationText=$('evaluationText'),evaluationFill=$('evaluationFill'),bestLine=$('bestLine'),positionStatus=$('positionStatus'),moveHistoryEl=$('moveHistory'),moveCountEl=$('moveCount');
   const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
   const files='abcdefgh';
   let game=null,selected=null,legal=[],flipped=false,lastMove=null;
@@ -93,9 +93,11 @@
     analysisResults=[];analysisQueue=reviewMoves.map((m,i)=>({...m,index:i}));analysisRunning=true;runNextAnalysisPosition();
   }
   function openPostGameAnalysis(){
-    if(!game||!game.game_over())return;
+    if(!game)return;
+    if(engineThinking){message.textContent='ابتدا منتظر پایان محاسبه حرکت هوش مصنوعی بمانید.';return;}
     reviewMoves=buildReviewMoves(game.pgn());reviewIndex=Math.max(0,reviewMoves.length-1);$('analysisModal').hidden=false;
-    if(!reviewMoves.length){$('analysisComment').textContent='حرکتی برای مرور وجود ندارد.';return;}
+    $('analysisTitle').textContent=game.game_over()?'تحلیل بازی پایان‌یافته':'تحلیل زنده بازی';
+    if(!reviewMoves.length){$('analysisComment').textContent='هنوز حرکتی برای مرور ثبت نشده است.';$('analysisStatus').textContent='پس از انجام چند حرکت، تحلیل در دسترس خواهد بود.';return;}
     showReviewPosition();startEngineReview();
   }
   $('openAnalysis').addEventListener('click',openPostGameAnalysis);
@@ -149,17 +151,40 @@
   }
   function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to,color:last.color,san:last.san};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();initEngine();}
   function squareName(r,c){return files[c]+(8-r);}
+  function renderMoveHistory(){
+    if(!moveHistoryEl||!game)return;
+    const moves=game.history({verbose:true});
+    moveCountEl.textContent=moves.length.toLocaleString('fa-IR')+' حرکت';
+    if(!moves.length){moveHistoryEl.innerHTML='<span class="empty-moves">حرکتی ثبت نشده است.</span>';return;}
+    const pairs=[];
+    for(let i=0;i<moves.length;i+=2){
+      const white=moves[i],black=moves[i+1],number=Math.floor(i/2)+1;
+      pairs.push('<div class="move-pair"><span class="move-no">'+number+'.</span><span class="white-move '+(i===moves.length-1?'latest-move':'')+'">'+white.san+'</span><span class="black-move '+(i+1===moves.length-1?'latest-move':'')+'">'+(black?black.san:'—')+'</span></div>');
+    }
+    moveHistoryEl.innerHTML=pairs.join('');
+    moveHistoryEl.scrollTop=moveHistoryEl.scrollHeight;
+  }
   function announcePosition(lastSan=''){
+    const panel=$('positionStatus')?.parentElement;
     if(game.in_checkmate()){
       const winner=game.turn()==='w'?'سیاه':'سفید';
-      message.textContent='کیش‌ومات! '+winner+' برنده شد.'+(lastSan?' حرکت پایانی: '+lastSan:'');
+      positionStatus.textContent='کیش‌ومات! '+winner+' برنده شد';
+      message.textContent=lastSan?'حرکت پایانی: '+lastSan:'بازی به پایان رسید.';
+      panel.classList.add('is-mate');panel.classList.remove('is-check');
     }else if(game.in_draw()){
-      message.textContent='بازی مساوی شد؛ وضعیت پایان بازی ثبت شد.';
+      positionStatus.textContent='بازی مساوی شد';
+      message.textContent='وضعیت پایان بازی ثبت شد.';
+      panel.classList.remove('is-mate','is-check');
     }else if(game.in_check()){
-      message.textContent=(game.turn()==='w'?'سفید':'سیاه')+' در وضعیت کیش است!';
+      positionStatus.textContent='کیش! شاه در معرض تهدید است';
+      message.textContent=(game.turn()==='w'?'نوبت سفید':'نوبت سیاه')+(lastSan?' · '+lastSan:'');
+      panel.classList.add('is-check');panel.classList.remove('is-mate');
     }else{
-      message.textContent=lastSan?'حرکت حریف انجام شد؛ نوبت شماست.':'بازی ادامه دارد.';
+      positionStatus.textContent=game.turn()==='w'?'نوبت سفید':'نوبت سیاه';
+      message.textContent=lastSan?'آخرین حرکت: '+lastSan:'وضعیت عادی · بدون کیش';
+      panel.classList.remove('is-mate','is-check');
     }
+    renderMoveHistory();
   }
   function render(){
     const displayGame=reviewPosition||game;
@@ -173,9 +198,7 @@
       sq.addEventListener('click',()=>onSquare(name));boardEl.appendChild(sq);
     }));
     turnLabel.textContent=displayGame.turn()==='w'?'نوبت سفید':'نوبت سیاه';document.querySelector('.turn-indicator').style.background=displayGame.turn()==='w'?'#eee8d8':'#7b9b89';
-    if(!reviewPosition){if(game.in_checkmate())message.textContent='کیش‌ومات! بازی به پایان رسید.';
-    else if(game.in_draw())message.textContent='بازی مساوی شد.';
-    else if(game.in_check())message.textContent='کیش! شاه در معرض تهدید است.';}
+    if(!reviewPosition){announcePosition();}
     if(typeof applyVisualPrefs==='function')applyVisualPrefs();
   }
   function onSquare(sq){
@@ -197,6 +220,7 @@
   function openSettings(){modal.hidden=false;modal.setAttribute('aria-hidden','false');$('difficulty').value=String(skill);$('saveSettings').checked=savePrefs;requestAnimationFrame(()=>$('difficulty').focus());}
   function closeSettings(){modal.hidden=true;modal.setAttribute('aria-hidden','true');}
   $('settingsOpen').addEventListener('click',openSettings);
+  $('arenaSettings').addEventListener('click',openSettings);
   $('settingsClose').addEventListener('click',closeSettings);
   modal.addEventListener('click',e=>{if(e.target===modal)closeSettings();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSettings();});
