@@ -634,3 +634,51 @@ body.royal-dark .landing-header{background:#101a17e8;border-color:#34463a}body.r
   .home-card-copy small{font-size:9px}
   .puzzle-dialog{padding:18px 12px 14px}
 }
+
+
+/* ROYAL CHESS — premium home, music and puzzle refinement */
+.landing-screen{background:radial-gradient(ellipse at 50% 0%,#23443b 0%,#132b27 48%,#0b1918 100%);color:#f4eedf}
+.landing-header{background:#0c1d1bd9;border-bottom:1px solid #c3a45a33}
+.landing-brand,.arena-brand{color:#f2ead7}.landing-brand small{color:#a8b8ad}
+.landing-header .icon-btn{background:#18342e;border-color:#b99956;color:#e8d39b;box-shadow:0 8px 24px #0003}
+.home-intro h1{color:#f4efdf}.home-intro h1 em{color:#d7b66d}.home-intro p{color:#b7c5ba}
+.landing-kicker{color:#d4b76e}
+.home-menu{gap:12px}
+.home-card{min-height:88px;border:1px solid #b99b5b55;border-radius:18px;background:linear-gradient(135deg,#203b34ed,#142923f5);color:#f1ead8;box-shadow:0 12px 30px #0003,inset 0 1px #ffffff12;transition:transform .2s,border-color .2s,background .2s}
+.home-card:hover{transform:translateY(-2px);border-color:#d8bb72;background:linear-gradient(135deg,#294a40,#1a332c)}
+.home-card:active{transform:scale(.985)}
+.home-card-icon{background:linear-gradient(145deg,#d8bd7a,#9a773c);color:#14251f;box-shadow:0 5px 16px #0003,inset 0 1px #fff8;border-radius:16px}
+.home-card-copy b{font-size:15px;letter-spacing:.1px}.home-card-copy small{color:#b7c6ba}
+.home-card-arrow{color:#d6b96f}
+.ai-card{background:linear-gradient(110deg,#10241f,#24463a 60%,#3b513e);border-color:#d0ae60;box-shadow:0 16px 36px #0004}
+.ai-card:hover{background:linear-gradient(110deg,#142c25,#2b5142 60%,#455d45)}
+.profile-card,.settings-card{background:linear-gradient(135deg,#203a33,#172c27)}
+.home-footer-note{color:#9eafa4}.home-footer-note span{color:#e2c778}
+.landing-footer{background:#091614;border-top:1px solid #c6a45b30;color:#91a49a}
+.landing-footer .creator-credit,.creator-credit{color:#d8bd7c;font-weight:700}
+.music-player{margin:12px 0 8px;padding:14px;border:1px solid #d7c18f66;border-radius:15px;background:linear-gradient(145deg,#f8f5ec,#e8edf0);display:grid;gap:9px}
+.music-player label{font-size:11px;color:#435164}
+.music-player select{width:100%;padding:11px;border-radius:10px;border:1px solid #d8e1eb;background:#fff;color:#293746}
+.music-now{font-size:11px;line-height:1.8;color:#876a34;text-align:center}
+.music-play{width:100%;min-height:42px;border:1px solid #c7ac69;border-radius:10px;background:#203b32;color:#f4e9c8;font-weight:700}
+.puzzle-metrics{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.puzzle-metrics span{font-size:10px;color:#8b6d35;background:#f2ead6;border:1px solid #dfcea5;border-radius:999px;padding:6px 9px}
+.puzzle-board .hint-from{outline:3px solid #d8a83d;outline-offset:-4px;z-index:1}
+.puzzle-board .hint-to{box-shadow:inset 0 0 0 5px #4cae88}
+.puzzle-board .square{user-select:none;-webkit-user-select:none;touch-action:none}
+.puzzle-dialog{width:min(560px,100%)}
+.puzzle-board-wrap{width:min(100%,440px);margin:10px auto}
+.puzzle-board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);overflow:hidden;border-radius:12px;border:3px solid #8b6b31;box-shadow:0 15px 35px #0002}
+.puzzle-board .square{min-width:0;min-height:0;padding:0;display:grid;place-items:center;position:relative;border:0}
+.puzzle-board .piece{font-size:clamp(25px,7vw,48px)}
+.puzzle-board .legal-target:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#3e9d72aa}
+.puzzle-board .legal-target:has(.piece):after{width:86%;height:86%;background:transparent;border:5px solid #3e9d72aa}
+.puzzle-status{min-height:42px;padding:10px 12px;border-radius:12px;background:#f3f5f3;color:#3e4c48;line-height:1.8}
+.puzzle-actions{display:flex;gap:10px}.puzzle-actions button{flex:1}
+@media(max-width:600px){.home-menu{grid-template-columns:1fr;gap:9px}.ai-card{grid-column:auto}.home-card{min-height:76px;padding:12px 14px}.home-card-icon{width:46px;height:46px;flex-basis:46px}.home-intro{margin-bottom:20px}.landing-footer{gap:10px}.landing-footer .creator-credit{flex-basis:100%;text-align:center}}
+html[lang="en"] body,html[lang="en"] .landing-screen{direction:ltr}
+html[lang="en"] .home-card{text-align:left}
+html[lang="en"] .home-card-arrow{transform:scaleX(-1)}
+html[lang="en"] .arena-layout{text-align:left}
+html[lang="en"] .player-info{text-align:left}
+html[lang="en"] .landing-footer{direction:ltr}
