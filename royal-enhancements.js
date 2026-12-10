@@ -53,8 +53,7 @@
       const sl=$('saveSettings')?.closest('label');if(sl){sl.querySelector('b').textContent='Save preferences';sl.querySelector('small').textContent='Keep settings on this device';}
       const vl=$('musicVolume')?.closest('label');if(vl){vl.querySelector('span').textContent='Music volume';vl.querySelector('small').textContent='Tap once to start playback.';}
       if($('musicTrack')?.previousElementSibling)$('musicTrack').previousElementSibling.textContent='Choose a piece';
-      setNodeText('#turnLabel','White to move');setNodeText('#positionStatus','Ready to play');
-      setNodeText('#gameMessage','Make a move with the white pieces. Legal squares will be highlighted.');
+      const turnText=$('turnLabel')?.textContent||'';setNodeText('#turnLabel',turnText.includes('سیاه')?'Black to move':'White to move');
       setNodeText('#newGame','↻ New game',true);setNodeText('#undoMove','↶ Undo');setNodeText('#flipBoard','⇅ Flip board');setNodeText('#openAnalysis','✦ Analyze game');
       setNodeText('#backToHome','‹ <span>Home</span>',true);setNodeText('#analysisTitle','Game analysis');
       setNodeText('#puzzleTitle','Chess puzzles');setNodeText('label[for="puzzleDifficulty"]','Puzzle level');
@@ -77,8 +76,7 @@
       const sl=$('saveSettings')?.closest('label');if(sl){sl.querySelector('b').textContent='ذخیره تنظیمات';sl.querySelector('small').textContent='تنظیمات روی همین دستگاه نگهداری می‌شود.';}
       const vl=$('musicVolume')?.closest('label');if(vl){vl.querySelector('span').textContent='بلندی موسیقی';vl.querySelector('small').textContent='برای شروع پخش، یک بار لمس کنید.';}
       if($('musicTrack')?.previousElementSibling)$('musicTrack').previousElementSibling.textContent='انتخاب قطعه';
-      setNodeText('#turnLabel','نوبت سفید');setNodeText('#positionStatus','بازی آماده است');
-      setNodeText('#gameMessage','با مهره‌های سفید بازی را آغاز کنید؛ خانه‌های مجاز روشن می‌شوند.');
+      const turnText=$('turnLabel')?.textContent||'';setNodeText('#turnLabel',turnText.includes('سیاه')?'نوبت سیاه':'نوبت سفید');
       setNodeText('#newGame','<span>↻</span> بازی تازه',true);setNodeText('#undoMove','<span>↶</span> بازگشت',true);
       setNodeText('#flipBoard','<span>⇅</span> چرخش',true);setNodeText('#openAnalysis','<span>✦</span> تحلیل بازی',true);
       setNodeText('#backToHome','‹ <span>خانه</span>',true);setNodeText('#analysisTitle','تحلیل هوشمند بازی');
@@ -344,8 +342,19 @@
   applyLanguage(currentLanguage);
   const i18nObserver=new MutationObserver(()=>{
     if(!isEnglish())return;
-    const map=new Map([['نوبت سفید','White to move'],['نوبت سیاه','Black to move'],['بازی آماده است','Ready to play'],['حرکتی برای بازگشت وجود ندارد.','No move to undo.'],['حریف در حال محاسبه حرکت است.','The opponent is thinking.']]);
-    document.querySelectorAll('#turnLabel,#positionStatus,#gameMessage,#difficultyLabel,#engineStatus').forEach(node=>{const value=node.textContent.trim();if(map.has(value))node.textContent=map.get(value);});
+    const map=new Map([
+      ['نوبت سفید','White to move'],['نوبت سیاه','Black to move'],['حرکتی برای بازگشت وجود ندارد.','No move to undo.'],
+      ['حریف در حال محاسبه حرکت است.','The opponent is thinking.'],['نوبت حریف هوشمند است.','The AI opponent is to move.'],
+      ['حرکت‌های مجاز روشن شدند.','Legal moves are highlighted.'],['برای این مهره حرکت مجازی وجود ندارد.','This piece has no legal moves.'],
+      ['آخرین نوبت بازگردانده شد.','Last turn undone.'],['بازی تازه آغاز شد؛ شما با مهره سفید بازی می‌کنید.','New game started. You play White.'],
+      ['وضعیت عادی · بدون کیش','Normal position · no check'],['میدان آماده است؛ شما با مهره‌های سفید بازی می‌کنید.','Arena ready. You play White.'],
+      ['تنظیمات ذخیره شد؛ قدرت جدید از حرکت بعدی اعمال می‌شود.','Settings saved. The new strength applies from the next move.']
+    ]);
+    document.querySelectorAll('#turnLabel,#positionStatus,#message,#difficultyLabel,#engineStatus').forEach(node=>{
+      const value=node.textContent.trim();
+      if(map.has(value))node.textContent=map.get(value);
+      else if(node.id==='difficultyLabel'){const m=value.match(/سطح\s*(\d+)\s*از\s*۱۰۰\s*·\s*(.*)/);if(m)node.textContent='Level '+m[1]+' of 100 · '+m[2];}
+    });
   });
   i18nObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
 
