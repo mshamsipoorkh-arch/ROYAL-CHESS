@@ -81,6 +81,7 @@
       <button class="control-btn" id="undoMove"><span>↶</span> بازگشت</button>
       <button class="control-btn" id="flipBoard"><span>⇅</span> چرخش</button>
       <button class="control-btn" id="fullscreenBtn"><span>⛶</span> تمام‌صفحه</button>
+      <button class="control-btn" id="openAnalysis" disabled><span>✦</span> تحلیل بازی</button>
     </div>
     <div class="game-message" id="gameMessage" aria-live="polite">با مهره‌های سفید بازی را آغاز کنید؛ خانه‌های مجاز روشن می‌شوند.</div>
     <details class="engine-insight">
@@ -92,6 +93,7 @@
   <div class="arena-bottom-note"><span>✦</span> هر حرکت با قوانین کامل شطرنج بررسی می‌شود.</div>
 </main>
 
+<div class="feature-overlay analysis-overlay" id="analysisModal" hidden><section class="feature-dialog analysis-dialog" role="dialog" aria-modal="true" aria-labelledby="analysisTitle"><button class="modal-close" id="analysisClose" aria-label="بستن">×</button><span class="section-kicker">ROYAL CHESS · COACH</span><h2 id="analysisTitle">تحلیل هوشمند بازی</h2><p id="analysisStatus">در حال آماده‌سازی مرور حرکات…</p><div class="analysis-board-wrap"><div class="board" id="analysisBoard" role="img" aria-label="نمایش انیمیشنی حرکت‌ها"></div><svg id="analysisArrows" viewBox="0 0 800 800" aria-hidden="true"></svg></div><div class="analysis-comment" id="analysisComment" aria-live="polite"></div><div class="analysis-controls"><button id="analysisPrev">قبلی</button><button id="analysisPlay">▶ پخش خودکار</button><button id="analysisNext">بعدی</button></div><div class="analysis-move-meta" id="analysisMoveMeta"></div><div class="analysis-best" id="analysisBest"></div></section></div>
 <div class="modal-backdrop" id="settingsModal" hidden>
   <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <button class="modal-close" id="settingsClose" aria-label="بستن">×</button>
