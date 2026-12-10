@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - feature/royal-chess-polish-2026-12
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 jobs:
   validate:
