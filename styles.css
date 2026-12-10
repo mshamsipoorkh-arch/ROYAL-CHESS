@@ -469,3 +469,10 @@ body{
 .academy-answers{display:grid;gap:10px;margin-top:25px}.academy-answer{padding:14px 16px;text-align:right;border:1px solid #586c51;border-radius:12px;background:#0d1b13;color:#e6e1d2;cursor:pointer}.academy-answer:disabled{cursor:default}.academy-answer.correct{border-color:#a6c984;background:#203d29}.academy-answer.wrong{border-color:#b56e60;background:#43251f}
 .academy-feedback{margin-top:20px;color:#d9c17f;line-height:2;min-height:45px}.academy-lesson>.primary-btn{min-width:190px}.academy-footer{text-align:center;color:#8f9b8b;font-size:10px;margin:35px auto 0}
 @media(max-width:650px){.academy-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.academy-stage{min-height:60px}.academy-stage b{font-size:18px}.academy-header b{font-size:10px;letter-spacing:1px}}
+
+
+/* Classic Staunton SVG pieces — artwork is supplied as local, licensed vectors. */
+.piece{display:grid;place-items:center;width:100%;height:100%;font-size:0;line-height:0;filter:drop-shadow(0 3px 2px #0006);}
+.piece svg{display:block;width:88%;height:88%;overflow:visible;}
+.piece.white svg{filter:drop-shadow(0 1px 0 #fff8);}
+.piece.black svg{filter:drop-shadow(0 2px 1px #0008);}
