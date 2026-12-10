@@ -256,21 +256,49 @@
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   // Independent welcome screen and dedicated arena navigation.
   const landingScreen=$('landingScreen'),gameScreen=$('gameScreen');
+  let arenaHistoryActive=false;
   async function enterArena(){
-    landingScreen.hidden=true;
-    gameScreen.hidden=false;
-    document.body.classList.add('arena-active');
+    landingScreen.hidden=true;gameScreen.hidden=false;document.body.classList.add('arena-active');
     window.scrollTo({top:0,behavior:'instant'});
     message.textContent='میدان آماده است؛ شما با مهره‌های سفید بازی می‌کنید.';
-    try{if(document.documentElement.requestFullscreen && !document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});}catch(_){/* Fullscreen is optional; the arena remains fully usable. */}
+    if(!history.state?.royalChessArena){history.pushState({royalChessArena:true},'',location.pathname+location.search+'#arena');arenaHistoryActive=true;}
+    try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});}catch(_){/* Fullscreen is optional; all overlays remain inside the document root. */}
   }
-  async function leaveArena(){
-    if(document.fullscreenElement && document.exitFullscreen){try{await document.exitFullscreen();}catch(_){}}
-    gameScreen.hidden=true;
-    landingScreen.hidden=false;
-    document.body.classList.remove('arena-active');
+  async function leaveArena(fromPop=false){
+    if(gameScreen.hidden)return;
+    gameScreen.hidden=true;landingScreen.hidden=false;document.body.classList.remove('arena-active');
+    if(document.fullscreenElement&&document.exitFullscreen){try{await document.exitFullscreen();}catch(_){}}
     window.scrollTo({top:0,behavior:'instant'});
+    const shouldRestore=arenaHistoryActive&&!fromPop;arenaHistoryActive=false;
+    if(shouldRestore&&history.state?.royalChessArena)history.back();
   }
+  function closeArenaOverlay(){
+    const ids=['settingsModal','analysisModal','puzzleModal','featureModal','profileModal'];
+    for(const id of ids){const node=document.getElementById(id);if(node&&!node.hidden){if(id==='settingsModal'&&typeof closeSettings==='function')closeSettings();else node.hidden=true;return true;}}
+    return false;
+  }
+  window.addEventListener('popstate',()=>{
+    if(gameScreen.hidden)return;
+    if(closeArenaOverlay()){history.pushState({royalChessArena:true},'',location.pathname+location.search+'#arena');arenaHistoryActive=true;return;}
+    leaveArena(true);
+  });
+  let edgeTouch=null;
+  document.addEventListener('touchstart',e=>{
+    if(gameScreen.hidden||!e.touches?.length)return;
+    const t=e.touches[0],x=t.clientX;
+    if(x<=26||x>=window.innerWidth-26)edgeTouch={x,y:t.clientY,side:x<=26?'left':'right'};
+  },{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(!edgeTouch||gameScreen.hidden||!e.changedTouches?.length){edgeTouch=null;return;}
+    const t=e.changedTouches[0],dx=t.clientX-edgeTouch.x,dy=t.clientY-edgeTouch.y,side=edgeTouch.side;
+    edgeTouch=null;
+    if(Math.abs(dx)>95&&Math.abs(dy)<Math.abs(dx)*.75&&((side==='left'&&dx>0)||(side==='right'&&dx<0))){
+      if(!closeArenaOverlay())leaveArena();
+    }
+  },{passive:true});
+  const capacitorApp=window.Capacitor?.Plugins?.App;
+  capacitorApp?.addListener?.('backButton',()=>{if(!closeArenaOverlay())leaveArena();});
+
   $('enterArena').addEventListener('click',enterArena);
   $('backToHome').addEventListener('click',leaveArena);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement){/* Settings and arena remain inside the document fullscreen root. */}});
