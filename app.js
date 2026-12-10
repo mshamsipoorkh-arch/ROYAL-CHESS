@@ -273,8 +273,8 @@
     if(shouldRestore&&history.state?.royalChessArena)history.back();
   }
   function closeArenaOverlay(){
-    const ids=['settingsModal','analysisModal','puzzleModal','featureModal','profileModal'];
-    for(const id of ids){const node=document.getElementById(id);if(node&&!node.hidden){if(id==='settingsModal'&&typeof closeSettings==='function')closeSettings();else node.hidden=true;return true;}}
+    const actions={settingsModal:()=>closeSettings(),analysisModal:()=>document.getElementById('analysisClose')?.click(),puzzleModal:()=>document.getElementById('puzzleClose')?.click(),featureModal:()=>document.getElementById('featureClose')?.click(),profileModal:()=>document.getElementById('profileClose')?.click()};
+    for(const id of Object.keys(actions)){const node=document.getElementById(id);if(node&&!node.hidden){actions[id]();return true;}}
     return false;
   }
   window.addEventListener('popstate',()=>{
