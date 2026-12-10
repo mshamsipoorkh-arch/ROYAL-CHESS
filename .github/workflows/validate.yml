@@ -65,7 +65,7 @@ jobs:
               }
             }
             console.log('Validated all 1,000 balanced Lichess puzzle lines.');
-            NODE
+          NODE
           else
             echo "Expanded source unavailable during build; offline starter fallback retained."
           fi
