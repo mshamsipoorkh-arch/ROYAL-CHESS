@@ -293,123 +293,35 @@
     }
   }, true);
 
-  /* -------------------- Puzzles: 300 offline Lichess CC0 positions -------------------- */
-  const puzzleModal = $('puzzleModal');
-  let puzzleRows = [], puzzleGame = null, puzzleCurrent = null, puzzleIndex = 0, puzzleExpected = 1, puzzleSelected = null, puzzleHinted = false;
-  let puzzleSolved = JSON.parse(localStorage.getItem('royal.puzzles.solved') || '[]');
-  let puzzleMode = 'all';
-  function parsePuzzleCSV(csv) {
-    return csv.trim().split(/\r?\n/).slice(1).map(line => {
-      const c=line.split(',');
-      return {id:c[0],fen:c[1],moves:c[2].split(/\s+/),rating:Number(c[3]),themes:c[7]||''};
-    }).filter(p=>p.fen && p.moves.length>=2);
-  }
-  async function loadPuzzles() {
-    if (puzzleRows.length) return;
-    safeText($('puzzleStatus'),'در حال بارگذاری بانک معماهای آفلاین…');
-    try {
-      const response = await fetch('./puzzles/lichess-starter-300.csv', {cache:'no-cache'});
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      puzzleRows = parsePuzzleCSV(await response.text());
-      safeText($('puzzleStatus'), puzzleRows.length + ' معمای آماده · پس از بارگذاری، در حافظهٔ آفلاین دستگاه ذخیره می‌شود.');
-      choosePuzzle();
-    } catch (err) {
-      safeText($('puzzleStatus'),'بانک معما بارگذاری نشد: ' + err.message + ' · اتصال اولیه به اینترنت را بررسی کنید.');
-    }
-  }
-  function availablePuzzles() {
-    return puzzleRows.filter(p => puzzleMode==='all' || (puzzleMode==='easy'&&p.rating<1400) || (puzzleMode==='medium'&&p.rating>=1400&&p.rating<2000) || (puzzleMode==='hard'&&p.rating>=2000));
-  }
-  function choosePuzzle() {
-    const pool=availablePuzzles();
-    if (!pool.length) { safeText($('puzzleStatus'),'برای این سطح معمایی در بانک موجود نیست.'); return; }
-    const unsolved=pool.filter(p=>!puzzleSolved.includes(p.id));
-    const source=unsolved.length?unsolved:pool;
-    puzzleCurrent=source[Math.floor(Math.random()*source.length)];
-    puzzleGame=new Chess(puzzleCurrent.fen);
-    const opponent=puzzleGame.move({from:puzzleCurrent.moves[0].slice(0,2),to:puzzleCurrent.moves[0].slice(2,4),promotion:puzzleCurrent.moves[0][4]||'q'});
-    if (!opponent) { choosePuzzle(); return; }
-    puzzleIndex=0; puzzleExpected=1; puzzleSelected=null; puzzleHinted=false;
-    safeText($('puzzleGoal'),puzzleCurrent.themes.split(' ').slice(0,3).join(' · ') || 'بهترین ادامه را پیدا کنید');
-    safeText($('puzzleRating'),'درجه دشواری ' + puzzleCurrent.rating);
-    safeText($('puzzleStatus'),'نوبت شماست؛ بهترین حرکت را پیدا کنید.');
-    safeText($('puzzleProgress'),'حل‌شده: ' + puzzleSolved.length + ' از ' + puzzleRows.length);
-    $('puzzleHint').textContent='راهنمایی'; renderPuzzleBoard();
-  }
-  function renderPuzzleBoard() {
-    if (!puzzleGame) return;
-    const board=$('puzzleBoard'), matrix=puzzleGame.board(), black=puzzleGame.turn()==='b';
-    board.innerHTML='';
-    const legal=puzzleSelected?puzzleGame.moves({square:puzzleSelected,verbose:true}).map(m=>m.to):[];
-    for(let r=0;r<8;r++) for(let c=0;c<8;c++) {
-      const rank=black?r:7-r, file=black?7-c:c, sq=files[file]+(rank+1), p=matrix[rank][file];
-      const cell=document.createElement('button');
-      cell.type='button'; cell.className='square '+((rank+file)%2?'dark':'light');
-      if(sq===puzzleSelected) cell.classList.add('selected');
-      if(legal.includes(sq)) cell.classList.add('legal-target');
-      if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white':'black');span.textContent=glyph[p.color+p.type];cell.appendChild(span);}
-      cell.dataset.square=sq; cell.setAttribute('aria-label',sq+(p?' '+pieces[p.type]:''));
-      cell.addEventListener('click',()=>puzzleSquare(sq));
-      board.appendChild(cell);
-    }
-  }
-  function puzzleSquare(sq) {
-    if (!puzzleGame || puzzleGame.game_over()) return;
-    const piece=puzzleGame.get(sq);
-    if (puzzleSelected) {
-      const movingPiece=puzzleGame.get(puzzleSelected);
-      const expectedPromotion=puzzleCurrent.moves[puzzleExpected];
-      const promotion=movingPiece && movingPiece.type==='p' && (sq[1]==='1'||sq[1]==='8') && expectedPromotion?.length===5 ? expectedPromotion[4] : 'q';
-      const move=puzzleGame.move({from:puzzleSelected,to:sq,promotion});
-      if (move) {
-        const uci=move.from+move.to+(move.promotion||'');
-        puzzleSelected=null;
-        const expected=puzzleCurrent.moves[puzzleExpected];
-        if (uci===expected) {
-          puzzleIndex++; puzzleExpected++;
-          if (puzzleExpected>=puzzleCurrent.moves.length) {
-            if(!puzzleSolved.includes(puzzleCurrent.id)){puzzleSolved.push(puzzleCurrent.id);localStorage.setItem('royal.puzzles.solved',JSON.stringify(puzzleSolved));}
-            safeText($('puzzleStatus'),'آفرین! معما را کامل حل کردی. ♛');safeText($('puzzleProgress'),'حل‌شده: '+puzzleSolved.length+' از '+puzzleRows.length);
-            $('puzzleNext').textContent='معمای بعدی';renderPuzzleBoard();return;
-          }
-          const reply=puzzleCurrent.moves[puzzleExpected];
-          const response=puzzleGame.move({from:reply.slice(0,2),to:reply.slice(2,4),promotion:reply[4]||'q'});
-          if (!response) { safeText($('puzzleStatus'),'خطا در پاسخ ثبت‌شدهٔ معما؛ این مورد رد شد.');choosePuzzle();return; }
-          puzzleExpected++; safeText($('puzzleStatus'),'حرکت درست بود؛ حالا ادامهٔ ترکیب را پیدا کنید.');
-        } else {
-          puzzleGame.undo(); safeText($('puzzleStatus'),'این حرکت بهترین پاسخ نیست؛ دوباره تلاش کن.'); 
-        }
-        renderPuzzleBoard();return;
-      }
-    }
-    if (piece && piece.color===puzzleGame.turn()) puzzleSelected=sq;
-    else puzzleSelected=null;
-    renderPuzzleBoard();
-  }
-  function openPuzzles() {
-    puzzleModal.hidden=false;
-    loadPuzzles();
-  }
-  document.addEventListener('click', e => {
-    const trigger=e.target.closest('#openPuzzles');
-    if(trigger){e.preventDefault();e.stopImmediatePropagation();openPuzzles();}
-    if(e.target.closest('#puzzleClose')){e.preventDefault();e.stopImmediatePropagation();puzzleModal.hidden=true;}
-    if(e.target.closest('#puzzleNext')){e.preventDefault();e.stopImmediatePropagation();choosePuzzle();}
-    if(e.target.closest('#puzzleHint')) {
-      e.preventDefault();e.stopImmediatePropagation();
-      if(!puzzleCurrent)return;
-      const move=puzzleCurrent.moves[puzzleExpected];
-      safeText($('puzzleStatus'),'مهرهٔ راهنما: خانهٔ ' + move.slice(0,2) + ' را انتخاب کنید.');
-      puzzleHinted=true;
-      $('puzzleHint').textContent='مبدأ: '+move.slice(0,2);
-    }
-  }, true);
-  document.addEventListener('change',e=>{
-    if(e.target.id==='puzzleDifficulty'){
-      puzzleMode=e.target.value;
-      if(puzzleRows.length) choosePuzzle();
-    }
-  },true);
+  /* -------------------- Puzzles: curated Lichess CC0 tactics -------------------- */
+  const puzzleModal=$('puzzleModal');
+  let puzzleRows=[],puzzleGame=null,puzzleCurrent=null,puzzleExpected=1,puzzleSelected=null,puzzleHintStage=0;
+  let puzzleSolved=[];
+  try{puzzleSolved=JSON.parse(localStorage.getItem('royal.puzzles.solved')||'[]');if(!Array.isArray(puzzleSolved))puzzleSolved=[];}catch(_){puzzleSolved=[];}
+  let puzzleStreak=Number(localStorage.getItem('royal.puzzles.streak')||0),puzzleMode=$('puzzleDifficulty')?.value||'curated',puzzlePointerFrom=null,puzzleDragged=false,puzzleAttempts=0;
+  const themeNames={mate:['مات','Checkmate'],fork:['چنگال','Fork'],pin:['آچمزی','Pin'],skewer:['سیخ','Skewer'],discoveredAttack:['حملهٔ کشف‌شده','Discovered attack'],sacrifice:['قربانی','Sacrifice'],deflection:['انحراف','Deflection'],attraction:['جذب','Attraction'],doubleCheck:['کیش دوگانه','Double check'],backRankMate:['مات عرض آخر','Back-rank mate'],trappedPiece:['مهرهٔ گرفتار','Trapped piece'],promotion:['ترفیع پیاده','Promotion'],endgame:['آخر بازی','Endgame'],opening:['گشایش','Opening'],middlegame:['وسط بازی','Middlegame'],short:['ترکیب کوتاه','Short combination'],long:['ترکیب بلند','Long combination'],crushing:['برتری قاطع','Crushing advantage'],advantage:['کسب برتری','Advantage']};
+  function parseCSVLine(line){const out=[];let value='',quoted=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&quoted&&line[i+1]==='"'){value+='"';i++;}else if(ch==='"')quoted=!quoted;else if(ch===','&&!quoted){out.push(value);value='';}else value+=ch;}out.push(value);return out;}
+  function validatePuzzleLine(p){try{const game=new Chess(p.fen);for(const uci of p.moves){const move=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(!move)return false;}return p.moves.length>=4&&p.moves.length%2===0;}catch(_){return false;}}
+  function parsePuzzleCSV(csv){return csv.trim().split(/\r?\n/).slice(1).map(line=>{const c=parseCSVLine(line);return{id:c[0],fen:c[1],moves:(c[2]||'').trim().split(/\s+/),rating:Number(c[3]),popularity:Number(c[5]),plays:Number(c[6]),themes:c[7]||'',gameUrl:c[8]||''};}).filter(p=>p.fen&&p.moves.length>=4&&validatePuzzleLine(p));}
+  async function loadPuzzles(){if(puzzleRows.length)return;safeText($('puzzleStatus'),isEnglish()?'Loading the offline puzzle library…':'در حال بارگذاری بانک معماهای آفلاین…');try{const response=await fetch('./puzzles/lichess-starter-300.csv',{cache:'no-cache'});if(!response.ok)throw new Error('HTTP '+response.status);puzzleRows=parsePuzzleCSV(await response.text());const curated=puzzleRows.filter(isCurated);safeText($('puzzleStatus'),isEnglish()?curated.length+' quality-filtered puzzles ready · '+puzzleRows.length+' verified positions in the library.':curated.length+' معمای منتخب و پرطرفدار آماده است · '+puzzleRows.length+' موقعیت قانونی بررسی شد.');choosePuzzle();}catch(err){safeText($('puzzleStatus'),(isEnglish()?'Puzzle library failed to load: ':'بانک معما بارگذاری نشد: ')+err.message);}}
+  function isCurated(p){return p.popularity>=90&&p.plays>=100&&p.rating>=1100&&!p.themes.includes('oneMove');}
+  function availablePuzzles(){const curated=puzzleRows.filter(isCurated);if(puzzleMode==='all')return puzzleRows;if(puzzleMode==='easy')return curated.filter(p=>p.rating<1600);if(puzzleMode==='medium')return curated.filter(p=>p.rating>=1600&&p.rating<2000);if(puzzleMode==='hard')return curated.filter(p=>p.rating>=2000);return curated;}
+  function themeLabel(themes){const tags=themes.split(/\s+/).filter(t=>themeNames[t]);return tags.slice(0,3).map(t=>themeNames[t][isEnglish()?1:0]).join(' · ')||(isEnglish()?'Find the best move':'بهترین ادامه را پیدا کنید');}
+  function updatePuzzleMeta(){if(!puzzleCurrent)return;safeText($('puzzleRating'),(isEnglish()?'Rating ':'درجه دشواری ')+puzzleCurrent.rating);safeText($('puzzleQuality'),isEnglish()?'Popularity '+puzzleCurrent.popularity+'/100':'محبوبیت '+puzzleCurrent.popularity+'/۱۰۰');safeText($('puzzleStreak'),isEnglish()?'Streak: '+puzzleStreak:'زنجیره: '+puzzleStreak);safeText($('puzzleMoveCount'),isEnglish()?'Move '+Math.floor((puzzleExpected+1)/2):'حرکت '+Math.floor((puzzleExpected+1)/2));safeText($('puzzleProgress'),isEnglish()?'Solved: '+puzzleSolved.length+' · Library: '+puzzleRows.length:'حل‌شده: '+puzzleSolved.length+' · بانک: '+puzzleRows.length);safeText($('puzzleGoal'),themeLabel(puzzleCurrent.themes));}
+  function choosePuzzle(){const pool=availablePuzzles();if(!pool.length){safeText($('puzzleStatus'),isEnglish()?'No puzzles in this rating range.':'در این بازه معمایی پیدا نشد.');return;}const unsolved=pool.filter(p=>!puzzleSolved.includes(p.id)),source=unsolved.length?unsolved:pool;let selected=null,game=null;for(let attempt=0;attempt<Math.min(80,source.length);attempt++){const candidate=source[Math.floor(Math.random()*source.length)],test=new Chess(candidate.fen),first=candidate.moves[0];if(test.move({from:first.slice(0,2),to:first.slice(2,4),promotion:first[4]||'q'})){selected=candidate;game=test;break;}}if(!selected){safeText($('puzzleStatus'),isEnglish()?'No valid puzzle could be initialized.':'معمای معتبر برای شروع پیدا نشد.');return;}puzzleCurrent=selected;puzzleGame=game;puzzleExpected=1;puzzleSelected=null;puzzleHintStage=0;puzzleAttempts=0;puzzlePointerFrom=null;if($('puzzleHint'))$('puzzleHint').textContent=isEnglish()?'Hint':'راهنمایی';if($('puzzleNext'))$('puzzleNext').textContent=isEnglish()?'Next puzzle':'معمای بعدی';safeText($('puzzleStatus'),isEnglish()?'Find the best continuation.':'نوبت شماست؛ بهترین حرکت را پیدا کنید.');updatePuzzleMeta();renderPuzzleBoard();}
+  function renderPuzzleBoard(){if(!puzzleGame)return;const board=$('puzzleBoard'),matrix=puzzleGame.board(),black=puzzleGame.turn()==='b';board.innerHTML='';const legal=puzzleSelected?puzzleGame.moves({square:puzzleSelected,verbose:true}).map(m=>m.to):[],expected=puzzleCurrent.moves[puzzleExpected]||'';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const rank=black?r:7-r,file=black?7-c:c,sq=files[file]+(rank+1),p=matrix[rank][file];const cell=document.createElement('button');cell.type='button';cell.className='square '+((rank+file)%2?'dark':'light');if(sq===puzzleSelected)cell.classList.add('selected');if(legal.includes(sq))cell.classList.add('legal-target');if(puzzleHintStage>=1&&sq===expected.slice(0,2))cell.classList.add('hint-from');if(puzzleHintStage>=2&&sq===expected.slice(2,4))cell.classList.add('hint-to');if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white':'black');span.textContent=glyph[p.color+p.type];cell.appendChild(span);}cell.dataset.square=sq;cell.setAttribute('aria-label',sq+(p?' '+pieces[p.type]:''));cell.addEventListener('pointerdown',()=>{if(p&&p.color===puzzleGame.turn())puzzlePointerFrom=sq;});cell.addEventListener('pointerup',e=>{if(puzzlePointerFrom&&puzzlePointerFrom!==sq){e.preventDefault();puzzleDragged=true;puzzleSelected=puzzlePointerFrom;puzzlePointerFrom=null;puzzleSquare(sq);}else puzzlePointerFrom=null;});cell.addEventListener('pointercancel',()=>{puzzlePointerFrom=null;});cell.addEventListener('click',()=>{if(puzzleDragged){puzzleDragged=false;return;}puzzleSquare(sq);});board.appendChild(cell);}}
+  function puzzleSquare(sq){if(!puzzleGame||puzzleGame.game_over())return;const piece=puzzleGame.get(sq);if(puzzleSelected){const moving=puzzleGame.get(puzzleSelected),expected=puzzleCurrent.moves[puzzleExpected],promotion=moving&&moving.type==='p'&&(sq[1]==='1'||sq[1]==='8')&&expected?.length===5?expected[4]:'q';const move=puzzleGame.move({from:puzzleSelected,to:sq,promotion});if(move){const uci=move.from+move.to+(move.promotion||'');puzzleSelected=null;if(uci===expected){puzzleExpected++;if(puzzleExpected>=puzzleCurrent.moves.length){if(!puzzleSolved.includes(puzzleCurrent.id)){puzzleSolved.push(puzzleCurrent.id);localStorage.setItem('royal.puzzles.solved',JSON.stringify(puzzleSolved));}puzzleStreak++;localStorage.setItem('royal.puzzles.streak',String(puzzleStreak));updatePuzzleMeta();safeText($('puzzleStatus'),isEnglish()?'Excellent! Puzzle solved. ♛':'آفرین! معما را کامل حل کردی. ♛');if($('puzzleNext'))$('puzzleNext').textContent=isEnglish()?'Next challenge':'چالش بعدی';renderPuzzleBoard();return;}const reply=puzzleCurrent.moves[puzzleExpected],response=puzzleGame.move({from:reply.slice(0,2),to:reply.slice(2,4),promotion:reply[4]||'q'});if(!response){safeText($('puzzleStatus'),isEnglish()?'Puzzle data issue; skipping this position.':'اشکال در پاسخ ثبت‌شده؛ این معما رد شد.');choosePuzzle();return;}puzzleExpected++;updatePuzzleMeta();safeText($('puzzleStatus'),isEnglish()?'Correct. Find the next move in the combination.':'حرکت درست بود؛ حالا ادامهٔ ترکیب را پیدا کنید.');}else{puzzleGame.undo();puzzleAttempts++;puzzleSelected=null;safeText($('puzzleStatus'),isEnglish()?'Not the best move. Try another idea.':'این حرکت بهترین پاسخ نیست؛ دوباره تلاش کن.');}renderPuzzleBoard();return;}}if(piece&&piece.color===puzzleGame.turn())puzzleSelected=sq;else puzzleSelected=null;renderPuzzleBoard();}
+  function openPuzzles(){puzzleModal.hidden=false;loadPuzzles();}
+  document.addEventListener('click',e=>{const trigger=e.target.closest('#openPuzzles');if(trigger){e.preventDefault();e.stopImmediatePropagation();openPuzzles();}if(e.target.closest('#puzzleClose')){e.preventDefault();e.stopImmediatePropagation();puzzleModal.hidden=true;}if(e.target.closest('#puzzleNext')){e.preventDefault();e.stopImmediatePropagation();choosePuzzle();}if(e.target.closest('#puzzleHint')){e.preventDefault();e.stopImmediatePropagation();if(!puzzleCurrent)return;puzzleHintStage=Math.min(2,puzzleHintStage+1);const move=puzzleCurrent.moves[puzzleExpected]||'';safeText($('puzzleStatus'),puzzleHintStage===1?(isEnglish()?'Start square: '+move.slice(0,2):'مبدأ حرکت: خانهٔ '+move.slice(0,2)):(isEnglish()?'Target square: '+move.slice(2,4):'مقصد حرکت: خانهٔ '+move.slice(2,4)));if($('puzzleHint'))$('puzzleHint').textContent=puzzleHintStage===1?(isEnglish()?'Show target':'نمایش مقصد'):(isEnglish()?'Hint used':'راهنما کامل شد');renderPuzzleBoard();}},true);
+  document.addEventListener('change',e=>{if(e.target.id==='puzzleDifficulty'){puzzleMode=e.target.value;if(puzzleRows.length)choosePuzzle();}},true);
+  // Apply the saved language after all UI modules have been initialized.
+  applyLanguage(currentLanguage);
+  const i18nObserver=new MutationObserver(()=>{
+    if(!isEnglish())return;
+    const map=new Map([['نوبت سفید','White to move'],['نوبت سیاه','Black to move'],['بازی آماده است','Ready to play'],['حرکتی برای بازگشت وجود ندارد.','No move to undo.'],['حریف در حال محاسبه حرکت است.','The opponent is thinking.']]);
+    document.querySelectorAll('#turnLabel,#positionStatus,#gameMessage,#difficultyLabel,#engineStatus').forEach(node=>{const value=node.textContent.trim();if(map.has(value))node.textContent=map.get(value);});
+  });
+  i18nObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
 
   // Close modals cleanly with backdrop taps and Escape.
   puzzleModal.addEventListener('click',e=>{if(e.target===puzzleModal)puzzleModal.hidden=true;});
