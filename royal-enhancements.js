@@ -338,8 +338,7 @@
   function openPuzzles(){puzzleModal.hidden=false;loadPuzzles();}
   document.addEventListener('click',e=>{const trigger=e.target.closest('#openPuzzles');if(trigger){e.preventDefault();e.stopImmediatePropagation();openPuzzles();}if(e.target.closest('#puzzleClose')){e.preventDefault();e.stopImmediatePropagation();puzzleModal.hidden=true;}if(e.target.closest('#puzzleNext')){e.preventDefault();e.stopImmediatePropagation();choosePuzzle();}if(e.target.closest('#puzzleHint')){e.preventDefault();e.stopImmediatePropagation();if(!puzzleCurrent)return;puzzleHintStage=Math.min(2,puzzleHintStage+1);const move=puzzleCurrent.moves[puzzleExpected]||'';safeText($('puzzleStatus'),puzzleHintStage===1?(isEnglish()?'Start square: '+move.slice(0,2):'مبدأ حرکت: خانهٔ '+move.slice(0,2)):(isEnglish()?'Target square: '+move.slice(2,4):'مقصد حرکت: خانهٔ '+move.slice(2,4)));if($('puzzleHint'))$('puzzleHint').textContent=puzzleHintStage===1?(isEnglish()?'Show target':'نمایش مقصد'):(isEnglish()?'Hint used':'راهنما کامل شد');renderPuzzleBoard();}},true);
   document.addEventListener('change',e=>{if(e.target.id==='puzzleDifficulty'){puzzleMode=e.target.value;if(puzzleRows.length)choosePuzzle();}},true);
-  // Apply the saved language after all UI modules have been initialized.
-  applyLanguage(currentLanguage);
+  // Translate dynamic game messages whenever the game updates them.
   const i18nObserver=new MutationObserver(()=>{
     if(!isEnglish())return;
     const map=new Map([
@@ -357,6 +356,7 @@
     });
   });
   i18nObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+  applyLanguage(currentLanguage);
 
   // Close modals cleanly with backdrop taps and Escape.
   puzzleModal.addEventListener('click',e=>{if(e.target===puzzleModal)puzzleModal.hidden=true;});
