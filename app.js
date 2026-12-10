@@ -8,10 +8,12 @@
   let game=null,selected=null,legal=[],flipped=false,lastMove=null;
   let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1;
   let reviewPosition=null,reviewMoves=[],reviewIndex=0,analysisQueue=[],analysisRunning=false,analysisCurrent=null,analysisResults=[],analysisTimer=null;
-  let skill=Number(localStorage.getItem('royal.level')||((Number(localStorage.getItem('royal.skill')||8)-1)*5+1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';
+  let skill=Number(localStorage.getItem('royal.level')||(localStorage.getItem('royal.skill')?((Number(localStorage.getItem('royal.skill'))-1)*5+1):1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';
   let deferredInstall=null;
   const difficultyName={1:'تازه‌کار',2:'مبتدی',3:'مبتدی',4:'آموزشی',5:'آموزشی',6:'نوآموز',7:'نوآموز',8:'متوسط',9:'متوسط',10:'متوسط',11:'باتجربه',12:'باتجربه',13:'پیشرفته',14:'پیشرفته',15:'حرفه‌ای',16:'حرفه‌ای',17:'استاد',18:'استاد',19:'بزرگ‌استاد',20:'بزرگ‌استاد'};
-  function engineSkill(){return Math.max(0,Math.min(20,Math.ceil(skill/5)));}
+  function engineSkill(){return Math.max(0,Math.min(20,Math.floor((skill-1)/5)));}
+  function engineElo(){return Math.round(1320+(Math.max(1,Math.min(100,skill))-1)*(3190-1320)/99);}
+  function applyEngineDifficulty(){if(!engine)return;engine.postMessage('setoption name Skill Level value '+engineSkill());engine.postMessage('setoption name UCI_LimitStrength value true');engine.postMessage('setoption name UCI_Elo value '+engineElo());}
   function levelTitle(n){const band=Math.min(20,Math.ceil(n/5));return difficultyName[band]||'پیشرفته';}
   function status(text,ok=false){engineStatus.textContent=text;engineStatus.dataset.ready=ok?'true':'false';}
   function initEngine(){
@@ -20,7 +22,7 @@
       engine=new Worker(new URL('./engine/vendor/stockfish-18-lite-single.js',document.baseURI),{type:'classic'});
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
-        if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');engine.postMessage('setoption name Skill Level value '+engineSkill());engine.postMessage('isready');return;}
+        if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');applyEngineDifficulty();engine.postMessage('isready');return;}
         if(line==='readyok'){engineReady=true;status('Stockfish 18 · آماده',true);if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
         if(line.startsWith('info ')){
           const depth=line.match(/\bdepth (\d+)/),cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/);
@@ -117,7 +119,7 @@
     if(!game||game.turn()!=='b'||game.game_over())return;
     if(!engine||!engineReady){enginePending=true;status('در انتظار آماده‌شدن موتور…');return;}
     engineThinking=true;searchEpoch=gameEpoch;status('Stockfish 18 · در حال فکرکردن',true);
-    engine.postMessage('position fen '+game.fen());engine.postMessage('go movetime '+(250+skill*95));
+    engine.postMessage('position fen '+game.fen());engine.postMessage('go movetime '+Math.round(100+skill*20));
   }
   function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();initEngine();}
   function squareName(r,c){return files[c]+(8-r);}
@@ -172,7 +174,7 @@
   $('settingsClose').addEventListener('click',closeSettings);
   modal.addEventListener('click',e=>{if(e.target===modal)closeSettings();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSettings();});
-  $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.level');localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(engine&&engineReady)engine.postMessage('setoption name Skill Level value '+engineSkill());closeSettings();message.textContent='تنظیمات ذخیره شد؛ قدرت حریف برای بازی بعدی اعمال می‌شود.';});
+  $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.level');localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(engine&&engineReady)applyEngineDifficulty();closeSettings();message.textContent='تنظیمات ذخیره شد؛ قدرت حریف برای بازی بعدی اعمال می‌شود.';});
   $('settingsOpenTile').addEventListener('click',openSettings);
   $('openOnline').addEventListener('click',()=>showFeature('بازی آنلاین','بخش بازی آنلاین در طراحی قرار گرفته است؛ اتصال سرور و ساخت اتاق مسابقه در مرحلهٔ بعد پیاده‌سازی می‌شود.'));
   $('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث','برای بازی دونفرهٔ واقعی باید کشف دستگاه، جفت‌سازی و تبادل حرکت‌ها پیاده‌سازی و روی دو گوشی آزمایش شود.'));
