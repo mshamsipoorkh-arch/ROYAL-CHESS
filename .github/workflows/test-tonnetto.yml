@@ -1,0 +1,38 @@
+name: Test Tonnetto Engine
+
+on:
+  push:
+    branches:
+      - experiment/tonnetto-benchmark
+    paths:
+      - 'scripts/test-tonnetto.mjs'
+      - '.github/workflows/test-tonnetto.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install project dependencies
+        run: npm ci
+      - name: Install pinned Tonnetto
+        run: npm install --no-save --package-lock=false tonnetto@1.0.2
+      - name: Run legal-move and latency smoke tests
+        run: node scripts/test-tonnetto.mjs
+      - name: Upload benchmark report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tonnetto-benchmark-report
+          path: tonnetto-report.json
+          if-no-files-found: ignore
