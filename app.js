@@ -92,6 +92,7 @@
     if(game.in_checkmate())message.textContent='کیش‌ومات! بازی به پایان رسید.';
     else if(game.in_draw())message.textContent='بازی مساوی شد.';
     else if(game.in_check())message.textContent='کیش! شاه در معرض تهدید است.';
+    if(typeof applyVisualPrefs==='function')applyVisualPrefs();
   }
   function onSquare(sq){
     if(game.game_over())return;if(engineThinking&&game.turn()==='b'){message.textContent='حریف در حال محاسبه حرکت است.';return;}
