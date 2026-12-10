@@ -274,16 +274,6 @@
   $('enterArena').addEventListener('click',enterArena);
   $('backToHome').addEventListener('click',leaveArena);
   $('arenaSettings').addEventListener('click',openSettings);
-  $('fullscreenBtn').addEventListener('click',async()=>{
-    try{
-      if(document.fullscreenElement){await document.exitFullscreen();}
-      else if(gameScreen.requestFullscreen){await gameScreen.requestFullscreen({navigationUI:'hide'});}
-      else{message.textContent='تمام‌صفحه در این مرورگر پشتیبانی نمی‌شود؛ برای نمایش بزرگ‌تر، گوشی را افقی کنید.';}
-    }catch(_){message.textContent='مرورگر اجازه تمام‌صفحه شدن نداد؛ می‌توانید از حالت نصب‌شده استفاده کنید.';}
-  });
-  document.addEventListener('fullscreenchange',()=>{
-    const b=$('fullscreenBtn');if(b)b.innerHTML=document.fullscreenElement?'<span>⛶</span> خروج از تمام‌صفحه':'<span>⛶</span> تمام‌صفحه';
-  });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement){/* Browser exits fullscreen; keep arena open. */}});
   init();
 })();
