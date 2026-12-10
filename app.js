@@ -36,7 +36,7 @@
         if(line.startsWith('bestmove ')){
           const uci=line.split(/\s+/)[1];
           if(analysisRunning){if(analysisCurrent){analysisCurrent.best=uci&&uci!=='(none)'?uci:'';analysisResults.push(analysisCurrent);analysisCurrent=null;}runNextAnalysisPosition();return;}
-          engineThinking=false;engineDepth.textContent='حرکت انجام شد';if(searchEpoch!==gameEpoch)return;if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};persistGame();saveFinishedGame();selected=null;legal=[];render();announcePosition(result.san);}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
+          engineThinking=false;engineDepth.textContent='حرکت انجام شد';if(searchEpoch!==gameEpoch)return;if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to,color:result.color,san:result.san};persistGame();saveFinishedGame();selected=null;legal=[];render();announcePosition(result.san);}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
       };
       engine.onerror=e=>{engineReady=false;engineThinking=false;status('خطا در اجرای Stockfish');message.textContent='بارگذاری موتور ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
       engine.onmessageerror=()=>{engineReady=false;status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با موتور شطرنج قطع شد.';};
@@ -121,7 +121,7 @@
     engineThinking=true;searchEpoch=gameEpoch;status('Stockfish 18 · در حال فکرکردن',true);
     engine.postMessage('position fen '+game.fen());engine.postMessage('go movetime '+Math.round(100+skill*20));
   }
-  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();initEngine();}
+  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to,color:last.color,san:last.san};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();initEngine();}
   function squareName(r,c){return files[c]+(8-r);}
   function announcePosition(lastSan=''){
     if(game.in_checkmate()){
@@ -140,7 +140,7 @@
     boardEl.innerHTML='';const rows=[0,1,2,3,4,5,6,7],cols=[0,1,2,3,4,5,6,7];if(flipped){rows.reverse();cols.reverse();}
     const matrix=displayGame.board();
     rows.forEach(r=>cols.forEach(c=>{const name=squareName(r,c),sq=document.createElement('button');sq.type='button';sq.className='square '+((r+c)%2?'dark':'light');sq.setAttribute('role','gridcell');sq.setAttribute('aria-label',name);sq.dataset.square=name;
-      if(lastMove&&(lastMove.from===name||lastMove.to===name))sq.classList.add('last-move');
+      if(lastMove&&(lastMove.from===name||lastMove.to===name)){sq.classList.add('last-move','last-move-'+(lastMove.color==='w'?'white':'black'));sq.classList.add(lastMove.from===name?'last-move-from':'last-move-to');}
       if(selected===name)sq.classList.add('selected');
       if(legal.some(m=>m.to===name))sq.classList.add(game.get(name)?'capture':'legal');
       const p=matrix[r][c];if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white':'black');span.setAttribute('aria-hidden','true');const set=window.ChessmenPieceSets&&window.ChessmenPieceSets['classic-staunton'];const art=set&&set.pieces[(p.color==='w'?'w':'b')+p.type.toUpperCase()];if(art){span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+art.viewBox+'" role="presentation" focusable="false">'+art.body+'</svg>';}else{span.textContent=glyph[p.color+p.type];}sq.appendChild(span);}
@@ -157,7 +157,7 @@
     if(selected&&legal.some(m=>m.to===sq)){
       const piece=game.get(selected);let promotion='q';
       if(piece&&piece.type==='p'&&(sq.endsWith('8')||sq.endsWith('1'))){const choice=window.prompt('ترفیع پیاده: q وزیر، r رخ، b فیل، n اسب','q');if(choice&&'qrbn'.includes(choice.toLowerCase()))promotion=choice.toLowerCase();}
-      const result=game.move({from:selected,to:sq,promotion});if(result){lastMove={from:result.from,to:result.to};bestLine.textContent='در انتظار ارزیابی موقعیت…';engineDepth.textContent='در حال تحلیل';persistGame();saveFinishedGame();selected=null;legal=[];render();if(!game.game_over())requestEngineMove();return;}
+      const result=game.move({from:selected,to:sq,promotion});if(result){lastMove={from:result.from,to:result.to,color:result.color,san:result.san};bestLine.textContent='در انتظار ارزیابی موقعیت…';engineDepth.textContent='در حال تحلیل';persistGame();saveFinishedGame();selected=null;legal=[];render();if(!game.game_over())requestEngineMove();return;}
     }
     const p=game.get(sq);if(p&&p.color===game.turn()&&game.turn()==='w'){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
     else{selected=null;legal=[];message.textContent=game.turn()==='b'?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.';}render();
