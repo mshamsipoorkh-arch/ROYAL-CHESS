@@ -109,7 +109,7 @@
   function updateMusicMeta(){
     const track=classicalTracks[musicTrackSelect?.value||'moonlight'];if(!track)return;
     const name=isEnglish()?track.titleEn+' — '+track.composerEn:track.titleFa+' — '+track.composerFa;
-    safeText($('musicTrackMeta'),name+(isEnglish()?' · digital performance':' · بازآفرینی دیجیتال'));
+    safeText($('musicTrackMeta'),name+(isEnglish()?' · selected excerpt · digital rendering':' · گزیدهٔ قطعه · بازآفرینی دیجیتال'));
     safeText(musicPlayButton,musicToggle?.checked?(isEnglish()?'Ⅱ Pause':'Ⅱ توقف موسیقی'):(isEnglish()?'▶ Play music':'▶ پخش موسیقی'));
   }
   function audioReady(){
