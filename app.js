@@ -277,6 +277,7 @@
     for(const id of Object.keys(actions)){const node=document.getElementById(id);if(node&&!node.hidden){actions[id]();return true;}}
     return false;
   }
+  window.RoyalChessHandleBack=()=>{if(closeArenaOverlay())return true;if(!gameScreen.hidden){leaveArena();return true;}return false;};
   window.addEventListener('popstate',()=>{
     if(gameScreen.hidden)return;
     if(closeArenaOverlay()){history.pushState({royalChessArena:true},'',location.pathname+location.search+'#arena');arenaHistoryActive=true;return;}
