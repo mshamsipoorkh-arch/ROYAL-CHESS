@@ -29,7 +29,6 @@
       masterGain.gain.value = Number(volumeSlider?.value || 22) / 100;
       masterGain.connect(audioContext.destination);
     }
-    if (audioContext.state === 'suspended') audioContext.resume();
     return true;
   }
   function pianoNote(freq, start, duration, velocity) {
@@ -56,12 +55,15 @@
   function startMusic() {
     if (!audioReady()) { if (musicToggle) musicToggle.checked = false; return; }
     if (musicTimer) return;
-    musicStep = 0; musicTick();
+    musicStep = 0;
+    const begin = () => { if (!musicTimer && musicToggle?.checked) { masterGain.gain.setTargetAtTime(Number(volumeSlider?.value || 22) / 100, audioContext.currentTime, 0.08); musicTick(); } };
+    if (audioContext.state === 'running') begin(); else audioContext.resume().then(begin).catch(() => { if (musicToggle) musicToggle.checked = false; });
     localStorage.setItem('royal.music', 'true');
   }
   function stopMusic() {
     if (musicTimer) clearTimeout(musicTimer);
     musicTimer = null;
+    if (masterGain && audioContext) masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.05);
     localStorage.setItem('royal.music', 'false');
   }
   document.addEventListener('change', e => {
@@ -164,7 +166,6 @@
         if (mate) currentEval = Number(mate[1]) > 0 ? 99 : -99;
         const best = line.match(/^bestmove\s+(\S+)/);
         if (best) {
-          const item = reviewQueue.length >= 0 ? review.find(x => !x.result && x.before === reviewQueue[0]?.before) : null;
           const active = review.find(x => !x.result && x.before === activeFen);
           if (active) { active.result = {best:best[1] === '(none)' ? '' : best[1], score:currentEval}; }
           reviewAt = Math.min(reviewAt, review.length-1);
