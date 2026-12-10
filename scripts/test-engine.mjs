@@ -59,7 +59,7 @@ const result = await new Promise((resolve, reject) => {
         engine.processCommand('position startpos');
         engine.processCommand('go depth 8');
       } else if (output.startsWith('bestmove ')) {
-        const uci = output.split(/\\s+/)[1];
+        const uci = output.split(/\s+/)[1];
         if (!uci || uci === '(none)') return finish(new Error('Stockfish returned no move: ' + output));
         const game = new Chess();
         const move = game.move({
