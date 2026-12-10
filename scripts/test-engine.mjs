@@ -35,7 +35,7 @@ assert.equal(stalemate.in_stalemate(), true, 'stalemate must be detected');
 // Execute the exact checked-in Stockfish JS + WASM pair as a Node process.
 // This uses the upstream-supported stdin/stdout UCI interface and avoids
 // assuming the npm wrapper can load an arbitrary vendored engine path.
-const enginePath = fileURLToPath(new URL('../engine/vendor/stockfish-19-lite-single.js', import.meta.url));
+const enginePath = require.resolve('stockfish18/bin/stockfish-18-lite-single.js');
 const timeoutMs = 30000;
 
 const result = await new Promise((resolve, reject) => {
@@ -99,4 +99,4 @@ const result = await new Promise((resolve, reject) => {
 });
 
 console.log('PASS chess.js special rules: castling, en passant, all promotions, checkmate, stalemate');
-console.log('PASS Stockfish 19 Lite UCI: uciok -> readyok -> bestmove ' + result.uci + ' (' + result.san + ')');
+console.log('PASS Stockfish 18.0.8 Lite UCI: uciok -> readyok -> bestmove ' + result.uci + ' (' + result.san + ')');
