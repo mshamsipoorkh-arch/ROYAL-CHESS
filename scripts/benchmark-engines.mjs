@@ -4,8 +4,8 @@ import { writeFile, appendFile } from 'node:fs/promises';
 
 const require = createRequire(import.meta.url);
 const { Chess } = require('chess.js');
-const depth = Number(process.env.BENCH_DEPTH || 4);
-const maxPlies = Number(process.env.MAX_PLIES || 60);
+const depth = Number.parseInt(process.env.BENCH_DEPTH, 10) || 4;
+const maxPlies = Number.parseInt(process.env.MAX_PLIES, 10) || 60;
 const positions = [
   { name: 'starting-position', fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1' },
   { name: 'open-game', fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3' },
