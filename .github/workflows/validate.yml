@@ -20,12 +20,15 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
+          node --check royal-enhancements.js
           node --check academy.js
       - name: Validate required app files
         run: |
           test -s index.html
           test -s styles.css
           test -s app.js
+          test -s royal-enhancements.js
+          test -s puzzles/lichess-starter-300.csv
           test -s academy.js
           test -s manifest.json
           test -s sw.js
@@ -35,6 +38,8 @@ jobs:
         run: npm run build:web
       - name: Verify bundled offline assets
         run: |
+          test -s www/royal-enhancements.js
+          test -s www/puzzles/lichess-starter-300.csv
           test -s www/vendor/chess.js
           test -s www/engine/vendor/stockfish-18-lite-single.js
           test -s www/engine/vendor/stockfish-18-lite-single.wasm
@@ -46,5 +51,27 @@ jobs:
           test -s node_modules/stockfish/bin/stockfish-18-lite-single.wasm
       - name: Exercise chess rules and Stockfish UCI engine
         run: npm run test:engine
+      - name: Validate all 300 offline puzzle solutions
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const { Chess } = require('./vendor/chess.js');
+          const lines = fs.readFileSync('./puzzles/lichess-starter-300.csv','utf8').trim().split(/\\r?\\n/);
+          if (lines.length !== 301) throw new Error('Expected 300 puzzles, found ' + (lines.length - 1));
+          let checked = 0;
+          for (const [i, line] of lines.slice(1).entries()) {
+            const c = line.split(',');
+            if (c.length !== 11) throw new Error('CSV column count at row ' + (i+2));
+            const game = new Chess(c[1]);
+            const moves = c[2].split(/\\s+/);
+            for (const uci of moves) {
+              const move = game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4] || 'q'});
+              if (!move) throw new Error('Illegal move ' + uci + ' in puzzle ' + c[0]);
+            }
+            if (moves.length < 2 || moves.length % 2 !== 0) throw new Error('Unexpected solution length in puzzle ' + c[0]);
+            checked++;
+          }
+          console.log('Validated ' + checked + ' legal puzzle lines.');
+          NODE
       - name: Validate manifest JSON
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8'))"
