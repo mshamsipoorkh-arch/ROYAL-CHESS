@@ -29,7 +29,7 @@
       <button class="home-card" id="openOnline"><span class="home-card-icon">◎</span><span class="home-card-copy"><b>بازی آنلاین</b><small>رقابت با بازیکنان سراسر جهان</small></span><span class="home-card-arrow">‹</span></button>
       <button class="home-card" id="openBluetooth"><span class="home-card-icon">⌁</span><span class="home-card-copy"><b>دوئل بلوتوث</b><small>بازی دونفره، بدون اینترنت</small></span><span class="home-card-arrow">‹</span></button>
       <button class="home-card" id="openTournament"><span class="home-card-icon">♜</span><span class="home-card-copy"><b>تورنمنت</b><small>مسابقات و رقابت‌های رسمی</small></span><span class="home-card-arrow">‹</span></button>
-      <button class="home-card" id="openPuzzles"><span class="home-card-icon">✦</span><span class="home-card-copy"><b>معماهای شطرنجی</b><small>۱۰۰۰ معمای دو و سه‌حرکتی</small></span><span class="home-card-arrow">‹</span></button>
+      <button class="home-card" id="openPuzzles"><span class="home-card-icon">✦</span><span class="home-card-copy"><b>معماهای شطرنجی</b><small>۳۰۰ معمای آفلاین از بانک معتبر Lichess</small></span><span class="home-card-arrow">‹</span></button>
       <button class="home-card" id="openHistory"><span class="home-card-icon">◷</span><span class="home-card-copy"><b>سوابق و تحلیل بازی‌ها</b><small>مرور مسابقات و گزارش عملکرد</small></span><span class="home-card-arrow">‹</span></button>
       <button class="home-card profile-card" id="openProfile"><span class="home-card-icon">♛</span><span class="home-card-copy"><b>پروفایل و دستاوردها</b><small>کارنامه، پیروزی‌ها و نشان‌ها</small></span><span class="home-card-arrow">‹</span></button>
       <button class="home-card settings-card" id="settingsOpenTile"><span class="home-card-icon">⚙</span><span class="home-card-copy"><b>تنظیمات</b><small>صفحه، مهره‌ها، پوسته، موسیقی و زبان</small></span><span class="home-card-arrow">‹</span></button>
@@ -99,15 +99,36 @@
     <div class="setting-extra"><label for="boardStyle">طرح صفحه</label><select id="boardStyle"><option value="classic">مرمر و عاج</option><option value="emerald">زمردی سلطنتی</option><option value="midnight">شبِ سلطنتی</option></select>
     <label for="pieceStyle">نمای مهره‌ها</label><select id="pieceStyle"><option value="classic">کلاسیک</option><option value="soft">نرم و روشن</option><option value="dramatic">کنتراست دراماتیک</option></select>
     <label class="switch-row"><span><b>حالت تاریک</b><small>پوستهٔ تیره برای محیط بازی</small></span><input id="darkMode" type="checkbox"></label>
-    <label class="switch-row"><span><b>موسیقی محیط</b><small>کنترل پخش موسیقی (پس از افزودن فایل موسیقی)</small></span><input id="musicEnabled" type="checkbox"></label>
+    <label class="switch-row"><span><b>موسیقی محیط</b><small>قطعهٔ پیانوی کلاسیک اختصاصی</small></span><input id="musicEnabled" type="checkbox"></label>
+    <label class="volume-row" for="musicVolume"><span>بلندی موسیقی</span><input id="musicVolume" type="range" min="0" max="60" value="22"><small>پخش با لمس کاربر آغاز می‌شود.</small></label>
     <label for="languageSelect">زبان</label><select id="languageSelect"><option value="fa">فارسی</option><option value="en">English · در نسخهٔ بعدی</option></select></div>
     <label class="switch-row"><span><b>ذخیره تنظیمات</b><small>تنظیمات روی همین دستگاه نگهداری می‌شود.</small></span><input id="saveSettings" type="checkbox" checked></label>
     <button class="primary-btn modal-save" id="settingsSave">ذخیره تنظیمات</button>
   </section>
 </div>
+
+<div class="feature-overlay analysis-overlay" id="puzzleModal" hidden>
+  <section class="feature-dialog puzzle-dialog" role="dialog" aria-modal="true" aria-labelledby="puzzleTitle">
+    <button class="modal-close" id="puzzleClose" aria-label="بستن">×</button>
+    <span class="section-kicker">ROYAL CHESS · TACTICS</span>
+    <h2 id="puzzleTitle">معماهای شطرنجی</h2>
+    <div class="puzzle-toolbar">
+      <label for="puzzleDifficulty">سطح معما</label>
+      <select id="puzzleDifficulty"><option value="all">همه سطح‌ها</option><option value="easy">آسان</option><option value="medium">متوسط</option><option value="hard">پیشرفته</option></select>
+      <span id="puzzleRating"></span>
+    </div>
+    <p id="puzzleGoal" class="puzzle-goal">بهترین حرکت را پیدا کنید.</p>
+    <div class="puzzle-board-wrap"><div class="board puzzle-board" id="puzzleBoard" aria-label="صفحه تعاملی معما"></div></div>
+    <p id="puzzleStatus" class="puzzle-status" aria-live="polite">در حال آماده‌سازی بانک معما…</p>
+    <div class="puzzle-actions"><button id="puzzleHint" class="secondary-btn">راهنمایی</button><button id="puzzleNext" class="primary-btn">معمای بعدی</button></div>
+    <small id="puzzleProgress" class="puzzle-progress">حل‌شده: ۰</small>
+    <small class="puzzle-credit">بانک ۳۰۰ معمای آفلاین · داده‌های Lichess با مجوز CC0</small>
+  </section>
+</div>
 <script src="./vendor/chess.js"></script>
 <script src="./assets/royal-chess/classic-staunton.js"></script>
 <script src="./app.js"></script>
+<script src="./royal-enhancements.js"></script>
 <script src="./academy.js"></script>
 </body>
 </html>
