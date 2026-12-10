@@ -309,7 +309,8 @@
     if(puzzleRows.length)return;
     safeText($('puzzleStatus'),isEnglish()?'Loading the expanded puzzle library…':'در حال بارگذاری بانک گسترش‌یافتهٔ معماها…');
     const sources=[
-      {url:'https://huggingface.co/datasets/manoletre/chess-puzzles-1k/resolve/main/benchmark.csv',name:'balanced-1000'},
+      {url:'./puzzles/lichess-balanced-1000.csv',name:'balanced-1000-local'},
+      {url:'https://huggingface.co/datasets/manoletre/chess-puzzles-1k/resolve/main/benchmark.csv',name:'balanced-1000-remote'},
       {url:'./puzzles/lichess-starter-300.csv',name:'offline-starter'}
     ];
     let lastError=null;
@@ -321,7 +322,7 @@
         if(!rows.length)throw new Error('No legal puzzle lines found');
         puzzleRows=rows;
         const curated=puzzleRows.filter(isCurated);
-        const libraryName=source.name==='balanced-1000'?(isEnglish()?'balanced 1,000-puzzle Lichess selection':'گزیدهٔ متوازن ۱۰۰۰ معمایی Lichess'):(isEnglish()?'offline starter collection':'مجموعهٔ آفلاین پایه');
+        const libraryName=source.name.includes('balanced-1000')?(isEnglish()?'balanced 1,000-puzzle Lichess selection':'گزیدهٔ متوازن ۱۰۰۰ معمایی Lichess'):(isEnglish()?'offline starter collection':'مجموعهٔ آفلاین پایه');
         safeText($('puzzleStatus'),isEnglish()?curated.length+' curated puzzles ready · '+puzzleRows.length+' legal positions · '+libraryName+'.':' '+curated.length+' معمای منتخب آماده است · '+puzzleRows.length+' موقعیت قانونی · '+libraryName+'.');
         choosePuzzle();
         return;
