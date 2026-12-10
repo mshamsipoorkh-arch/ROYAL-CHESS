@@ -11,18 +11,17 @@
   let skill=Number(localStorage.getItem('royal.level')||(localStorage.getItem('royal.skill')?((Number(localStorage.getItem('royal.skill'))-1)*5+1):1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';
   let deferredInstall=null;
   const difficultyName={1:'تازه‌کار',2:'مبتدی',3:'مبتدی',4:'آموزشی',5:'آموزشی',6:'نوآموز',7:'نوآموز',8:'متوسط',9:'متوسط',10:'متوسط',11:'باتجربه',12:'باتجربه',13:'پیشرفته',14:'پیشرفته',15:'حرفه‌ای',16:'حرفه‌ای',17:'استاد',18:'استاد',19:'بزرگ‌استاد',20:'بزرگ‌استاد'};
-  // The 100 UI steps are grouped into 20 genuinely distinct strength tiers.
+  // Keep all 100 selector values meaningful; the labels form 20 named bands.
   function difficultyTier(value=skill){return Math.max(1,Math.min(20,Math.ceil(Math.max(1,Math.min(100,value))/5)));}
-  function engineSkill(){return Math.round((difficultyTier()-1)*20/19);}
-  function engineElo(){const tier=difficultyTier();return Math.round(1320+(tier-9)*(3190-1320)/11);}
-  function weakMoveChance(){return [0,.84,.74,.64,.54,.44,.34,.24,.14][difficultyTier()];}
-  function engineThinkTime(){return Math.round(220+(difficultyTier()-1)*78);}
+  function engineSkill(){return Math.round((Math.max(1,Math.min(100,skill))-1)*20/99);}
+  function engineElo(){return Math.round(1320+(Math.max(41,Math.min(100,skill))-41)*(3190-1320)/59);}
+  function weakMoveChance(){return skill>=41?0:Math.max(.04,.88-((skill-1)/39)*.84);}
+  function engineThinkTime(){return Math.round(220+skill*14);}
   function applyEngineDifficulty(){
     if(!engine)return;
-    const tier=difficultyTier();
     engine.postMessage('setoption name Skill Level value '+engineSkill());
-    engine.postMessage('setoption name UCI_LimitStrength value '+(tier>=9?'true':'false'));
-    if(tier>=9)engine.postMessage('setoption name UCI_Elo value '+engineElo());
+    engine.postMessage('setoption name UCI_LimitStrength value '+(skill>=41?'true':'false'));
+    if(skill>=41)engine.postMessage('setoption name UCI_Elo value '+engineElo());
     engine.postMessage('setoption name MultiPV value 1');
   }
   function levelTitle(n){const band=Math.min(20,Math.ceil(n/5));return difficultyName[band]||'پیشرفته';}
