@@ -275,5 +275,8 @@
   $('backToHome').addEventListener('click',leaveArena);
   $('arenaSettings').addEventListener('click',openSettings);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement){/* Browser exits fullscreen; keep arena open. */}});
+  // Public read-only hook for the independent review module.
+  window.RoyalChess=window.RoyalChess||{};
+  window.RoyalChess.getPGN=()=>game?game.pgn():'';
   init();
 })();
