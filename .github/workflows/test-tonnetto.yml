@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: 22
       - name: Install project dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
       - name: Install pinned Tonnetto
         run: npm install --no-save --package-lock=false tonnetto@1.0.2
       - name: Run legal-move and latency smoke tests
