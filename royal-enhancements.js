@@ -11,78 +11,161 @@
   // The live playing engine remains isolated from the review worker.
   // app.js exposes a read-only PGN accessor before this module loads.
 
-  /* -------------------- Music: original, generated piano motif -------------------- */
-  const musicToggle = $('musicEnabled');
-  const volumeSlider = $('musicVolume');
-  let audioContext = null, musicTimer = null, musicStep = 0, masterGain = null;
-  const melody = [
-    [523.25,659.25,783.99],[493.88,587.33,739.99],[440.00,554.37,659.25],
-    [392.00,493.88,587.33],[440.00,554.37,659.25],[523.25,659.25,783.99],
-    [587.33,698.46,880.00],[523.25,659.25,783.99]
+  /* -------------------- Language: Persian / English -------------------- */
+  let currentLanguage = localStorage.getItem('royal.language') || 'fa';
+  const isEnglish = () => currentLanguage === 'en';
+  const setNodeText = (selector, value, html = false) => {
+    const node = document.querySelector(selector);
+    if (node) html ? node.innerHTML = value : node.textContent = value;
+  };
+  const homeFa = [
+    ['بازی با هوش مصنوعی','حریف هوشمند · قدرت ۱ تا ۱۰۰'],['بازی آنلاین','رقابت با بازیکنان سراسر جهان'],
+    ['دوئل بلوتوث','بازی دونفره، بدون اینترنت'],['تورنمنت','مسابقات و رقابت‌های رسمی'],
+    ['معماهای شطرنجی','معماهای تاکتیکی منتخب و معتبر'],['سوابق و تحلیل بازی‌ها','مرور مسابقات و گزارش عملکرد'],
+    ['پروفایل و دستاوردها','کارنامه، پیروزی‌ها و نشان‌ها'],['تنظیمات','صفحه، مهره‌ها، پوسته، موسیقی و زبان']
   ];
-  function audioReady() {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) { alert('مرورگر این دستگاه از پخش موسیقی پشتیبانی نمی‌کند.'); return false; }
-    if (!audioContext) {
-      audioContext = new Ctx();
-      masterGain = audioContext.createGain();
-      masterGain.gain.value = Number(volumeSlider?.value || 22) / 100;
-      masterGain.connect(audioContext.destination);
+  const homeEn = [
+    ['Play against AI','Smart opponent · strength 1–100'],['Online play','Compete with players worldwide'],
+    ['Bluetooth duel','Two players · no internet'],['Tournaments','Official competitions and events'],
+    ['Chess puzzles','Curated, high-quality tactical puzzles'],['Game history & analysis','Review games and performance'],
+    ['Profile & achievements','Your record, victories and awards'],['Settings','Board, pieces, theme, music and language']
+  ];
+  function applyLanguage(lang) {
+    currentLanguage=lang==='en'?'en':'fa';
+    localStorage.setItem('royal.language',currentLanguage);
+    document.documentElement.lang=currentLanguage;
+    document.documentElement.dir=isEnglish()?'ltr':'rtl';
+    document.body.dir=isEnglish()?'ltr':'rtl';
+    if($('languageSelect'))$('languageSelect').value=currentLanguage;
+    document.querySelectorAll('.home-card-copy').forEach((node,i)=>{
+      const pair=(isEnglish()?homeEn:homeFa)[i];if(!pair)return;
+      const b=node.querySelector('b'),small=node.querySelector('small');if(b)b.textContent=pair[0];if(small)small.textContent=pair[1];
+    });
+    if(isEnglish()){
+      setNodeText('.home-intro h1','Welcome to the <em>Royal Hall</em>',true);setNodeText('.home-intro p','Every move begins a legend.');
+      setNodeText('.home-intro .landing-kicker','THE KINGDOM OF STRATEGY');setNodeText('.home-footer-note','♛ No ads · A refined home for chess lovers');
+      setNodeText('.landing-footer','ROYAL CHESS　·　Made for the love of chess　·　Always ad-free　·　Game created by Meysam Shamsipoor');
+      setNodeText('#settingsTitle','Arena settings');setNodeText('label[for="difficulty"]','AI opponent strength');
+      setNodeText('label[for="boardStyle"]','Board theme');setNodeText('label[for="pieceStyle"]','Piece style');setNodeText('label[for="languageSelect"]','Language');
+      setNodeText('#settingsSave','Save settings');
+      const ml=$('musicEnabled')?.closest('label');if(ml){ml.querySelector('b').textContent='Classical music';ml.querySelector('small').textContent='Digital performances of famous classical works';}
+      const dl=$('darkMode')?.closest('label');if(dl){dl.querySelector('b').textContent='Dark mode';dl.querySelector('small').textContent='A darker arena theme';}
+      const sl=$('saveSettings')?.closest('label');if(sl){sl.querySelector('b').textContent='Save preferences';sl.querySelector('small').textContent='Keep settings on this device';}
+      const vl=$('musicVolume')?.closest('label');if(vl){vl.querySelector('span').textContent='Music volume';vl.querySelector('small').textContent='Tap once to start playback.';}
+      if($('musicTrack')?.previousElementSibling)$('musicTrack').previousElementSibling.textContent='Choose a piece';
+      setNodeText('#turnLabel','White to move');setNodeText('#positionStatus','Ready to play');
+      setNodeText('#gameMessage','Make a move with the white pieces. Legal squares will be highlighted.');
+      setNodeText('#newGame','↻ New game',true);setNodeText('#undoMove','↶ Undo');setNodeText('#flipBoard','⇅ Flip board');setNodeText('#openAnalysis','✦ Analyze game');
+      setNodeText('#backToHome','‹ <span>Home</span>',true);setNodeText('#analysisTitle','Game analysis');
+      setNodeText('#puzzleTitle','Chess puzzles');setNodeText('label[for="puzzleDifficulty"]','Puzzle level');
+      setNodeText('#puzzleGoal','Find the best continuation.');setNodeText('#puzzleStatus','Choose the strongest move.');
+      setNodeText('#puzzleHint','Hint');setNodeText('#puzzleNext','Next puzzle');setNodeText('.puzzle-credit','Lichess puzzle data · quality-filtered · CC0 license');
+      setNodeText('.arena-bottom-note','✦ Every move is checked against the rules of chess. <b class="creator-credit">Game created by Meysam Shamsipoor</b>',true);
+      if($('puzzleDifficulty'))[...$('puzzleDifficulty').options].forEach((o,i)=>o.textContent=['Curated','Developing','Advanced','Master','All puzzles'][i]||o.textContent);
+      if($('boardStyle'))[...$('boardStyle').options].forEach((o,i)=>o.textContent=['Marble & ivory','Royal emerald','Royal midnight'][i]||o.textContent);
+      if($('pieceStyle'))[...$('pieceStyle').options].forEach((o,i)=>o.textContent=['Classic','Soft & light','Dramatic contrast'][i]||o.textContent);
+      if($('difficulty'))[...$('difficulty').options].forEach(o=>{const m=o.textContent.match(/(\d+)/);if(m)o.textContent='Level '+m[1]+' · '+(Number(m[1])<=10?'Beginner':Number(m[1])<=30?'Novice':Number(m[1])<=50?'Intermediate':Number(m[1])<=70?'Advanced':Number(m[1])<=90?'Expert':'Grandmaster');});
+    }else{
+      setNodeText('.home-intro h1','به تالار <em>سلطنتی</em> خوش آمدید',true);setNodeText('.home-intro p','هر حرکت، آغاز یک افسانه است.');
+      setNodeText('.home-intro .landing-kicker','THE KINGDOM OF STRATEGY');setNodeText('.home-footer-note','♛ بدون تبلیغات · تجربه‌ای برای عاشقان شطرنج');
+      setNodeText('.landing-footer','ROYAL CHESS　·　ساخته‌شده برای عشق به شطرنج　·　بدون تبلیغات · همیشه　·　سازنده‌ی بازی: میثم شمسی‌پور');
+      setNodeText('#settingsTitle','تنظیمات میدان');setNodeText('label[for="difficulty"]','قدرت حریف هوشمند');
+      setNodeText('label[for="boardStyle"]','طرح صفحه');setNodeText('label[for="pieceStyle"]','نمای مهره‌ها');setNodeText('label[for="languageSelect"]','زبان');setNodeText('#settingsSave','ذخیره تنظیمات');
+      const ml=$('musicEnabled')?.closest('label');if(ml){ml.querySelector('b').textContent='موسیقی کلاسیک';ml.querySelector('small').textContent='بازآفرینی دیجیتال آثار مشهور برای فضای بازی';}
+      const dl=$('darkMode')?.closest('label');if(dl){dl.querySelector('b').textContent='حالت تاریک';dl.querySelector('small').textContent='پوستهٔ تیره برای محیط بازی';}
+      const sl=$('saveSettings')?.closest('label');if(sl){sl.querySelector('b').textContent='ذخیره تنظیمات';sl.querySelector('small').textContent='تنظیمات روی همین دستگاه نگهداری می‌شود.';}
+      const vl=$('musicVolume')?.closest('label');if(vl){vl.querySelector('span').textContent='بلندی موسیقی';vl.querySelector('small').textContent='برای شروع پخش، یک بار لمس کنید.';}
+      if($('musicTrack')?.previousElementSibling)$('musicTrack').previousElementSibling.textContent='انتخاب قطعه';
+      setNodeText('#turnLabel','نوبت سفید');setNodeText('#positionStatus','بازی آماده است');
+      setNodeText('#gameMessage','با مهره‌های سفید بازی را آغاز کنید؛ خانه‌های مجاز روشن می‌شوند.');
+      setNodeText('#newGame','<span>↻</span> بازی تازه',true);setNodeText('#undoMove','<span>↶</span> بازگشت',true);
+      setNodeText('#flipBoard','<span>⇅</span> چرخش',true);setNodeText('#openAnalysis','<span>✦</span> تحلیل بازی',true);
+      setNodeText('#backToHome','‹ <span>خانه</span>',true);setNodeText('#analysisTitle','تحلیل هوشمند بازی');
+      setNodeText('#puzzleTitle','معماهای شطرنجی');setNodeText('label[for="puzzleDifficulty"]','سطح معما');
+      setNodeText('#puzzleGoal','بهترین حرکت را پیدا کنید.');setNodeText('#puzzleStatus','نوبت شماست؛ بهترین حرکت را پیدا کنید.');
+      setNodeText('#puzzleHint','راهنمایی');setNodeText('#puzzleNext','معمای بعدی');
+      setNodeText('.puzzle-credit','داده‌های Lichess · گزینش بر اساس محبوبیت و کیفیت · مجوز CC0');
+      setNodeText('.arena-bottom-note','✦ هر حرکت با قوانین کامل شطرنج بررسی می‌شود. <b class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</b>',true);
+      if($('puzzleDifficulty'))[...$('puzzleDifficulty').options].forEach((o,i)=>o.textContent=['منتخب و معتبر','متوسط رو به پایین','پیشرفته','استادانه','همه معماها'][i]||o.textContent);
+      if($('boardStyle'))[...$('boardStyle').options].forEach((o,i)=>o.textContent=['مرمر و عاج','زمردی سلطنتی','شبِ سلطنتی'][i]||o.textContent);
+      if($('pieceStyle'))[...$('pieceStyle').options].forEach((o,i)=>o.textContent=['کلاسیک','نرم و روشن','کنتراست دراماتیک'][i]||o.textContent);
+      if($('difficulty'))[...$('difficulty').options].forEach(o=>{const m=o.textContent.match(/(\d+)/);if(m)o.textContent='سطح '+m[1]+' · '+(Number(m[1])<=10?'تازه‌کار':Number(m[1])<=20?'مبتدی':Number(m[1])<=30?'آموزشی':Number(m[1])<=40?'نوآموز':Number(m[1])<=50?'متوسط':Number(m[1])<=60?'باتجربه':Number(m[1])<=70?'پیشرفته':Number(m[1])<=80?'حرفه‌ای':Number(m[1])<=90?'استاد':'بزرگ‌استاد');});
     }
+    updateMusicMeta();updatePuzzleMeta();
+  }
+  window.RoyalChessI18n={apply:applyLanguage};
+  $('languageSelect')?.addEventListener('change',e=>applyLanguage(e.target.value));
+
+  /* -------------------- Music: classical compositions, digitally rendered -------------------- */
+  const musicToggle=$('musicEnabled'),volumeSlider=$('musicVolume'),musicTrackSelect=$('musicTrack'),musicPlayButton=$('musicPlayPause');
+  let audioContext=null,musicTimer=null,musicStep=0,masterGain=null;
+  const classicalTracks={
+    moonlight:{titleFa:'سونات مهتاب · موومان اول',composerFa:'لودویگ فان بتهوون',titleEn:'Moonlight Sonata · I. Adagio sostenuto',composerEn:'Ludwig van Beethoven',tempo:620,wave:'triangle',notes:[49,56,61,64,68,64,61,56,47,54,59,63,66,63,59,54,45,52,57,61,64,61,57,52,42,49,54,57,61,57,54,49]},
+    bach:{titleFa:'پیش‌درآمد دو ماژور · BWV 846',composerFa:'یوهان سباستیان باخ',titleEn:'Prelude in C major · BWV 846',composerEn:'Johann Sebastian Bach',tempo:330,wave:'sine',notes:[60,64,67,72,76,67,72,76,59,62,67,71,74,67,71,74,57,60,64,69,72,64,69,72,55,59,62,67,71,62,67,71,53,57,60,65,69,60,65,69,55,59,62,67,71,62,67,71,48,55,60,64,67,60,64,67]},
+    mozart:{titleFa:'یک موسیقی کوچک شبانه · KV 525',composerFa:'ولفگانگ آمادئوس موتسارت',titleEn:'Eine kleine Nachtmusik · I. Allegro',composerEn:'Wolfgang Amadeus Mozart',tempo:265,wave:'sawtooth',notes:[74,74,74,69,74,74,74,69,74,76,78,79,81,79,78,76,74,74,74,69,74,74,74,69,74,76,78,79,81,83,81,79,78,76,74,72,71,72,74,76,78,76,74,72,71,69,67,69]},
+    pachelbel:{titleFa:'کانن در ر ماژور · P. 37',composerFa:'یوهان پاخلبل',titleEn:'Canon in D · P. 37',composerEn:'Johann Pachelbel',tempo:410,wave:'triangle',notes:[50,57,62,66,69,66,62,57,45,52,57,61,64,61,57,52,47,54,59,62,66,62,59,54,42,49,54,57,61,57,54,49,43,50,55,59,62,59,55,50,38,45,50,54,57,54,50,45,43,50,55,59,62,59,55,50,45,52,57,61,64,61,57,52]}
+  };
+  const midiHz=n=>440*Math.pow(2,(n-69)/12);
+  function updateMusicMeta(){
+    const track=classicalTracks[musicTrackSelect?.value||'moonlight'];if(!track)return;
+    const name=isEnglish()?track.titleEn+' — '+track.composerEn:track.titleFa+' — '+track.composerFa;
+    safeText($('musicTrackMeta'),name+(isEnglish()?' · digital performance':' · بازآفرینی دیجیتال'));
+    safeText(musicPlayButton,musicToggle?.checked?(isEnglish()?'Ⅱ Pause':'Ⅱ توقف موسیقی'):(isEnglish()?'▶ Play music':'▶ پخش موسیقی'));
+  }
+  function audioReady(){
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx){alert(isEnglish()?'This browser does not support audio playback.':'مرورگر این دستگاه از پخش موسیقی پشتیبانی نمی‌کند.');return false;}
+    if(!audioContext){audioContext=new Ctx();masterGain=audioContext.createGain();masterGain.gain.value=Number(volumeSlider?.value||22)/100;masterGain.connect(audioContext.destination);}
     return true;
   }
-  function pianoNote(freq, start, duration, velocity) {
-    const partials = [[1,1],[2,0.22],[3,0.08],[4,0.035]];
-    partials.forEach(([harmonic, level]) => {
-      const osc = audioContext.createOscillator(), gain = audioContext.createGain();
-      osc.type = harmonic === 1 ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(freq * harmonic, start);
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, velocity * level), start + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-      osc.connect(gain); gain.connect(masterGain);
-      osc.start(start); osc.stop(start + duration + 0.03);
+  function pianoNote(midi,start,duration,velocity,wave='triangle'){
+    const freq=midiHz(midi);
+    [[1,1],[2,.16],[3,.045]].forEach(([harmonic,level])=>{
+      const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type=harmonic===1?wave:'sine';
+      osc.frequency.setValueAtTime(freq*harmonic,start);gain.gain.setValueAtTime(.0001,start);
+      gain.gain.exponentialRampToValueAtTime(Math.max(.0002,velocity*level),start+.025);
+      gain.gain.exponentialRampToValueAtTime(Math.max(.0001,velocity*level*.34),start+Math.min(.24,duration*.32));
+      gain.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(gain);gain.connect(masterGain);osc.start(start);osc.stop(start+duration+.04);
     });
   }
-  function musicTick() {
-    if (!audioContext || audioContext.state !== 'running') return;
-    const now = audioContext.currentTime + 0.04, chord = melody[musicStep % melody.length];
-    chord.forEach((f, i) => pianoNote(f, now + i * 0.055, 1.75, i === 0 ? 0.12 : 0.075));
-    pianoNote(chord[0] / 2, now, 2.25, 0.10);
-    musicStep++;
-    musicTimer = setTimeout(musicTick, 2050);
+  function musicTick(){
+    if(!audioContext||audioContext.state!=='running'||!musicToggle?.checked)return;
+    const track=classicalTracks[musicTrackSelect?.value||'moonlight'];if(!track)return;
+    const now=audioContext.currentTime+.035,note=track.notes[musicStep%track.notes.length];
+    pianoNote(note,now,track.tempo/1000*1.5,.12,track.wave);
+    if(musicStep%8===0)pianoNote(track.notes[(musicStep+4)%track.notes.length]-24,now,track.tempo/1000*2,.055,'sine');
+    if(track.wave==='sawtooth'&&musicStep%4===0)pianoNote(note-12,now,track.tempo/1000,.035,'triangle');
+    musicStep++;musicTimer=setTimeout(musicTick,track.tempo);
   }
-  function startMusic() {
-    if (!audioReady()) { if (musicToggle) musicToggle.checked = false; return; }
-    if (musicTimer) return;
-    musicStep = 0;
-    const begin = () => { if (!musicTimer && musicToggle?.checked) { masterGain.gain.setTargetAtTime(Number(volumeSlider?.value || 22) / 100, audioContext.currentTime, 0.08); musicTick(); } };
-    if (audioContext.state === 'running') begin(); else audioContext.resume().then(begin).catch(() => { if (musicToggle) musicToggle.checked = false; });
-    localStorage.setItem('royal.music', 'true');
+  function startMusic(){
+    if(!audioReady()){if(musicToggle)musicToggle.checked=false;updateMusicMeta();return;}
+    if(musicTimer)return;musicStep=0;
+    const begin=()=>{if(!musicTimer&&musicToggle?.checked){masterGain.gain.setTargetAtTime(Number(volumeSlider?.value||22)/100,audioContext.currentTime,.12);musicTick();}};
+    if(audioContext.state==='running')begin();else audioContext.resume().then(begin).catch(()=>{if(musicToggle)musicToggle.checked=false;updateMusicMeta();});
+    localStorage.setItem('royal.music','true');updateMusicMeta();
   }
-  function stopMusic() {
-    if (musicTimer) clearTimeout(musicTimer);
-    musicTimer = null;
-    if (masterGain && audioContext) masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.05);
-    localStorage.setItem('royal.music', 'false');
+  function stopMusic(){
+    if(musicTimer)clearTimeout(musicTimer);musicTimer=null;
+    if(masterGain&&audioContext)masterGain.gain.setTargetAtTime(0,audioContext.currentTime,.08);
+    localStorage.setItem('royal.music','false');updateMusicMeta();
   }
-  document.addEventListener('change', e => {
-    if (e.target === musicToggle) {
-      e.stopImmediatePropagation();
-      if (musicToggle.checked) startMusic(); else stopMusic();
+  document.addEventListener('change',e=>{
+    if(e.target===musicToggle){e.stopImmediatePropagation();if(musicToggle.checked)startMusic();else stopMusic();}
+    if(e.target===volumeSlider){if(masterGain)masterGain.gain.setTargetAtTime(Number(volumeSlider.value)/100,audioContext.currentTime,.08);localStorage.setItem('royal.musicVolume',volumeSlider.value);}
+    if(e.target===musicTrackSelect){
+      localStorage.setItem('royal.musicTrack',musicTrackSelect.value);
+      const playing=!!musicToggle?.checked;if(playing){stopMusic();musicToggle.checked=true;startMusic();}updateMusicMeta();
     }
-    if (e.target === volumeSlider) {
-      if (masterGain) masterGain.gain.setTargetAtTime(Number(volumeSlider.value) / 100, audioContext.currentTime, 0.08);
-      localStorage.setItem('royal.musicVolume', volumeSlider.value);
-    }
-  }, true);
-  if (volumeSlider) volumeSlider.value = localStorage.getItem('royal.musicVolume') || '22';
-  if (musicToggle) musicToggle.checked = localStorage.getItem('royal.music') === 'true';
-  // Browsers require a gesture before audio starts. Start on the first explicit tap.
-  document.addEventListener('pointerdown', function firstMusicGesture() {
-    if (musicToggle?.checked) startMusic();
-    document.removeEventListener('pointerdown', firstMusicGesture, true);
-  }, true);
+  },true);
+  if(volumeSlider)volumeSlider.value=localStorage.getItem('royal.musicVolume')||'22';
+  if(musicTrackSelect)musicTrackSelect.value=localStorage.getItem('royal.musicTrack')||'moonlight';
+  if(musicToggle)musicToggle.checked=localStorage.getItem('royal.music')==='true';
+  musicPlayButton?.addEventListener('click',()=>{
+    if(!musicToggle)return;musicToggle.checked=!musicToggle.checked;
+    musicToggle.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  updateMusicMeta();
+  document.addEventListener('pointerdown',function firstMusicGesture(){if(musicToggle?.checked)startMusic();document.removeEventListener('pointerdown',firstMusicGesture,true);},true);
 
   /* -------------------- Analysis: dedicated Stockfish worker -------------------- */
   const analysisModal = $('analysisModal');
