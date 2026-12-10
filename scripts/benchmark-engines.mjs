@@ -38,6 +38,9 @@ function waitFor(test, timeoutMs = 30000) {
   });
 }
 async function stockfishMove(fen) {
+  stockfish.processCommand('ucinewgame');
+  stockfish.processCommand('isready');
+  await waitFor((line) => line === 'readyok');
   stockfish.processCommand('position fen ' + fen);
   stockfish.processCommand('isready');
   await waitFor((line) => line === 'readyok');
