@@ -45,6 +45,7 @@
       setNodeText('.home-intro h1','Welcome to the <em>Royal Hall</em>',true);setNodeText('.home-intro p','Every move begins a legend.');
       setNodeText('.home-intro .landing-kicker','THE KINGDOM OF STRATEGY');setNodeText('.home-footer-note','♛ No ads · A refined home for chess lovers');
       setNodeText('.landing-footer','ROYAL CHESS　·　Made for the love of chess　·　Always ad-free　·　Game created by Meysam Shamsipoor');
+      setNodeText('.academy-footer','Progress and scores are saved on this device only · No ads · <b class="creator-credit">Game created by Meysam Shamsipoor</b>',true);
       setNodeText('#settingsTitle','Arena settings');setNodeText('label[for="difficulty"]','AI opponent strength');
       setNodeText('label[for="boardStyle"]','Board theme');setNodeText('label[for="pieceStyle"]','Piece style');setNodeText('label[for="languageSelect"]','Language');
       setNodeText('#settingsSave','Save settings');
@@ -69,6 +70,7 @@
       setNodeText('.home-intro h1','به تالار <em>سلطنتی</em> خوش آمدید',true);setNodeText('.home-intro p','هر حرکت، آغاز یک افسانه است.');
       setNodeText('.home-intro .landing-kicker','THE KINGDOM OF STRATEGY');setNodeText('.home-footer-note','♛ بدون تبلیغات · تجربه‌ای برای عاشقان شطرنج');
       setNodeText('.landing-footer','ROYAL CHESS　·　ساخته‌شده برای عشق به شطرنج　·　بدون تبلیغات · همیشه　·　سازنده‌ی بازی: میثم شمسی‌پور');
+      setNodeText('.academy-footer','پیشرفت و امتیازها فقط روی همین دستگاه ذخیره می‌شوند · بدون تبلیغات · <b class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</b>',true);
       setNodeText('#settingsTitle','تنظیمات میدان');setNodeText('label[for="difficulty"]','قدرت حریف هوشمند');
       setNodeText('label[for="boardStyle"]','طرح صفحه');setNodeText('label[for="pieceStyle"]','نمای مهره‌ها');setNodeText('label[for="languageSelect"]','زبان');setNodeText('#settingsSave','ذخیره تنظیمات');
       const ml=$('musicEnabled')?.closest('label');if(ml){ml.querySelector('b').textContent='موسیقی کلاسیک';ml.querySelector('small').textContent='بازآفرینی دیجیتال آثار مشهور برای فضای بازی';}
