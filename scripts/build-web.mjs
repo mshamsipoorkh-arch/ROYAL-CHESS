@@ -12,15 +12,15 @@ await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 await mkdir(join(out, 'engine/vendor'), { recursive: true });
 // Keep the worker same-origin, but point the generated Capacitor bundle at its local engine files.
 await cp(join(root, 'engine/stockfish-loader.js'), join(out, 'engine/stockfish-loader.js'));
-await writeFile(join(out, 'engine/stockfish-loader.js'), `/* Generated local Stockfish.js 19.0.1 worker bootstrap. */
+await writeFile(join(out, 'engine/stockfish-loader.js'), `/* Generated local Stockfish.js 18.0.8 worker bootstrap. */
 'use strict';
 const ENGINE_BASE = new URL('./vendor/', self.location.href).toString();
 self.Module = self.Module || {};
 self.Module.locateFile = function (path) {
-  if (String(path).endsWith('.wasm')) return new URL('stockfish-19-lite-single.wasm', ENGINE_BASE).toString();
+  if (String(path).endsWith('.wasm')) return new URL('stockfish-18-lite-single.wasm', ENGINE_BASE).toString();
   return new URL(path, ENGINE_BASE).toString();
 };
-importScripts(ENGINE_BASE + 'stockfish-19-lite-single.js');
+importScripts(ENGINE_BASE + 'stockfish-18-lite-single.js');
 `, 'utf8');
 await mkdir(join(out, 'vendor'), { recursive: true });
 
@@ -29,7 +29,7 @@ if (!existsSync(chess)) throw new Error('Pinned chess.js browser bundle not foun
 await cp(chess, join(out, 'vendor/chess.js'));
 
 const sfDir = join(root, 'node_modules/stockfish/bin');
-for (const file of ['stockfish-19-lite-single.js', 'stockfish-19-lite-single.wasm']) {
+for (const file of ['stockfish-18-lite-single.js', 'stockfish-18-lite-single.wasm']) {
   const source = join(sfDir, file);
   if (!existsSync(source)) throw new Error('Missing Stockfish distribution file: ' + file);
   await cp(source, join(out, 'engine/vendor', file));
@@ -41,11 +41,11 @@ if (existsSync(chessLicense)) await cp(chessLicense, join(out, 'THIRD_PARTY_CHES
 
 const notices = `ROYAL CHESS third-party notices
 
-Stockfish.js 19.0.1
+Stockfish.js 18.0.8
 Copyright (C) Stockfish developers and Stockfish.js contributors.
 License: GNU General Public License v3.0 (GPL-3.0).
 The distributed WebAssembly worker is the unmodified lite single-threaded build.
-Corresponding source: https://github.com/nmrugg/stockfish.js/tree/v19.0.1
+Corresponding source: https://github.com/nmrugg/stockfish.js/tree/v18.0.8
 Upstream Stockfish source: https://github.com/official-stockfish/Stockfish
 The full GPL-3.0 text is included as THIRD_PARTY_STOCKFISH_GPL-3.0.txt.
 
@@ -60,11 +60,11 @@ const swPath = join(out, 'sw.js');
 const sw = await readFile(swPath, 'utf8');
 const precacheNeedle = "'./engine/stockfish-loader.js','./vendor/chess.js'";
 const localEngineFiles = [
-  "'./engine/vendor/stockfish-19-lite-single.js'",
-  "'./engine/vendor/stockfish-19-lite-single.wasm'"
+  "'./engine/vendor/stockfish-18-lite-single.js'",
+  "'./engine/vendor/stockfish-18-lite-single.wasm'"
 ];
 if (sw.includes(precacheNeedle)) {
-  await writeFile(swPath, sw.replace(precacheNeedle, "'./engine/stockfish-loader.js','./engine/vendor/stockfish-19-lite-single.js','./engine/vendor/stockfish-19-lite-single.wasm','./vendor/chess.js'"), 'utf8');
+  await writeFile(swPath, sw.replace(precacheNeedle, "'./engine/stockfish-loader.js','./engine/vendor/stockfish-18-lite-single.js','./engine/vendor/stockfish-18-lite-single.wasm','./vendor/chess.js'"), 'utf8');
 } else if (!localEngineFiles.every(file => sw.includes(file))) {
   throw new Error('Service worker does not precache both local Stockfish Lite files');
 }
