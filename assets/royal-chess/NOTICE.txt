@@ -1,0 +1,8 @@
+Classic Staunton piece set attribution
+
+Piece set: Classic Staunton, after Chess Mérida by Armando Hernández Marroquín (1998), via chess_merida_unicode. Released under the Unlicense. Adapted by Slate Chess for fill and line colours.
+
+Piece set source: https://github.com/slate-chess/chessmen/blob/main/dist/pieces/classic-staunton.js
+Project: chessmen, Copyright 2026 Linu Alex, created for Slate Chess: https://github.com/slate-chess/chessmen
+
+This project uses only the Classic Staunton piece artwork from chessmen; the chessmen board/replay library is not bundled.
