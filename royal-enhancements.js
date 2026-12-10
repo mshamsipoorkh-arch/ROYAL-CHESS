@@ -9,15 +9,7 @@
 
   // Expose only the game data required by the independent analysis module.
   // The live playing engine remains isolated from the review worker.
-  window.RoyalChess = window.RoyalChess || {};
-  window.RoyalChess.getPGN = () => {
-    const history = $('moveHistory');
-    return history ? null : null;
-  };
-  // app.js installs this accessor after its private Chess instance is created.
-  window.addEventListener('royalchess:ready', () => {
-    if (window.RoyalChess.getPGN) return;
-  });
+  // app.js exposes a read-only PGN accessor before this module loads.
 
   /* -------------------- Music: original, generated piano motif -------------------- */
   const musicToggle = $('musicEnabled');
