@@ -1,9 +1,11 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = process.cwd();
 const out = join(root, 'www');
+// Always rebuild from a clean output directory so removed engine versions cannot survive in stale bundles.
+await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 for (const file of ['index.html', 'styles.css', 'app.js', 'academy.js', 'manifest.json', 'sw.js']) {
   await cp(join(root, file), join(out, file));
