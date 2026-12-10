@@ -43,7 +43,7 @@ jobs:
       - name: Verify Stockfish 18 Lite engine files
         run: |
           test -s node_modules/stockfish/bin/stockfish-18-lite-single.js
-          test -s node_modules/stockfish18/bin/stockfish-18-lite-single.wasm
+          test -s node_modules/stockfish/bin/stockfish-18-lite-single.wasm
       - name: Exercise chess rules and Stockfish UCI engine
         run: npm run test:engine
       - name: Validate manifest JSON
