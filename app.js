@@ -196,8 +196,11 @@
   $('darkMode').addEventListener('change',()=>{localStorage.setItem('royal.dark',String($('darkMode').checked));applyVisualPrefs();});
   $('musicEnabled').addEventListener('change',()=>{localStorage.setItem('royal.music',String($('musicEnabled').checked));if($('musicEnabled').checked)showFeature('موسیقی محیط','کنترل موسیقی ذخیره شد؛ فایل موسیقی و پخش‌کننده در مرحلهٔ بعد اضافه می‌شوند.');});
   $('languageSelect').addEventListener('change',()=>{if($('languageSelect').value!=='fa'){showFeature('زبان انگلیسی','زیرساخت چندزبانه در مرحلهٔ بعد تکمیل می‌شود.');$('languageSelect').value='fa';}});
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installApp').hidden=false;});
-  $('installApp').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installApp').hidden=true;});
+  const installButton=$('installApp');
+  if(installButton){
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;installButton.hidden=false;});
+    installButton.addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;installButton.hidden=true;});
+  }
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   // Independent welcome screen and dedicated arena navigation.
   const landingScreen=$('landingScreen'),gameScreen=$('gameScreen');
