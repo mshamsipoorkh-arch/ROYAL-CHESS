@@ -48,17 +48,20 @@
     moves.forEach((m,index)=>{const before=cursor.fen();const played=cursor.move({from:m.from,to:m.to,promotion:m.promotion||'q'});if(!played)return;items.push({before,after:cursor.fen(),from:m.from,to:m.to,san:m.san,color:m.color,number:Math.floor(index/2)+1,uci:m.from+m.to+(m.promotion||'')});});
     return items;
   }
-  function drawAnalysisArrow(from,to){
+  function drawAnalysisArrow(from,to,bestFrom='',bestTo=''){
     const file=s=>s.charCodeAt(0)-97,rank=s=>8-Number(s[1]),cx=s=>(file(s)+.5)*100,cy=s=>(rank(s)+.5)*100;
-    $('analysisArrows').innerHTML='<defs><marker id="moveArrowHead" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z"/></marker></defs><line x1="'+cx(from)+'" y1="'+cy(from)+'" x2="'+cx(to)+'" y2="'+cy(to)+'" marker-end="url(#moveArrowHead)"/>';
+    let lines='<defs><marker id="moveArrowHead" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z"/></marker><marker id="bestArrowHead" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z"/></marker></defs>';
+    lines+='<line x1="'+cx(from)+'" y1="'+cy(from)+'" x2="'+cx(to)+'" y2="'+cy(to)+'" marker-end="url(#moveArrowHead)"/>';
+    if(bestFrom&&bestTo&&(bestFrom!==from||bestTo!==to))lines+='<line class="best-arrow" x1="'+cx(bestFrom)+'" y1="'+cy(bestFrom)+'" x2="'+cx(bestTo)+'" y2="'+cy(bestTo)+'" marker-end="url(#bestArrowHead)"/>';
+    $('analysisArrows').innerHTML=lines;
   }
   function showReviewPosition(){
     if(!reviewMoves.length)return;
     const item=reviewMoves[reviewIndex],snapshot=new Chess(item.after),board=$('analysisBoard');
     const matrix=snapshot.board();board.innerHTML='';
     for(let r=0;r<8;r++)for(let c=0;c<8;c++){const sq=document.createElement('div');sq.className='square '+((r+c)%2?'dark':'light');const p=matrix[r][c];if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white':'black');span.textContent=glyph[p.color+p.type];sq.appendChild(span);}board.appendChild(sq);}
-    $('analysisArrows').innerHTML='';drawAnalysisArrow(item.from,item.to);
-    const result=analysisResults.find(x=>x.index===reviewIndex),who=item.color==='w'?'سفید':'سیاه';
+    const result=analysisResults.find(x=>x.index===reviewIndex);$('analysisArrows').innerHTML='';drawAnalysisArrow(item.from,item.to,result&&result.best?result.best.slice(0,2):'',result&&result.best?result.best.slice(2,4):'');
+    const who=item.color==='w'?'سفید':'سیاه';
     const good=result&&result.best===item.uci;
     $('analysisTitle').textContent='تحلیل حرکت '+item.number+' · '+who;
     $('analysisComment').textContent=result&&result.best?(good?'آفرین! این حرکت با انتخاب اول Stockfish 18 مطابقت دارد.':'این حرکت با انتخاب اول موتور تفاوت دارد؛ فلش سبز مسیر حرکت انجام‌شده را نشان می‌دهد.'):'حرکت ثبت‌شده در حال مرور است؛ موتور پیشنهاد خود را محاسبه می‌کند.';
