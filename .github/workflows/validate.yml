@@ -75,3 +75,14 @@ jobs:
           NODE
       - name: Validate manifest JSON
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8'))"
+      - name: Package ready-to-upload web bundle
+        run: |
+          cd www
+          zip -qr ../ROYAL_CHESS_WEB_2026_12.zip .
+      - name: Upload web bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROYAL-CHESS-WEB-2026-12
+          path: ROYAL_CHESS_WEB_2026_12.zip
+          if-no-files-found: error
+          retention-days: 14
