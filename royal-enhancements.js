@@ -303,7 +303,30 @@
   function parseCSVLine(line){const out=[];let value='',quoted=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&quoted&&line[i+1]==='"'){value+='"';i++;}else if(ch==='"')quoted=!quoted;else if(ch===','&&!quoted){out.push(value);value='';}else value+=ch;}out.push(value);return out;}
   function validatePuzzleLine(p){try{const game=new Chess(p.fen);for(const uci of p.moves){const move=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(!move)return false;}return p.moves.length>=4&&p.moves.length%2===0;}catch(_){return false;}}
   function parsePuzzleCSV(csv){return csv.trim().split(/\r?\n/).slice(1).map(line=>{const c=parseCSVLine(line);return{id:c[0],fen:c[1],moves:(c[2]||'').trim().split(/\s+/),rating:Number(c[3]),popularity:Number(c[5]),plays:Number(c[6]),themes:c[7]||'',gameUrl:c[8]||''};}).filter(p=>p.fen&&p.moves.length>=4&&validatePuzzleLine(p));}
-  async function loadPuzzles(){if(puzzleRows.length)return;safeText($('puzzleStatus'),isEnglish()?'Loading the offline puzzle library…':'در حال بارگذاری بانک معماهای آفلاین…');try{const response=await fetch('./puzzles/lichess-starter-300.csv',{cache:'no-cache'});if(!response.ok)throw new Error('HTTP '+response.status);puzzleRows=parsePuzzleCSV(await response.text());const curated=puzzleRows.filter(isCurated);safeText($('puzzleStatus'),isEnglish()?curated.length+' quality-filtered puzzles ready · '+puzzleRows.length+' verified positions in the library.':curated.length+' معمای منتخب و پرطرفدار آماده است · '+puzzleRows.length+' موقعیت قانونی بررسی شد.');choosePuzzle();}catch(err){safeText($('puzzleStatus'),(isEnglish()?'Puzzle library failed to load: ':'بانک معما بارگذاری نشد: ')+err.message);}}
+  async function loadPuzzles(){
+    if(puzzleRows.length)return;
+    safeText($('puzzleStatus'),isEnglish()?'Loading the expanded puzzle library…':'در حال بارگذاری بانک گسترش‌یافتهٔ معماها…');
+    const sources=[
+      {url:'https://huggingface.co/datasets/manoletre/chess-puzzles-1k/resolve/main/benchmark.csv',name:'balanced-1000'},
+      {url:'./puzzles/lichess-starter-300.csv',name:'offline-starter'}
+    ];
+    let lastError=null;
+    for(const source of sources){
+      try{
+        const response=await fetch(source.url,{cache:'no-cache'});
+        if(!response.ok)throw new Error('HTTP '+response.status);
+        const rows=parsePuzzleCSV(await response.text());
+        if(!rows.length)throw new Error('No legal puzzle lines found');
+        puzzleRows=rows;
+        const curated=puzzleRows.filter(isCurated);
+        const libraryName=source.name==='balanced-1000'?(isEnglish()?'balanced 1,000-puzzle Lichess selection':'گزیدهٔ متوازن ۱۰۰۰ معمایی Lichess'):(isEnglish()?'offline starter collection':'مجموعهٔ آفلاین پایه');
+        safeText($('puzzleStatus'),isEnglish()?curated.length+' curated puzzles ready · '+puzzleRows.length+' legal positions · '+libraryName+'.':' '+curated.length+' معمای منتخب آماده است · '+puzzleRows.length+' موقعیت قانونی · '+libraryName+'.');
+        choosePuzzle();
+        return;
+      }catch(err){lastError=err;}
+    }
+    safeText($('puzzleStatus'),(isEnglish()?'Puzzle library failed to load: ':'بارگذاری بانک معما ناموفق بود: ')+(lastError?.message||'unknown error'));
+  }
   function isCurated(p){return p.popularity>=90&&p.plays>=100&&p.rating>=1100&&!p.themes.includes('oneMove');}
   function availablePuzzles(){const curated=puzzleRows.filter(isCurated);if(puzzleMode==='all')return puzzleRows;if(puzzleMode==='easy')return curated.filter(p=>p.rating<1600);if(puzzleMode==='medium')return curated.filter(p=>p.rating>=1600&&p.rating<2000);if(puzzleMode==='hard')return curated.filter(p=>p.rating>=2000);return curated;}
   function themeLabel(themes){const tags=themes.split(/\s+/).filter(t=>themeNames[t]);return tags.slice(0,3).map(t=>themeNames[t][isEnglish()?1:0]).join(' · ')||(isEnglish()?'Find the best move':'بهترین ادامه را پیدا کنید');}
