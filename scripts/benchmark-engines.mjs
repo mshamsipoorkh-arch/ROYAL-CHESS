@@ -56,7 +56,7 @@ try {
 
   for (let index = 0; index < positions.length * 2; index++) {
     const position = positions[index % positions.length];
-    const tonnettoIsWhite = index % 2 === 0;
+    const tonnettoIsWhite = index < positions.length;
     const game = new Chess(position.fen);
     const record = {
       game: index + 1,
@@ -95,7 +95,7 @@ try {
       } catch (error) {
         record.reason = 'engine-error';
         record.error = String(error?.stack || error);
-        record.result = isTonnettoTurn ? 'stockfish-win' : 'tonnetto-win';
+        record.result = 'error';
         totals.errors++;
         break;
       }
@@ -116,7 +116,7 @@ try {
     }
     if (record.result === 'tonnetto-win') totals.tonnetto++;
     else if (record.result === 'stockfish-win') totals.stockfish++;
-    else totals.draws++;
+    else if (record.result === 'draw') totals.draws++;
     games.push(record);
     console.log('[GAME ' + record.game + '] ' + record.position + ' | Tonnetto ' + record.tonnettoColor + ' | ' + record.result + ' (' + record.reason + ') | ' + record.plies + ' plies');
   }
