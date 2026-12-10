@@ -36,12 +36,13 @@ jobs:
       - name: Verify bundled offline assets
         run: |
           test -s www/vendor/chess.js
-          test -s www/engine/vendor/stockfish-19-lite-single.js
-          test -s www/engine/vendor/stockfish-19-lite-single.wasm
+          test -s www/engine/vendor/stockfish-18-lite-single.js
+          test -s www/engine/vendor/stockfish-18-lite-single.wasm
           test -s www/THIRD_PARTY_NOTICES.txt
+          ! grep -R "Stockfish.js 19\|stockfish-19" www package.json scripts engine app.js sw.js index.html
       - name: Verify Stockfish 18 Lite engine files
         run: |
-          test -s node_modules/stockfish18/bin/stockfish-18-lite-single.js
+          test -s node_modules/stockfish/bin/stockfish-18-lite-single.js
           test -s node_modules/stockfish18/bin/stockfish-18-lite-single.wasm
       - name: Exercise chess rules and Stockfish UCI engine
         run: npm run test:engine
