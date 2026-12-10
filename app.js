@@ -29,7 +29,7 @@
           if(pvMatch){const probe=new Chess(game.fen()),moves=[];for(const u of pvMatch[1].split(/\s+/).slice(0,5)){const m=probe.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;moves.push(m.san);}if(moves.length)bestLine.textContent=moves.join(' · ');}
           return;
         }
-        if(line.startsWith('bestmove ')){engineThinking=false;engineDepth.textContent='حرکت انجام شد';if(searchEpoch!==gameEpoch)return;const uci=line.split(/\s+/)[1];if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};persistGame();selected=null;legal=[];render();message.textContent=game.game_over()?result.san+'؛ بازی به پایان رسید.':'حرکت حریف انجام شد؛ نوبت شماست.';}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
+        if(line.startsWith('bestmove ')){engineThinking=false;engineDepth.textContent='حرکت انجام شد';if(searchEpoch!==gameEpoch)return;const uci=line.split(/\s+/)[1];if(!uci||uci==='(none)'){render();return;}const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(result){lastMove={from:result.from,to:result.to};persistGame();selected=null;legal=[];render();announcePosition(result.san);}else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';}
       };
       engine.onerror=e=>{engineReady=false;engineThinking=false;status('خطا در اجرای Stockfish');message.textContent='بارگذاری موتور ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
       engine.onmessageerror=()=>{engineReady=false;status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با موتور شطرنج قطع شد.';};
@@ -46,6 +46,18 @@
   }
   function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();initEngine();}
   function squareName(r,c){return files[c]+(8-r);}
+  function announcePosition(lastSan=''){
+    if(game.in_checkmate()){
+      const winner=game.turn()==='w'?'سیاه':'سفید';
+      message.textContent='کیش‌ومات! '+winner+' برنده شد.'+(lastSan?' حرکت پایانی: '+lastSan:'');
+    }else if(game.in_draw()){
+      message.textContent='بازی مساوی شد؛ وضعیت پایان بازی ثبت شد.';
+    }else if(game.in_check()){
+      message.textContent=(game.turn()==='w'?'سفید':'سیاه')+' در وضعیت کیش است!';
+    }else{
+      message.textContent=lastSan?'حرکت حریف انجام شد؛ نوبت شماست.':'بازی ادامه دارد.';
+    }
+  }
   function render(){
     boardEl.innerHTML='';const rows=[0,1,2,3,4,5,6,7],cols=[0,1,2,3,4,5,6,7];if(flipped){rows.reverse();cols.reverse();}
     const matrix=game.board();
