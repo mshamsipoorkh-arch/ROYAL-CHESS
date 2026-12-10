@@ -51,3 +51,7 @@ python -m http.server 8080 --directory www
 
 ## وضعیت انتشار
 فرایند GitHub Actions برای انتشار Pages در مخزن تعریف شده است؛ فعال‌بودن نهایی Pages و اجرای موفق آخرین انتشار باید از نتیجه Actions و آدرس منتشرشده تأیید شود. معیارهای تکمیل و موارد باقی‌مانده در [docs/PRODUCT_STATUS.md](docs/PRODUCT_STATUS.md) آمده‌اند.
+
+
+## مهره‌های کلاسیک
+صفحه بازی از مجموعه برداری دوبعدی Classic Staunton استفاده می‌کند. فایل مهره‌ها به‌صورت محلی در `assets/royal-chess/classic-staunton.js` نگهداری می‌شود تا بارگذاری مهره‌ها به CDN وابسته نباشد. جزئیات منبع و انتساب در `assets/royal-chess/NOTICE.txt` آمده است. رندر صفحه و قوانین بازی همچنان در کنترل کد فعلی ROYAL CHESS هستند.
