@@ -114,7 +114,7 @@
     const outcome=game.in_checkmate()?(game.turn()==='w'?'loss':'win'):'draw';
     records.unshift({date:new Date().toISOString(),outcome,pgn:game.pgn(),moves:game.history().length,level:skill});
     localStorage.setItem('royal.records',JSON.stringify(records.slice(0,100)));
-    $('openAnalysis').disabled=false;setTimeout(openPostGameAnalysis,350);
+    $('openAnalysis').disabled=false;
   }
   function showFeature(title,description){$('featureTitle').textContent=title;$('featureText').textContent=description;$('featureModal').hidden=false;}
   function closeFeature(){$('featureModal').hidden=true;}
