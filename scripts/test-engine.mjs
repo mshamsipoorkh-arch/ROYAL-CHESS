@@ -35,7 +35,7 @@ assert.equal(stalemate.in_stalemate(), true, 'stalemate must be detected');
 // Execute the exact checked-in Stockfish JS + WASM pair as a Node process.
 // This uses the upstream-supported stdin/stdout UCI interface and avoids
 // assuming the npm wrapper can load an arbitrary vendored engine path.
-const enginePath = require.resolve('stockfish18/bin/stockfish-18-lite-single.js');
+const enginePath = require.resolve('stockfish/bin/stockfish-18-lite-single.js');
 const timeoutMs = 30000;
 
 const result = await new Promise((resolve, reject) => {
