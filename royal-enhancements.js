@@ -276,7 +276,10 @@
     if (!puzzleGame || puzzleGame.game_over()) return;
     const piece=puzzleGame.get(sq);
     if (puzzleSelected) {
-      const move=puzzleGame.move({from:puzzleSelected,to:sq,promotion:'q'});
+      const movingPiece=puzzleGame.get(puzzleSelected);
+      const expectedPromotion=puzzleCurrent.moves[puzzleExpected];
+      const promotion=movingPiece && movingPiece.type==='p' && (sq[1]==='1'||sq[1]==='8') && expectedPromotion?.length===5 ? expectedPromotion[4] : 'q';
+      const move=puzzleGame.move({from:puzzleSelected,to:sq,promotion});
       if (move) {
         const uci=move.from+move.to+(move.promotion||'');
         puzzleSelected=null;
