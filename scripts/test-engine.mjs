@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { Chess } = require('chess.js');
-const stockfish = require('stockfish');
 
 function hasMove(fen, from, to, promotion) {
   const game = new Chess(fen);
@@ -31,50 +32,70 @@ assert.equal(mate.in_checkmate(), true, 'checkmate must be detected');
 const stalemate = new Chess('7k/5Q2/6K1/8/8/8/8/8 b - - 0 1');
 assert.equal(stalemate.in_stalemate(), true, 'stalemate must be detected');
 
-// Run the checked-in, version-pinned JS + WASM engine using the package's
-// supported Node interface. This verifies the actual vendored binary pair.
-const enginePath = new URL('../engine/vendor/stockfish-19-lite-single.js', import.meta.url).pathname;
+// Execute the exact checked-in Stockfish JS + WASM pair as a Node process.
+// This uses the upstream-supported stdin/stdout UCI interface and avoids
+// assuming the npm wrapper can load an arbitrary vendored engine path.
+const enginePath = fileURLToPath(new URL('../engine/vendor/stockfish-19-lite-single.js', import.meta.url));
 const timeoutMs = 30000;
-let engine;
-let timer;
-let settled = false;
 
 const result = await new Promise((resolve, reject) => {
+  const engine = spawn(process.execPath, [enginePath], { stdio: ['pipe', 'pipe', 'pipe'] });
+  let buffer = '';
+  let stderr = '';
+  let settled = false;
+  let timer;
+
   const finish = (error, value) => {
     if (settled) return;
     settled = true;
     clearTimeout(timer);
-    try { engine?.terminate(); } catch {}
+    try { engine.kill(); } catch {}
     if (error) reject(error); else resolve(value);
   };
 
-  timer = setTimeout(() => finish(new Error('Stockfish UCI handshake/search timed out')), timeoutMs);
+  const send = command => engine.stdin.write(command + '\\n');
+  timer = setTimeout(() => finish(new Error('Stockfish UCI handshake/search timed out. stderr: ' + stderr)), timeoutMs);
 
-  try {
-    engine = stockfish(enginePath, line => {
-      const output = String(line).trim();
-      if (output === 'uciok') {
-        engine.processCommand('isready');
-      } else if (output === 'readyok') {
-        engine.processCommand('position startpos');
-        engine.processCommand('go depth 8');
-      } else if (output.startsWith('bestmove ')) {
-        const uci = output.split(/\s+/)[1];
-        if (!uci || uci === '(none)') return finish(new Error('Stockfish returned no move: ' + output));
+  engine.once('error', error => finish(error));
+  engine.stderr.setEncoding('utf8');
+  engine.stderr.on('data', chunk => { stderr += chunk; });
+  engine.stdout.setEncoding('utf8');
+  engine.stdout.on('data', chunk => {
+    buffer += chunk;
+    const lines = buffer.split(/\\r?\\n/);
+    buffer = lines.pop() ?? '';
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (line === 'uciok') {
+        send('isready');
+      } else if (line === 'readyok') {
+        send('position startpos');
+        send('go depth 8');
+      } else if (line.startsWith('bestmove ')) {
+        const uci = line.split(/\\s+/)[1];
+        if (!uci || uci === '(none)') {
+          finish(new Error('Stockfish returned no move: ' + line));
+          return;
+        }
         const game = new Chess();
         const move = game.move({
           from: uci.slice(0, 2),
           to: uci.slice(2, 4),
           promotion: uci[4] || 'q'
         });
-        if (!move) return finish(new Error('Stockfish returned an illegal start-position move: ' + uci));
+        if (!move) {
+          finish(new Error('Stockfish returned an illegal start-position move: ' + uci));
+          return;
+        }
         finish(null, { uci, san: move.san });
+        return;
       }
-    });
-    engine.processCommand('uci');
-  } catch (error) {
-    finish(error);
-  }
+    }
+  });
+  engine.once('exit', (code, signal) => {
+    if (!settled) finish(new Error('Stockfish exited before bestmove (code=' + code + ', signal=' + signal + '). stderr: ' + stderr));
+  });
+  engine.once('spawn', () => send('uci'));
 });
 
 console.log('PASS chess.js special rules: castling, en passant, all promotions, checkmate, stalemate');
