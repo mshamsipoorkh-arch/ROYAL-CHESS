@@ -5,6 +5,7 @@
   "description": "Persian ad-free Royal Chess PWA and Android app",
   "scripts": {
     "build:web": "node scripts/build-web.mjs",
+    "test:engine": "node scripts/test-engine.mjs",
     "build:android": "npm run build:web && npx cap sync android"
   },
   "dependencies": {
