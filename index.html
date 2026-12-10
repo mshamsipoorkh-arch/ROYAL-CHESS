@@ -38,7 +38,7 @@
   </section>
   <div class="feature-overlay" id="featureModal" hidden><section class="feature-dialog" role="dialog" aria-modal="true"><button class="modal-close" id="featureClose" aria-label="بستن">×</button><span class="section-kicker">ROYAL CHESS</span><h2 id="featureTitle">به‌زودی</h2><p id="featureText"></p><button class="primary-btn" id="featureOk">متوجه شدم</button></section></div>
   <div class="feature-overlay" id="profileModal" hidden><section class="feature-dialog profile-dialog" role="dialog" aria-modal="true"><button class="modal-close" id="profileClose" aria-label="بستن">×</button><span class="section-kicker">YOUR CHESS JOURNEY</span><h2>پروفایل بازیکن</h2><div class="profile-stats" id="profileStats"></div><h3>دستاوردها</h3><div class="achievement-grid" id="achievementGrid"></div><h3>آخرین بازی‌ها</h3><div id="profileRecent" class="profile-recent"></div></section></div>
-  <footer class="landing-footer"><span>ROYAL CHESS</span><span>ساخته‌شده برای عشق به شطرنج</span><span>بدون تبلیغات · همیشه</span></footer>
+  <footer class="landing-footer"><span>ROYAL CHESS</span><span>ساخته‌شده برای عشق به شطرنج</span><span>بدون تبلیغات · همیشه</span><span class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</span></footer>
 </main>
 
 
@@ -85,7 +85,7 @@
       <div class="best-line"><span>بهترین ادامه</span><b id="bestLine">پس از آغاز بازی نمایش داده می‌شود</b></div>
     </details>
   </section>
-  <div class="arena-bottom-note"><span>✦</span> هر حرکت با قوانین کامل شطرنج بررسی می‌شود.</div>
+  <div class="arena-bottom-note"><span>✦</span> هر حرکت با قوانین کامل شطرنج بررسی می‌شود. <b class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</b></div>
 </main>
 
 <div class="feature-overlay analysis-overlay" id="analysisModal" hidden><section class="feature-dialog analysis-dialog" role="dialog" aria-modal="true" aria-labelledby="analysisTitle"><button class="modal-close" id="analysisClose" aria-label="بستن">×</button><span class="section-kicker">ROYAL CHESS · COACH</span><h2 id="analysisTitle">تحلیل هوشمند بازی</h2><p id="analysisStatus">در حال آماده‌سازی مرور حرکات…</p><div class="analysis-board-wrap"><div class="board" id="analysisBoard" role="img" aria-label="نمایش انیمیشنی حرکت‌ها"></div><svg id="analysisArrows" viewBox="0 0 800 800" aria-hidden="true"></svg></div><div class="analysis-comment" id="analysisComment" aria-live="polite"></div><div class="analysis-controls"><button id="analysisPrev">قبلی</button><button id="analysisPlay">▶ پخش خودکار</button><button id="analysisNext">بعدی</button></div><div class="analysis-move-meta" id="analysisMoveMeta"></div><div class="analysis-best" id="analysisBest"></div></section></div>
@@ -99,9 +99,20 @@
     <div class="setting-extra"><label for="boardStyle">طرح صفحه</label><select id="boardStyle"><option value="classic">مرمر و عاج</option><option value="emerald">زمردی سلطنتی</option><option value="midnight">شبِ سلطنتی</option></select>
     <label for="pieceStyle">نمای مهره‌ها</label><select id="pieceStyle"><option value="classic">کلاسیک</option><option value="soft">نرم و روشن</option><option value="dramatic">کنتراست دراماتیک</option></select>
     <label class="switch-row"><span><b>حالت تاریک</b><small>پوستهٔ تیره برای محیط بازی</small></span><input id="darkMode" type="checkbox"></label>
-    <label class="switch-row"><span><b>موسیقی محیط</b><small>قطعهٔ پیانوی کلاسیک اختصاصی</small></span><input id="musicEnabled" type="checkbox"></label>
-    <label class="volume-row" for="musicVolume"><span>بلندی موسیقی</span><input id="musicVolume" type="range" min="0" max="60" value="22"><small>پخش با لمس کاربر آغاز می‌شود.</small></label>
-    <label for="languageSelect">زبان</label><select id="languageSelect"><option value="fa">فارسی</option><option value="en">English · در نسخهٔ بعدی</option></select></div>
+    <label class="switch-row"><span><b>موسیقی کلاسیک</b><small>بازآفرینی دیجیتال آثار مشهور برای فضای بازی</small></span><input id="musicEnabled" type="checkbox"></label>
+    <div class="music-player">
+      <label for="musicTrack">انتخاب قطعه</label>
+      <select id="musicTrack">
+        <option value="moonlight">سونات مهتاب · بتهوون</option>
+        <option value="bach">پیش‌درآمد دو ماژور · باخ</option>
+        <option value="mozart">Eine kleine Nachtmusik · موتسارت</option>
+        <option value="pachelbel">کانن در ر ماژور · پاخلبل</option>
+      </select>
+      <div class="music-now" id="musicTrackMeta">سونات مهتاب · موومان اول — لودویگ فان بتهوون</div>
+      <button type="button" class="secondary-btn music-play" id="musicPlayPause">▶ پخش موسیقی</button>
+    </div>
+    <label class="volume-row" for="musicVolume"><span>بلندی موسیقی</span><input id="musicVolume" type="range" min="0" max="60" value="22"><small>برای شروع پخش، یک بار لمس کنید.</small></label>
+    <label for="languageSelect">زبان</label><select id="languageSelect"><option value="fa">فارسی</option><option value="en">English</option></select></div>
     <label class="switch-row"><span><b>ذخیره تنظیمات</b><small>تنظیمات روی همین دستگاه نگهداری می‌شود.</small></span><input id="saveSettings" type="checkbox" checked></label>
     <button class="primary-btn modal-save" id="settingsSave">ذخیره تنظیمات</button>
   </section>
@@ -114,15 +125,16 @@
     <h2 id="puzzleTitle">معماهای شطرنجی</h2>
     <div class="puzzle-toolbar">
       <label for="puzzleDifficulty">سطح معما</label>
-      <select id="puzzleDifficulty"><option value="all">همه سطح‌ها</option><option value="easy">آسان</option><option value="medium">متوسط</option><option value="hard">پیشرفته</option></select>
+      <select id="puzzleDifficulty"><option value="curated" selected>منتخب و معتبر</option><option value="easy">متوسط رو به پایین</option><option value="medium">پیشرفته</option><option value="hard">استادانه</option><option value="all">همه معماها</option></select>
       <span id="puzzleRating"></span>
     </div>
+    <div class="puzzle-metrics"><span id="puzzleQuality">معمای منتخب</span><span id="puzzleStreak">زنجیره: ۰</span><span id="puzzleMoveCount">حرکت ۱</span></div>
     <p id="puzzleGoal" class="puzzle-goal">بهترین حرکت را پیدا کنید.</p>
     <div class="puzzle-board-wrap"><div class="board puzzle-board" id="puzzleBoard" aria-label="صفحه تعاملی معما"></div></div>
     <p id="puzzleStatus" class="puzzle-status" aria-live="polite">در حال آماده‌سازی بانک معما…</p>
     <div class="puzzle-actions"><button id="puzzleHint" class="secondary-btn">راهنمایی</button><button id="puzzleNext" class="primary-btn">معمای بعدی</button></div>
     <small id="puzzleProgress" class="puzzle-progress">حل‌شده: ۰</small>
-    <small class="puzzle-credit">بانک ۳۰۰ معمای آفلاین · داده‌های Lichess با مجوز CC0</small>
+    <small class="puzzle-credit">داده‌های Lichess · گزینش بر اساس محبوبیت و کیفیت · مجوز CC0</small>
   </section>
 </div>
 <script src="./vendor/chess.js"></script>
