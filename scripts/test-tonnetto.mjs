@@ -1,4 +1,4 @@
-import TonnettoEngine from 'tonnetto';
+import TonnettoEngine from '../tonnetto-src/dist/index.js';
 import { createRequire } from 'node:module';
 import { writeFile } from 'node:fs/promises';
 
