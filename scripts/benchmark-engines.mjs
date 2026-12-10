@@ -22,7 +22,7 @@ const stockfish = spawn(process.execPath, [stockfishPath], { stdio: ['pipe', 'pi
 stockfish.stdout.setEncoding('utf8');
 stockfish.stdout.on('data', (chunk) => {
   stdoutBuffer += chunk;
-  const parts = stdoutBuffer.split(/\\r?\\n/);
+  const parts = stdoutBuffer.split(/\r?\n/);
   stdoutBuffer = parts.pop() || '';
   for (const raw of parts) {
     const value = raw.trim();
@@ -41,7 +41,7 @@ stockfish.stdout.on('data', (chunk) => {
 });
 stockfish.stderr.on('data', () => {});
 function send(command) {
-  stockfish.stdin.write(command + '\\n');
+  stockfish.stdin.write(command + '\n');
 }
 function waitFor(test, timeoutMs = 30000) {
   const index = lines.findIndex(test);
@@ -57,10 +57,10 @@ function waitFor(test, timeoutMs = 30000) {
 }
 async function stockfishMove(fen) {
   send('position fen ' + fen);
-  const response = waitFor((line) => /^bestmove\\s+\\S+/.test(line));
+  const response = waitFor((line) => /^bestmove\s+\S+/.test(line));
   send('go depth ' + depth);
   const line = await response;
-  const match = line.match(/^bestmove\\s+([a-h][1-8][a-h][1-8][qrbn]?)/i);
+  const match = line.match(/^bestmove\s+([a-h][1-8][a-h][1-8][qrbn]?)/i);
   return match?.[1] || null;
 }
 
