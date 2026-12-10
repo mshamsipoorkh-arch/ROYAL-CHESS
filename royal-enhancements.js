@@ -61,7 +61,8 @@
       setNodeText('#puzzleGoal','Find the best continuation.');setNodeText('#puzzleStatus','Choose the strongest move.');
       setNodeText('#puzzleHint','Hint');setNodeText('#puzzleNext','Next puzzle');setNodeText('.puzzle-credit','Lichess puzzle data · quality-filtered · CC0 license');
       setNodeText('.arena-bottom-note','✦ Every move is checked against the rules of chess. <b class="creator-credit">Game created by Meysam Shamsipoor</b>',true);
-      if($('puzzleDifficulty'))[...$('puzzleDifficulty').options].forEach((o,i)=>o.textContent=['Curated','Developing','Advanced','Master','All puzzles'][i]||o.textContent);
+      if($('puzzleDifficulty'))[...$('puzzleDifficulty').options].forEach((o,i)=>o.textContent=['Curated','Under 1600','1600–1999','2000+','All puzzles'][i]||o.textContent);
+      if($('musicTrack'))[...$('musicTrack').options].forEach((o,i)=>o.textContent=['Moonlight Sonata · Beethoven','Prelude in C · Bach','Eine kleine Nachtmusik · Mozart','Canon in D · Pachelbel'][i]||o.textContent);
       if($('boardStyle'))[...$('boardStyle').options].forEach((o,i)=>o.textContent=['Marble & ivory','Royal emerald','Royal midnight'][i]||o.textContent);
       if($('pieceStyle'))[...$('pieceStyle').options].forEach((o,i)=>o.textContent=['Classic','Soft & light','Dramatic contrast'][i]||o.textContent);
       if($('difficulty'))[...$('difficulty').options].forEach(o=>{const m=o.textContent.match(/(\d+)/);if(m)o.textContent='Level '+m[1]+' · '+(Number(m[1])<=10?'Beginner':Number(m[1])<=30?'Novice':Number(m[1])<=50?'Intermediate':Number(m[1])<=70?'Advanced':Number(m[1])<=90?'Expert':'Grandmaster');});
@@ -86,7 +87,8 @@
       setNodeText('#puzzleHint','راهنمایی');setNodeText('#puzzleNext','معمای بعدی');
       setNodeText('.puzzle-credit','داده‌های Lichess · گزینش بر اساس محبوبیت و کیفیت · مجوز CC0');
       setNodeText('.arena-bottom-note','✦ هر حرکت با قوانین کامل شطرنج بررسی می‌شود. <b class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</b>',true);
-      if($('puzzleDifficulty'))[...$('puzzleDifficulty').options].forEach((o,i)=>o.textContent=['منتخب و معتبر','متوسط رو به پایین','پیشرفته','استادانه','همه معماها'][i]||o.textContent);
+      if($('puzzleDifficulty'))[...$('puzzleDifficulty').options].forEach((o,i)=>o.textContent=['منتخب و معتبر','زیر ۱۶۰۰','۱۶۰۰ تا ۱۹۹۹','۲۰۰۰ به بالا','همه معماها'][i]||o.textContent);
+      if($('musicTrack'))[...$('musicTrack').options].forEach((o,i)=>o.textContent=['سونات مهتاب · بتهوون','پیش‌درآمد دو ماژور · باخ','یک موسیقی کوچک شبانه · موتسارت','کانن در ر ماژور · پاخلبل'][i]||o.textContent);
       if($('boardStyle'))[...$('boardStyle').options].forEach((o,i)=>o.textContent=['مرمر و عاج','زمردی سلطنتی','شبِ سلطنتی'][i]||o.textContent);
       if($('pieceStyle'))[...$('pieceStyle').options].forEach((o,i)=>o.textContent=['کلاسیک','نرم و روشن','کنتراست دراماتیک'][i]||o.textContent);
       if($('difficulty'))[...$('difficulty').options].forEach(o=>{const m=o.textContent.match(/(\d+)/);if(m)o.textContent='سطح '+m[1]+' · '+(Number(m[1])<=10?'تازه‌کار':Number(m[1])<=20?'مبتدی':Number(m[1])<=30?'آموزشی':Number(m[1])<=40?'نوآموز':Number(m[1])<=50?'متوسط':Number(m[1])<=60?'باتجربه':Number(m[1])<=70?'پیشرفته':Number(m[1])<=80?'حرفه‌ای':Number(m[1])<=90?'استاد':'بزرگ‌استاد');});
