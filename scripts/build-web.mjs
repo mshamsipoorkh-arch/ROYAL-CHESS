@@ -56,6 +56,13 @@ await writeFile(join(out, 'THIRD_PARTY_NOTICES.txt'), notices, 'utf8');
 const swPath = join(out, 'sw.js');
 const sw = await readFile(swPath, 'utf8');
 const precacheNeedle = "'./engine/stockfish-loader.js','./vendor/chess.js'";
-if (!sw.includes(precacheNeedle)) throw new Error('Could not locate service-worker precache list');
-await writeFile(swPath, sw.replace(precacheNeedle, "'./engine/stockfish-loader.js','./engine/vendor/stockfish-19-lite-single.js','./engine/vendor/stockfish-19-lite-single.wasm','./vendor/chess.js'"), 'utf8');
+const localEngineFiles = [
+  "'./engine/vendor/stockfish-19-lite-single.js'",
+  "'./engine/vendor/stockfish-19-lite-single.wasm'"
+];
+if (sw.includes(precacheNeedle)) {
+  await writeFile(swPath, sw.replace(precacheNeedle, "'./engine/stockfish-loader.js','./engine/vendor/stockfish-19-lite-single.js','./engine/vendor/stockfish-19-lite-single.wasm','./vendor/chess.js'"), 'utf8');
+} else if (!localEngineFiles.every(file => sw.includes(file))) {
+  throw new Error('Service worker does not precache both local Stockfish Lite files');
+}
 console.log('Built local-first web bundle in ./www');
