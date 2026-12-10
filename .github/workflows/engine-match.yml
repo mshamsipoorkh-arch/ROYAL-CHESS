@@ -30,8 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      BENCH_DEPTH: \${{ github.event.inputs.depth || '4' }}
-      MAX_PLIES: \${{ github.event.inputs.max_plies || '60' }}
+      BENCH_DEPTH: ${{ github.event.inputs.depth || '4' }}
+      MAX_PLIES: ${{ github.event.inputs.max_plies || '60' }}
     steps:
       - name: Checkout ROYAL-CHESS
         uses: actions/checkout@v4
