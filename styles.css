@@ -515,3 +515,59 @@ body.royal-dark .landing-header{background:#101a17e8;border-color:#34463a}body.r
 .square.last-move{position:relative;background-image:linear-gradient(var(--move-tint),var(--move-tint)),radial-gradient(ellipse at 25% 30%,#fff 0,transparent 38%)}.square.last-move-white{--move-color:#087f75;--move-tint:#17b8a52e}.square.last-move-black{--move-color:#c13b42;--move-tint:#ef55552b}.square.last-move-from:before{content:"";position:absolute;z-index:4;inset:12%;border:3px solid var(--move-color);border-radius:50%;box-shadow:0 0 0 2px #fff9,0 0 12px var(--move-color);pointer-events:none}.square.last-move-to:before{content:"";position:absolute;z-index:4;inset:7%;border:3px solid var(--move-color);border-radius:10px;box-shadow:inset 0 0 0 2px #fff8,0 0 15px var(--move-color);pointer-events:none}.square.last-move-to:after{content:"➤";position:absolute;z-index:5;right:4px;top:2px;color:var(--move-color);font:900 clamp(10px,2vw,17px) Tahoma;text-shadow:0 1px 2px #fff;pointer-events:none}
 @media(max-width:760px){.royal-home{padding:26px 14px 28px}.home-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.home-card{min-height:142px;padding:15px 13px;border-radius:18px}.home-card-icon{width:50px;height:50px;flex-basis:50px;font-size:29px}.home-card-copy{padding-inline-end:15px}.home-card-copy b{font-size:12px}.home-card-copy small{font-size:9px}.ai-card{grid-column:span 2;min-height:138px;grid-template-columns:auto 1fr auto;gap:13px;padding:16px}.ai-card .home-card-icon{width:76px;height:76px;flex-basis:76px}.ai-card .home-card-copy b{font-size:15px}.ai-card .home-card-copy small{font-size:10px}.ai-card .home-card-arrow{width:32px;height:32px;font-size:23px}}
 @media(max-width:390px){.home-card{min-height:132px;padding:12px 10px}.home-card-icon{width:44px;height:44px;flex-basis:44px;font-size:26px}.home-card-copy{padding-inline-end:8px}.home-card-copy b{font-size:11px}.home-card-arrow{left:9px;bottom:9px}.ai-card{min-height:126px;padding:12px}.ai-card .home-card-icon{width:62px;height:62px;flex-basis:62px}}
+
+
+/* ROYAL CHESS — arena refinement */
+.arena-layout{width:min(980px,100%);padding:6px clamp(8px,2vw,18px) 4px}
+.arena-layout .opponent-strip{min-height:66px;margin:0 0 7px;padding:7px 14px;background:linear-gradient(115deg,#071b14f2,#10291ef5);border:1px solid #a88a49;color:#f4e8c5;box-shadow:0 5px 18px #0005,inset 0 1px #ffffff12}
+.arena-layout .player-info b{color:#f5e9c9;font-size:clamp(15px,2.5vw,19px)}
+.arena-layout .player-info small{color:#92b29d;font-size:11px}
+.arena-layout .rating,.arena-layout .rating b{color:#d9bd78}
+.arena-layout .dark-avatar{width:64px;height:64px;flex-basis:64px;background:radial-gradient(circle at 50% 40%,#174b56,#061c1a 72%);border-color:#c4a45c;box-shadow:0 0 0 3px #b48c3b35,0 0 20px #36d7ff35}
+.ai-emblem svg{width:88%;height:88%;filter:drop-shadow(0 0 5px #31d7ff55)}
+.board-frame{width:min(100%,min(84svh,860px));max-width:860px;margin:9px auto 12px;padding:0 16px 16px 0}
+.turn-row{min-height:34px;gap:9px;padding:2px 5px 8px;color:#d9bd78}
+.turn-row #difficultyLabel{color:#a8b6a9}
+.player-rating-inline{display:inline-flex;align-items:center;gap:5px;color:#a8b6a9;font-size:10px}
+.player-rating-inline b{font:700 15px Georgia,serif;color:#e5cb87}
+.game-controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.control-btn{min-height:48px;border-color:#9e8146;background:linear-gradient(145deg,#142b20,#09170f);color:#f0e3c1;box-shadow:0 4px 12px #0004,inset 0 1px #ffffff12;font-size:12px}
+.control-btn span{color:#d5b66e}
+.control-btn:hover{border-color:#e0c477;background:linear-gradient(145deg,#1a3929,#102318)}
+.analysis-control{border-color:#c5a65d;box-shadow:0 0 0 1px #b38d4433,0 0 16px #d0a84b24}
+.position-status{margin:9px 0 7px;padding:10px 13px;border:1px solid #8c713b;border-radius:15px;background:linear-gradient(110deg,#07140f,#13271b);text-align:center;box-shadow:inset 0 1px #ffffff10}
+.position-status b{display:block;color:#f0d58b;font-size:clamp(17px,3vw,23px);font-weight:800}
+.position-status small{display:block;margin-top:3px;color:#b9c6b6;font-size:12px}
+.position-status.is-check b{color:#ffcb68;text-shadow:0 0 12px #eaa43c55}
+.position-status.is-mate{border-color:#bd5545;background:linear-gradient(110deg,#250d0b,#3a1511)}
+.position-status.is-mate b{color:#ff7061;font-size:clamp(21px,4vw,28px)}
+.move-history{margin:0 0 7px;border:1px solid #8c713b;border-radius:15px;background:linear-gradient(110deg,#07140f,#11251a);color:#ead8a8;overflow:hidden}
+.move-history summary{display:flex;align-items:center;gap:8px;padding:10px 13px;cursor:pointer;list-style:none;font-weight:700;font-size:13px}
+.move-history summary::-webkit-details-marker{display:none}
+.move-history summary>span{color:#d7b56b;font-size:18px}
+.move-history summary small{margin-right:auto;color:#9bb29d;font-size:10px;font-weight:400}
+.move-history-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;padding:0 12px 12px;max-height:150px;overflow:auto}
+.move-pair{display:grid;grid-template-columns:28px 1fr 1fr;gap:5px;align-items:center;padding:6px 7px;border:1px solid #ffffff12;border-radius:8px;background:#ffffff08;font:12px Georgia,serif;direction:ltr}
+.move-pair .move-no{color:#9f8956}
+.move-pair .white-move,.move-pair .black-move{color:#f5ebd2;text-align:center}
+.move-pair .latest-move{color:#ffe08b;text-shadow:0 0 8px #e9c46a55}
+.empty-moves{grid-column:1/-1;padding:9px;color:#9eb09f;text-align:center;font-size:11px}
+.game-message{min-height:0;padding:0;color:#aebba9;font-size:11px}
+.engine-insight{margin-top:7px;border-color:#8c713b;background:#0d2118;color:#ead8a8}
+.engine-insight summary b,.best-line b{color:#f2e5c5}
+.engine-insight summary small,.evaluation-row,.best-line{color:#aebba9}
+.arena-bottom-note{color:#8ea391}
+@media(max-width:520px){
+ .arena-layout{padding-inline:7px}
+ .arena-layout .opponent-strip{min-height:59px;padding:6px 10px;gap:10px}
+ .arena-layout .dark-avatar{width:54px;height:54px;flex-basis:54px}
+ .board-frame{width:min(100%,min(80svh,860px));margin:7px auto 9px;padding:0 13px 13px 0}
+ .turn-row{flex-wrap:wrap;font-size:10px}
+ .turn-row #difficultyLabel{font-size:9px}
+ .player-rating-inline{font-size:9px}
+ .game-controls{gap:5px}
+ .control-btn{min-height:45px;padding:7px 2px;font-size:10px;border-radius:12px}
+ .control-btn span{font-size:16px;margin-left:2px}
+ .position-status{margin:7px 0 6px;padding:8px 9px}
+ .move-history-list{grid-template-columns:1fr;max-height:125px}
+}
