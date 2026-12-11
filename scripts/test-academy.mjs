@@ -15,6 +15,8 @@ for(const lesson of data.lessons){
   assert.equal(teaching.fen(),lesson.teach.fen,'teaching FEN must load and round-trip');
   assert.ok(Array.isArray(lesson.exercises)&&lesson.exercises.length===1,'phase-one lesson needs one core exercise');
   const main=lesson.exercises[0];
+  assert.notEqual(main.fen,lesson.teach.fen,lesson.id+' teaching and exercise boards must be distinct');
+  assert.notEqual(main.transfer.fen,main.fen,lesson.id+' exercise and transfer boards must be distinct');
   for(const ex of [main,main.transfer]){
     assert.ok(ex&&ex.id&&ex.fen&&ex.prompt&&ex.explanation&&ex.hint&&ex.success,'exercise fields are required');
     const game=new Chess(ex.fen);
@@ -28,11 +30,12 @@ for(const lesson of data.lessons){
         const after=new Chess(ex.fen);
         after.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});
         assert.ok(after.fen(),'answer must produce a valid position');
-        if(lesson.skill==='fork')assert.equal(after.in_check(),true,'fork answer must give check');
+        if(lesson.skill==='fork'){assert.equal(after.in_check(),true,'fork answer must give check');assert.equal(after.get('a8')?.type,'k','fork exercise must check the king on a8');assert.equal(after.get('d7')?.type,'r','fork exercise must attack the rook on d7');}
       }
     }else if(ex.kind==='select'){
       const piece=game.get(ex.targetSquare);
       assert.ok(piece,'selected target square must contain a piece');
+      if(lesson.skill==='pin'&&ex.id==='pin-main'){assert.equal(piece.type,'n');assert.equal(game.get('g7')?.type,'k');}
     }else assert.fail('unknown exercise kind: '+ex.kind);
   }
 }
