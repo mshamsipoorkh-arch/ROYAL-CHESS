@@ -126,3 +126,13 @@ Phase 1 implementation has begun in the repository:
 - Added curriculum validation to CI and included lesson content in the offline web/Android bundle.
 
 This is the first functional foundation, not the finished academy. Adaptive scheduling, broader curriculum, real-game mistake-to-lesson recommendations, and deeper engine-backed explanations remain planned work.
+
+
+## Phase 1.1 — comprehension check and remediation
+
+A learner-facing comprehension checkpoint now sits between concept presentation and the board exercise:
+- The learner can confirm understanding or explicitly ask for another explanation.
+- Choosing “not yet” reveals an independently authored, simpler explanation for the same board position; it does not penalize the learner.
+- The learner then confirms readiness before entering the exercise.
+- This is a lightweight pedagogical checkpoint, not a claim of verified mastery. Mastery still requires repeated independent evidence across later reviews and positions.
+- Existing chess legality, progress storage, and offline lesson loading remain unchanged.
