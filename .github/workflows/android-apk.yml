@@ -11,6 +11,7 @@ on:
       - 'sw.js'
       - 'index.html'
       - 'styles.css'
+      - 'royal-emerald-reference.css'
       - 'manifest.json'
       - 'assets/**'
       - 'engine/**'
