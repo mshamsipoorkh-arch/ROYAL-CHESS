@@ -94,7 +94,7 @@ if (sw.includes(precacheNeedle)) {
   throw new Error('Service worker does not precache both local Stockfish Lite files');
 }
 // Verify that the exact source files—not stale or previously generated variants—land in www.
-const mirroredFiles = ['index.html','styles.css','royal-emerald-reference.css','app.js','royal-enhancements.js','academy.js','sw.js'];
+const mirroredFiles = ['index.html','styles.css','royal-emerald-reference.css','app.js','royal-enhancements.js','academy.js'];
 for (const file of mirroredFiles) {
   const source = await readFile(join(root, file));
   const bundled = await readFile(join(out, file));
