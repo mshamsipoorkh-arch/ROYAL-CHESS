@@ -7,7 +7,8 @@
     "build:web": "node scripts/build-web.mjs",
     "test:engine": "node scripts/test-engine.mjs",
     "build:android": "npm run build:web && npx cap sync android",
-    "test:academy": "node scripts/test-academy.mjs"
+    "test:academy": "node scripts/test-academy.mjs",
+    "test:home": "node scripts/test-home.mjs"
   },
   "dependencies": {
     "@capacitor/android": "7.4.3",
