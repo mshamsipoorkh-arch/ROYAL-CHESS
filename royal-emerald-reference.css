@@ -323,3 +323,37 @@ body.royal-emerald .academy-primary-action .home-card-copy b{color:#fff2c8}
   body.royal-emerald .home-menu.royal-main-menu,
   body.royal-emerald .royal-extra-actions{grid-template-columns:1fr!important}
 }
+
+
+/* Distinct learning modes: explanation, hands-on exercise, and transfer challenge. */
+.academy-lesson[data-phase="teach"] .academy-learning-layout{
+  grid-template-columns:minmax(0,1fr) minmax(300px,.92fr);
+  align-items:start;
+}
+.academy-lesson[data-phase="exercise"] .academy-learning-layout{
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  align-items:stretch;
+}
+.academy-lesson[data-phase="exercise"] .academy-board-card{
+  order:-1;border-width:2px;border-color:#d7b96f;
+  background:linear-gradient(145deg,#213e2a,#08170e);
+}
+.academy-lesson[data-phase="exercise"] .academy-board{
+  max-width:580px;box-shadow:0 14px 30px #0009,0 0 0 3px #d6b66c22;
+}
+.academy-lesson[data-phase="transfer"] .academy-learning-layout{
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+}
+.academy-lesson[data-phase="transfer"] .academy-teaching-card{
+  width:100%;max-width:850px;border-right:4px solid #d6b66c;
+  background:linear-gradient(110deg,#142a1c,#203d29 58%,#0a180f);
+}
+.academy-lesson[data-phase="transfer"] .academy-board-card{
+  width:min(100%,680px);border-style:dashed;border-width:2px;
+  background:linear-gradient(145deg,#10251a,#07120b);
+}
+.academy-lesson[data-phase="transfer"] .academy-board{max-width:560px}
+@media(max-width:760px){
+  .academy-lesson[data-phase="exercise"] .academy-learning-layout{display:flex;flex-direction:column}
+  .academy-lesson[data-phase="exercise"] .academy-board-card{order:-1;width:100%}
+}
