@@ -1114,3 +1114,13 @@ body.royal-emerald .home-card:focus-visible,body.royal-emerald .landing-header .
 .academy-result .primary-btn{margin-top:8px}
 @media(max-width:760px){.academy-learning-layout{grid-template-columns:1fr}.academy-board-card{grid-row:1}.academy-board{max-width:min(100%,440px)}.academy-path-heading{align-items:flex-start;flex-direction:column}.academy-grid{gap:10px}}
 @media(max-width:480px){.academy-grid{grid-template-columns:1fr}.academy-lesson-card{min-height:130px}.academy-lesson-top{align-items:flex-start;flex-direction:column}.academy-board{border-width:3px}.academy-piece{font-size:clamp(22px,8vw,38px)}.academy-square.is-focus{box-shadow:inset 0 0 0 3px #d5aa45}}
+
+
+/* Comprehension check and gentle remediation in the lesson flow */
+.academy-comprehension{margin-top:16px;padding:15px;border:1px solid #9b824b;border-radius:12px;background:linear-gradient(135deg,#1b3323,#0b1910);color:#f0dfb6}
+.academy-comprehension>b{display:block;margin-bottom:11px;font-size:14px}
+.academy-comprehension>div{display:flex;flex-wrap:wrap;gap:9px}
+.academy-comprehension button{min-height:42px;padding:9px 13px;border-radius:10px;cursor:pointer;font:inherit;font-size:12px}
+.academy-understood{border:1px solid #c6a65f;background:#d7b96e;color:#1b2a1d;font-weight:800}
+.academy-not-yet{border:1px solid #82977d;background:#15291c;color:#d8e1d1}
+@media(max-width:480px){.academy-comprehension>div{flex-direction:column}.academy-comprehension button{width:100%}}
