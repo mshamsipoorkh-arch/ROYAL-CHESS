@@ -22,6 +22,7 @@ jobs:
           node --check app.js
           node --check royal-enhancements.js
           node --check academy.js
+          node --check scripts/test-academy.mjs
           node --check scripts/build-web.mjs
       - name: Validate required app files
         run: |
@@ -31,6 +32,7 @@ jobs:
           test -s royal-enhancements.js
           test -s puzzles/lichess-starter-300.csv
           test -s academy.js
+          test -s academy/lessons.json
           test -s manifest.json
           test -s sw.js
           test -s engine/stockfish-loader.js
@@ -40,6 +42,7 @@ jobs:
       - name: Verify bundled offline assets
         run: |
           test -s www/royal-enhancements.js
+          test -s www/academy/lessons.json
           test -s www/PUZZLE_DATA_NOTICE.md
           test -s www/puzzles/lichess-starter-300.csv
           test -s www/vendor/chess.js
@@ -75,6 +78,8 @@ jobs:
           test -s node_modules/stockfish/bin/stockfish-18-lite-single.wasm
       - name: Exercise chess rules and Stockfish UCI engine
         run: npm run test:engine
+      - name: Validate interactive academy curriculum
+        run: npm run test:academy
       - name: Validate all 300 offline puzzle solutions
         run: |
           node <<'NODE'
