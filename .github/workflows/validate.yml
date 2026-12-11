@@ -21,8 +21,6 @@ jobs:
         run: |
           node --check app.js
           node --check royal-enhancements.js
-          node --check academy.js
-          node --check scripts/test-academy.mjs
           node --check scripts/build-web.mjs
           node --check scripts/test-home.mjs
       - name: Validate required app files
@@ -33,8 +31,6 @@ jobs:
           test -s app.js
           test -s royal-enhancements.js
           test -s puzzles/lichess-starter-300.csv
-          test -s academy.js
-          test -s academy/lessons.json
           test -s manifest.json
           test -s sw.js
           test -s engine/stockfish-loader.js
@@ -45,7 +41,6 @@ jobs:
         run: |
           test -s www/royal-enhancements.js
           test -s www/royal-emerald-reference.css
-          test -s www/academy/lessons.json
           test -s www/PUZZLE_DATA_NOTICE.md
           test -s www/puzzles/lichess-starter-300.csv
           test -s www/vendor/chess.js
@@ -83,8 +78,10 @@ jobs:
         run: npm run test:engine
       - name: Validate interactive academy curriculum
         run: npm run test:academy
-      - name: Validate navigation, distinct Academy positions and tablet layout
+      - name: Validate home actions, language controls and tablet layout
         run: npm run test:home
+          test ! -e www/academy.js
+          test ! -e www/academy
       - name: Validate all 300 offline puzzle solutions
         run: |
           node <<'NODE'
