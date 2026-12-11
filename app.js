@@ -208,11 +208,15 @@
       const finish=value=>{
         if(settled)return;settled=true;modal.hidden=true;
         modal.querySelectorAll('[data-promotion]').forEach(button=>button.removeEventListener('click',onChoice));
+        $('promotionCancel')?.removeEventListener('click',onCancel);
         resolve(value);
       };
       const onChoice=event=>{event.preventDefault();finish(event.currentTarget.dataset.promotion);};
+      const onCancel=event=>{event.preventDefault();finish(null);};
       modal.querySelectorAll('[data-promotion]').forEach(button=>button.addEventListener('click',onChoice,{once:true}));
+      $('promotionCancel')?.addEventListener('click',onCancel,{once:true});
       modal.hidden=false;
+      window.RoyalChessCancelPromotion=()=>{if(modal.hidden)return false;$('promotionCancel')?.click();return true;};
     });
   }
   async function onSquare(sq){
