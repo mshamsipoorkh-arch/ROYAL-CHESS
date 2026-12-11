@@ -2,8 +2,8 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html, academy, css, build, sw, workflow] = await Promise.all([
-  read('index.html'), read('academy.js'), read('royal-emerald-reference.css'),
+const [html, app, academy, css, build, sw, workflow] = await Promise.all([
+  read('index.html'), read('app.js'), read('academy.js'), read('royal-emerald-reference.css'),
   read('scripts/build-web.mjs'), read('sw.js'), read('.github/workflows/android-apk.yml')
 ]);
 
@@ -20,3 +20,13 @@ assert.ok(sw.includes("royal-emerald-reference.css?v=emerald-layout-05"), 'Preca
 assert.equal((sw.match(/'\.\/academy\.js'/g) || []).length, 1, 'Service worker must not duplicate Academy script');
 assert.ok(workflow.includes("royal-emerald-reference.css"), 'Android build must run when home stylesheet changes');
 console.log('Home layout, Academy navigation, responsive rules, build inclusion and cache checks passed.');
+
+const htmlIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
+const appEventTargets = [...app.matchAll(/\\$\\(['"]([^'"]+)['"]\\)\\.addEventListener/g)].map(match => match[1]);
+const missingTargets = [...new Set(appEventTargets.filter(id => !htmlIds.has(id)))];
+assert.deepEqual(missingTargets, [], 'Every unguarded app.js event target must exist in index.html');
+assert.ok(app.includes("const openPuzzles=$('openPuzzles');if(openPuzzles)"), 'Optional puzzle entry must not abort app initialization when absent');
+assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI arena entry must remain connected');
+assert.ok(html.includes('بازی با هوش مصنوعی') && html.includes('Stockfish'), 'AI entry must be explicit to the player');
+assert.ok(css.includes('max-width:1024px') && css.includes('orientation:portrait'), 'Tablet portrait layout must be scroll-safe and responsive');
+assert.ok(css.includes('overflow-y:auto'), 'Responsive home must expose all content through vertical scrolling');
