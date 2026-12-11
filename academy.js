@@ -167,6 +167,7 @@ function finishLesson(){
  $('academyReturn').addEventListener('click',renderMap);
  $('academyNext').hidden=true;$('academyHint').hidden=true;$('academyBoardLegend').textContent='درس تکمیل شد.';
 }
+window.RoyalChessAcademy=Object.freeze({open,home});
 $('openAcademy').addEventListener('click',open);
 $('academyHome').addEventListener('click',home);
 $('academyMapBack').addEventListener('click',home);
