@@ -18,6 +18,11 @@ The academy replaces the old repetitive quiz/puzzle section. It is not a second 
 | OpenChess (caydenchapple) | A lightweight deterministic coach; converts repeated mistakes into personal lessons and drills; daily practice selected around an attainable challenge level | Rule-based Persian coach grounded only in verified game/engine facts; every explanation links to a position, move, or measurable pattern |
 | KnightSchool | Importable annotated studies; mixed drill pools; clear queue priority; weekly plan that adapts to incomplete work | Optional PGN/Lichess study import later; failed and overdue work outranks recently mastered material; flexible weekly plan, not a rigid obligation |
 | Chess Coach | Cross-game leak analytics; recurring tendency clusters; foresight-style explanations; background analysis that yields to interactive engine requests | Profile recurring weaknesses across games; explain the opponent's threat and the user's defensive plan; background analysis must never starve live play |
+| Lucas Chess | Breadth and depth of structured training modes: calculation, tactics, openings, endgames, and game databases | Use as a curriculum coverage checklist so the academy does not become tactics-only; do not copy its content or desktop architecture |
+| ChessTempo | Rated tactical exercises and specialised endgame/opening training with review history | Use calibrated exercise difficulty and separate tactical, endgame, and opening progress; avoid treating puzzle rating as the player's full chess strength |
+| Lichess Studies | Multi-chapter annotated positions, variations, arrows, comments, and replay | Adopt a chapter-based study viewer and variation navigation for curated master games and user-imported PGNs |
+| Chessable | MoveTrainer-style active recall of prepared lines with spaced repetition | Apply recall-based rehearsal to openings and endgame theoretical lines, not to every kind of strategic skill |
+| Listudy | Simple spaced-repetition workflows for opening lines and study material | Offer a lightweight repertoire/line review queue with due dates and mistake priority, integrated into the same academy profile |
 
 ## Product experience
 
