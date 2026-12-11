@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const [html, app, enhancements, css, build, sw] = await Promise.all([
- read('index.html'),read('app.js'),read('royal-enhancements.js'),read('styles.css'),read('scripts/build-web.mjs'),read('sw.js')
+ read('index.html'),read('app.js'),read('royal-enhancements.js'),read('royal-emerald-reference.css'),read('scripts/build-web.mjs'),read('sw.js')
 ]);
 assert.ok(!html.includes('academyScreen')&&!html.includes('openAcademy')&&!html.includes('./academy.js'),'Academy must be absent from main HTML');
 assert.ok(!build.includes('academy.js'),'Build must not bundle Academy');
