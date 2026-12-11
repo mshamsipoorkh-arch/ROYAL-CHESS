@@ -50,6 +50,7 @@ function startLesson(id){
 function currentExercise(){const main=activeLesson.exercises[0];return exerciseIndex===0?main:main.transfer;}
 function setTrack(){const steps=['آموزش','تمرین','انتقال'];$('academyStepTrack').innerHTML=steps.map((s,i)=>'<span class="'+(i<=(phase==='teach'?0:phase==='exercise'?1:2)?'active':'')+'">'+s+'</span>').join('');}
 function renderPhase(){
+ $('academyLesson').dataset.phase=phase;
  setTrack();selected=null;
  if(phase==='teach'){
   const t=activeLesson.teach;game=new Chess(t.fen);
