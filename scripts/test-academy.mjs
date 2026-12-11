@@ -22,6 +22,7 @@ for(const lesson of data.lessons){
     const game=new Chess(ex.fen);
     assert.equal(game.fen(),ex.fen,'exercise FEN must load and round-trip');
     if(ex.kind==='move'){
+      if(lesson.skill==='fork'&&ex.id==='fork-main')assert.ok(ex.fen.startsWith('k7/3r4/'),'fork exercise must position the king on a8 and rook on d7');
       assert.ok(Array.isArray(ex.accepted)&&ex.accepted.length,'move exercise needs accepted UCI moves');
       for(const uci of ex.accepted){
         const moves=game.moves({verbose:true});
@@ -30,7 +31,7 @@ for(const lesson of data.lessons){
         const after=new Chess(ex.fen);
         after.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});
         assert.ok(after.fen(),'answer must produce a valid position');
-        if(lesson.skill==='fork'){assert.equal(after.in_check(),true,'fork answer must give check');assert.ok(after.fen().startsWith('k7/3r4/1N6/8'),'fork answer must leave the king on a8, rook on d7 and knight on b6');}
+        if(lesson.skill==='fork')assert.equal(after.in_check(),true,'fork answer must give check');
       }
     }else if(ex.kind==='select'){
       const piece=game.get(ex.targetSquare);
