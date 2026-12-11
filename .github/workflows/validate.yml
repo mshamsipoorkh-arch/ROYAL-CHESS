@@ -24,10 +24,12 @@ jobs:
           node --check academy.js
           node --check scripts/test-academy.mjs
           node --check scripts/build-web.mjs
+          node --check scripts/test-home.mjs
       - name: Validate required app files
         run: |
           test -s index.html
           test -s styles.css
+          test -s royal-emerald-reference.css
           test -s app.js
           test -s royal-enhancements.js
           test -s puzzles/lichess-starter-300.csv
@@ -42,6 +44,7 @@ jobs:
       - name: Verify bundled offline assets
         run: |
           test -s www/royal-enhancements.js
+          test -s www/royal-emerald-reference.css
           test -s www/academy/lessons.json
           test -s www/PUZZLE_DATA_NOTICE.md
           test -s www/puzzles/lichess-starter-300.csv
@@ -80,6 +83,8 @@ jobs:
         run: npm run test:engine
       - name: Validate interactive academy curriculum
         run: npm run test:academy
+      - name: Validate home layout and Academy entry
+        run: npm run test:home
       - name: Validate all 300 offline puzzle solutions
         run: |
           node <<'NODE'
