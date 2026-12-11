@@ -19,16 +19,14 @@
     if (node) html ? node.innerHTML = value : node.textContent = value;
   };
   const homeFa = [
-    ['بازی با هوش مصنوعی','حریف هوشمند · قدرت ۱ تا ۱۰۰'],['بازی آنلاین','رقابت با بازیکنان سراسر جهان'],
-    ['دوئل بلوتوث','بازی دونفره، بدون اینترنت'],['تورنمنت','مسابقات و رقابت‌های رسمی'],
-    ['معماهای شطرنجی','معماهای تاکتیکی منتخب و معتبر'],['سوابق و تحلیل بازی‌ها','مرور مسابقات و گزارش عملکرد'],
-    ['پروفایل و دستاوردها','کارنامه، پیروزی‌ها و نشان‌ها'],['تنظیمات','صفحه، مهره‌ها، پوسته، موسیقی و زبان']
+    ['بازی با هوش مصنوعی','بازی تک‌نفره · موتور Stockfish'],
+    ['تالار افتخارات','کارنامه، پیروزی‌ها و نشان‌ها'],
+    ['استودیوی تم','تنظیمات صفحه، مهره‌ها و پوسته']
   ];
   const homeEn = [
-    ['Play against AI','Smart opponent · strength 1–100'],['Online play','Compete with players worldwide'],
-    ['Bluetooth duel','Two players · no internet'],['Tournaments','Official competitions and events'],
-    ['Chess puzzles','Curated, high-quality tactical puzzles'],['Game history & analysis','Review games and performance'],
-    ['Profile & achievements','Your record, victories and awards'],['Settings','Board, pieces, theme, music and language']
+    ['Play against AI','Single-player · Stockfish engine'],
+    ['Hall of Fame','Your record, victories and awards'],
+    ['Theme studio','Board, pieces and appearance settings']
   ];
   function applyLanguage(lang) {
     currentLanguage=lang==='en'?'en':'fa';
@@ -41,6 +39,12 @@
       const pair=(isEnglish()?homeEn:homeFa)[i];if(!pair)return;
       const b=node.querySelector('b'),small=node.querySelector('small');if(b)b.textContent=pair[0];if(small)small.textContent=pair[1];
     });
+    const extraLabels=isEnglish()
+      ? {openOnline:'Online play',openBluetooth:'Bluetooth duel',openTournament:'Tournaments',openHistory:'Game history & analysis'}
+      : {openOnline:'بازی آنلاین',openBluetooth:'دوئل بلوتوث',openTournament:'تورنمنت',openHistory:'سوابق و تحلیل بازی‌ها'};
+    Object.entries(extraLabels).forEach(([id,label])=>{if($(id))$(id).textContent=label;});
+    $('languageFa')?.classList.toggle('is-active',!isEnglish());
+    $('languageEn')?.classList.toggle('is-active',isEnglish());
     if(isEnglish()){
       setNodeText('.home-intro h1','Welcome to the <em>Royal Hall</em>',true);setNodeText('.home-intro p','Every move begins a legend.');
       setNodeText('.home-intro .landing-kicker','THE KINGDOM OF STRATEGY');setNodeText('.home-footer-note','♛ No ads · A refined home for chess lovers');
