@@ -1,5 +1,5 @@
-const CACHE='royal-chess-shell-v38';
-const FILES=['./','./index.html','./styles.css?v=emerald-scene-02','./royal-emerald-reference.css','./app.js','./royal-enhancements.js','./puzzles/lichess-starter-300.csv','./academy.js','./manifest.json','./assets/icon.svg','./engine/stockfish-loader.js','./engine/vendor/stockfish-18-lite-single.js','./engine/vendor/stockfish-18-lite-single.wasm','./vendor/chess.js','./assets/royal-chess/classic-staunton.js'];
+const CACHE='royal-chess-shell-v39';
+const FILES=['./','./index.html','./styles.css?v=emerald-scene-02','./royal-emerald-reference.css?v=emerald-layout-04','./app.js','./royal-enhancements.js','./puzzles/lichess-starter-300.csv','./academy.js','./manifest.json','./assets/icon.svg','./engine/stockfish-loader.js','./engine/vendor/stockfish-18-lite-single.js','./engine/vendor/stockfish-18-lite-single.wasm','./vendor/chess.js','./assets/royal-chess/classic-staunton.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('royal-chess-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
