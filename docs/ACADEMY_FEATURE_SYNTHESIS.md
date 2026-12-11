@@ -112,3 +112,17 @@ For this project, the safe default is to adopt general product ideas and indepen
 - Do not claim a precise rating gain or mastery from limited evidence.
 - Do not require cloud accounts, paid subscriptions, ads, or external AI APIs for core academy functionality.
 - Do not add a second Stockfish instance or block live games with background training analysis.
+
+## Approval and implementation status
+
+The product direction in this document is approved as the ongoing ROYAL CHESS academy direction: combine the strongest learning capabilities from the reviewed references into one original, Persian-first Tactical Academy, replacing the former repetitive multiple-choice quiz flow.
+
+Phase 1 implementation has begun in the repository:
+- Replaced the old 100-stage repeated-question UI with an interactive lesson map and lesson player.
+- Added two original Persian lessons: knight fork and absolute pin.
+- Each lesson includes a concept explanation, interactive board exercise, hint, feedback, and a fresh transfer position.
+- Progress records attempts, hint use, skill evidence, completion, and a suggested review date locally.
+- Reuses the existing chess.js rules library; no second Stockfish worker has been added. Live engine-backed coaching remains a later integration task because the current Stockfish worker is private to the game controller.
+- Added curriculum validation to CI and included lesson content in the offline web/Android bundle.
+
+This is the first functional foundation, not the finished academy. Adaptive scheduling, broader curriculum, real-game mistake-to-lesson recommendations, and deeper engine-backed explanations remain planned work.
