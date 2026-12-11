@@ -1,44 +1,160 @@
-/* THE GARDEN OF IMMORTALS — offline 100-stage chess academy */
+/* ROYAL CHESS — TACTICAL ACADEMY, phase 1
+ * Offline-first lesson player. Chess legality is delegated to the app's existing chess.js library.
+ * This module does not create a second Stockfish worker.
+ */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const questions=[
-{q:'در آغاز بازی، کدام اصل معمولاً اولویت دارد؟',a:['توسعه مهره‌های سبک','حرکت‌دادن چندباره وزیر','بردن پیاده‌های کناری','تعویض فوری وزیر'],c:0,e:'اسب‌ها و فیل‌ها را فعال کنید و برای کنترل مرکز بجنگید.'},
-{q:'چرا کنترل مرکز مهم است؟',a:['شاه را خودکار امن می‌کند','دامنه حرکت مهره‌ها را افزایش می‌دهد','بازی را مساوی می‌کند','وزیر را قوی‌تر می‌کند'],c:1,e:'مهره‌های مستقر در مرکز معمولاً به خانه‌های بیشتری دسترسی دارند.'},
-{q:'قلعه‌رفتن چه دو فایده اصلی دارد؟',a:['حمله و ترفیع','امنیت شاه و فعال‌شدن رخ','گرفتن وزیر و پیاده','کیش و مات هم‌زمان'],c:1,e:'شاه را به منطقه امن‌تر می‌برید و رخ را به بازی نزدیک می‌کنید.'},
-{q:'اسب در هر حرکت چگونه جابه‌جا می‌شود؟',a:['یک خانه مستقیم','دو خانه مستقیم','به شکل L','هر تعداد خانه مورب'],c:2,e:'اسب دو خانه در یک جهت و یک خانه عمود بر آن می‌رود و از مهره‌ها می‌پرد.'},
-{q:'کدام مهره می‌تواند از روی مهره‌های دیگر بپرد؟',a:['فیل','رخ','وزیر','اسب'],c:3,e:'اسب تنها مهره‌ای است که از روی مهره‌ها عبور می‌کند.'},
-{q:'وقتی شاه کیش است، کدام کار مجاز است؟',a:['نادیده‌گرفتن کیش','حرکتی که کیش را برطرف کند','حرکت‌دادن مهره‌ای بی‌ارتباط','قلعه‌رفتن از میان کیش'],c:1,e:'باید شاه را جابه‌جا کنید، مهره مهاجم را بگیرید یا مسیر حمله را ببندید.'},
-{q:'کیش‌ومات یعنی چه؟',a:['شاه تهدید شده و راه نجات ندارد','وزیر گرفته شده','هر دو شاه در مرکزند','بازی تازه شروع شده'],c:0,e:'کیش‌ومات پایان بازی است؛ شاه در حمله است و هیچ پاسخ قانونی وجود ندارد.'},
-{q:'ارزش تقریبی وزیر چند پیاده در ارزیابی آموزشی است؟',a:['۲','۳','۵','۹'],c:3,e:'ارزش تقریبی وزیر ۹، رخ ۵، فیل و اسب ۳ و پیاده ۱ در نظر گرفته می‌شود.'},
-{q:'رخ روی چه مسیرهایی حرکت می‌کند؟',a:['قطری','افقی و عمودی','فقط یک خانه','به شکل L'],c:1,e:'رخ در امتداد سطر و ستون حرکت می‌کند.'},
-{q:'فیل روی چه خانه‌هایی می‌ماند؟',a:['همیشه رنگ خانه آغازین خود','هر بار رنگ عوض می‌کند','فقط خانه‌های مرکزی','فقط خانه‌های کناری'],c:0,e:'فیل در تمام بازی روی همان رنگ خانه حرکت می‌کند.'},
-{q:'پیاده معمولاً چگونه مهره می‌گیرد؟',a:['مستقیم روبه‌رو','یک خانه مورب رو به جلو','به عقب','به شکل L'],c:1,e:'حرکت عادی پیاده مستقیم است، اما گرفتن آن مورب انجام می‌شود.'},
-{q:'ترفیع پیاده چه زمانی رخ می‌دهد؟',a:['پس از سه حرکت','وقتی به آخرین ردیف برسد','وقتی کیش بدهد','پس از قلعه'],c:1,e:'پیاده با رسیدن به ردیف آخر به وزیر، رخ، فیل یا اسب تبدیل می‌شود.'},
-{q:'گرفتن آن‌پاسان چه زمانی ممکن است؟',a:['هر زمان پیاده کنار شاه باشد','بلافاصله پس از حرکت دوخانه‌ای پیاده حریف','فقط در آخر بازی','پس از قلعه'],c:1,e:'این گرفتن ویژه فقط در حرکت بلافاصله بعد از پیشروی دوخانه‌ای پیاده حریف ممکن است.'},
-{q:'تساوی پات در چه وضعیتی است؟',a:['بازیکن نوبت‌دار کیش است','بازیکن نوبت‌دار حرکت قانونی ندارد و کیش نیست','هر دو وزیر روی صفحه‌اند','یک رخ باقی مانده'],c:1,e:'پات مساوی است: حرکت قانونی وجود ندارد اما شاه در کیش نیست.'},
-{q:'چرا پیش از هر حرکت باید تهدید حریف را دید؟',a:['برای حفظ زمان','برای جلوگیری از آویزان‌گذاشتن مهره','برای تغییر رنگ صفحه','برای افزایش ارزش مهره'],c:1,e:'بررسی تهدیدها خطاهای یک‌حرکتی و از دست‌دادن مهره را کم می‌کند.'},
-{q:'چنگال شطرنجی چیست؟',a:['حمله هم‌زمان یک مهره به دو یا چند هدف','تعویض دو رخ','حرکت غیرقانونی اسب','پات با دو پیاده'],c:0,e:'در چنگال، یک مهره چند هدف را هم‌زمان تهدید می‌کند.'},
-{q:'آچمز مطلق یعنی چه؟',a:['مهره آزادانه حرکت می‌کند','حرکت مهره باعث قرارگرفتن شاه خودی در کیش می‌شود','شاه در گوشه است','وزیر محصور است'],c:1,e:'مهره آچمز مطلق نمی‌تواند از خط حمله‌ای کنار برود که شاه را در کیش می‌گذارد.'},
-{q:'اصل مهم در آخر بازی شاه و پیاده چیست؟',a:['شاه باید فعال شود','شاه باید همیشه گوشه بماند','پیاده‌ها بی‌ارزش‌اند','وزیر را از صفحه خارج کنیم'],c:0,e:'در آخر بازی، شاه یک مهره فعال و تعیین‌کننده است؛ آن را به مرکز نزدیک کنید.'},
-{q:'رخ‌ها معمولاً در چه نوع ستونی قدرت می‌گیرند؟',a:['ستون بسته','ستون باز یا نیمه‌باز','قطر کوتاه','خانه رنگ مخالف'],c:1,e:'ستون باز یا نیمه‌باز مسیر نفوذ رخ را فراهم می‌کند.'},
-{q:'پیش از قربانی‌کردن مهره چه چیزی را باید محاسبه کرد؟',a:['فقط حرکت اول','پاسخ‌های اجباری و نتیجه ادامه','رنگ مهره‌ها','زمان شروع بازی'],c:1,e:'قربانی باید بر اساس ادامه‌های اجباری، جبران مادی یا موقعیتی سنجیده شود.'}
-];
-const stages=Array.from({length:100},(_,i)=>({n:i+1,chapter:Math.floor(i/10)+1,q:i%questions.length}));
-const chapters=['دروازه‌های باغ','راهروهای مرکز','تالار توسعه','نگهبانان شاه','باغ تاکتیک‌ها','برج‌های رخ','آینه آخر‌بازی','کتابخانه محاسبه','آزمون استادان','باغ جاودانگان'];
-let progress=JSON.parse(localStorage.getItem('royal.academy')||'{"unlocked":1,"done":[],"score":0}');
-if(!Array.isArray(progress.done))progress={unlocked:1,done:[],score:0};
-let active=1,answered=false;
-function save(){localStorage.setItem('royal.academy',JSON.stringify(progress));}
-function open(){ $('academyScreen').hidden=false;$('landingScreen').hidden=true;$('gameScreen').hidden=true;renderMap();window.scrollTo(0,0);}
+const STORE='royal.academy.v2';
+const GLYPH={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+let lessons=[],progress=readProgress(),activeLesson=null,phase='teach',exerciseIndex=0,game=null,selected=null,hintUsed=false,firstTry=true,lessonStartedAt=0,exerciseAttempts=0;
+function readProgress(){try{const p=JSON.parse(localStorage.getItem(STORE)||'{}');return{completed:p.completed&&typeof p.completed==='object'?p.completed:{},skills:p.skills&&typeof p.skills==='object'?p.skills:{},events:Array.isArray(p.events)?p.events:[]};}catch{return{completed:{},skills:{},events:[]};}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(progress));}catch(e){console.warn('Academy progress could not be saved',e);}}
+function today(){return new Date().toISOString().slice(0,10);}
+function dateLabel(value){if(!value)return'—';return new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'long',day:'numeric'}).format(new Date(value));}
+function open(){ $('academyScreen').hidden=false;$('landingScreen').hidden=true;$('gameScreen').hidden=true;loadLessons();window.scrollTo(0,0);}
 function home(){ $('academyScreen').hidden=true;$('landingScreen').hidden=false;window.scrollTo(0,0);}
+async function loadLessons(){
+ if(lessons.length){renderMap();return;}
+ $('academyProgress').textContent='در حال آماده‌سازی محتوای آموزشی…';
+ try{
+  const response=await fetch('./academy/lessons.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(data.schemaVersion!==1||!Array.isArray(data.lessons)||!data.lessons.length)throw new Error('Invalid academy content schema');
+  lessons=data.lessons;
+  renderMap();
+ }catch(error){$('academyProgress').textContent='بارگذاری درس‌ها ممکن نشد. اگر آفلاین هستی، یک‌بار برنامه را هنگام اتصال باز کن تا محتوا ذخیره شود.';console.error('Academy content load failed',error);}
+}
 function renderMap(){
- $('academyProgress').textContent=progress.done.length+' از ۱۰۰ مرحله · امتیاز '+progress.score;
- $('academyGrid').innerHTML=stages.map(s=>'<button class="academy-stage '+(progress.done.includes(s.n)?'completed':s.n===progress.unlocked?'current':'locked')+'" data-stage="'+s.n+'" '+(s.n>progress.unlocked?'disabled':'')+'><small>مرحله</small><b>'+s.n+'</b><span>'+(progress.done.includes(s.n)?'✓':s.n>progress.unlocked?'قفل':'ورود')+'</span></button>').join('');
- $('academyGrid').querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>start(Number(b.dataset.stage))));
+ const done=Object.keys(progress.completed).length;
+ $('academyProgress').textContent=done+' از '+lessons.length+' درس آغازین تکمیل شده · '+progress.events.length+' رویداد یادگیری ثبت شده';
+ $('academyGrid').innerHTML=lessons.map((lesson,index)=>{
+  const record=progress.completed[lesson.id],due=record&&record.dueAt&&record.dueAt<=Date.now();
+  const status=due?'زمان مرور':record?(record.clean?'تمرین مستقل':'نیازمند تثبیت'):'شروع درس';
+  return '<button class="academy-lesson-card '+(record?'is-complete':'')+'" data-lesson="'+escapeAttr(lesson.id)+'"><span class="academy-card-index">درس '+(index+1)+'</span><b>'+escapeHtml(lesson.title)+'</b><span>'+escapeHtml(lesson.subtitle)+'</span><small>'+(record?'✓ ':'')+status+' · '+lesson.estimatedMinutes+' دقیقه</small></button>';
+ }).join('');
+ $('academyGrid').querySelectorAll('[data-lesson]').forEach(button=>button.addEventListener('click',()=>startLesson(button.dataset.lesson)));
  $('academyMap').hidden=false;$('academyLesson').hidden=true;
 }
-function start(n){active=n;answered=false;const s=stages[n-1],q=questions[s.q];$('academyMap').hidden=true;$('academyLesson').hidden=false;$('academyChapter').textContent='فصل '+s.chapter+' · '+chapters[s.chapter-1];$('academyStageTitle').textContent='مرحله '+n+' از ۱۰۰';$('academyQuestion').textContent=q.q;$('academyFeedback').textContent='پاسخ درست را انتخاب کنید.';$('academyAnswers').innerHTML=q.a.map((v,i)=>'<button class="academy-answer" data-answer="'+i+'">'+v+'</button>').join('');$('academyAnswers').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>answer(Number(b.dataset.answer))));$('academyNext').hidden=true;}
-function answer(choice){if(answered)return;answered=true;const q=questions[stages[active-1].q],buttons=[...$('academyAnswers').querySelectorAll('button')];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');if(i===choice&&choice!==q.c)b.classList.add('wrong');});const ok=choice===q.c;if(ok){if(!progress.done.includes(active)){progress.done.push(active);progress.score+=10;}progress.unlocked=Math.max(progress.unlocked,Math.min(100,active+1));}else if(!progress.done.includes(active)){/* allow retry; no progress loss */}save();$('academyFeedback').textContent=(ok?'آفرین؛ پاسخ درست است. ':'این پاسخ درست نبود. ')+q.e;$('academyNext').textContent=active===100?'بازگشت به باغ':'مرحله بعد';$('academyNext').hidden=false;}
-function next(){if(!answered)return;if(active<100&&progress.unlocked>active)start(active+1);else renderMap();}
-$('openAcademy').addEventListener('click',open);$('academyHome').addEventListener('click',home);$('academyNext').addEventListener('click',next);$('academyMapBack').addEventListener('click',home);
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function escapeAttr(value){return escapeHtml(value);}
+function startLesson(id){
+ activeLesson=lessons.find(x=>x.id===id);if(!activeLesson)return;
+ phase='teach';exerciseIndex=0;hintUsed=false;firstTry=true;exerciseAttempts=0;lessonStartedAt=Date.now();
+ $('academyMap').hidden=true;$('academyLesson').hidden=false;
+ $('academyChapter').textContent=activeLesson.chapter+' · '+activeLesson.skill.toUpperCase();
+ $('academyStageTitle').textContent=activeLesson.title;
+ $('academyLessonSubtitle').textContent=activeLesson.subtitle;
+ renderPhase();
+}
+function currentExercise(){const main=activeLesson.exercises[0];return exerciseIndex===0?main:main.transfer;}
+function setTrack(){const steps=['آموزش','تمرین','انتقال'];$('academyStepTrack').innerHTML=steps.map((s,i)=>'<span class="'+(i<=(phase==='teach'?0:phase==='exercise'?1:2)?'active':'')+'">'+s+'</span>').join('');}
+function renderPhase(){
+ setTrack();selected=null;
+ if(phase==='teach'){
+  const t=activeLesson.teach;game=new Chess(t.fen);
+  $('academyPhaseLabel').textContent='۱ · آموزش مفهومی';
+  $('academyQuestion').textContent=t.title;
+  $('academyExplanation').textContent=t.body;
+  $('academyFeedback').textContent=t.note;
+  $('academyBoardTitle').textContent='نمایش مفهوم';
+  $('academyBoardTurn').textContent='موقعیت آموزشی';
+  $('academyBoardLegend').textContent='به ارتباط مهره‌ها و خانه‌های هدف توجه کن.';
+  $('academyHint').hidden=true;$('academyHintArea').hidden=true;
+  $('academyNext').textContent='مفهوم را فهمیدم؛ شروع تمرین';
+  $('academyResult').hidden=true;
+  drawBoard(t.fen,t.focus||[],false);
+ }else{
+  const ex=currentExercise();game=new Chess(ex.fen);hintUsed=false;exerciseAttempts=0;
+  $('academyPhaseLabel').textContent=phase==='exercise'?'۲ · تمرین روی تخته':'۳ · آزمون انتقال';
+  $('academyQuestion').textContent=ex.prompt;
+  $('academyExplanation').textContent=phase==='exercise'?'حرکت یا خانهٔ درست را روی صفحه انتخاب کن. اگر لازم شد می‌توانی راهنمایی بگیری.':'همان مفهوم را در موقعیتی تازه به کار ببر؛ پاسخ تمرین قبلی را حفظ نکن.';
+  $('academyFeedback').textContent='هنوز پاسخی ثبت نشده است. با دقت محاسبه کن.';
+  $('academyBoardTitle').textContent=ex.boardTitle;
+  $('academyBoardTurn').textContent=ex.kind==='move'?'نوبت سفید · حرکت با لمس':'یک مهره را انتخاب کن';
+  $('academyBoardLegend').textContent=ex.kind==='move'?'مهره را لمس کن و سپس خانهٔ مقصد را انتخاب کن.':'مهرهٔ آچم‌شده را لمس کن.';
+  $('academyHint').hidden=false;$('academyHint').textContent='راهنمایی';
+  $('academyHintArea').hidden=true;$('academyNext').textContent='ادامه';
+  $('academyNext').disabled=true;$('academyNext').hidden=true;
+  drawBoard(ex.fen,[],true);
+ }
+}
+function drawBoard(fen,focus=[],interactive=false){
+ const board=$('academyBoard');board.innerHTML='';
+ const matrix=new Chess(fen).board();
+ for(let row=0;row<8;row++)for(let col=0;col<8;col++){
+  const square=String.fromCharCode(97+col)+(8-row),piece=matrix[row][col];
+  const cell=document.createElement('button');cell.type='button';cell.className='academy-square '+((row+col)%2?'dark':'light');cell.dataset.square=square;
+  if(focus.includes(square))cell.classList.add('is-focus');
+  if(piece){const span=document.createElement('span');span.className='academy-piece '+(piece.color==='w'?'white':'black');span.textContent=GLYPH[piece.color+piece.type];cell.appendChild(span);}
+  if(col===0){const rank=document.createElement('small');rank.className='academy-coordinate rank';rank.textContent=String(8-row);cell.appendChild(rank);}
+  if(row===7){const file=document.createElement('small');file.className='academy-coordinate file';file.textContent=String.fromCharCode(97+col);cell.appendChild(file);}
+  cell.disabled=!interactive;
+  if(interactive)cell.addEventListener('click',()=>onSquare(square));
+  board.appendChild(cell);
+ }
+}
+function refreshInteractiveBoard(){const ex=currentExercise();drawBoard(game.fen(),[],true);if(selected){const cell=$('academyBoard').querySelector('[data-square="'+selected+'"]');if(cell)cell.classList.add('is-selected');}}
+function onSquare(square){
+ if(phase==='exercise'||phase==='transfer'){
+  const ex=currentExercise();
+  if(ex.kind==='select'){
+   exerciseAttempts++;
+   if(square===ex.targetSquare){successExercise();}else{$('academyFeedback').textContent='این مهره آچم نیست. خط حمله را از مهرهٔ مهاجم تا شاه دنبال کن.';firstTry=false;}
+   return;
+  }
+  const piece=game.get(square);
+  if(!selected){
+   if(piece&&piece.color===game.turn()){selected=square;refreshInteractiveBoard();const legal=game.moves({square,verbose:true});legal.forEach(m=>{const cell=$('academyBoard').querySelector('[data-square="'+m.to+'"]');if(cell)cell.classList.add('is-legal');});}
+   return;
+  }
+  if(piece&&piece.color===game.turn()){selected=square;refreshInteractiveBoard();const legal=game.moves({square,verbose:true});legal.forEach(m=>{const cell=$('academyBoard').querySelector('[data-square="'+m.to+'"]');if(cell)cell.classList.add('is-legal');});return;}
+  const from=selected;selected=null;
+  let move=null;try{move=game.move({from,to:square,promotion:'q'});}catch{}
+  if(!move){refreshInteractiveBoard();$('academyFeedback').textContent='این حرکت قانونی نیست؛ مسیر مهره را دوباره بررسی کن.';return;}
+  const uci=move.from+move.to+(move.promotion||'');
+  if(ex.accepted.includes(uci)){successExercise();}else{game.undo();refreshInteractiveBoard();firstTry=false;$('academyFeedback').textContent='این حرکت قانونی است، اما تاکتیک موردنظر را اجرا نمی‌کند. تهدیدهای هم‌زمان را دوباره بررسی کن.';}
+ }
+}
+function showHint(){
+ const ex=currentExercise();hintUsed=true;firstTry=false;
+ $('academyHintArea').hidden=false;$('academyHintArea').textContent=ex.hint;
+ $('academyHint').textContent='راهنما نمایش داده شد';
+}
+function successExercise(){
+ const ex=currentExercise();
+ $('academyFeedback').textContent=ex.success;
+ $('academyBoardLegend').textContent='پاسخ درست ثبت شد.';
+ $('academyHint').hidden=true;
+ $('academyNext').hidden=false;$('academyNext').disabled=false;
+ $('academyNext').textContent=phase==='exercise'?'رفتن به آزمون انتقال':'تکمیل درس';
+ if(ex.kind==='move')drawBoard(game.fen(),[],false);
+ else drawBoard(ex.fen,[ex.targetSquare],false);
+}
+function nextPhase(){
+ if(phase==='teach'){phase='exercise';renderPhase();return;}
+ if(phase==='exercise'){phase='transfer';renderPhase();return;}
+ finishLesson();
+}
+function finishLesson(){
+ const clean=firstTry&&!hintUsed;
+ const now=Date.now(),interval=clean?3:1;
+ const record={completedAt:now,dueAt:now+interval*86400000,clean,firstTry:clean,hints:hintUsed?1:0,attempts:exerciseAttempts,reviewInterval:interval};
+ progress.completed[activeLesson.id]=record;
+ const skill=progress.skills[activeLesson.skill]||{attempts:0,cleanSuccesses:0,lastSeen:null};
+ skill.attempts+=1;if(clean)skill.cleanSuccesses+=1;skill.lastSeen=now;progress.skills[activeLesson.skill]=skill;
+ progress.events.push({lessonId:activeLesson.id,skill:activeLesson.skill,source:'academy',outcome:clean?'independent-success':'success-with-support',hints:record.hints,at:now});
+ if(progress.events.length>500)progress.events=progress.events.slice(-500);
+ save();
+ $('academyResult').hidden=false;
+ $('academyResult').innerHTML='<b>درس به پایان رسید</b><p>هر دو تمرین را پشت سر گذاشتی. '+(clean?'هر دو مرحله را بدون راهنمایی حل کردی؛':'برای تثبیت مفهوم، مرور کوتاه‌تری در نظر گرفته شد.')+'</p><span>مرور پیشنهادی: '+dateLabel(record.dueAt)+'</span><p class="academy-result-note">این موفقیت، یادگیری اولیه را ثبت می‌کند؛ تسلط پایدار پس از مرورهای مستقل و موقعیت‌های بیشتر سنجیده می‌شود.</p><button id="academyReturn" class="primary-btn">بازگشت به مسیر آموزشی</button>';
+ $('academyReturn').addEventListener('click',renderMap);
+ $('academyNext').hidden=true;$('academyHint').hidden=true;$('academyBoardLegend').textContent='درس تکمیل شد.';
+}
+$('openAcademy').addEventListener('click',open);
+$('academyHome').addEventListener('click',home);
+$('academyMapBack').addEventListener('click',home);
+$('academyLessonBack').addEventListener('click',renderMap);
+$('academyNext').addEventListener('click',nextPhase);
+$('academyHint').addEventListener('click',showHint);
 })();
