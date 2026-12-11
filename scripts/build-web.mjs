@@ -12,6 +12,7 @@ for (const file of ['index.html', 'styles.css', 'app.js', 'royal-enhancements.js
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 await cp(join(root, 'puzzles'), join(out, 'puzzles'), { recursive: true });
+await cp(join(root, 'academy'), join(out, 'academy'), { recursive: true });
 // Bundle the balanced CC0 puzzle selection when the public source is reachable.
 // The local 300-position starter remains available if this optional download is unavailable.
 const balancedPuzzlePath = join(out, 'puzzles/lichess-balanced-1000.csv');
