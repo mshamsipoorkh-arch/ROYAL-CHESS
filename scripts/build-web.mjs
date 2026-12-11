@@ -7,7 +7,7 @@ const out = join(root, 'www');
 // Always rebuild from a clean output directory so removed engine versions cannot survive in stale bundles.
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-for (const file of ['index.html', 'styles.css', 'app.js', 'royal-enhancements.js', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md']) {
+for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'app.js', 'royal-enhancements.js', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md']) {
   await cp(join(root, file), join(out, file));
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
