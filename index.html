@@ -39,7 +39,7 @@
       <div class="royal-chess-king" aria-hidden="true">♚</div>
       <div class="home-menu royal-main-menu">
         <button class="home-card royal-action" id="enterArena"><span class="home-card-icon">▶</span><span class="home-card-copy"><b>میدان نبرد</b></span><span class="home-card-arrow">‹</span></button>
-        <button class="home-card royal-action" id="openPuzzles"><span class="home-card-icon">♟</span><span class="home-card-copy"><b>آکادمی تاکتیک‌ها</b></span><span class="home-card-arrow">‹</span></button>
+        <button class="home-card royal-action" id="openAcademy"><span class="home-card-icon">♟</span><span class="home-card-copy"><b>آکادمی تاکتیک‌ها</b></span><span class="home-card-arrow">‹</span></button>
         <button class="home-card royal-action" id="openProfile"><span class="home-card-icon">♜</span><span class="home-card-copy"><b>تالار افتخارات</b></span><span class="home-card-arrow">‹</span></button>
         <button class="home-card royal-action" id="settingsOpenTile"><span class="home-card-icon">✿</span><span class="home-card-copy"><b>استودیوی تم</b></span><span class="home-card-arrow">‹</span></button>
       </div>
@@ -157,25 +157,6 @@
   </section>
 </div>
 
-<div class="feature-overlay analysis-overlay" id="puzzleModal" hidden>
-  <section class="feature-dialog puzzle-dialog" role="dialog" aria-modal="true" aria-labelledby="puzzleTitle">
-    <button class="modal-close" id="puzzleClose" aria-label="بستن">×</button>
-    <span class="section-kicker">ROYAL CHESS · TACTICS</span>
-    <h2 id="puzzleTitle">معماهای شطرنجی</h2>
-    <div class="puzzle-toolbar">
-      <label for="puzzleDifficulty">سطح معما</label>
-      <select id="puzzleDifficulty"><option value="curated" selected>منتخب و معتبر</option><option value="easy">متوسط رو به پایین</option><option value="medium">پیشرفته</option><option value="hard">استادانه</option><option value="all">همه معماها</option></select>
-      <span id="puzzleRating"></span>
-    </div>
-    <div class="puzzle-metrics"><span id="puzzleQuality">معمای منتخب</span><span id="puzzleStreak">زنجیره: ۰</span><span id="puzzleMoveCount">حرکت ۱</span></div>
-    <p id="puzzleGoal" class="puzzle-goal">بهترین حرکت را پیدا کنید.</p>
-    <div class="puzzle-board-wrap"><div class="board puzzle-board" id="puzzleBoard" aria-label="صفحه تعاملی معما"></div></div>
-    <p id="puzzleStatus" class="puzzle-status" aria-live="polite">در حال آماده‌سازی بانک معما…</p>
-    <div class="puzzle-actions"><button id="puzzleHint" class="secondary-btn">راهنمایی</button><button id="puzzleNext" class="primary-btn">معمای بعدی</button></div>
-    <small id="puzzleProgress" class="puzzle-progress">حل‌شده: ۰</small>
-    <small class="puzzle-credit">گزیدهٔ متوازن Lichess · ۱۰۰۰ معما · مجوز CC0 · ذخیرهٔ آفلاین پس از بارگذاری</small>
-  </section>
-</div>
 <script src="./vendor/chess.js"></script>
 <script src="./assets/royal-chess/classic-staunton.js"></script>
 <script src="./app.js"></script>
