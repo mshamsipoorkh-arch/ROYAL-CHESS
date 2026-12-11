@@ -6,7 +6,7 @@
 const $=id=>document.getElementById(id);
 const STORE='royal.academy.v2';
 const GLYPH={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
-let lessons=[],progress=readProgress(),activeLesson=null,phase='teach',exerciseIndex=0,game=null,selected=null,hintUsed=false,firstTry=true,lessonStartedAt=0,exerciseAttempts=0;
+let lessons=[],progress=readProgress(),activeLesson=null,phase='teach',exerciseIndex=0,game=null,selected=null,hintUsed=false,firstTry=true,lessonStartedAt=0,exerciseAttempts=0,totalHints=0,totalAttempts=0;
 function readProgress(){try{const p=JSON.parse(localStorage.getItem(STORE)||'{}');return{completed:p.completed&&typeof p.completed==='object'?p.completed:{},skills:p.skills&&typeof p.skills==='object'?p.skills:{},events:Array.isArray(p.events)?p.events:[]};}catch{return{completed:{},skills:{},events:[]};}}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(progress));}catch(e){console.warn('Academy progress could not be saved',e);}}
 function today(){return new Date().toISOString().slice(0,10);}
@@ -40,7 +40,7 @@ function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&a
 function escapeAttr(value){return escapeHtml(value);}
 function startLesson(id){
  activeLesson=lessons.find(x=>x.id===id);if(!activeLesson)return;
- phase='teach';exerciseIndex=0;hintUsed=false;firstTry=true;exerciseAttempts=0;lessonStartedAt=Date.now();
+ phase='teach';exerciseIndex=0;hintUsed=false;firstTry=true;exerciseAttempts=0;totalHints=0;totalAttempts=0;lessonStartedAt=Date.now();
  $('academyMap').hidden=true;$('academyLesson').hidden=false;
  $('academyChapter').textContent=activeLesson.chapter+' · '+activeLesson.skill.toUpperCase();
  $('academyStageTitle').textContent=activeLesson.title;
@@ -100,7 +100,7 @@ function onSquare(square){
   const ex=currentExercise();
   if(ex.kind==='select'){
    exerciseAttempts++;
-   if(square===ex.targetSquare){successExercise();}else{$('academyFeedback').textContent='این مهره آچم نیست. خط حمله را از مهرهٔ مهاجم تا شاه دنبال کن.';firstTry=false;}
+   totalAttempts++;if(square===ex.targetSquare){successExercise();}else{firstTry=false;$('academyFeedback').textContent='این مهره آچم نیست. خط حمله را از مهرهٔ مهاجم تا شاه دنبال کن.';firstTry=false;}
    return;
   }
   const piece=game.get(square);
@@ -111,13 +111,13 @@ function onSquare(square){
   if(piece&&piece.color===game.turn()){selected=square;refreshInteractiveBoard();const legal=game.moves({square,verbose:true});legal.forEach(m=>{const cell=$('academyBoard').querySelector('[data-square="'+m.to+'"]');if(cell)cell.classList.add('is-legal');});return;}
   const from=selected;selected=null;
   let move=null;try{move=game.move({from,to:square,promotion:'q'});}catch{}
-  if(!move){refreshInteractiveBoard();$('academyFeedback').textContent='این حرکت قانونی نیست؛ مسیر مهره را دوباره بررسی کن.';return;}
+  if(!move){firstTry=false;refreshInteractiveBoard();$('academyFeedback').textContent='این حرکت قانونی نیست؛ مسیر مهره را دوباره بررسی کن.';return;}
   const uci=move.from+move.to+(move.promotion||'');
   if(ex.accepted.includes(uci)){successExercise();}else{game.undo();refreshInteractiveBoard();firstTry=false;$('academyFeedback').textContent='این حرکت قانونی است، اما تاکتیک موردنظر را اجرا نمی‌کند. تهدیدهای هم‌زمان را دوباره بررسی کن.';}
  }
 }
 function showHint(){
- const ex=currentExercise();hintUsed=true;firstTry=false;
+ const ex=currentExercise();hintUsed=true;totalHints++;firstTry=false;
  $('academyHintArea').hidden=false;$('academyHintArea').textContent=ex.hint;
  $('academyHint').textContent='راهنما نمایش داده شد';
 }
@@ -139,7 +139,7 @@ function nextPhase(){
 function finishLesson(){
  const clean=firstTry&&!hintUsed;
  const now=Date.now(),interval=clean?3:1;
- const record={completedAt:now,dueAt:now+interval*86400000,clean,firstTry:clean,hints:hintUsed?1:0,attempts:exerciseAttempts,reviewInterval:interval};
+ const record={completedAt:now,dueAt:now+interval*86400000,clean,firstTry:clean,hints:totalHints,attempts:totalAttempts,reviewInterval:interval};
  progress.completed[activeLesson.id]=record;
  const skill=progress.skills[activeLesson.skill]||{attempts:0,cleanSuccesses:0,lastSeen:null};
  skill.attempts+=1;if(clean)skill.cleanSuccesses+=1;skill.lastSeen=now;progress.skills[activeLesson.skill]=skill;
