@@ -16,11 +16,12 @@ assert.ok(!app.includes('Capture home navigation before individual listeners'), 
 assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI arena entry must use its single direct click handler');
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry must open its own history view, not the profile');
 assert.ok(app.includes("$('historyClose').addEventListener('click',closeHistory)"), 'History modal must have a working close action');
-assert.ok(app.includes("case 'openOnline': showFeature('بازی آنلاین'"), 'Online entry must open its own honest status, not another section');
-assert.ok(app.includes("case 'openTournament': showFeature('تورنمنت'"), 'Tournament entry must open its own status, not Settings');
+assert.ok(app.includes("$('openOnline').addEventListener('click',()=>showFeature('بازی آنلاین'"), 'Online entry must open its own honest status, not another section');
+assert.ok(app.includes("$('openTournament').addEventListener('click',()=>showFeature('تورنمنت'"), 'Tournament entry must open its own status, not Settings');
 assert.equal((html.match(/id="openOnline"/g)||[]).length,1,'Online button must not be duplicated');
 assert.equal((html.match(/id="openBluetooth"/g)||[]).length,1,'Bluetooth button must not be duplicated');
 assert.equal((html.match(/id="openTournament"/g)||[]).length,1,'Tournament button must not be duplicated');
+assert.ok(app.includes("$('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث'"), 'Bluetooth entry must open its own honest status');
 assert.ok(academy.includes("$('academyScreen').hidden=false") && academy.includes("$('landingScreen').hidden=true"), 'Academy navigation must switch screens');
 assert.ok(css.includes('.academy-primary-action') && css.includes('border:2px solid'), 'Academy must have distinct visual priority');
 assert.ok(css.includes('overflow-y:auto'), 'Mobile home must remain scrollable on short screens');

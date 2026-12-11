@@ -102,7 +102,7 @@ for (const file of mirroredFiles) {
 }
 const bundledHtml = await readFile(join(out, 'index.html'), 'utf8');
 const bundledSw = await readFile(join(out, 'sw.js'), 'utf8');
-const cssVersion = bundledHtml.match(/royal-emerald-reference\\.css\\?v=([^"'&]+)/)?.[1];
+const cssVersion = bundledHtml.match(/royal-emerald-reference\.css\\?v=([^"'&]+)/)?.[1];
 if (!cssVersion || !bundledSw.includes('royal-emerald-reference.css?v=' + cssVersion)) {
   throw new Error('HTML and service-worker stylesheet versions do not match');
 }
