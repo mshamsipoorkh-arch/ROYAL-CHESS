@@ -62,14 +62,43 @@
 
 
 <section id="academyScreen" class="academy-screen" hidden>
- <header class="academy-header"><button id="academyHome" class="icon-btn">⌂</button><div><b>THE GARDEN OF IMMORTALS</b><small>آکادمی ۱۰۰ مرحله‌ای شطرنج</small></div><span class="academy-crown">♛</span></header>
- <div id="academyMap" class="academy-map">
-  <p class="academy-kicker">YOUR STRATEGIC JOURNEY</p><h1>باغ جاودانگان</h1><p class="academy-intro">از نخستین گام تا آزمون استادان؛ هر مرحله، یک قدم به درک عمیق‌تر شطرنج.</p>
-  <div id="academyProgress" class="academy-progress"></div><div id="academyGrid" class="academy-grid"></div>
-  <button id="academyMapBack" class="academy-back">بازگشت به تالار اصلی</button>
- </div>
- <div id="academyLesson" class="academy-lesson" hidden><span id="academyChapter" class="academy-kicker"></span><h2 id="academyStageTitle"></h2><div class="academy-question-card"><p id="academyQuestion"></p><div id="academyAnswers" class="academy-answers"></div><div id="academyFeedback" class="academy-feedback" aria-live="polite"></div></div><button id="academyNext" class="primary-btn" hidden>مرحله بعد</button></div>
- <footer class="academy-footer">پیشرفت و امتیازها فقط روی همین دستگاه ذخیره می‌شوند · بدون تبلیغات · <b class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</b></footer>
+ <header class="academy-header"><button id="academyHome" class="icon-btn" aria-label="بازگشت به خانه">⌂</button><div><b>TACTICAL ACADEMY</b><small>آکادمی تاکتیک‌ها · مسیر یادگیری هوشمند</small></div><span class="academy-crown">♛</span></header>
+ <main class="academy-shell">
+  <section id="academyMap" class="academy-map">
+   <p class="academy-kicker">LEARN · PRACTISE · MASTER</p><h1>آکادمی تاکتیک‌ها</h1>
+   <p class="academy-intro">هر مفهوم را روی صفحه یاد بگیر، خودت اجرا کن و در موقعیتی تازه به کار ببر.</p>
+   <div id="academyProgress" class="academy-progress"></div>
+   <div class="academy-path-heading"><b>مسیر آموزشی آغازین</b><span>مرحلهٔ اول · دو درس تعاملی</span></div>
+   <div id="academyGrid" class="academy-grid"></div>
+   <div class="academy-method-note"><b>روش آکادمی</b><span>آموزش مفهومی · تمرین روی تخته · اصلاح اشتباه · انتقال به موقعیت تازه · مرور فاصله‌دار</span></div>
+   <button id="academyMapBack" class="academy-back">بازگشت به تالار اصلی</button>
+  </section>
+  <section id="academyLesson" class="academy-lesson" hidden>
+   <div class="academy-lesson-top"><button id="academyLessonBack" class="academy-back">← فهرست درس‌ها</button><span id="academyChapter" class="academy-kicker"></span></div>
+   <div class="academy-lesson-heading"><h2 id="academyStageTitle"></h2><p id="academyLessonSubtitle"></p></div>
+   <div class="academy-step-track" id="academyStepTrack"></div>
+   <div class="academy-learning-layout">
+    <article class="academy-teaching-card">
+     <span id="academyPhaseLabel" class="academy-phase-label">درس مفهومی</span>
+     <h3 id="academyQuestion"></h3>
+     <p id="academyExplanation"></p>
+     <div id="academyFeedback" class="academy-feedback" aria-live="polite">با دقت به موقعیت نگاه کن.</div>
+     <div class="academy-hint-area" id="academyHintArea" hidden></div>
+     <div class="academy-action-row">
+      <button id="academyHint" class="academy-secondary" hidden>راهنمایی</button>
+      <button id="academyNext" class="primary-btn">شروع تمرین</button>
+     </div>
+    </article>
+    <article class="academy-board-card">
+     <div class="academy-board-caption"><b id="academyBoardTitle">صفحهٔ آموزشی</b><span id="academyBoardTurn">نوبت سفید</span></div>
+     <div id="academyBoard" class="academy-board" role="grid" aria-label="صفحه تعاملی شطرنج"></div>
+     <div class="academy-board-legend" id="academyBoardLegend">برای دیدن موقعیت، خانه‌ها را بررسی کن.</div>
+    </article>
+   </div>
+   <div id="academyResult" class="academy-result" hidden></div>
+  </section>
+ </main>
+ <footer class="academy-footer">پیشرفت آموزشی روی همین دستگاه ذخیره می‌شود · آفلاین · بدون تبلیغات · <b class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</b></footer>
 </section>
 <!-- Dedicated full-screen chess arena -->
 <main id="gameScreen" class="game-screen" hidden>
