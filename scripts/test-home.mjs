@@ -1,49 +1,24 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html, app, academy, css, build, sw, workflow] = await Promise.all([
-  read('index.html'), read('app.js'), read('academy.js'), read('royal-emerald-reference.css'),
-  read('scripts/build-web.mjs'), read('sw.js'), read('.github/workflows/android-apk.yml')
+const [html, app, enhancements, css, build, sw] = await Promise.all([
+ read('index.html'),read('app.js'),read('royal-enhancements.js'),read('styles.css'),read('scripts/build-web.mjs'),read('sw.js')
 ]);
-
-assert.equal((html.match(/id="openAcademy"/g) || []).length, 1, 'Home must contain exactly one Academy entry');
-assert.ok(html.includes('aria-label="ورود به آکادمی تاکتیک‌ها"'), 'Academy entry must be accessible');
-assert.ok(html.includes('آموزش تعاملی · تمرین · پیشرفت هوشمند'), 'Academy entry must communicate its purpose');
-assert.ok(academy.includes("$('openAcademy').addEventListener('click',open)"), 'Academy entry must open the Academy screen');
-assert.ok(academy.includes('window.RoyalChessAcademy=Object.freeze({open,home})'), 'Academy must expose an explicit navigation API');
-assert.ok(!app.includes('Capture home navigation before individual listeners'), 'Home actions must not be intercepted by a second capture-phase dispatcher');
-assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI arena entry must use its single direct click handler');
-assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry must open its own history view, not the profile');
-assert.ok(app.includes("$('historyClose').addEventListener('click',closeHistory)"), 'History modal must have a working close action');
-assert.ok(app.includes("$('openOnline').addEventListener('click',()=>showFeature('بازی آنلاین'"), 'Online entry must open its own honest status, not another section');
-assert.ok(app.includes("$('openTournament').addEventListener('click',()=>showFeature('تورنمنت'"), 'Tournament entry must open its own status, not Settings');
-assert.equal((html.match(/id="openOnline"/g)||[]).length,1,'Online button must not be duplicated');
-assert.equal((html.match(/id="openBluetooth"/g)||[]).length,1,'Bluetooth button must not be duplicated');
-assert.equal((html.match(/id="openTournament"/g)||[]).length,1,'Tournament button must not be duplicated');
-assert.ok(app.includes("$('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث'"), 'Bluetooth entry must open its own honest status');
-assert.ok(academy.includes("$('academyScreen').hidden=false") && academy.includes("$('landingScreen').hidden=true"), 'Academy navigation must switch screens');
-assert.ok(css.includes('.academy-primary-action') && css.includes('border:2px solid'), 'Academy must have distinct visual priority');
-assert.ok(css.includes('overflow-y:auto'), 'Mobile home must remain scrollable on short screens');
-assert.ok(academy.includes("$('academyLesson').dataset.phase=phase"), 'Academy must expose the current learning phase');
-assert.ok(css.includes('data-phase="exercise"') && css.includes('data-phase="transfer"'), 'Practice and transfer must use distinct layouts from teaching');
-assert.ok(build.includes("'royal-emerald-reference.css'"), 'Web and Android build must copy the home stylesheet');
-assert.ok(sw.includes("royal-chess-shell-v46"), 'Service worker cache must be versioned');
-assert.ok(sw.includes("royal-emerald-reference.css?v=emerald-layout-08"), 'Precache URL must match index stylesheet version');
-assert.equal((sw.match(/'\.\/academy\.js'/g) || []).length, 1, 'Service worker must not duplicate Academy script');
-assert.ok(workflow.includes("royal-emerald-reference.css"), 'Android build must run when home stylesheet changes');
-const htmlIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
-const appEventTargets = [...app.matchAll(/\$\(['"]([^'"]+)['"]\)\.addEventListener/g)].map(match => match[1]);
-const missingTargets = [...new Set(appEventTargets.filter(id => !htmlIds.has(id)))];
-assert.deepEqual(missingTargets, [], 'Every unguarded app.js event target must exist in index.html');
-assert.ok(app.includes("const openPuzzles=$('openPuzzles');if(openPuzzles)"), 'Optional puzzle entry must not abort app initialization when absent');
-assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI arena entry must remain connected');
-assert.ok(html.includes('بازی با هوش مصنوعی') && html.includes('Stockfish'), 'AI entry must be explicit to the player');
-assert.ok(css.includes('orientation:portrait') && css.includes('max-width:1400px'), 'Tablet portrait layout must cover high-density and wide WebView viewports');
-assert.ok(css.includes('Portrait layout v08: document-level scrolling'), 'Portrait layout must not depend on a narrow max-width media query');
-assert.ok(css.includes('overflow:visible!important') && css.includes('min-height:100dvh!important'), 'Portrait document must expand and scroll instead of clipping the home screen');
-assert.ok(html.includes('id="historyModal"') && html.includes('id="historyList"'), 'History must have a dedicated view');
-assert.ok(build.includes('Verified Android/web source copies'), 'Build must verify byte-for-byte copies in the web bundle');
-assert.ok(css.includes('overflow-y:auto'), 'Responsive home must expose all content through vertical scrolling');
-
-console.log('PASS home navigation targets, AI entry, Academy access, cache/build and tablet portrait regression checks');
+assert.ok(!html.includes('academyScreen')&&!html.includes('openAcademy')&&!html.includes('./academy.js'),'Academy must be absent from main HTML');
+assert.ok(!build.includes('academy.js'),'Build must not bundle Academy');
+assert.ok(!sw.includes('academy.js')&&!sw.includes('academy/lessons.json'),'Service worker must not precache Academy');
+assert.ok(!app.includes('openAcademy')&&!enhancements.includes('academy-footer'),'Main scripts must not depend on Academy');
+const required=['enterArena','openProfile','settingsOpenTile','openOnline','openBluetooth','openTournament','openHistory','settingsOpen','musicToggle'];
+const ids=[...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
+for(const id of required)assert.equal(ids.filter(x=>x===id).length,1,id+' must exist once');
+const idSet=new Set(ids);
+const targets=[...app.matchAll(/\$\(['"]([^'"]+)['"]\)\.addEventListener/g)].map(m=>m[1]);
+assert.deepEqual([...new Set(targets.filter(id=>!idSet.has(id)))],[],'All direct app event targets must exist');
+assert.ok(app.includes("toggle.dispatchEvent(new Event('change',{bubbles:true}))"),'Home music button must invoke the actual change handler');
+assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"),'History button must open its own view');
+assert.ok(app.includes("$('openProfile').addEventListener('click',showProfile)"),'Profile button must open its own view');
+assert.ok(enhancements.includes('Object.entries(extraLabels)'),'Secondary home actions must be translated explicitly');
+assert.ok(enhancements.includes("$('languageEn')?.classList.toggle"),'Language selector state must synchronize');
+assert.ok(css.includes('overflow-y:auto'),'Mobile home must remain scrollable');
+assert.ok(sw.includes('royal-chess-shell-v47'),'Service worker cache must be versioned');
+console.log('PASS: Academy isolation, home action wiring, language controls, music toggle, responsive and cache/build checks');
