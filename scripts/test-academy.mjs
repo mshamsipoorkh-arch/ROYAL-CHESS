@@ -10,6 +10,7 @@ const ids=new Set();
 for(const lesson of data.lessons){
   assert.ok(lesson.id&&lesson.title&&lesson.skill,'lesson metadata is required');
   assert.ok(!ids.has(lesson.id),'lesson ids must be unique');ids.add(lesson.id);
+  assert.ok(typeof lesson.teach.remediation==='string'&&lesson.teach.remediation.length>=40,'each lesson needs a meaningful remediation explanation');
   const teaching=new Chess(lesson.teach.fen);
   assert.equal(teaching.fen(),lesson.teach.fen,'teaching FEN must load and round-trip');
   assert.ok(Array.isArray(lesson.exercises)&&lesson.exercises.length===1,'phase-one lesson needs one core exercise');
@@ -35,4 +36,6 @@ for(const lesson of data.lessons){
     }else assert.fail('unknown exercise kind: '+ex.kind);
   }
 }
-console.log('PASS academy schema v1: '+data.lessons.length+' lessons, teaching FENs, exercise FENs, legal answers and target pieces');
+const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+assert.ok(html.includes('id="academyComprehension"')&&html.includes('id="academyUnderstood"')&&html.includes('id="academyNotYet"'),'comprehension checkpoint controls must exist');
+console.log('PASS academy schema v1: '+data.lessons.length+' lessons, remediation content, comprehension controls, FENs, legal answers and target pieces');
