@@ -83,7 +83,7 @@ jobs:
         run: npm run test:engine
       - name: Validate interactive academy curriculum
         run: npm run test:academy
-      - name: Validate home layout and Academy entry
+      - name: Validate navigation, distinct Academy positions and tablet layout
         run: npm run test:home
       - name: Validate all 300 offline puzzle solutions
         run: |
