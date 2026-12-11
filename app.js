@@ -325,6 +325,25 @@
   $('enterArena').addEventListener('click',enterArena);
   $('backToHome').addEventListener('click',leaveArena);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement){/* Settings and arena remain inside the document fullscreen root. */}});
+  // Capture home navigation before individual listeners so every touch/click
+  // is dispatched by the actual button under the user's finger.
+  document.addEventListener('click',event=>{
+    const target=event.target instanceof Element?event.target.closest('#enterArena,#openAcademy,#openProfile,#settingsOpen,#settingsOpenTile,#openOnline,#openBluetooth,#openTournament,#openHistory'):null;
+    if(!target||!landingScreen.contains(target))return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    switch(target.id){
+      case 'enterArena': enterArena(); break;
+      case 'openAcademy': window.RoyalChessAcademy?.open?.(); break;
+      case 'openProfile': showProfile(); break;
+      case 'settingsOpen':
+      case 'settingsOpenTile': openSettings(); break;
+      case 'openOnline': showFeature('بازی آنلاین','اتصال اینترنتی و ساخت اتاق مسابقه هنوز در این نسخه فعال نشده است. این دکمه به بخش دیگری هدایت نمی‌شود.'); break;
+      case 'openBluetooth': showFeature('دوئل بلوتوث','ارتباط بلوتوث واقعی به پل بومی اندروید و آزمایش بین دو دستگاه نیاز دارد؛ این قابلیت هنوز فعال نیست.'); break;
+      case 'openTournament': showFeature('تورنمنت','سامانهٔ ثبت‌نام، جدول مسابقات و همگام‌سازی آنلاین هنوز آمادهٔ استفاده نیست. این گزینه به تنظیمات منتقل نمی‌شود.'); break;
+      case 'openHistory': showProfile(); break;
+    }
+  },true);
   // Public read-only hook for the independent review module.
   window.RoyalChess=window.RoyalChess||{};
   window.RoyalChess.getPGN=()=>game?game.pgn():'';
