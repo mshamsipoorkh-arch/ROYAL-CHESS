@@ -251,7 +251,7 @@
   $('openOnline').addEventListener('click',()=>showFeature('بازی آنلاین','بخش بازی آنلاین در طراحی قرار گرفته است؛ اتصال سرور و ساخت اتاق مسابقه در مرحلهٔ بعد پیاده‌سازی می‌شود.'));
   $('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث','برای بازی دونفرهٔ واقعی باید کشف دستگاه، جفت‌سازی و تبادل حرکت‌ها پیاده‌سازی و روی دو گوشی آزمایش شود.'));
   $('openTournament').addEventListener('click',()=>showFeature('تورنمنت','زیرساخت مسابقات و سرور در مرحلهٔ بعد اضافه می‌شود. هیچ مسابقهٔ آنلاین فعالی در این نسخه ادعا نمی‌شود.'));
-  $('openPuzzles').addEventListener('click',()=>showFeature('۱۰۰۰ معمای شطرنجی','بخش معما آمادهٔ ورود به مرحلهٔ ساخت بانک معماهای معتبر دو و سه‌حرکتی است.'));
+  const openPuzzles=$('openPuzzles');if(openPuzzles)openPuzzles.addEventListener('click',()=>showFeature('۱۰۰۰ معمای شطرنجی','بخش معما در این نسخه از صفحهٔ اصلی فعال نیست.'));
   $('openHistory').addEventListener('click',()=>showProfile());
   $('openProfile').addEventListener('click',showProfile);
   $('featureClose').addEventListener('click',closeFeature);$('featureOk').addEventListener('click',closeFeature);
