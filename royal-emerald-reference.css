@@ -135,3 +135,78 @@ body.royal-emerald .landing-footer{
   body.royal-emerald .home-menu.royal-main-menu .royal-action{min-height:38px}
   body.royal-emerald .royal-extra-menu{bottom:2%}
 }
+
+/* ROYAL HOME — responsive, scroll-safe layout and clear Academy priority */
+body.royal-emerald .academy-primary-action{
+  min-height:72px!important;
+  border:2px solid #f0d58a!important;
+  background:linear-gradient(105deg,#285b39 0%,#123a25 58%,#071b11 100%)!important;
+  box-shadow:0 9px 24px #000b,0 0 0 2px #d8b45d25,inset 0 1px #fff5!important;
+}
+body.royal-emerald .academy-primary-action .home-card-icon{
+  width:42px;height:42px;flex-basis:42px;
+  border-color:#f0d58a;background:linear-gradient(145deg,#6f5727,#2a351d);
+  color:#fff0b8;font-size:27px;
+}
+body.royal-emerald .academy-primary-action .home-card-copy small{
+  display:block!important;margin-top:4px;color:#e4d4a7;
+  font-size:10px;line-height:1.5;white-space:normal;
+}
+body.royal-emerald .academy-primary-action .home-card-copy b{color:#fff2c8}
+@media(max-width:700px){
+  body.royal-emerald .royal-home{height:100%;min-height:0}
+  body.royal-emerald .royal-home-stage{
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+    width:100%;height:100%;min-height:100%;overflow-x:hidden;overflow-y:auto;
+    padding:82px 16px 20px;background-position:center center;background-size:cover;
+    scrollbar-width:thin;overscroll-behavior-y:contain;
+  }
+  body.royal-emerald .royal-home-stage:before{position:fixed;inset:7px 7px 7px;pointer-events:none}
+  body.royal-emerald .home-intro{
+    position:relative;top:auto;left:auto;right:auto;z-index:3;
+    width:100%;max-width:100%;margin:0 auto 24px;padding:0 4px;text-align:center;
+  }
+  body.royal-emerald .royal-main-crown{font-size:46px}
+  body.royal-emerald .home-intro h1{font-size:clamp(27px,8vw,39px)}
+  body.royal-emerald .home-intro p{font-size:9px;letter-spacing:2px}
+  body.royal-emerald .royal-chess-king{
+    position:absolute;z-index:1;left:-12%;right:auto;bottom:8%;width:70%;
+    font-size:clamp(170px,55vw,270px);opacity:.22;pointer-events:none;
+  }
+  body.royal-emerald .home-menu.royal-main-menu{
+    position:relative;z-index:5;top:auto;right:auto;left:auto;
+    width:min(100%,480px);margin:0 auto;gap:10px;
+  }
+  body.royal-emerald .home-menu.royal-main-menu .royal-action{
+    width:100%;min-height:58px;padding:8px 12px;gap:10px;border-radius:12px;
+  }
+  body.royal-emerald .home-menu.royal-main-menu .academy-primary-action{min-height:72px}
+  body.royal-emerald .royal-action .home-card-icon{width:34px;height:34px;flex-basis:34px;font-size:21px}
+  body.royal-emerald .royal-action .home-card-copy b{font-size:13px}
+  body.royal-emerald .academy-primary-action .home-card-copy small{font-size:9px}
+  body.royal-emerald .royal-action .home-card-arrow{font-size:22px}
+  body.royal-emerald .royal-extra-menu{
+    position:relative;right:auto;bottom:auto;z-index:6;
+    width:min(100%,480px);margin:16px auto 0;text-align:right;font-size:11px;
+  }
+  body.royal-emerald .royal-extra-actions{max-width:none}
+  body.royal-emerald .royal-extra-actions .home-card{font-size:11px}
+  body.royal-emerald .home-footer-note{
+    position:relative;left:auto;right:auto;bottom:auto;z-index:4;
+    margin:17px auto 4px;padding:0 4px;text-align:center;font-size:9px;line-height:1.8;
+  }
+}
+@media(max-width:390px){
+  body.royal-emerald .royal-home-stage{padding-inline:12px}
+  body.royal-emerald .home-menu.royal-main-menu{gap:8px}
+  body.royal-emerald .home-menu.royal-main-menu .royal-action{min-height:54px}
+  body.royal-emerald .home-menu.royal-main-menu .academy-primary-action{min-height:68px}
+}
+@media(max-width:700px) and (orientation:landscape) and (max-height:520px){
+  body.royal-emerald .royal-home-stage{padding-top:60px}
+  body.royal-emerald .home-intro{margin-bottom:12px}
+  body.royal-emerald .royal-main-crown{font-size:32px}
+  body.royal-emerald .home-intro h1{font-size:26px}
+  body.royal-emerald .home-intro p{margin-top:3px}
+  body.royal-emerald .royal-chess-king{font-size:150px;bottom:4%}
+}
