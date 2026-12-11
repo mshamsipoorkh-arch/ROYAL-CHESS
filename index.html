@@ -11,6 +11,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=emerald-royal-03">
+  <link rel="stylesheet" href="./royal-emerald-reference.css?v=01">
   <title>ROYAL CHESS | شطرنج سلطنتی</title>
 </head>
 <body class="light-classic royal-emerald" data-home-design="emerald-royal-01">
@@ -18,23 +19,41 @@
 
 <!-- Independent welcome screen -->
 <main id="landingScreen" class="landing-screen">
-  <header class="landing-header">
-    <div class="landing-brand"><span class="landing-crown">♛</span><span><b>ROYAL CHESS</b><small>THE CROWN OF STRATEGY</small></span></div>
-    <button class="icon-btn" id="settingsOpen" aria-label="تنظیمات" title="تنظیمات">⚙</button>
+  <header class="landing-header royal-topbar">
+    <div class="top-languages" aria-label="انتخاب زبان">
+      <button type="button" class="language-pill is-active" id="languageFa">🇮🇷 فارسی</button>
+      <button type="button" class="language-pill" id="languageEn">🇬🇧 English</button>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="settingsOpen" aria-label="تنظیمات" title="تنظیمات">⚙</button>
+      <button class="icon-btn" id="musicToggle" aria-label="موسیقی" title="موسیقی">♫</button>
+    </div>
   </header>
   <section class="royal-home">
-    <div class="home-intro"><span class="landing-kicker">THE KINGDOM OF STRATEGY</span><h1>به تالار <em>سلطنتی</em> خوش آمدید</h1><p>هر حرکت، آغاز یک افسانه است.</p></div>
-    <div class="home-menu">
-      <button class="home-card ai-card" id="enterArena"><span class="home-card-icon robot-icon" aria-hidden="true"><svg viewBox="0 0 96 96" role="img" aria-label="ربات جنگجوی ترسناک"><defs><linearGradient id="botSteel" x2="0" y2="1"><stop stop-color="#65716d"/><stop offset=".45" stop-color="#202b29"/><stop offset="1" stop-color="#080d0c"/></linearGradient><linearGradient id="botRed" x2="0" y2="1"><stop stop-color="#ffb0a1"/><stop offset=".45" stop-color="#ff2525"/><stop offset="1" stop-color="#8c0000"/></linearGradient><filter id="botGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M48 4v9m-8-7h16" stroke="#d7b56b" stroke-width="4" stroke-linecap="round"/><path d="m20 20 12-9h32l12 9 10 18-5 36-16 13H31L15 74 10 38z" fill="url(#botSteel)" stroke="#b18a4a" stroke-width="3"/><path d="m18 29 15-10h30l15 10-5 27H23z" fill="#111a19" stroke="#71827a" stroke-width="2"/><path d="m23 38 17-8-5 18-13 3zm50 0-17-8 5 18 13 3z" fill="url(#botRed)" stroke="#ff9a85" stroke-width="2" filter="url(#botGlow)"/><path d="m26 34 12-5m32 5-12-5" stroke="#fff0df" stroke-width="2" opacity=".8"/><path d="m32 63 8-7h16l8 7-5 15H37z" fill="#050909" stroke="#c19a55" stroke-width="2"/><path d="m38 65 5 6 5-4 5 4 5-6" fill="none" stroke="#e9e1c9" stroke-width="3" stroke-linejoin="round"/><path d="m15 35-9 9 8 7m67-16 9 9-8 7" fill="none" stroke="#bd9b5b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="m27 82-3 8m45-8 3 8M35 14l-5-7m31 7 5-7" stroke="#b18a4a" stroke-width="3" stroke-linecap="round"/></svg></span><span class="home-card-copy"><b>بازی با هوش مصنوعی</b><small>حریف هوشمند · قدرت ۱ تا ۱۰۰</small></span><span class="home-card-arrow">‹</span></button>
-      <button class="home-card" id="openOnline"><span class="home-card-icon">◎</span><span class="home-card-copy"><b>بازی آنلاین</b><small>رقابت با بازیکنان سراسر جهان</small></span><span class="home-card-arrow">‹</span></button>
-      <button class="home-card" id="openBluetooth"><span class="home-card-icon">⌁</span><span class="home-card-copy"><b>دوئل بلوتوث</b><small>بازی دونفره، بدون اینترنت</small></span><span class="home-card-arrow">‹</span></button>
-      <button class="home-card" id="openTournament"><span class="home-card-icon">♜</span><span class="home-card-copy"><b>تورنمنت</b><small>مسابقات و رقابت‌های رسمی</small></span><span class="home-card-arrow">‹</span></button>
-      <button class="home-card" id="openPuzzles"><span class="home-card-icon">✦</span><span class="home-card-copy"><b>معماهای شطرنجی</b><small>گزیدهٔ متوازن ۱۰۰۰ معمای Lichess، با ذخیرهٔ آفلاین</small></span><span class="home-card-arrow">‹</span></button>
-      <button class="home-card" id="openHistory"><span class="home-card-icon">◷</span><span class="home-card-copy"><b>سوابق و تحلیل بازی‌ها</b><small>مرور مسابقات و گزارش عملکرد</small></span><span class="home-card-arrow">‹</span></button>
-      <button class="home-card profile-card" id="openProfile"><span class="home-card-icon">♛</span><span class="home-card-copy"><b>پروفایل و دستاوردها</b><small>کارنامه، پیروزی‌ها و نشان‌ها</small></span><span class="home-card-arrow">‹</span></button>
-      <button class="home-card settings-card" id="settingsOpenTile"><span class="home-card-icon">⚙</span><span class="home-card-copy"><b>تنظیمات</b><small>صفحه، مهره‌ها، پوسته، موسیقی و زبان</small></span><span class="home-card-arrow">‹</span></button>
+    <div class="royal-home-stage">
+      <div class="home-intro">
+        <span class="royal-main-crown" aria-hidden="true">♛</span>
+        <h1>ROYAL CHESS</h1>
+        <p>THE ART OF STRATEGY</p>
+      </div>
+      <div class="royal-chess-king" aria-hidden="true">♚</div>
+      <div class="home-menu royal-main-menu">
+        <button class="home-card royal-action" id="enterArena"><span class="home-card-icon">▶</span><span class="home-card-copy"><b>میدان نبرد</b></span><span class="home-card-arrow">‹</span></button>
+        <button class="home-card royal-action" id="openPuzzles"><span class="home-card-icon">♟</span><span class="home-card-copy"><b>آکادمی تاکتیک‌ها</b></span><span class="home-card-arrow">‹</span></button>
+        <button class="home-card royal-action" id="openProfile"><span class="home-card-icon">♜</span><span class="home-card-copy"><b>تالار افتخارات</b></span><span class="home-card-arrow">‹</span></button>
+        <button class="home-card royal-action" id="settingsOpenTile"><span class="home-card-icon">✿</span><span class="home-card-copy"><b>استودیوی تم</b></span><span class="home-card-arrow">‹</span></button>
+      </div>
+      <details class="royal-extra-menu">
+        <summary>بخش‌های بیشتر</summary>
+        <div class="royal-extra-actions">
+          <button class="home-card" id="openOnline">بازی آنلاین</button>
+          <button class="home-card" id="openBluetooth">دوئل بلوتوث</button>
+          <button class="home-card" id="openTournament">تورنمنت</button>
+          <button class="home-card" id="openHistory">سوابق و تحلیل بازی‌ها</button>
+        </div>
+      </details>
+      <div class="home-footer-note"><span>♛</span> بدون تبلیغات · تجربه‌ای برای عاشقان شطرنج</div>
     </div>
-    <div class="home-footer-note"><span>♛</span> بدون تبلیغات · تجربه‌ای برای عاشقان شطرنج</div>
   </section>
   <div class="feature-overlay" id="featureModal" hidden><section class="feature-dialog" role="dialog" aria-modal="true"><button class="modal-close" id="featureClose" aria-label="بستن">×</button><span class="section-kicker">ROYAL CHESS</span><h2 id="featureTitle">به‌زودی</h2><p id="featureText"></p><button class="primary-btn" id="featureOk">متوجه شدم</button></section></div>
   <div class="feature-overlay" id="profileModal" hidden><section class="feature-dialog profile-dialog" role="dialog" aria-modal="true"><button class="modal-close" id="profileClose" aria-label="بستن">×</button><span class="section-kicker">YOUR CHESS JOURNEY</span><h2>پروفایل بازیکن</h2><div class="profile-stats" id="profileStats"></div><h3>دستاوردها</h3><div class="achievement-grid" id="achievementGrid"></div><h3>آخرین بازی‌ها</h3><div id="profileRecent" class="profile-recent"></div></section></div>
