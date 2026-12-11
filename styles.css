@@ -687,3 +687,18 @@ html[lang="en"] .landing-footer{direction:ltr}
 .board,.board-coords{direction:rtl}
 html[lang="en"] .settings-modal,html[lang="en"] .feature-dialog,html[lang="en"] .puzzle-dialog{direction:ltr;text-align:left}
 html[lang="en"] .puzzle-toolbar,html[lang="en"] .puzzle-actions{direction:ltr}
+
+
+/* ROYAL CHESS — personal music, promotion and puzzle interaction */
+.music-pick{width:100%;min-height:42px;border:1px solid #bca56e;border-radius:10px;background:linear-gradient(135deg,#e9dfc5,#d6c18a);color:#24372e;font-weight:800}
+.music-file-name{display:block;min-height:18px;text-align:center;color:#8a7040;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+.promotion-dialog{width:min(440px,100%);padding:26px 18px}
+.promotion-dialog h2{margin-bottom:5px}
+.promotion-dialog p{font-size:12px;color:#68756b;line-height:1.8}
+.promotion-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px}
+.promotion-choices button{min-width:0;min-height:100px;border:1px solid #b99b5b;border-radius:14px;background:linear-gradient(145deg,#fffdf5,#e8e2d2);color:#263b30;display:grid;place-items:center;gap:3px;box-shadow:0 6px 16px #17291d16}
+.promotion-choices button:active{transform:scale(.96);background:#e8d8ae}
+.promotion-piece{font:48px Georgia,serif;line-height:1.1;color:#9a773c;text-shadow:0 2px 2px #0002}
+.promotion-choices b{font-size:12px}
+.promotion-overlay{z-index:1300}
+@media(max-width:390px){.promotion-dialog{padding:22px 12px}.promotion-choices{gap:6px}.promotion-choices button{min-height:88px}.promotion-piece{font-size:40px}}

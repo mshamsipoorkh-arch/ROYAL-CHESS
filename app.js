@@ -201,11 +201,29 @@
     if(!reviewPosition){announcePosition();}
     if(typeof applyVisualPrefs==='function')applyVisualPrefs();
   }
-  function onSquare(sq){
+  function choosePromotionPiece(){
+    const modal=$('promotionModal');
+    return new Promise(resolve=>{
+      let settled=false;
+      const finish=value=>{
+        if(settled)return;settled=true;modal.hidden=true;
+        modal.querySelectorAll('[data-promotion]').forEach(button=>button.removeEventListener('click',onChoice));
+        $('promotionCancel')?.removeEventListener('click',onCancel);
+        resolve(value);
+      };
+      const onChoice=event=>{event.preventDefault();finish(event.currentTarget.dataset.promotion);};
+      const onCancel=event=>{event.preventDefault();finish(null);};
+      modal.querySelectorAll('[data-promotion]').forEach(button=>button.addEventListener('click',onChoice,{once:true}));
+      $('promotionCancel')?.addEventListener('click',onCancel,{once:true});
+      modal.hidden=false;
+      window.RoyalChessCancelPromotion=()=>{if(modal.hidden)return false;$('promotionCancel')?.click();return true;};
+    });
+  }
+  async function onSquare(sq){
     if(game.game_over())return;if(engineThinking&&game.turn()==='b'){message.textContent='حریف در حال محاسبه حرکت است.';return;}
     if(selected&&legal.some(m=>m.to===sq)){
       const piece=game.get(selected);let promotion='q';
-      if(piece&&piece.type==='p'&&(sq.endsWith('8')||sq.endsWith('1'))){const choice=window.prompt('ترفیع پیاده: q وزیر، r رخ، b فیل، n اسب','q');if(choice&&'qrbn'.includes(choice.toLowerCase()))promotion=choice.toLowerCase();}
+      if(piece&&piece.type==='p'&&(sq.endsWith('8')||sq.endsWith('1'))){const choice=await choosePromotionPiece();if(!choice)return;promotion=choice;}
       const result=game.move({from:selected,to:sq,promotion});if(result){lastMove={from:result.from,to:result.to,color:result.color,san:result.san};bestLine.textContent='در انتظار ارزیابی موقعیت…';engineDepth.textContent='در حال تحلیل';persistGame();saveFinishedGame();selected=null;legal=[];render();if(!game.game_over())requestEngineMove();return;}
     }
     const p=game.get(sq);if(p&&p.color===game.turn()&&game.turn()==='w'){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
@@ -273,7 +291,7 @@
     if(shouldRestore&&history.state?.royalChessArena)history.back();
   }
   function closeArenaOverlay(){
-    const actions={settingsModal:()=>closeSettings(),analysisModal:()=>document.getElementById('analysisClose')?.click(),puzzleModal:()=>document.getElementById('puzzleClose')?.click(),featureModal:()=>document.getElementById('featureClose')?.click(),profileModal:()=>document.getElementById('profileClose')?.click()};
+    const actions={promotionModal:()=>window.RoyalChessCancelPromotion?.(),settingsModal:()=>closeSettings(),analysisModal:()=>document.getElementById('analysisClose')?.click(),puzzleModal:()=>document.getElementById('puzzleClose')?.click(),featureModal:()=>document.getElementById('featureClose')?.click(),profileModal:()=>document.getElementById('profileClose')?.click()};
     for(const id of Object.keys(actions)){const node=document.getElementById(id);if(node&&!node.hidden){actions[id]();return true;}}
     return false;
   }
