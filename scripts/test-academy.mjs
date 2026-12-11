@@ -30,12 +30,12 @@ for(const lesson of data.lessons){
         const after=new Chess(ex.fen);
         after.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});
         assert.ok(after.fen(),'answer must produce a valid position');
-        if(lesson.skill==='fork'){assert.equal(after.in_check(),true,'fork answer must give check');assert.equal(after.board()[0][0]?.type,'k','fork exercise must check the king on a8');assert.equal(after.board()[1][3]?.type,'r','fork exercise must attack the rook on d7');}
+        if(lesson.skill==='fork'){assert.equal(after.in_check(),true,'fork answer must give check');assert.ok(after.fen().startsWith('k7/3r4/1N5/8'),'fork answer must leave the king on a8, rook on d7 and knight on b6');}
       }
     }else if(ex.kind==='select'){
       const piece=game.get(ex.targetSquare);
       assert.ok(piece,'selected target square must contain a piece');
-      if(lesson.skill==='pin'&&ex.id==='pin-main'){assert.equal(piece.type,'n');assert.equal(game.board()[1][6]?.type,'k');}
+      if(lesson.skill==='pin'&&ex.id==='pin-main'){assert.equal(piece.type,'n');assert.ok(game.fen().startsWith('8/6k1'),'pin exercise must place the king on g7');}
     }else assert.fail('unknown exercise kind: '+ex.kind);
   }
 }
