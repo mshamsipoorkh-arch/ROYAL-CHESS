@@ -1053,3 +1053,64 @@ body.royal-emerald .home-card:focus-visible,body.royal-emerald .landing-header .
   body.royal-emerald .home-card-copy small{font-size:7.5px}
 }
 @media(prefers-reduced-motion:reduce){body.royal-emerald .home-card{transition:none}}
+
+
+/* TACTICAL ACADEMY — interactive lesson experience */
+.academy-shell{width:min(1120px,100%);margin:0 auto}
+.academy-map h1{font-size:clamp(34px,6vw,52px);margin:12px 0;color:#f5ebd2}
+.academy-path-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px;margin:30px auto 12px;color:#e7d6a9;text-align:right}
+.academy-path-heading span{font-size:12px;color:#9eae9f}
+.academy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto 24px}
+.academy-lesson-card{min-height:155px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;padding:22px;text-align:right;border:1px solid #8e713e;border-radius:17px;background:linear-gradient(145deg,#1b3526,#09140e);color:#f3e8ce;cursor:pointer;box-shadow:0 12px 28px #0004;transition:transform .18s,border-color .18s}
+.academy-lesson-card:hover{transform:translateY(-2px);border-color:#e4c477}
+.academy-lesson-card.is-complete{border-color:#9cbd7d;background:linear-gradient(145deg,#24432d,#0d1b12)}
+.academy-card-index{font-size:11px;color:#d5b969}
+.academy-lesson-card>b{font-size:23px;color:#f4dfaa}
+.academy-lesson-card>span:not(.academy-card-index){color:#c1cbbd}
+.academy-lesson-card>small{margin-top:5px;color:#a8c28e}
+.academy-method-note{max-width:900px;margin:20px auto 26px;padding:17px 20px;border:1px solid #8e713e66;border-radius:14px;background:#102117;color:#c5cfbf;display:flex;flex-direction:column;gap:7px;line-height:1.9}
+.academy-method-note b{color:#e5c779}
+.academy-lesson{max-width:1100px;margin:28px auto 0;text-align:initial}
+.academy-lesson-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.academy-lesson-top .academy-back{padding:9px 13px}
+.academy-lesson-heading{text-align:center;margin:20px 0}
+.academy-lesson-heading h2{font-size:clamp(28px,5vw,40px);margin:0;color:#f3e5c5}
+.academy-lesson-heading p{color:#b6c4b5;margin:8px 0}
+.academy-step-track{display:flex;justify-content:center;gap:8px;margin:18px auto 24px;max-width:520px}
+.academy-step-track span{flex:1;padding:9px 5px;text-align:center;border:1px solid #53634f;border-radius:10px;color:#829184;font-size:12px}
+.academy-step-track span.active{border-color:#d6b66c;background:#243927;color:#f0d58f}
+.academy-learning-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:18px;align-items:start}
+.academy-teaching-card,.academy-board-card{min-width:0;border:1px solid #8d713f;border-radius:18px;background:linear-gradient(145deg,#192e21,#0a140e);box-shadow:0 16px 38px #0005;padding:clamp(16px,3vw,24px)}
+.academy-phase-label{display:inline-block;color:#d9bd72;font-size:12px;font-weight:800;margin-bottom:12px}
+.academy-teaching-card h3{color:#f5e8ca;font-size:23px;line-height:1.6;margin:0 0 12px}
+.academy-teaching-card>p{color:#c5cebf;line-height:2;font-size:15px;margin:0}
+.academy-feedback{min-height:70px;margin-top:18px;padding:13px;border-right:3px solid #c6a45a;border-radius:8px;background:#0a1a11;color:#e5d29e;line-height:1.9}
+.academy-action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.academy-action-row button{min-height:45px}
+.academy-secondary{padding:10px 17px;border:1px solid #9a814a;border-radius:11px;background:#15291c;color:#e5cb83;cursor:pointer}
+.academy-hint-area{margin-top:12px;padding:12px;border:1px dashed #b49a5d;border-radius:10px;color:#e5d7af;line-height:1.8}
+.academy-board-caption{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;color:#e9d8a9;font-size:13px}
+.academy-board-caption span{color:#9eae9f}
+.academy-board{width:100%;max-width:520px;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:5px solid #9b7a3d;border-radius:8px;overflow:hidden;margin:auto;box-shadow:0 10px 24px #0008}
+.academy-square{position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:0;border:0;border-radius:0;cursor:default}
+.academy-square.light{background:#e5d8b8}.academy-square.dark{background:#6f866c}
+.academy-square:disabled{opacity:1}
+.academy-square:not(:disabled){cursor:pointer;touch-action:manipulation}
+.academy-square.is-focus{box-shadow:inset 0 0 0 4px #d5aa45}
+.academy-square.is-selected{box-shadow:inset 0 0 0 4px #f4d15d}
+.academy-square.is-legal:after{content:"";position:absolute;width:25%;height:25%;border-radius:50%;background:#203d2d88}
+.academy-piece{font-size:clamp(24px,5vw,49px);line-height:1;filter:drop-shadow(0 2px 1px #0005);z-index:1}
+.academy-piece.white{color:#fff8e6;text-shadow:0 1px 2px #4c493f,0 0 2px #222}
+.academy-piece.black{color:#17221b;text-shadow:0 1px 1px #f3e5c1}
+.academy-coordinate{position:absolute;font-size:9px;font-weight:800;line-height:1;z-index:2;pointer-events:none}
+.academy-coordinate.rank{top:3px;left:4px;color:#304536}
+.academy-square.dark .academy-coordinate.rank{color:#f1e4c5}
+.academy-coordinate.file{right:4px;bottom:3px;color:#304536}
+.academy-square.dark .academy-coordinate.file{color:#f1e4c5}
+.academy-board-legend{min-height:38px;margin-top:12px;color:#b9c5b5;font-size:12px;line-height:1.8;text-align:center}
+.academy-result{margin:20px auto;padding:20px;border:1px solid #a2bd7c;border-radius:16px;background:#1a3522;color:#e6efdc;line-height:1.9}
+.academy-result>b{font-size:21px;color:#e5d294}
+.academy-result-note{color:#bdcbb7;font-size:13px}
+.academy-result .primary-btn{margin-top:8px}
+@media(max-width:760px){.academy-learning-layout{grid-template-columns:1fr}.academy-board-card{grid-row:1}.academy-board{max-width:min(100%,440px)}.academy-path-heading{align-items:flex-start;flex-direction:column}.academy-grid{gap:10px}}
+@media(max-width:480px){.academy-grid{grid-template-columns:1fr}.academy-lesson-card{min-height:130px}.academy-lesson-top{align-items:flex-start;flex-direction:column}.academy-board{border-width:3px}.academy-piece{font-size:clamp(22px,8vw,38px)}.academy-square.is-focus{box-shadow:inset 0 0 0 3px #d5aa45}}
