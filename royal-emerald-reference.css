@@ -66,3 +66,60 @@ body.royal-emerald .landing-footer{display:none}
  body.royal-emerald .royal-action{min-height:40px}
  body.royal-emerald .royal-extra-menu{bottom:2%}
 }
+
+
+/* === Approved reference artwork: first panel of the six-design sheet ===
+   The source artwork is kept intact; transparent controls are layered over
+   the artwork so the reference remains visually exact while staying usable. */
+body.royal-emerald .landing-screen{background:#03150d!important}
+body.royal-emerald .royal-home-stage{
+  width:min(100%,1120px);
+  background-image:url("./file_00000000f92c8210ab0fb02d2e996cc9.png");
+  background-repeat:no-repeat;
+  background-position:left top;
+  background-size:300% 200%;
+}
+body.royal-emerald .royal-home-stage:before,
+body.royal-emerald .royal-home-stage:after{display:none!important}
+body.royal-emerald .home-intro,
+body.royal-emerald .royal-chess-king,
+body.royal-emerald .royal-extra-menu,
+body.royal-emerald .home-footer-note{display:none!important}
+body.royal-emerald .home-menu.royal-main-menu{
+  position:absolute;z-index:6;right:11.5%;top:46.5%;
+  width:40.5%;height:43.5%;margin:0;padding:0;
+  display:flex;flex-direction:column;justify-content:space-between;gap:0;
+}
+body.royal-emerald .home-menu.royal-main-menu .royal-action{
+  position:relative;display:block;flex:1 1 25%;width:100%;min-height:0;
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;
+  box-shadow:none;opacity:0;cursor:pointer;
+}
+body.royal-emerald .home-menu.royal-main-menu .royal-action:before,
+body.royal-emerald .home-menu.royal-main-menu .royal-action>*{display:none!important}
+body.royal-emerald .landing-header.royal-topbar{
+  position:absolute;z-index:8;inset:0 0 auto;height:12%;padding:0;
+  border:0;background:transparent;pointer-events:none;
+}
+body.royal-emerald .top-languages{
+  position:absolute;left:5%;top:23%;gap:3px;pointer-events:auto;
+}
+body.royal-emerald .top-actions{
+  position:absolute;right:5%;top:23%;gap:4px;pointer-events:auto;
+}
+body.royal-emerald .top-languages .language-pill,
+body.royal-emerald .top-actions .icon-btn{
+  opacity:0;border:0;background:transparent;box-shadow:none;
+}
+body.royal-emerald .top-languages .language-pill{width:72px;height:34px;padding:0}
+body.royal-emerald .top-actions .icon-btn{width:44px;height:40px;padding:0}
+@media(max-width:700px){
+  body.royal-emerald .royal-home-stage{width:100%;background-size:300% 200%}
+  body.royal-emerald .home-menu.royal-main-menu{
+    right:11.5%;top:46.5%;width:40.5%;height:43.5%;gap:0
+  }
+  body.royal-emerald .top-languages{left:5%;top:23%}
+  body.royal-emerald .top-actions{right:5%;top:23%}
+  body.royal-emerald .top-languages .language-pill{width:62px;height:32px}
+  body.royal-emerald .top-actions .icon-btn{width:38px;height:36px}
+}
