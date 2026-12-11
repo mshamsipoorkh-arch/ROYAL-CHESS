@@ -88,6 +88,20 @@
   <div class="arena-bottom-note"><span>✦</span> هر حرکت با قوانین کامل شطرنج بررسی می‌شود. <b class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</b></div>
 </main>
 
+<div class="feature-overlay promotion-overlay" id="promotionModal" hidden>
+  <section class="feature-dialog promotion-dialog" role="dialog" aria-modal="true" aria-labelledby="promotionTitle">
+    <span class="section-kicker">ROYAL CHESS · PROMOTION</span>
+    <h2 id="promotionTitle">ترفیع پیاده</h2>
+    <p id="promotionDescription">مهره‌ای را برای تبدیل پیاده انتخاب کنید.</p>
+    <div class="promotion-choices">
+      <button type="button" data-promotion="q"><span class="promotion-piece">♕</span><b>وزیر</b></button>
+      <button type="button" data-promotion="r"><span class="promotion-piece">♖</span><b>رخ</b></button>
+      <button type="button" data-promotion="b"><span class="promotion-piece">♗</span><b>فیل</b></button>
+      <button type="button" data-promotion="n"><span class="promotion-piece">♘</span><b>اسب</b></button>
+    </div>
+  </section>
+</div>
+
 <div class="feature-overlay analysis-overlay" id="analysisModal" hidden><section class="feature-dialog analysis-dialog" role="dialog" aria-modal="true" aria-labelledby="analysisTitle"><button class="modal-close" id="analysisClose" aria-label="بستن">×</button><span class="section-kicker">ROYAL CHESS · COACH</span><h2 id="analysisTitle">تحلیل هوشمند بازی</h2><p id="analysisStatus">در حال آماده‌سازی مرور حرکات…</p><div class="analysis-board-wrap"><div class="board" id="analysisBoard" role="img" aria-label="نمایش انیمیشنی حرکت‌ها"></div><svg id="analysisArrows" viewBox="0 0 800 800" aria-hidden="true"></svg></div><div class="analysis-comment" id="analysisComment" aria-live="polite"></div><div class="analysis-controls"><button id="analysisPrev">قبلی</button><button id="analysisPlay">▶ پخش خودکار</button><button id="analysisNext">بعدی</button></div><div class="analysis-move-meta" id="analysisMoveMeta"></div><div class="analysis-best" id="analysisBest"></div></section></div>
 <div class="modal-backdrop" id="settingsModal" hidden>
   <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -103,6 +117,7 @@
     <div class="music-player">
       <label for="musicTrack">انتخاب قطعه</label>
       <select id="musicTrack">
+        <option value="user">موسیقی دلخواه من</option>
         <option value="moonlight">سونات مهتاب · بتهوون</option>
         <option value="bach">پیش‌درآمد دو ماژور · باخ</option>
         <option value="mozart">Eine kleine Nachtmusik · موتسارت</option>
@@ -110,6 +125,10 @@
       </select>
       <div class="music-now" id="musicTrackMeta">سونات مهتاب · موومان اول — لودویگ فان بتهوون</div>
       <button type="button" class="secondary-btn music-play" id="musicPlayPause">▶ پخش موسیقی</button>
+      <input id="userMusicFile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" hidden>
+      <button type="button" class="secondary-btn music-pick" id="chooseUserMusic">♬ انتخاب آهنگ از گوشی</button>
+      <small class="music-file-name" id="userMusicName">هنوز آهنگی انتخاب نشده است.</small>
+      <audio id="userMusicAudio" preload="metadata" loop></audio>
     </div>
     <label class="volume-row" for="musicVolume"><span>بلندی موسیقی</span><input id="musicVolume" type="range" min="0" max="60" value="22"><small>برای شروع پخش، یک بار لمس کنید.</small></label>
     <label for="languageSelect">زبان</label><select id="languageSelect"><option value="fa">فارسی</option><option value="en">English</option></select></div>
