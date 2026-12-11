@@ -109,7 +109,7 @@ function onSquare(square){
    return;
   }
   if(piece&&piece.color===game.turn()){selected=square;refreshInteractiveBoard();const legal=game.moves({square,verbose:true});legal.forEach(m=>{const cell=$('academyBoard').querySelector('[data-square="'+m.to+'"]');if(cell)cell.classList.add('is-legal');});return;}
-  const from=selected;selected=null;
+  const from=selected;selected=null;totalAttempts++;
   let move=null;try{move=game.move({from,to:square,promotion:'q'});}catch{}
   if(!move){firstTry=false;refreshInteractiveBoard();$('academyFeedback').textContent='این حرکت قانونی نیست؛ مسیر مهره را دوباره بررسی کن.';return;}
   const uci=move.from+move.to+(move.promotion||'');
