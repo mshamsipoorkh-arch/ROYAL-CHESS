@@ -93,4 +93,21 @@ if (sw.includes(precacheNeedle)) {
 } else if (!localEngineFiles.every(file => sw.includes(file))) {
   throw new Error('Service worker does not precache both local Stockfish Lite files');
 }
+// Verify that the exact source files—not stale or previously generated variants—land in www.
+const mirroredFiles = ['index.html','styles.css','royal-emerald-reference.css','app.js','royal-enhancements.js','academy.js','sw.js'];
+for (const file of mirroredFiles) {
+  const source = await readFile(join(root, file));
+  const bundled = await readFile(join(out, file));
+  if (!source.equals(bundled)) throw new Error('Web bundle differs from source file: ' + file);
+}
+const bundledHtml = await readFile(join(out, 'index.html'), 'utf8');
+const bundledSw = await readFile(join(out, 'sw.js'), 'utf8');
+const cssVersion = bundledHtml.match(/royal-emerald-reference\\.css\\?v=([^"'&]+)/)?.[1];
+if (!cssVersion || !bundledSw.includes('royal-emerald-reference.css?v=' + cssVersion)) {
+  throw new Error('HTML and service-worker stylesheet versions do not match');
+}
+if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"')) {
+  throw new Error('Required home navigation controls are missing from the built bundle');
+}
+console.log('Verified Android/web source copies and matching stylesheet cache version.');
 console.log('Built local-first web bundle in ./www');

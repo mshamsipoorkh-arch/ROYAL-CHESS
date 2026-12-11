@@ -126,6 +126,23 @@
     $('profileRecent').innerHTML=records.slice(0,8).map(x=>'<div class="recent-game"><span>'+({win:'پیروزی',loss:'شکست',draw:'مساوی'}[x.outcome])+' · سطح '+x.level+'</span><span>'+new Date(x.date).toLocaleDateString('fa-IR')+'</span></div>').join('')||'<p class="muted">هنوز بازی پایان‌یافته‌ای ثبت نشده است.</p>';
     $('profileModal').hidden=false;
   }
+  function showHistory(){
+    const records=readGameRecords(),list=$('historyList'),summary=$('historySummary');
+    list.replaceChildren();
+    summary.textContent=records.length+' بازی ثبت‌شده روی این دستگاه';
+    if(!records.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='هنوز بازی پایان‌یافته‌ای ثبت نشده است.';list.appendChild(empty);}
+    records.forEach((record,index)=>{
+      const item=document.createElement('article');item.className='history-record';
+      const title=document.createElement('b');
+      title.textContent=(index+1).toLocaleString('fa-IR')+' · '+({win:'پیروزی',loss:'شکست',draw:'مساوی'}[record.outcome]||'بازی ثبت‌شده');
+      const detail=document.createElement('span');
+      const date=record.date?new Date(record.date).toLocaleString('fa-IR'):'تاریخ نامشخص';
+      detail.textContent=date+' · سطح '+Number(record.level||1)+' · '+Number(record.moves||0)+' حرکت';
+      item.append(title,detail);list.appendChild(item);
+    });
+    $('historyModal').hidden=false;
+  }
+  function closeHistory(){$('historyModal').hidden=true;}
   function persistGame(){if(!game)return;if(savePrefs&&game.history().length)localStorage.setItem('royal.pgn',game.pgn());else localStorage.removeItem('royal.pgn');}
   function playEngineMove(uci){
     engineThinking=false;engineDepth.textContent='حرکت انجام شد';
@@ -252,12 +269,14 @@
   $('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث','برای بازی دونفرهٔ واقعی باید کشف دستگاه، جفت‌سازی و تبادل حرکت‌ها پیاده‌سازی و روی دو گوشی آزمایش شود.'));
   $('openTournament').addEventListener('click',()=>showFeature('تورنمنت','زیرساخت مسابقات و سرور در مرحلهٔ بعد اضافه می‌شود. هیچ مسابقهٔ آنلاین فعالی در این نسخه ادعا نمی‌شود.'));
   const openPuzzles=$('openPuzzles');if(openPuzzles)openPuzzles.addEventListener('click',()=>showFeature('۱۰۰۰ معمای شطرنجی','بخش معما در این نسخه از صفحهٔ اصلی فعال نیست.'));
-  $('openHistory').addEventListener('click',()=>showProfile());
+  $('openHistory').addEventListener('click',showHistory);
   $('openProfile').addEventListener('click',showProfile);
   $('featureClose').addEventListener('click',closeFeature);$('featureOk').addEventListener('click',closeFeature);
   $('featureModal').addEventListener('click',e=>{if(e.target===$('featureModal'))closeFeature();});
   $('profileClose').addEventListener('click',()=>$('profileModal').hidden=true);
   $('profileModal').addEventListener('click',e=>{if(e.target===$('profileModal'))$('profileModal').hidden=true;});
+  $('historyClose').addEventListener('click',closeHistory);
+  $('historyModal').addEventListener('click',e=>{if(e.target===$('historyModal'))closeHistory();});
   $('boardStyle').value=localStorage.getItem('royal.boardStyle')||'classic';$('pieceStyle').value=localStorage.getItem('royal.pieceStyle')||'classic';$('darkMode').checked=localStorage.getItem('royal.dark')==='true';$('musicEnabled').checked=localStorage.getItem('royal.music')==='true';$('languageSelect').value=localStorage.getItem('royal.language')||'fa';
   document.body.classList.toggle('royal-dark',$('darkMode').checked);
   function applyVisualPrefs(){
@@ -295,7 +314,7 @@
     if(shouldRestore&&history.state?.royalChessArena)history.back();
   }
   function closeArenaOverlay(){
-    const actions={promotionModal:()=>window.RoyalChessCancelPromotion?.(),settingsModal:()=>closeSettings(),analysisModal:()=>document.getElementById('analysisClose')?.click(),puzzleModal:()=>document.getElementById('puzzleClose')?.click(),featureModal:()=>document.getElementById('featureClose')?.click(),profileModal:()=>document.getElementById('profileClose')?.click()};
+    const actions={promotionModal:()=>window.RoyalChessCancelPromotion?.(),settingsModal:()=>closeSettings(),analysisModal:()=>document.getElementById('analysisClose')?.click(),puzzleModal:()=>document.getElementById('puzzleClose')?.click(),featureModal:()=>document.getElementById('featureClose')?.click(),profileModal:()=>document.getElementById('profileClose')?.click(),historyModal:()=>document.getElementById('historyClose')?.click()};
     for(const id of Object.keys(actions)){const node=document.getElementById(id);if(node&&!node.hidden){actions[id]();return true;}}
     return false;
   }
@@ -325,25 +344,6 @@
   $('enterArena').addEventListener('click',enterArena);
   $('backToHome').addEventListener('click',leaveArena);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement){/* Settings and arena remain inside the document fullscreen root. */}});
-  // Capture home navigation before individual listeners so every touch/click
-  // is dispatched by the actual button under the user's finger.
-  document.addEventListener('click',event=>{
-    const target=event.target instanceof Element?event.target.closest('#enterArena,#openAcademy,#openProfile,#settingsOpen,#settingsOpenTile,#openOnline,#openBluetooth,#openTournament,#openHistory'):null;
-    if(!target||!landingScreen.contains(target))return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    switch(target.id){
-      case 'enterArena': enterArena(); break;
-      case 'openAcademy': window.RoyalChessAcademy?.open?.(); break;
-      case 'openProfile': showProfile(); break;
-      case 'settingsOpen':
-      case 'settingsOpenTile': openSettings(); break;
-      case 'openOnline': showFeature('بازی آنلاین','اتصال اینترنتی و ساخت اتاق مسابقه هنوز در این نسخه فعال نشده است. این دکمه به بخش دیگری هدایت نمی‌شود.'); break;
-      case 'openBluetooth': showFeature('دوئل بلوتوث','ارتباط بلوتوث واقعی به پل بومی اندروید و آزمایش بین دو دستگاه نیاز دارد؛ این قابلیت هنوز فعال نیست.'); break;
-      case 'openTournament': showFeature('تورنمنت','سامانهٔ ثبت‌نام، جدول مسابقات و همگام‌سازی آنلاین هنوز آمادهٔ استفاده نیست. این گزینه به تنظیمات منتقل نمی‌شود.'); break;
-      case 'openHistory': showProfile(); break;
-    }
-  },true);
   // Public read-only hook for the independent review module.
   window.RoyalChess=window.RoyalChess||{};
   window.RoyalChess.getPGN=()=>game?game.pgn():'';

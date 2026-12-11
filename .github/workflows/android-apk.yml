@@ -92,6 +92,15 @@ jobs:
           JAVA
       - name: Sync Android assets
         run: npx cap sync android
+      - name: Verify Android WebView payload matches the tested web bundle
+        run: |
+          test -s android/app/src/main/assets/public/index.html
+          cmp www/index.html android/app/src/main/assets/public/index.html
+          cmp www/app.js android/app/src/main/assets/public/app.js
+          cmp www/royal-enhancements.js android/app/src/main/assets/public/royal-enhancements.js
+          cmp www/academy.js android/app/src/main/assets/public/academy.js
+          cmp www/royal-emerald-reference.css android/app/src/main/assets/public/royal-emerald-reference.css
+          cmp www/sw.js android/app/src/main/assets/public/sw.js
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
