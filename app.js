@@ -238,6 +238,10 @@
   function openSettings(){modal.hidden=false;modal.setAttribute('aria-hidden','false');$('difficulty').value=String(skill);$('saveSettings').checked=savePrefs;requestAnimationFrame(()=>$('difficulty').focus());}
   function closeSettings(){modal.hidden=true;modal.setAttribute('aria-hidden','true');}
   $('settingsOpen').addEventListener('click',openSettings);
+  $('languageFa').addEventListener('click',()=>{localStorage.setItem('royal.language','fa');$('languageSelect').value='fa';window.RoyalChessI18n?.apply?.('fa');$('languageFa').classList.add('is-active');$('languageEn').classList.remove('is-active');});
+  $('languageEn').addEventListener('click',()=>{localStorage.setItem('royal.language','en');$('languageSelect').value='en';window.RoyalChessI18n?.apply?.('en');$('languageEn').classList.add('is-active');$('languageFa').classList.remove('is-active');});
+  $('musicToggle').addEventListener('click',()=>{const enabled=!$('musicEnabled').checked;$('musicEnabled').checked=enabled;localStorage.setItem('royal.music',String(enabled));$('musicToggle').setAttribute('aria-pressed',String(enabled));$('musicToggle').style.opacity=enabled?'1':'.65';});
+
   $('arenaSettings').addEventListener('click',openSettings);
   $('settingsClose').addEventListener('click',closeSettings);
   modal.addEventListener('click',e=>{if(e.target===modal)closeSettings();});
