@@ -11,12 +11,19 @@ assert.equal((html.match(/id="openAcademy"/g) || []).length, 1, 'Home must conta
 assert.ok(html.includes('aria-label="ورود به آکادمی تاکتیک‌ها"'), 'Academy entry must be accessible');
 assert.ok(html.includes('آموزش تعاملی · تمرین · پیشرفت هوشمند'), 'Academy entry must communicate its purpose');
 assert.ok(academy.includes("$('openAcademy').addEventListener('click',open)"), 'Academy entry must open the Academy screen');
+assert.ok(academy.includes('window.RoyalChessAcademy=Object.freeze({open,home})'), 'Academy must expose an explicit navigation API');
+assert.ok(app.includes('Capture home navigation before individual listeners'), 'Home navigation must use capture-phase dispatch to prevent touch misrouting');
+assert.ok(app.includes("case 'openOnline': showFeature('بازی آنلاین'"), 'Online entry must open its own honest status, not another section');
+assert.ok(app.includes("case 'openTournament': showFeature('تورنمنت'"), 'Tournament entry must open its own status, not Settings');
+assert.equal((html.match(/id="openOnline"/g)||[]).length,1,'Online button must not be duplicated');
+assert.equal((html.match(/id="openBluetooth"/g)||[]).length,1,'Bluetooth button must not be duplicated');
+assert.equal((html.match(/id="openTournament"/g)||[]).length,1,'Tournament button must not be duplicated');
 assert.ok(academy.includes("$('academyScreen').hidden=false") && academy.includes("$('landingScreen').hidden=true"), 'Academy navigation must switch screens');
 assert.ok(css.includes('.academy-primary-action') && css.includes('border:2px solid'), 'Academy must have distinct visual priority');
 assert.ok(css.includes('overflow-y:auto'), 'Mobile home must remain scrollable on short screens');
 assert.ok(build.includes("'royal-emerald-reference.css'"), 'Web and Android build must copy the home stylesheet');
-assert.ok(sw.includes("royal-chess-shell-v43"), 'Service worker cache must be versioned');
-assert.ok(sw.includes("royal-emerald-reference.css?v=emerald-layout-05"), 'Precache URL must match index stylesheet version');
+assert.ok(sw.includes("royal-chess-shell-v44"), 'Service worker cache must be versioned');
+assert.ok(sw.includes("royal-emerald-reference.css?v=emerald-layout-06"), 'Precache URL must match index stylesheet version');
 assert.equal((sw.match(/'\.\/academy\.js'/g) || []).length, 1, 'Service worker must not duplicate Academy script');
 assert.ok(workflow.includes("royal-emerald-reference.css"), 'Android build must run when home stylesheet changes');
 const htmlIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
@@ -26,7 +33,8 @@ assert.deepEqual(missingTargets, [], 'Every unguarded app.js event target must e
 assert.ok(app.includes("const openPuzzles=$('openPuzzles');if(openPuzzles)"), 'Optional puzzle entry must not abort app initialization when absent');
 assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI arena entry must remain connected');
 assert.ok(html.includes('بازی با هوش مصنوعی') && html.includes('Stockfish'), 'AI entry must be explicit to the player');
-assert.ok(css.includes('max-width:1024px') && css.includes('orientation:portrait'), 'Tablet portrait layout must be scroll-safe and responsive');
+assert.ok(css.includes('orientation:portrait') && css.includes('max-width:1400px'), 'Tablet portrait layout must cover high-density and wide WebView viewports');
+assert.ok(css.includes('FINAL TABLET PORTRAIT SAFETY OVERRIDE'), 'Portrait layout must use the final document-scroll safety override');
 assert.ok(css.includes('overflow-y:auto'), 'Responsive home must expose all content through vertical scrolling');
 
 console.log('PASS home navigation targets, AI entry, Academy access, cache/build and tablet portrait regression checks');
