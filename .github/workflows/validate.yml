@@ -76,10 +76,9 @@ jobs:
           test -s node_modules/stockfish/bin/stockfish-18-lite-single.wasm
       - name: Exercise chess rules and Stockfish UCI engine
         run: npm run test:engine
-      - name: Validate interactive academy curriculum
-        run: npm run test:academy
       - name: Validate home actions, language controls and tablet layout
-        run: npm run test:home
+        run: |
+          npm run test:home
           test ! -e www/academy.js
           test ! -e www/academy
       - name: Validate all 300 offline puzzle solutions
