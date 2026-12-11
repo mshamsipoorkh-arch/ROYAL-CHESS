@@ -6,7 +6,7 @@
 const $=id=>document.getElementById(id);
 const STORE='royal.academy.v2';
 const GLYPH={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
-let lessons=[],progress=readProgress(),activeLesson=null,phase='teach',exerciseIndex=0,game=null,selected=null,hintUsed=false,firstTry=true,lessonStartedAt=0,exerciseAttempts=0,totalHints=0,totalAttempts=0;
+let lessons=[],progress=readProgress(),activeLesson=null,phase='teach',exerciseIndex=0,game=null,selected=null,hintUsed=false,firstTry=true,lessonStartedAt=0,exerciseAttempts=0,totalHints=0,totalAttempts=0,remediationShown=false;
 function readProgress(){try{const p=JSON.parse(localStorage.getItem(STORE)||'{}');return{completed:p.completed&&typeof p.completed==='object'?p.completed:{},skills:p.skills&&typeof p.skills==='object'?p.skills:{},events:Array.isArray(p.events)?p.events:[]};}catch{return{completed:{},skills:{},events:[]};}}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(progress));}catch(e){console.warn('Academy progress could not be saved',e);}}
 function today(){return new Date().toISOString().slice(0,10);}
@@ -40,7 +40,7 @@ function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&a
 function escapeAttr(value){return escapeHtml(value);}
 function startLesson(id){
  activeLesson=lessons.find(x=>x.id===id);if(!activeLesson)return;
- phase='teach';exerciseIndex=0;hintUsed=false;firstTry=true;exerciseAttempts=0;totalHints=0;totalAttempts=0;lessonStartedAt=Date.now();
+ phase='teach';exerciseIndex=0;hintUsed=false;firstTry=true;exerciseAttempts=0;totalHints=0;totalAttempts=0;remediationShown=false;lessonStartedAt=Date.now();
  $('academyMap').hidden=true;$('academyLesson').hidden=false;
  $('academyChapter').textContent=activeLesson.chapter+' · '+activeLesson.skill.toUpperCase();
  $('academyStageTitle').textContent=activeLesson.title;
@@ -61,11 +61,13 @@ function renderPhase(){
   $('academyBoardTurn').textContent='موقعیت آموزشی';
   $('academyBoardLegend').textContent='به ارتباط مهره‌ها و خانه‌های هدف توجه کن.';
   $('academyHint').hidden=true;$('academyHintArea').hidden=true;
-  $('academyNext').textContent='مفهوم را فهمیدم؛ شروع تمرین';
+  $('academyComprehension').hidden=false;$('academyUnderstood').hidden=false;$('academyNotYet').hidden=false;$('academyNotYet').textContent='هنوز نه؛ دوباره توضیح بده';
+  $('academyNext').hidden=true;$('academyNext').textContent='شروع تمرین';
   $('academyResult').hidden=true;
   drawBoard(t.fen,t.focus||[],false);
  }else{
   const ex=currentExercise();game=new Chess(ex.fen);hintUsed=false;exerciseAttempts=0;
+  $('academyComprehension').hidden=true;
   $('academyPhaseLabel').textContent=phase==='exercise'?'۲ · تمرین روی تخته':'۳ · آزمون انتقال';
   $('academyQuestion').textContent=ex.prompt;
   $('academyExplanation').textContent=phase==='exercise'?'حرکت یا خانهٔ درست را روی صفحه انتخاب کن. اگر لازم شد می‌توانی راهنمایی بگیری.':'همان مفهوم را در موقعیتی تازه به کار ببر؛ پاسخ تمرین قبلی را حفظ نکن.';
@@ -131,6 +133,20 @@ function successExercise(){
  if(ex.kind==='move')drawBoard(game.fen(),[],false);
  else drawBoard(ex.fen,[ex.targetSquare],false);
 }
+function handleComprehension(understood){
+ if(phase!=='teach')return;
+ const t=activeLesson.teach;
+ if(understood||remediationShown){
+  $('academyComprehension').hidden=true;$('academyNext').hidden=false;
+  $('academyFeedback').textContent=remediationShown?'خوب شد؛ حالا مفهوم را در یک تمرین واقعی امتحان می‌کنیم.':'عالی؛ حالا یادگیری را با یک موقعیت عملی می‌سنجیم.';
+  return;
+ }
+ remediationShown=true;
+ $('academyExplanation').textContent=t.remediation||('بیایید ساده‌تر نگاه کنیم: '+t.body);
+ $('academyFeedback').textContent='اشکالی ندارد؛ یادگیری با پرسیدن و دوباره دیدن شکل می‌گیرد. این بار به ارتباط مهره‌ها و خانه‌های هدف دقت کن.';
+ $('academyBoardLegend').textContent='توضیح دوباره: خطوط حمله و خانه‌های هدف را با هم دنبال کن.';
+ $('academyNotYet').hidden=true;$('academyUnderstood').textContent='حالا متوجه شدم؛ شروع تمرین';
+}
 function nextPhase(){
  if(phase==='teach'){phase='exercise';renderPhase();return;}
  if(phase==='exercise'){phase='transfer';renderPhase();return;}
@@ -157,4 +173,6 @@ $('academyMapBack').addEventListener('click',home);
 $('academyLessonBack').addEventListener('click',renderMap);
 $('academyNext').addEventListener('click',nextPhase);
 $('academyHint').addEventListener('click',showHint);
+$('academyUnderstood').addEventListener('click',()=>handleComprehension(true));
+$('academyNotYet').addEventListener('click',()=>handleComprehension(false));
 })();
