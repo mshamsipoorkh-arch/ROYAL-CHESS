@@ -19,10 +19,8 @@ assert.ok(sw.includes("royal-chess-shell-v42"), 'Service worker cache must be ve
 assert.ok(sw.includes("royal-emerald-reference.css?v=emerald-layout-05"), 'Precache URL must match index stylesheet version');
 assert.equal((sw.match(/'\.\/academy\.js'/g) || []).length, 1, 'Service worker must not duplicate Academy script');
 assert.ok(workflow.includes("royal-emerald-reference.css"), 'Android build must run when home stylesheet changes');
-console.log('Home layout, Academy navigation, responsive rules, build inclusion and cache checks passed.');
-
 const htmlIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
-const appEventTargets = [...app.matchAll(/\\$\\(['"]([^'"]+)['"]\\)\\.addEventListener/g)].map(match => match[1]);
+const appEventTargets = [...app.matchAll(/\$\(['"]([^'"]+)['"]\)\.addEventListener/g)].map(match => match[1]);
 const missingTargets = [...new Set(appEventTargets.filter(id => !htmlIds.has(id)))];
 assert.deepEqual(missingTargets, [], 'Every unguarded app.js event target must exist in index.html');
 assert.ok(app.includes("const openPuzzles=$('openPuzzles');if(openPuzzles)"), 'Optional puzzle entry must not abort app initialization when absent');
@@ -30,3 +28,5 @@ assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 
 assert.ok(html.includes('بازی با هوش مصنوعی') && html.includes('Stockfish'), 'AI entry must be explicit to the player');
 assert.ok(css.includes('max-width:1024px') && css.includes('orientation:portrait'), 'Tablet portrait layout must be scroll-safe and responsive');
 assert.ok(css.includes('overflow-y:auto'), 'Responsive home must expose all content through vertical scrolling');
+
+console.log('PASS home navigation targets, AI entry, Academy access, cache/build and tablet portrait regression checks');
