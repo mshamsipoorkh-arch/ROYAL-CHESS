@@ -1,44 +1,40 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
-const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html, app, academy, css, build, sw, workflow] = await Promise.all([
-  read('index.html'), read('app.js'), read('academy.js'), read('royal-emerald-reference.css'),
-  read('scripts/build-web.mjs'), read('sw.js'), read('.github/workflows/android-apk.yml')
-]);
+const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const build = await readFile(new URL('./build-web.mjs', import.meta.url), 'utf8');
+const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
 
-assert.equal((html.match(/id="openAcademy"/g) || []).length, 0, 'Tactical Academy must be removed from the current app');
-assert.ok(!html.includes('id="academyScreen"'), 'Tactical Academy screen must not ship in this build');
-assert.ok(!html.includes('./academy.js'), 'Tactical Academy script must not initialize in this build');
-assert.ok(!app.includes('Capture home navigation before individual listeners'), 'Home actions must not be intercepted by a second capture-phase dispatcher');
-assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI arena entry must use its single direct click handler');
-assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry must open its own history view, not the profile');
-assert.ok(app.includes("$('historyClose').addEventListener('click',closeHistory)"), 'History modal must have a working close action');
-assert.ok(app.includes("$('openOnline').addEventListener('click',()=>showFeature('بازی آنلاین'"), 'Online entry must open its own honest status, not another section');
-assert.ok(app.includes("$('openTournament').addEventListener('click',()=>showFeature('تورنمنت'"), 'Tournament entry must open its own status, not Settings');
-assert.equal((html.match(/id="openOnline"/g)||[]).length,1,'Online button must not be duplicated');
-assert.equal((html.match(/id="openBluetooth"/g)||[]).length,1,'Bluetooth button must not be duplicated');
-assert.equal((html.match(/id="openTournament"/g)||[]).length,1,'Tournament button must not be duplicated');
-assert.ok(app.includes("$('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث'"), 'Bluetooth entry must open its own honest status');
-assert.ok(css.includes('.academy-primary-action') && css.includes('border:2px solid'), 'Academy must have distinct visual priority');
-assert.ok(css.includes('overflow-y:auto'), 'Mobile home must remain scrollable on short screens');
-assert.ok(build.includes("'royal-emerald-reference.css'"), 'Web and Android build must copy the home stylesheet');
-assert.ok(sw.includes("royal-chess-shell-v47"), 'Service worker cache must be versioned');
-assert.ok(sw.includes("royal-emerald-reference.css?v=emerald-layout-08"), 'Precache URL must match index stylesheet version');
-assert.equal((sw.match(/'\.\/academy\.js'/g) || []).length, 1, 'Service worker must not duplicate Academy script');
-assert.ok(workflow.includes("royal-emerald-reference.css"), 'Android build must run when home stylesheet changes');
-const htmlIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
-const appEventTargets = [...app.matchAll(/\$\(['"]([^'"]+)['"]\)\.addEventListener/g)].map(match => match[1]);
-const missingTargets = [...new Set(appEventTargets.filter(id => !htmlIds.has(id)))];
-assert.deepEqual(missingTargets, [], 'Every unguarded app.js event target must exist in index.html');
-assert.ok(app.includes("const openPuzzles=$('openPuzzles');if(openPuzzles)"), 'Optional puzzle entry must not abort app initialization when absent');
-assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI arena entry must remain connected');
-assert.ok(html.includes('بازی با هوش مصنوعی') && html.includes('Stockfish'), 'AI entry must be explicit to the player');
-assert.ok(css.includes('orientation:portrait') && css.includes('max-width:1400px'), 'Tablet portrait layout must cover high-density and wide WebView viewports');
-assert.ok(css.includes('Portrait layout v08: document-level scrolling'), 'Portrait layout must not depend on a narrow max-width media query');
-assert.ok(css.includes('overflow:visible!important') && css.includes('min-height:100dvh!important'), 'Portrait document must expand and scroll instead of clipping the home screen');
-assert.ok(html.includes('id="historyModal"') && html.includes('id="historyList"'), 'History must have a dedicated view');
-assert.ok(build.includes('Verified Android/web source copies'), 'Build must verify byte-for-byte copies in the web bundle');
-assert.ok(css.includes('overflow-y:auto'), 'Responsive home must expose all content through vertical scrolling');
+const required = [
+  'homeScreen','gameScreen','settingsPage','homeStart','homeSettings','backHome',
+  'settings','gameSettings','closeSettings','saveSettings','newGame','undo',
+  'flip','zoomPlus','zoomMinus','resetZoom','board','engineStatus'
+];
+const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
+for (const id of required) assert.ok(ids.has(id), 'Missing original v0.4 UI element: ' + id);
 
-console.log('PASS home navigation targets, AI entry, Academy access, cache/build and tablet portrait regression checks');
+assert.ok(html.includes('id="homeScreen" class="home-screen"'), 'Home must be a dedicated screen');
+assert.ok(html.includes('id="gameScreen" hidden'), 'Game must be a separate screen, hidden until started');
+assert.ok(html.includes('id="settingsPage" class="settings-page" hidden'), 'Settings must be a separate screen');
+assert.ok(html.includes("$('homeStart').onclick=enterGame"), 'Start button must open the game screen');
+assert.ok(html.includes("$('backHome').onclick=()=>"), 'Back-to-home button must return to the home screen');
+assert.ok(html.includes("$('settings').onclick=openSettings"), 'Header settings button must open settings');
+assert.ok(html.includes("$('homeSettings').onclick=openSettings"), 'Home settings button must open settings');
+assert.ok(html.includes("$('gameSettings').onclick=openSettings"), 'In-game settings button must open settings');
+assert.ok(html.includes("$('closeSettings').onclick=closeSettings"), 'Settings close button must restore the previous screen');
+assert.ok(html.includes("$('saveSettings').onclick=()=>"), 'Save settings button must persist and return');
+assert.ok(html.includes("$('newGame').onclick=fresh"), 'New game button must restart the position');
+assert.ok(html.includes("$('undo').onclick=()=>"), 'Undo button must restore previous game state');
+assert.ok(html.includes("$('flip').onclick=()=>"), 'Board rotation button must work');
+assert.ok(html.includes("$('zoomPlus').onclick=()=>") && html.includes("$('zoomMinus').onclick=()=>"), 'Zoom controls must work');
+assert.ok(html.includes("new Worker(new URL('./engine/stockfish-loader.js', document.baseURI))"), 'Original UI must use the bundled local Stockfish worker');
+assert.ok(html.includes("engineWorker.postMessage('uci')") && html.includes("line.startsWith('bestmove')"), 'Stockfish UCI handshake and bestmove handling must be present');
+assert.ok(html.includes("engineWorker.postMessage('position fen '+C.fen(state))"), 'Stockfish must receive the current board position');
+assert.ok(!html.includes('stockfish-19') && !html.includes('Stockfish 19'), 'The app must not reference the unavailable Stockfish 19 worker');
+assert.ok(!html.includes('./app.js') && !html.includes('./academy.js'), 'The unrelated replacement app and Tactical Academy must not be loaded');
+assert.ok(!html.includes('id="academyScreen"') && !html.includes('id="openAcademy"'), 'Tactical Academy must remain excluded');
+assert.ok(html.includes('@media(max-width:480px)') && html.includes('@media(min-width:700px)'), 'Original responsive phone/tablet layouts must remain');
+assert.ok(build.includes('Required original Royal Chess v0.4 control'), 'Android build must verify the original UI controls');
+assert.ok(sw.includes('royal-chess-shell-v48'), 'Service worker cache must be versioned for the restored source');
+
+console.log('PASS original Royal Chess v0.4 screens, navigation controls, board actions, responsive layout and local Stockfish integration');
