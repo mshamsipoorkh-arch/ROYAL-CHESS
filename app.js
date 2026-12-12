@@ -30,7 +30,8 @@
   function initEngine(){
     if(!('Worker'in window)){status('مرورگر از موتور پشتیبانی نمی‌کند');return;}
     try{
-      if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}\n      const initializingEngine=engine=new Worker(new URL('./engine/runtime/stockfish.js',document.baseURI),{type:'classic'});
+      if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}
+      const initializingEngine=engine=new Worker(new URL('./engine/runtime/stockfish.js',document.baseURI),{type:'classic'});
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');applyEngineDifficulty();engine.postMessage('isready');return;}
