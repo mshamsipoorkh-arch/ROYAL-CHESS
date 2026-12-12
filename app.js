@@ -164,13 +164,8 @@
   function clearEngineSearchTimer(){
     if(engineSearchTimer){clearTimeout(engineSearchTimer);engineSearchTimer=null;}
   }
-  function startQueuedEngineSearch(){
-    if(!engine||!queuedEngineFen||engineJobKind!=='move')return;
-    const fen=queuedEngineFen;queuedEngineFen=null;
-    engine.postMessage('position fen '+fen);
-    engine.postMessage('go movetime '+engineThinkTime());
+  function armEngineSearchWatchdog(expectedEpoch){
     clearEngineSearchTimer();
-    const expectedEpoch=searchEpoch;
     engineSearchTimer=window.setTimeout(()=>{
       if(engineJobKind!=='move'||searchEpoch!==expectedEpoch)return;
       clearEngineSearchTimer();engineThinking=false;engineAwaitingSearchReady=false;
@@ -186,6 +181,13 @@
       status('پاسخ موتور دیر شد؛ راه‌اندازی دوباره…');
       initEngine();
     },12000);
+  }
+  function startQueuedEngineSearch(){
+    if(!engine||!queuedEngineFen||engineJobKind!=='move')return;
+    const fen=queuedEngineFen;queuedEngineFen=null;
+    engine.postMessage('position fen '+fen);
+    engine.postMessage('go movetime '+engineThinkTime());
+    armEngineSearchWatchdog(searchEpoch);
   }
   function requestEngineMove(){
     if(!game||game.turn()!=='b'||game.game_over())return;
@@ -203,6 +205,7 @@
     // Synchronize after option changes before each search. This prevents a new
     // search from racing a pending UCI option/readiness command on mobile WebView.
     engine.postMessage('isready');
+    armEngineSearchWatchdog(searchEpoch);
   }
   function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to,color:last.color,san:last.san};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();initEngine();}
   function squareName(r,c){return files[c]+(8-r);}
@@ -284,7 +287,7 @@
     const p=game.get(sq);if(p&&p.color===game.turn()&&game.turn()==='w'){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
     else{selected=null;legal=[];message.textContent=game.turn()==='b'?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.';}render();
   }
-  function fresh(){clearEngineSearchTimer();engineAwaitingSearchReady=false;queuedEngineFen=null;engineDepth.textContent='آماده‌به‌کار';evaluationText.textContent='۰٫۰';evaluationFill.style.width='50%';bestLine.textContent='پس از آغاز بازی نمایش داده می‌شود';gameEpoch++;enginePending=false;engineThinking=false;analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engine&&engineJobKind!=='idle'){if(engineAwaitingSearchReady){engineJobKind='idle';}else{engineJobKind='cancelled';engine.postMessage('stop');}}else engineJobKind='idle';if(engine){engine.postMessage('ucinewgame');applyEngineDifficulty();}game.reset();selected=null;legal=[];lastMove=null;$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);persistGame();render();message.textContent='بازی تازه آغاز شد؛ قدرت حریف روی سطح '+skill+' از ۱۰۰ تنظیم است.';}
+  function fresh(){const wasAwaitingSearchReady=engineAwaitingSearchReady;clearEngineSearchTimer();engineAwaitingSearchReady=false;queuedEngineFen=null;engineDepth.textContent='آماده‌به‌کار';evaluationText.textContent='۰٫۰';evaluationFill.style.width='50%';bestLine.textContent='پس از آغاز بازی نمایش داده می‌شود';gameEpoch++;enginePending=false;engineThinking=false;analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engine&&engineJobKind!=='idle'){if(wasAwaitingSearchReady){engineJobKind='idle';}else{engineJobKind='cancelled';engine.postMessage('stop');}}else engineJobKind='idle';if(engine){engine.postMessage('ucinewgame');applyEngineDifficulty();}game.reset();selected=null;legal=[];lastMove=null;$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);persistGame();render();message.textContent='بازی تازه آغاز شد؛ قدرت حریف روی سطح '+skill+' از ۱۰۰ تنظیم است.';}
   $('newGame').addEventListener('click',fresh);
   $('undoMove').addEventListener('click',()=>{if(engineThinking&&engine){engine.postMessage('stop');engineThinking=false;engineJobKind='cancelled';}let undone=game.undo();if(undone&&game.turn()==='b')game.undo();if(undone){gameEpoch++;enginePending=false;selected=null;legal=[];lastMove=null;if(engine)engine.postMessage('ucinewgame');persistGame();render();message.textContent='آخرین نوبت بازگردانده شد.';}else message.textContent='حرکتی برای بازگشت وجود ندارد.';});
   $('flipBoard').addEventListener('click',()=>{flipped=!flipped;render();});
@@ -302,7 +305,7 @@
   modal.addEventListener('click',e=>{if(e.target===modal)closeSettings();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSettings();});
   $('settingsOpenTile').addEventListener('click',openSettings);
-  $('difficulty').addEventListener('change',()=>{const chosen=Number($('difficulty').value);if(!Number.isInteger(chosen)||chosen<1||chosen>100)return;skill=chosen;$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}if(engine&&engineReady)applyEngineDifficulty();});
+  $('difficulty').addEventListener('change',()=>{const chosen=Number($('difficulty').value);if(!Number.isInteger(chosen)||chosen<1||chosen>100)return;skill=chosen;$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}});
   $('openHistory').addEventListener('click',showHistory);
   $('featureClose').addEventListener('click',closeFeature);$('featureOk').addEventListener('click',closeFeature);
   $('featureModal').addEventListener('click',e=>{if(e.target===$('featureModal'))closeFeature();});
@@ -403,8 +406,7 @@
     }
     $('difficulty').value=String(skill);
     $('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);
-    if(engine){
-      if(engineThinking){engine.postMessage('stop');engineThinking=false;engineJobKind='cancelled';}
+    if(engine&&!closeUnfinishedMatch){
       applyEngineDifficulty();
       engine.postMessage('isready');
     }
