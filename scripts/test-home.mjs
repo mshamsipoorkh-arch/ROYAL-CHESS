@@ -20,6 +20,12 @@ assert.equal((html.match(/id="openOnline"/g)||[]).length,1,'Online button must n
 assert.equal((html.match(/id="openBluetooth"/g)||[]).length,1,'Bluetooth button must not be duplicated');
 assert.equal((html.match(/id="openTournament"/g)||[]).length,1,'Tournament button must not be duplicated');
 assert.ok(app.includes("$('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث'"), 'Bluetooth entry must open its own honest status');
+assert.ok(app.includes("document.addEventListener('click',event=>"), 'Home navigation must have an explicit capture-phase route guard');
+assert.ok(app.includes("case 'openOnline': showFeature('بازی آنلاین'"), 'Online button capture route must open Online');
+assert.ok(app.includes("case 'openBluetooth': showFeature('دوئل بلوتوث'"), 'Bluetooth button capture route must open Bluetooth duel');
+assert.ok(app.includes("const button=event.target.closest('#settingsSave')"), 'Difficulty save must be handled before legacy target listeners');
+assert.ok(app.includes("skill=chosen;") && app.includes("localStorage.setItem('royal.level',String(skill))"), 'Difficulty save must persist the exact selected level');
+
 assert.ok(css.includes('.academy-primary-action') && css.includes('border:2px solid'), 'Academy must have distinct visual priority');
 assert.ok(css.includes('overflow-y:auto'), 'Mobile home must remain scrollable on short screens');
 assert.ok(build.includes("'royal-emerald-reference.css'"), 'Web and Android build must copy the home stylesheet');
