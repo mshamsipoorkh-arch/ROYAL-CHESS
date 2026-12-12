@@ -36,7 +36,7 @@ assert.ok(updater.includes('lite-single.js') && updater.includes('lite-single.wa
 assert.ok(sw.includes('royal-chess-engine-updates') && sw.includes('engine/runtime/stockfish.js'), 'Service worker must prefer verified engine updates and keep bundled fallback');
 assert.ok(build.includes("'engine-updater.js'"), 'Android web bundle must include the engine updater');
 assert.ok(build.includes("engine/runtime/stockfish.js"), 'Android bundle must include a built-in engine fallback');
-assert.ok(sw.includes("royal-chess-shell-v48"), 'Service worker cache must be versioned');
+assert.ok(sw.includes("royal-chess-shell-v49"), 'Service worker cache must be versioned');
 assert.ok(sw.includes("royal-emerald-reference.css?v=emerald-layout-08"), 'Precache URL must match index stylesheet version');
 assert.equal((sw.match(/'\.\/academy\.js'/g) || []).length, 1, 'Service worker must not duplicate Academy script');
 assert.ok(workflow.includes("royal-emerald-reference.css"), 'Android build must run when home stylesheet changes');
