@@ -72,6 +72,7 @@
   }
   async function installLatest(){
     if(!latest)return;
+    if(document.querySelector('#gameScreen:not([hidden])')&&!confirm('برای فعال‌شدن موتور جدید، برنامه دوباره بارگذاری می‌شود و بازیِ در حال انجام ممکن است از دست برود. ادامه می‌دهید؟'))return;
     const button=$('engineInstallUpdate');button.disabled=true;$('engineCheckUpdate').disabled=true;
     try{
       message('دریافت فایل‌های موتور '+latest.version+' آغاز شد…');
