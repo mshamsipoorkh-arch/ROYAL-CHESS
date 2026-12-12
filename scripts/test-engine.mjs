@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { Chess } = require('chess.js');
@@ -18,31 +17,29 @@ function hasMove(fen, from, to, promotion) {
 const castle = 'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1';
 assert.ok(hasMove(castle, 'e1', 'g1'), 'white kingside castling must be legal');
 assert.ok(hasMove(castle, 'e1', 'c1'), 'white queenside castling must be legal');
-
 const enPassant = '8/8/8/3pP3/8/8/8/4K2k w - d6 0 1';
 assert.ok(hasMove(enPassant, 'e5', 'd6'), 'en-passant capture must be legal');
-
 const promotion = '4k3/P7/8/8/8/8/8/4K3 w - - 0 1';
 for (const piece of ['q', 'r', 'b', 'n']) {
   assert.ok(hasMove(promotion, 'a7', 'a8', piece), 'promotion to ' + piece + ' must be legal');
 }
+assert.equal(new Chess('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1').in_checkmate(), true, 'checkmate must be detected');
+assert.equal(new Chess('7k/5Q2/6K1/8/8/8/8/8 b - - 0 1').in_stalemate(), true, 'stalemate must be detected');
 
-const mate = new Chess('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1');
-assert.equal(mate.in_checkmate(), true, 'checkmate must be detected');
-const stalemate = new Chess('7k/5Q2/6K1/8/8/8/8/8 b - - 0 1');
-assert.equal(stalemate.in_stalemate(), true, 'stalemate must be detected');
-
-// Execute the exact checked-in Stockfish JS + WASM pair as a Node process.
-// This uses the upstream-supported stdin/stdout UCI interface and avoids
-// assuming the npm wrapper can load an arbitrary vendored engine path.
+// Exercise repeated searches in one persistent Stockfish process. A single
+// successful first move is not enough: the app must get valid replies on
+// consecutive turns without recreating the engine after every move.
 const enginePath = require.resolve('stockfish/bin/stockfish-18-lite-single.js');
-const timeoutMs = 30000;
-
+const requiredEngineTurns = 8;
 const result = await new Promise((resolve, reject) => {
   const engine = spawn(process.execPath, [enginePath], { stdio: ['pipe', 'pipe', 'pipe'] });
   let buffer = '';
   let stderr = '';
   let settled = false;
+  let initialized = false;
+  let waitingForSearchReady = false;
+  let engineTurns = 0;
+  let game = new Chess();
   let timer;
 
   const finish = (error, value) => {
@@ -52,10 +49,19 @@ const result = await new Promise((resolve, reject) => {
     try { engine.kill(); } catch {}
     if (error) reject(error); else resolve(value);
   };
-
   const send = command => engine.stdin.write(command + '\n');
-  timer = setTimeout(() => finish(new Error('Stockfish UCI handshake/search timed out. stderr: ' + stderr)), timeoutMs);
+  const beginSearch = () => {
+    waitingForSearchReady = true;
+    send('isready');
+  };
+  const makeWhiteMove = () => {
+    const choices = game.moves({ verbose: true });
+    assert.ok(choices.length, 'white must have a legal move before each engine search');
+    const move = choices[0];
+    assert.ok(game.move({ from: move.from, to: move.to, promotion: move.promotion || 'q' }));
+  };
 
+  timer = setTimeout(() => finish(new Error('Stockfish timed out during sequential UCI searches. stderr: ' + stderr)), 30000);
   engine.once('error', error => finish(error));
   engine.stderr.setEncoding('utf8');
   engine.stderr.on('data', chunk => { stderr += chunk; });
@@ -67,36 +73,45 @@ const result = await new Promise((resolve, reject) => {
     for (const raw of lines) {
       const line = raw.trim();
       if (line === 'uciok') {
-        send('isready');
+        send('setoption name Threads value 1');
+        send('setoption name Hash value 32');
+        send('setoption name MultiPV value 1');
+        beginSearch();
       } else if (line === 'readyok') {
-        send('position startpos');
-        send('go depth 8');
+        if (!initialized) {
+          initialized = true;
+          makeWhiteMove();
+          beginSearch();
+        } else if (waitingForSearchReady) {
+          waitingForSearchReady = false;
+          send('position fen ' + game.fen());
+          send('go movetime 250');
+        }
       } else if (line.startsWith('bestmove ')) {
         const uci = line.split(/\s+/)[1];
-        if (!uci || uci === '(none)') {
-          finish(new Error('Stockfish returned no move: ' + line));
-          return;
-        }
-        const game = new Chess();
+        assert.ok(uci && uci !== '(none)', 'Stockfish must return a move on engine turn ' + (engineTurns + 1));
+        assert.equal(game.turn(), 'b', 'engine must move for black');
         const move = game.move({
           from: uci.slice(0, 2),
           to: uci.slice(2, 4),
           promotion: uci[4] || 'q'
         });
-        if (!move) {
-          finish(new Error('Stockfish returned an illegal start-position move: ' + uci));
+        assert.ok(move, 'Stockfish returned a legal move on engine turn ' + (engineTurns + 1) + ': ' + uci);
+        engineTurns++;
+        if (engineTurns >= requiredEngineTurns) {
+          finish(null, { engineTurns, lastMove: uci });
           return;
         }
-        finish(null, { uci, san: move.san });
-        return;
+        makeWhiteMove();
+        beginSearch();
       }
     }
   });
   engine.once('exit', (code, signal) => {
-    if (!settled) finish(new Error('Stockfish exited before bestmove (code=' + code + ', signal=' + signal + '). stderr: ' + stderr));
+    if (!settled) finish(new Error('Stockfish exited before completing sequential searches (code=' + code + ', signal=' + signal + '). stderr: ' + stderr));
   });
   engine.once('spawn', () => send('uci'));
 });
 
 console.log('PASS chess.js special rules: castling, en passant, all promotions, checkmate, stalemate');
-console.log('PASS Stockfish 18.0.8 Lite UCI: uciok -> readyok -> bestmove ' + result.uci + ' (' + result.san + ')');
+console.log('PASS Stockfish 18.0.8 Lite: ' + result.engineTurns + ' consecutive legal engine replies in one persistent process (last ' + result.lastMove + ')');
