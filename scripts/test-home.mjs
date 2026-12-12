@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html, app, build, sw] = await Promise.all([
-  read('index.html'), read('app.js'), read('scripts/build-web.mjs'), read('sw.js')
+const [html, app, build, sw, enhancements] = await Promise.all([
+  read('index.html'), read('app.js'), read('scripts/build-web.mjs'), read('sw.js'), read('royal-enhancements.js')
 ]);
 const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'), html.indexOf('<div class="home-footer-note">'));
 assert.ok(menu.includes('id="enterArena"'), 'AI play remains on home');
@@ -19,4 +19,12 @@ assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry remains connected');
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');
 assert.ok(app.includes("localStorage.setItem('royal.level',String(skill))"), 'Difficulty persistence remains');
-console.log('PASS: focused three-entry home, no dormant online/tournament/update controls, AI/settings/history handlers and clean update cache.');
+assert.ok(app.includes("closeUnfinishedMatch") && app.includes("fresh();leaveArena()"), 'Saving a new level closes an unfinished match and returns home');
+const fa = enhancements.slice(enhancements.indexOf('const homeFa ='), enhancements.indexOf('const homeEn ='));
+const en = enhancements.slice(enhancements.indexOf('const homeEn ='), enhancements.indexOf('function applyLanguage'));
+assert.equal((fa.match(/\['/g) || []).length, 3, 'Persian home translations match exactly three cards');
+assert.equal((en.match(/\['/g) || []).length, 3, 'English home translations match exactly three cards');
+assert.ok(fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels map to history and settings');
+assert.ok(en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels map to history and settings');
+assert.ok(!enhancements.includes('بازی آنلاین') && !enhancements.includes('دوئل بلوتوث') && !enhancements.includes('Online play') && !enhancements.includes('Bluetooth duel'), 'Legacy online and Bluetooth labels are removed from localization');
+console.log('PASS: three home cards, correct Persian/English labels, no legacy online/Bluetooth/tournament labels, unfinished-game close behavior, AI/settings/history handlers and clean update cache.');
