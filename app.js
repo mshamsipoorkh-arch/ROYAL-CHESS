@@ -277,17 +277,9 @@
   $('settingsSave').addEventListener('click',()=>{const chosen=Number($('difficulty').value);if(!Number.isInteger(chosen)||chosen<1||chosen>100){message.textContent='سطح انتخاب‌شده معتبر نیست.';return;}skill=chosen;savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.level');localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.setItem('royal.save','false');} $('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(engine){if(engineThinking){engine.postMessage('stop');engineThinking=false;engineJobKind='cancelled';}applyEngineDifficulty();}closeSettings();message.textContent='تنظیمات ذخیره شد؛ سطح '+skill+' از ۱۰۰ از بازی بعدی اعمال می‌شود.';});
   $('settingsOpenTile').addEventListener('click',openSettings);
   $('difficulty').addEventListener('change',()=>{const chosen=Number($('difficulty').value);if(!Number.isInteger(chosen)||chosen<1||chosen>100)return;skill=chosen;$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}if(engine&&engineReady)applyEngineDifficulty();});
-  $('openEngineUpdates')?.addEventListener('click',()=>{openSettings();requestAnimationFrame(()=>{$('engineUpdatePanel')?.scrollIntoView({behavior:'smooth',block:'center'});});});
-  $('openOnline').addEventListener('click',()=>showFeature('بازی آنلاین','بخش بازی آنلاین در طراحی قرار گرفته است؛ اتصال سرور و ساخت اتاق مسابقه در مرحلهٔ بعد پیاده‌سازی می‌شود.'));
-  $('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث','برای بازی دونفرهٔ واقعی باید کشف دستگاه، جفت‌سازی و تبادل حرکت‌ها پیاده‌سازی و روی دو گوشی آزمایش شود.'));
-  $('openTournament').addEventListener('click',()=>showFeature('تورنمنت','زیرساخت مسابقات و سرور در مرحلهٔ بعد اضافه می‌شود. هیچ مسابقهٔ آنلاین فعالی در این نسخه ادعا نمی‌شود.'));
-  const openPuzzles=$('openPuzzles');if(openPuzzles)openPuzzles.addEventListener('click',()=>showFeature('۱۰۰۰ معمای شطرنجی','بخش معما در این نسخه از صفحهٔ اصلی فعال نیست.'));
   $('openHistory').addEventListener('click',showHistory);
-  $('openProfile').addEventListener('click',showProfile);
   $('featureClose').addEventListener('click',closeFeature);$('featureOk').addEventListener('click',closeFeature);
   $('featureModal').addEventListener('click',e=>{if(e.target===$('featureModal'))closeFeature();});
-  $('profileClose').addEventListener('click',()=>$('profileModal').hidden=true);
-  $('profileModal').addEventListener('click',e=>{if(e.target===$('profileModal'))$('profileModal').hidden=true;});
   $('historyClose').addEventListener('click',closeHistory);
   $('historyModal').addEventListener('click',e=>{if(e.target===$('historyModal'))closeHistory();});
   $('boardStyle').value=localStorage.getItem('royal.boardStyle')||'classic';$('pieceStyle').value=localStorage.getItem('royal.pieceStyle')||'classic';$('darkMode').checked=localStorage.getItem('royal.dark')==='true';$('musicEnabled').checked=localStorage.getItem('royal.music')==='true';$('languageSelect').value=localStorage.getItem('royal.language')||'fa';
@@ -361,23 +353,7 @@
   const capacitorApp=window.Capacitor?.Plugins?.App;
   capacitorApp?.addListener?.('backButton',()=>{if(!closeArenaOverlay())leaveArena();});
 
-  // Guard home navigation against touch/capture handlers and stale delegated listeners.
-  // These explicit capture routes always win before any nested/legacy click handler.
-  document.addEventListener('click',event=>{
-    const button=event.target.closest('#openOnline,#openBluetooth,#openTournament,#openHistory,#openProfile,#settingsOpenTile,#openEngineUpdates');
-    if(!button)return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    switch(button.id){
-      case 'openOnline': showFeature('بازی آنلاین','بخش بازی آنلاین در طراحی قرار گرفته است؛ اتصال سرور و ساخت اتاق مسابقه در مرحلهٔ بعد پیاده‌سازی می‌شود.'); break;
-      case 'openBluetooth': showFeature('دوئل بلوتوث','برای بازی دونفرهٔ واقعی باید کشف دستگاه، جفت‌سازی و تبادل حرکت‌ها پیاده‌سازی و روی دو گوشی آزمایش شود.'); break;
-      case 'openTournament': showFeature('تورنمنت','زیرساخت مسابقات و سرور در مرحلهٔ بعد اضافه می‌شود. هیچ مسابقهٔ آنلاین فعالی در این نسخه ادعا نمی‌شود.'); break;
-      case 'openHistory': showHistory(); break;
-      case 'openProfile': showProfile(); break;
-      case 'settingsOpenTile': openSettings(); break;
-      case 'openEngineUpdates': openSettings(); requestAnimationFrame(()=>document.getElementById('engineUpdatePanel')?.scrollIntoView({behavior:'smooth',block:'center'})); break;
-    }
-  },true);
+  // Navigation is intentionally limited to AI play, settings and game history.
 
   // Save the exact selected level at the document capture phase, before any
   // legacy or translated button handler can reset or redirect the click.
