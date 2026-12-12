@@ -29,19 +29,7 @@ try {
 }
 await mkdir(join(out, 'engine/vendor'), { recursive: true });
 await mkdir(join(out, 'engine/runtime'), { recursive: true });
-// Keep the worker same-origin, but point the generated Capacitor bundle at its local engine files.
-await cp(join(root, 'engine/stockfish-loader.js'), join(out, 'engine/stockfish-loader.js'));
-await writeFile(join(out, 'engine/stockfish-loader.js'), `/* Generated worker entry for the selected Stockfish.js Lite Single engine. */
-'use strict';
-const ENGINE_BASE = new URL('./runtime/', self.location.href).toString();
-self.Module = self.Module || {};
-self.Module.locateFile = function (path) {
-  if (String(path).endsWith('.wasm')) return new URL('stockfish.wasm', ENGINE_BASE).toString();
-  return new URL(path, ENGINE_BASE).toString();
-};
-importScripts(ENGINE_BASE + 'stockfish.js');
-`, 'utf8');
-await mkdir(join(out, 'vendor'), { recursive: true });
+// Stockfish JS and its matching WASM are colocated and loaded directly as a Web Worker.\nawait mkdir(join(out, 'vendor'), { recursive: true });
 
 const chess = join(root, 'node_modules/chess.js/chess.js');
 if (!existsSync(chess)) throw new Error('Pinned chess.js browser bundle not found');
@@ -75,8 +63,7 @@ License: BSD-2-Clause. The upstream license is included as THIRD_PARTY_CHESSJS_L
 `;
 await writeFile(join(out, 'THIRD_PARTY_NOTICES.txt'), notices, 'utf8');
 
-// The source service worker must not precache generated files that are absent from GitHub Pages.
-// In the Capacitor bundle, both engine files exist locally and can be safely precached.
+// The service worker must precache the exact JS worker and its colocated WASM binary.
 const swPath = join(out, 'sw.js');
 if (existsSync(balancedPuzzlePath)) {
   const swForPuzzle = await readFile(swPath, 'utf8');
@@ -86,15 +73,9 @@ if (existsSync(balancedPuzzlePath)) {
   }
 }
 const sw = await readFile(swPath, 'utf8');
-const precacheNeedle = "'./engine/stockfish-loader.js','./vendor/chess.js'";
-const localEngineFiles = [
-  "'./engine/vendor/stockfish-18-lite-single.js'",
-  "'./engine/vendor/stockfish-18-lite-single.wasm'"
-];
-if (sw.includes(precacheNeedle)) {
-  await writeFile(swPath, sw.replace(precacheNeedle, "'./engine/stockfish-loader.js','./engine/vendor/stockfish-18-lite-single.js','./engine/vendor/stockfish-18-lite-single.wasm','./vendor/chess.js'"), 'utf8');
-} else if (!localEngineFiles.every(file => sw.includes(file))) {
-  throw new Error('Service worker does not precache both local Stockfish Lite files');
+const localEngineFiles = ["'./engine/runtime/stockfish.js'", "'./engine/runtime/stockfish.wasm'"];
+if (!localEngineFiles.every(file => sw.includes(file))) {
+  throw new Error('Service worker must precache the direct Stockfish worker and matching WASM files');
 }
 // Verify that the exact source files—not stale or previously generated variants—land in www.
 const mirroredFiles = ['index.html','styles.css','royal-emerald-reference.css','app.js','royal-enhancements.js','academy.js'];
