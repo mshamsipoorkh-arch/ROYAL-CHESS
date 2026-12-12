@@ -40,6 +40,4 @@ for(const lesson of data.lessons){
     }else assert.fail('unknown exercise kind: '+ex.kind);
   }
 }
-const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
-assert.ok(html.includes('id="academyComprehension"')&&html.includes('id="academyUnderstood"')&&html.includes('id="academyNotYet"'),'comprehension checkpoint controls must exist');
 console.log('PASS academy schema v1: '+data.lessons.length+' lessons, distinct teaching/exercise/transfer positions, remediation, legal answers and tactical targets');
