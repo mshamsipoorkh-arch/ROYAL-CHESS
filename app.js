@@ -171,6 +171,8 @@
       clearEngineSearchTimer();engineThinking=false;engineAwaitingSearchReady=false;
       if(engineRecoveryAttempts>=1){
         enginePending=false;engineJobKind='idle';
+        const unresponsiveEngine=engine;engine=null;engineReady=false;
+        try{unresponsiveEngine&&unresponsiveEngine.terminate();}catch(_){}
         status('موتور پاسخ نداد؛ بازی متوقف شد');
         message.textContent='Stockfish پس از تلاش مجدد هم پاسخ نداد. برای جلوگیری از قفل‌شدن بازی، موتور متوقف شد.';
         return;
