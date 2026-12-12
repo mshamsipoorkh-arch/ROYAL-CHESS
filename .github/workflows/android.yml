@@ -37,6 +37,9 @@ jobs:
       - name: Test chess rules and Stockfish 18 UCI
         run: npm run test:engine
 
+      - name: Test home navigation and difficulty persistence
+        run: npm run test:home
+
       - name: Build offline web bundle
         run: npm run build:web
 
