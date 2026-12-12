@@ -357,6 +357,53 @@
   const capacitorApp=window.Capacitor?.Plugins?.App;
   capacitorApp?.addListener?.('backButton',()=>{if(!closeArenaOverlay())leaveArena();});
 
+  // Guard home navigation against touch/capture handlers and stale delegated listeners.
+  // These explicit capture routes always win before any nested/legacy click handler.
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('#openOnline,#openBluetooth,#openTournament,#openHistory,#openProfile,#settingsOpenTile');
+    if(!button)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    switch(button.id){
+      case 'openOnline': showFeature('بازی آنلاین','بخش بازی آنلاین در طراحی قرار گرفته است؛ اتصال سرور و ساخت اتاق مسابقه در مرحلهٔ بعد پیاده‌سازی می‌شود.'); break;
+      case 'openBluetooth': showFeature('دوئل بلوتوث','برای بازی دونفرهٔ واقعی باید کشف دستگاه، جفت‌سازی و تبادل حرکت‌ها پیاده‌سازی و روی دو گوشی آزمایش شود.'); break;
+      case 'openTournament': showFeature('تورنمنت','زیرساخت مسابقات و سرور در مرحلهٔ بعد اضافه می‌شود. هیچ مسابقهٔ آنلاین فعالی در این نسخه ادعا نمی‌شود.'); break;
+      case 'openHistory': showHistory(); break;
+      case 'openProfile': showProfile(); break;
+      case 'settingsOpenTile': openSettings(); break;
+    }
+  },true);
+
+  // Save the exact selected level at the document capture phase, before any
+  // legacy or translated button handler can reset or redirect the click.
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('#settingsSave');
+    if(!button)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const chosen=Number($('difficulty').value);
+    if(!Number.isInteger(chosen)||chosen<1||chosen>100){message.textContent='سطح انتخاب‌شده معتبر نیست.';return;}
+    skill=chosen;
+    savePrefs=$('saveSettings').checked;
+    if(savePrefs){
+      localStorage.setItem('royal.level',String(skill));
+      localStorage.setItem('royal.save','true');
+    }else{
+      localStorage.removeItem('royal.level');
+      localStorage.removeItem('royal.skill');
+      localStorage.setItem('royal.save','false');
+    }
+    $('difficulty').value=String(skill);
+    $('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);
+    if(engine){
+      if(engineThinking){engine.postMessage('stop');engineThinking=false;engineJobKind='cancelled';}
+      applyEngineDifficulty();
+      engine.postMessage('isready');
+    }
+    closeSettings();
+    message.textContent='تنظیمات ذخیره شد؛ سطح '+skill+' از ۱۰۰ برای بازی اعمال شد.';
+  },true);
+
   $('enterArena').addEventListener('click',enterArena);
   $('backToHome').addEventListener('click',leaveArena);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement){/* Settings and arena remain inside the document fullscreen root. */}});
