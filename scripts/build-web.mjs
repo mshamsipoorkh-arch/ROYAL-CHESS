@@ -7,7 +7,7 @@ const out = join(root, 'www');
 // Always rebuild from a clean output directory so removed engine versions cannot survive in stale bundles.
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'app.js', 'royal-enhancements.js', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md']) {
+for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'app.js', 'engine-updater.js', 'royal-enhancements.js', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md']) {
   await cp(join(root, file), join(out, file));
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
@@ -28,17 +28,18 @@ try {
   console.warn('Balanced puzzle download skipped; the app will use its online fallback and local starter set:', error.message);
 }
 await mkdir(join(out, 'engine/vendor'), { recursive: true });
+await mkdir(join(out, 'engine/runtime'), { recursive: true });
 // Keep the worker same-origin, but point the generated Capacitor bundle at its local engine files.
 await cp(join(root, 'engine/stockfish-loader.js'), join(out, 'engine/stockfish-loader.js'));
-await writeFile(join(out, 'engine/stockfish-loader.js'), `/* Generated local Stockfish.js 18.0.8 worker bootstrap. */
+await writeFile(join(out, 'engine/stockfish-loader.js'), `/* Generated worker entry for the selected Stockfish.js Lite Single engine. */
 'use strict';
-const ENGINE_BASE = new URL('./vendor/', self.location.href).toString();
+const ENGINE_BASE = new URL('./runtime/', self.location.href).toString();
 self.Module = self.Module || {};
 self.Module.locateFile = function (path) {
-  if (String(path).endsWith('.wasm')) return new URL('stockfish-18-lite-single.wasm', ENGINE_BASE).toString();
+  if (String(path).endsWith('.wasm')) return new URL('stockfish.wasm', ENGINE_BASE).toString();
   return new URL(path, ENGINE_BASE).toString();
 };
-importScripts(ENGINE_BASE + 'stockfish-18-lite-single.js');
+importScripts(ENGINE_BASE + 'stockfish.js');
 `, 'utf8');
 await mkdir(join(out, 'vendor'), { recursive: true });
 
@@ -52,6 +53,8 @@ for (const file of ['stockfish-18-lite-single.js', 'stockfish-18-lite-single.was
   if (!existsSync(source)) throw new Error('Missing Stockfish distribution file: ' + file);
   await cp(source, join(out, 'engine/vendor', file));
 }
+await cp(join(sfDir, 'stockfish-18-lite-single.js'), join(out, 'engine/runtime/stockfish.js'));
+await cp(join(sfDir, 'stockfish-18-lite-single.wasm'), join(out, 'engine/runtime/stockfish.wasm'));
 const license = join(root, 'node_modules/stockfish/Copying.txt');
 if (existsSync(license)) await cp(license, join(out, 'THIRD_PARTY_STOCKFISH_GPL-3.0.txt'));
 const chessLicense = join(root, 'node_modules/chess.js/LICENSE');
