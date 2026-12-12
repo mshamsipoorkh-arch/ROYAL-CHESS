@@ -9,6 +9,7 @@
   let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1,engineJobKind='idle';
   let reviewPosition=null,reviewMoves=[],reviewIndex=0,analysisQueue=[],analysisRunning=false,analysisCurrent=null,analysisResults=[],analysisTimer=null;
   let skill=Number(localStorage.getItem('royal.level')||(localStorage.getItem('royal.skill')?((Number(localStorage.getItem('royal.skill'))-1)*5+1):1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';
+  function readSavedSkill(){const value=Number(localStorage.getItem('royal.level'));return Number.isInteger(value)&&value>=1&&value<=100?value:null;}
   let deferredInstall=null;
   const difficultyName={1:'تازه‌کار',2:'مبتدی',3:'مبتدی',4:'آموزشی',5:'آموزشی',6:'نوآموز',7:'نوآموز',8:'متوسط',9:'متوسط',10:'متوسط',11:'باتجربه',12:'باتجربه',13:'پیشرفته',14:'پیشرفته',15:'حرفه‌ای',16:'حرفه‌ای',17:'استاد',18:'استاد',19:'بزرگ‌استاد',20:'بزرگ‌استاد'};
   // Keep all 100 selector values meaningful; the labels form 20 named bands.
@@ -275,6 +276,8 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSettings();});
   $('settingsSave').addEventListener('click',()=>{const chosen=Number($('difficulty').value);if(!Number.isInteger(chosen)||chosen<1||chosen>100){message.textContent='سطح انتخاب‌شده معتبر نیست.';return;}skill=chosen;savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.level');localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.setItem('royal.save','false');} $('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(engine){if(engineThinking){engine.postMessage('stop');engineThinking=false;engineJobKind='cancelled';}applyEngineDifficulty();}closeSettings();message.textContent='تنظیمات ذخیره شد؛ سطح '+skill+' از ۱۰۰ از بازی بعدی اعمال می‌شود.';});
   $('settingsOpenTile').addEventListener('click',openSettings);
+  $('difficulty').addEventListener('change',()=>{const chosen=Number($('difficulty').value);if(!Number.isInteger(chosen)||chosen<1||chosen>100)return;skill=chosen;$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}if(engine&&engineReady)applyEngineDifficulty();});
+  $('openEngineUpdates')?.addEventListener('click',()=>{openSettings();requestAnimationFrame(()=>{$('engineUpdatePanel')?.scrollIntoView({behavior:'smooth',block:'center'});});});
   $('openOnline').addEventListener('click',()=>showFeature('بازی آنلاین','بخش بازی آنلاین در طراحی قرار گرفته است؛ اتصال سرور و ساخت اتاق مسابقه در مرحلهٔ بعد پیاده‌سازی می‌شود.'));
   $('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث','برای بازی دونفرهٔ واقعی باید کشف دستگاه، جفت‌سازی و تبادل حرکت‌ها پیاده‌سازی و روی دو گوشی آزمایش شود.'));
   $('openTournament').addEventListener('click',()=>showFeature('تورنمنت','زیرساخت مسابقات و سرور در مرحلهٔ بعد اضافه می‌شود. هیچ مسابقهٔ آنلاین فعالی در این نسخه ادعا نمی‌شود.'));
@@ -312,6 +315,7 @@
     // Explicitly switch between two independent application screens.
     landingScreen.hidden=true;landingScreen.style.display='none';landingScreen.setAttribute('aria-hidden','true');
     gameScreen.hidden=false;gameScreen.style.display='flex';gameScreen.setAttribute('aria-hidden','false');
+    if(savePrefs){const storedSkill=readSavedSkill();if(storedSkill!==null)skill=storedSkill;}
     $('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);
     if(engine&&engineReady)applyEngineDifficulty();
     document.body.classList.add('arena-active');
@@ -360,7 +364,7 @@
   // Guard home navigation against touch/capture handlers and stale delegated listeners.
   // These explicit capture routes always win before any nested/legacy click handler.
   document.addEventListener('click',event=>{
-    const button=event.target.closest('#openOnline,#openBluetooth,#openTournament,#openHistory,#openProfile,#settingsOpenTile');
+    const button=event.target.closest('#openOnline,#openBluetooth,#openTournament,#openHistory,#openProfile,#settingsOpenTile,#openEngineUpdates');
     if(!button)return;
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -371,6 +375,7 @@
       case 'openHistory': showHistory(); break;
       case 'openProfile': showProfile(); break;
       case 'settingsOpenTile': openSettings(); break;
+      case 'openEngineUpdates': openSettings(); requestAnimationFrame(()=>document.getElementById('engineUpdatePanel')?.scrollIntoView({behavior:'smooth',block:'center'})); break;
     }
   },true);
 
