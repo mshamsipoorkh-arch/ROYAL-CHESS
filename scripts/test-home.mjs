@@ -2,8 +2,8 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html, app, academy, css, mainCss, build, sw, workflow] = await Promise.all([
-  read('index.html'), read('app.js'), read('academy.js'), read('royal-emerald-reference.css'), read('styles.css'),
+const [html, app, academy, updater, css, mainCss, build, sw, workflow] = await Promise.all([
+  read('index.html'), read('app.js'), read('academy.js'), read('engine-updater.js'), read('royal-emerald-reference.css'), read('styles.css'),
   read('scripts/build-web.mjs'), read('sw.js'), read('.github/workflows/android-apk.yml')
 ]);
 
@@ -29,7 +29,14 @@ assert.ok(app.includes("skill=chosen;") && app.includes("localStorage.setItem('r
 assert.ok(css.includes('.academy-primary-action') && css.includes('border:2px solid'), 'Academy must have distinct visual priority');
 assert.ok(css.includes('overflow-y:auto'), 'Mobile home must remain scrollable on short screens');
 assert.ok(build.includes("'royal-emerald-reference.css'"), 'Web and Android build must copy the home stylesheet');
-assert.ok(sw.includes("royal-chess-shell-v47"), 'Service worker cache must be versioned');
+assert.ok(html.includes('engine-updater.js'), 'Settings must load the official engine updater');
+assert.ok(updater.includes('api.github.com/repos/nmrugg/stockfish.js/releases/latest'), 'Engine updater must use the official Stockfish.js GitHub release API');
+assert.ok(updater.includes('asset.digest') && updater.includes('crypto.subtle.digest'), 'Downloaded engine assets must pass SHA-256 verification');
+assert.ok(updater.includes('lite-single.js') && updater.includes('lite-single.wasm'), 'Updater must select the browser-compatible Lite Single pair');
+assert.ok(sw.includes('royal-chess-engine-updates') && sw.includes('engine/runtime/stockfish.js'), 'Service worker must prefer verified engine updates and keep bundled fallback');
+assert.ok(build.includes("'engine-updater.js'"), 'Android web bundle must include the engine updater');
+assert.ok(build.includes("engine/runtime/stockfish.js"), 'Android bundle must include a built-in engine fallback');
+assert.ok(sw.includes("royal-chess-shell-v48"), 'Service worker cache must be versioned');
 assert.ok(sw.includes("royal-emerald-reference.css?v=emerald-layout-08"), 'Precache URL must match index stylesheet version');
 assert.equal((sw.match(/'\.\/academy\.js'/g) || []).length, 1, 'Service worker must not duplicate Academy script');
 assert.ok(workflow.includes("royal-emerald-reference.css"), 'Android build must run when home stylesheet changes');
