@@ -1,161 +1,113 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b2118">
-  <meta name="description" content="ROYAL CHESS؛ شطرنج کلاسیک، فارسی و بدون تبلیغات">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=emerald-scene-02">
-  <link rel="stylesheet" href="./royal-emerald-reference.css?v=emerald-layout-08">
-  <link rel="stylesheet" href="./royal-premium-board.css?v=1">
-  <title>ROYAL CHESS | شطرنج سلطنتی</title>
-</head>
-<body class="light-classic royal-emerald" data-home-design="emerald-royal-01">
-<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#f6f5f0"><title>ROYAL CHESS</title><style>
+:root{--bg:#07110f;--panel:#101c19;--gold:#d8b66b;--muted:#9ba9a2;--light:#e8dfc7;--dark:#547568;--line:#263b33;--tileLight:#d9d4bf;--tileDark:#547567;--pieceW:#fff8e9;--pieceB:#17221e}*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#18221e;font-family:Vazirmatn,system-ui,sans-serif;min-height:100vh}.glow{display:none}header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100vw - 760px)/2));border-bottom:1px solid #d9ddd7;position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(14px);z-index:5}.brand{display:flex;align-items:center;gap:11px}.brand b{letter-spacing:2px;color:var(--gold);font-size:15px}.brand small{display:block;color:#809189;font-size:9px;letter-spacing:2px}.crown{font-size:31px;color:var(--gold)}button,select{font:inherit}.round{border:1px solid var(--line);background:#10201a;color:var(--gold);width:40px;height:40px;border-radius:50%;font-size:20px}main{max-width:760px;margin:auto;padding:0 16px}.intro{text-align:center;padding:32px 0 20px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}h1{font-size:clamp(28px,6vw,42px);margin:8px 0 0;font-weight:800}h1 em{font-style:normal;color:var(--gold)}.intro p{margin:4px 0 13px;color:var(--muted);font-size:14px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #315044;border-radius:20px;padding:5px 12px;font-size:10px;color:#b8c9bf}.pill i{width:7px;height:7px;background:#67c08a;border-radius:50%;box-shadow:0 0 8px #67c08a}.game{background:linear-gradient(145deg,#13231e,#0b1512);border:1px solid #2c4439;border-radius:20px;padding:14px;box-shadow:0 22px 60px #0007}.player{display:flex;align-items:center;gap:10px;padding:3px 4px 12px}.player.you{padding:12px 4px 2px}.avatar{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:#20372d;color:var(--gold);font-size:25px}.player div{flex:1}.player b{font-size:11px;letter-spacing:1px}.player small{display:block;color:var(--muted);font-size:10px}.player strong{font-variant-numeric:tabular-nums;color:var(--gold);font-size:14px}.board-card{border:1px solid #4d5946;border-radius:13px;padding:10px;background:#0a100e}.board-top,.board-bottom{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-size:10px;padding:0 2px 9px}.board-top button{border:0;background:transparent;color:#bdc9c0;font-size:10px}.board-wrap{width:100%;max-width:620px;margin:auto;overflow:hidden;touch-action:pan-y;position:relative}.board{direction:ltr;width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:2px solid #b79b5a;touch-action:none;user-select:none}.sq{position:relative;display:grid;place-items:center;min-width:0;min-height:0;font-size:clamp(24px,7vw,54px);line-height:1;cursor:pointer}.sq.light{background:var(--tileLight)}.sq.dark{background:var(--tileDark)}.sq .piece{filter:drop-shadow(0 2px 1px #0007);z-index:1}.sq .whitepiece{color:var(--pieceW);-webkit-text-stroke:1px #554d3e;text-shadow:0 2px 2px #0008}.sq .blackpiece{color:var(--pieceB);-webkit-text-stroke:.6px #b5a77c;text-shadow:0 1px 1px #0005}.sq.selected{box-shadow:inset 0 0 0 4px #e7bd53}.sq.last:after{content:"";position:absolute;inset:0;background:#e8c35a55}.sq.target:before{content:"";position:absolute;width:25%;height:25%;border-radius:50%;background:#10261e88;z-index:2}.sq.capture:before{content:"";position:absolute;inset:4px;border:4px solid #d6ad4d;border-radius:50%;z-index:2}.sq.check{background:#bd5555!important}.coord{position:absolute;font-size:8px;opacity:.6;bottom:2px;left:3px;z-index:3;color:#26382f}.board-bottom{padding:9px 2px 0;justify-content:flex-start;gap:8px}.board-bottom button{width:27px;height:25px;border:1px solid var(--line);background:#15251e;color:var(--gold);border-radius:6px}.board-bottom .hint{margin-right:auto;color:#83948a;font-size:9px}.message{margin:12px 2px 2px;padding:10px;border:1px solid #344d40;border-radius:10px;text-align:center;color:#e3d3a9;font-size:12px;background:#0b1712}.actions{display:flex;gap:9px;margin-top:12px}.actions button,.primary{flex:1;border:1px solid #a88b4c;border-radius:10px;padding:11px;background:linear-gradient(135deg,#d9bc77,#a9853e);color:#1a1b13;font-weight:800;font-size:12px}.actions button:not(.primary){background:#15241e;color:#e1d3ac;border-color:#344b3e}.controls{display:flex;gap:12px;margin-top:12px}.controls label,.setting label{flex:1;color:#aab8ae;font-size:11px;display:flex;flex-direction:column;gap:5px}.controls select,.setting select{width:100%;background:#0b1512;border:1px solid #30483b;color:#eee5d1;padding:8px;border-radius:8px;font-size:11px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stats div{border:1px solid #253b31;background:#0e1a15;border-radius:12px;padding:12px;text-align:center}.stats b{display:block;color:var(--gold);font-size:22px}.stats small{color:#8e9e94;font-size:10px}.disclaimer{border:1px solid #394333;background:#111b16;border-radius:12px;padding:12px 14px;margin:12px 0}.disclaimer b{font-size:11px;color:var(--gold)}.disclaimer p{font-size:10px;line-height:1.9;color:#aab6ad;margin:5px 0 0}footer{text-align:center;padding:20px;color:#62766b;font-size:9px;letter-spacing:2px}footer span{color:var(--gold)}dialog{width:min(92vw,440px);background:#101d18;color:#eee;border:1px solid #4a604f;border-radius:16px;padding:18px;box-shadow:0 20px 70px #000b}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog-head small{font-size:9px;letter-spacing:1px;color:var(--gold)}.dialog-head h2{margin:3px 0 12px;font-size:20px}.setting{border-top:1px solid #293d32;padding:12px 0;display:grid;gap:10px}.setting h3{margin:0;color:var(--gold);font-size:12px}.setting .check{display:flex;flex-direction:row;align-items:center}.setting input{accent-color:#c5a45f}.full{width:100%;margin-top:5px}.theme-classic{--tileLight:#f0d9b5;--tileDark:#b58863}.theme-midnight{--tileLight:#9ba8a4;--tileDark:#354b55}.pieces-gold{--pieceW:#f5d77f;--pieceB:#20272a}@media(min-width:650px){.game{padding:18px 26px}.sq{font-size:clamp(34px,5vw,58px)}}
 
-<!-- Independent welcome screen -->
-<main id="landingScreen" class="landing-screen">
-  <header class="landing-header royal-topbar">
-    <div class="top-languages" aria-label="انتخاب زبان">
-      <button type="button" class="language-pill is-active" id="languageFa">🇮🇷 فارسی</button>
-      <button type="button" class="language-pill" id="languageEn">🇬🇧 English</button>
-    </div>
-    <div class="top-actions">
-      <button class="icon-btn" id="settingsOpen" aria-label="تنظیمات" title="تنظیمات">⚙</button>
-      <button class="icon-btn" id="musicToggle" aria-label="موسیقی" title="موسیقی">♫</button>
-    </div>
-  </header>
-  <section class="royal-home">
-    <div class="royal-home-stage">
-      <div class="home-intro">
-        <span class="royal-main-crown" aria-hidden="true">♛</span>
-        <h1>ROYAL CHESS</h1>
-        <p>THE ART OF STRATEGY</p>
-      </div>
-      <div class="royal-chess-king" aria-hidden="true">♚</div>
-      <div class="home-menu royal-main-menu">
-        <button type="button" class="home-card royal-action" id="enterArena" aria-label="شروع بازی با هوش مصنوعی"><span class="home-card-icon" aria-hidden="true">♟</span><span class="home-card-copy"><b>بازی با هوش مصنوعی</b><small>بازی تک‌نفره · موتور Stockfish</small></span><span class="home-card-arrow" aria-hidden="true">‹</span></button>
-        <button class="home-card royal-action" id="openProfile"><span class="home-card-icon">♜</span><span class="home-card-copy"><b>تالار افتخارات</b></span><span class="home-card-arrow">‹</span></button>
-        <button class="home-card royal-action" id="settingsOpenTile"><span class="home-card-icon">✿</span><span class="home-card-copy"><b>استودیوی تم</b></span><span class="home-card-arrow">‹</span></button>
-      </div>
-      <details class="royal-extra-menu">
-        <summary>بخش‌های بیشتر</summary>
-        <div class="royal-extra-actions">
-          <button type="button" class="home-card" id="openOnline">بازی آنلاین</button>
-          <button type="button" class="home-card" id="openBluetooth">دوئل بلوتوث</button>
-          <button type="button" class="home-card" id="openTournament">تورنمنت</button>
-          <button type="button" class="home-card" id="openHistory">سوابق و تحلیل بازی‌ها</button>
-        </div>
-      </details>
-      <div class="home-footer-note"><span>♛</span> بدون تبلیغات · تجربه‌ای برای عاشقان شطرنج</div>
-    </div>
-  </section>
-  <div class="feature-overlay" id="featureModal" hidden><section class="feature-dialog" role="dialog" aria-modal="true"><button class="modal-close" id="featureClose" aria-label="بستن">×</button><span class="section-kicker">ROYAL CHESS</span><h2 id="featureTitle">به‌زودی</h2><p id="featureText"></p><button class="primary-btn" id="featureOk">متوجه شدم</button></section></div>
-  <div class="feature-overlay" id="profileModal" hidden><section class="feature-dialog profile-dialog" role="dialog" aria-modal="true"><button class="modal-close" id="profileClose" aria-label="بستن">×</button><span class="section-kicker">YOUR CHESS JOURNEY</span><h2>پروفایل بازیکن</h2><div class="profile-stats" id="profileStats"></div><h3>دستاوردها</h3><div class="achievement-grid" id="achievementGrid"></div><h3>آخرین بازی‌ها</h3><div id="profileRecent" class="profile-recent"></div></section></div>
-  <div class="feature-overlay" id="historyModal" hidden><section class="feature-dialog history-dialog" role="dialog" aria-modal="true" aria-labelledby="historyTitle"><button class="modal-close" id="historyClose" aria-label="بستن">×</button><span class="section-kicker">ROYAL CHESS · RECORDS</span><h2 id="historyTitle">سوابق بازی‌ها</h2><p id="historySummary">بازی‌های ثبت‌شده روی این دستگاه</p><div id="historyList" class="history-list"></div></section></div>
-  <footer class="landing-footer"><span>ROYAL CHESS</span><span>ساخته‌شده برای عشق به شطرنج</span><span>بدون تبلیغات · همیشه</span><span class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</span></footer>
-</main>
+/* Compatibility: keep the settings panel hidden even in browsers without native <dialog> support. */
+dialog:not([open]){display:none!important}
+dialog[open]{display:block}
 
 
-<!-- Dedicated full-screen chess arena -->
-<main id="gameScreen" class="game-screen" hidden>
-  <header class="arena-topbar">
-    <button class="arena-back" id="backToHome" aria-label="بازگشت به خانه">‹ <span>خانه</span></button>
-    <div class="arena-brand"><span>♛</span><b>ROYAL CHESS</b></div>
-    <button class="icon-btn arena-settings" id="arenaSettings" aria-label="تنظیمات">⚙</button>
-  </header>
-  <section class="arena-layout" id="arena">
-    <div class="player-strip opponent-strip">
-      <div class="avatar dark-avatar ai-emblem" aria-hidden="true"><svg viewBox="0 0 96 96"><defs><linearGradient id="arenaBotSteel" x2="0" y2="1"><stop stop-color="#9ba9a7"/><stop offset=".48" stop-color="#273936"/><stop offset="1" stop-color="#080f0d"/></linearGradient><filter id="arenaBotGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M48 5v10m-8-7h16" stroke="#d7b56b" stroke-width="3" stroke-linecap="round"/><path d="m19 23 13-10h32l13 10 8 17-5 34-15 12H31L16 74l-5-34z" fill="url(#arenaBotSteel)" stroke="#c3a15b" stroke-width="3"/><path d="m20 31 14-10h28l14 10-5 25H25z" fill="#071310" stroke="#627b70" stroke-width="2"/><path d="m25 39 15-7-4 16-12 4zm46 0-15-7 4 16 12 4z" fill="#46d9ff" stroke="#d6f8ff" stroke-width="2" filter="url(#arenaBotGlow)"/><path d="m31 65 8-7h18l8 7-5 12H36z" fill="#060b0a" stroke="#c5a45e" stroke-width="2"/><path d="m38 67 5 5 5-4 5 4 5-5" fill="none" stroke="#d9e8dc" stroke-width="2.5" stroke-linejoin="round"/><path d="m15 38-8 8 8 7m66-15 8 8-8 7" fill="none" stroke="#c4a25c" stroke-width="3" stroke-linecap="round"/></svg></div>
-      <div class="player-info"><b>هوش مصنوعی</b><small id="engineStatus" data-ready="false">در انتظار اتصال به Stockfish…</small></div>
-      <span class="rating">STOCKFISH <b>18</b></span>
-    </div>
-    <div class="board-frame">
-      <div class="board-coords top-coords" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
-      <div class="board" id="board" role="grid" aria-label="صفحه شطرنج"></div>
-      <div class="board-coords side-coords" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
-    </div>
-    <div class="player-strip user-strip">
-      <div class="user-avatar" aria-hidden="true">♙</div>
-      <div class="player-info"><b>بازیکن سفید</b><small>شما · آمادهٔ بازی</small></div>
-      <span class="rating">ELO <b id="ratingLabel">1000</b></span>
-    </div>
-    <div class="turn-row"><span class="turn-indicator"></span><b id="turnLabel">نوبت سفید</b><span id="difficultyLabel">سطح: متوسط</span></div>
-    <div class="game-controls">
-      <button class="control-btn" id="newGame"><span>↻</span> بازی تازه</button>
-      <button class="control-btn" id="undoMove"><span>↶</span> بازگشت</button>
-      <button class="control-btn" id="flipBoard"><span>⇅</span> چرخش</button>
-      <button class="control-btn analysis-control" id="openAnalysis"><span>✦</span> تحلیل بازی</button>
-    </div>
-    <section class="position-status" aria-live="polite"><b id="positionStatus">بازی آماده است</b><small id="gameMessage">با مهره‌های سفید بازی را آغاز کنید؛ خانه‌های مجاز روشن می‌شوند.</small></section>
-    <details class="move-history" id="moveHistoryPanel" open><summary><span>♜</span> تاریخچه حرکات <small id="moveCount">۰ حرکت</small></summary><div class="move-history-list" id="moveHistory"><span class="empty-moves">حرکتی ثبت نشده است.</span></div></details>
-    <details class="engine-insight">
-      <summary><span class="insight-icon">♜</span><span><b>دیدبانِ میدان</b><small>تحلیل زندهٔ Stockfish</small></span><span class="insight-depth" id="engineDepth">آماده‌به‌کار</span></summary>
-      <div class="evaluation-row"><span id="evaluationText">۰٫۰</span><div class="evaluation-track"><i id="evaluationFill"></i></div><span>ارزیابی</span></div>
-      <div class="best-line"><span>بهترین ادامه</span><b id="bestLine">پس از آغاز بازی نمایش داده می‌شود</b></div>
-    </details>
-  </section>
-  <div class="arena-bottom-note"><span>✦</span> هر حرکت با قوانین کامل شطرنج بررسی می‌شود. <b class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</b></div>
-</main>
+/* ROYAL CHESS 0.3 — mobile-first screens */
+[hidden]{display:none!important}
+.home-screen{min-height:calc(100dvh - 68px);display:flex;flex-direction:column;justify-content:center;padding-bottom:24px}
+.home-actions{display:grid;gap:12px;width:min(100%,420px);margin:18px auto 10px}
+.home-actions button{min-height:52px;font-size:15px}
+.secondary{background:#15241e!important;color:#e1d3ac!important;border:1px solid #536a58!important;border-radius:10px;padding:12px;font-weight:700}
+.home-extra{max-width:620px;margin-left:auto;margin-right:auto}
+.game{margin:0 auto;max-width:760px}
+.game-nav{display:flex;align-items:center;justify-content:space-between;margin:-2px 0 12px;color:var(--gold);font-size:12px}
+.game-nav button{background:#15241e;border:1px solid #344b3e;color:#e1d3ac;border-radius:9px;padding:8px 12px}
+.settings-page{max-width:600px;margin:18px auto;padding:18px;background:linear-gradient(145deg,#13231e,#0b1512);border:1px solid #2c4439;border-radius:18px;min-height:calc(100dvh - 100px)}
+.settings-page .setting{padding:16px 0}
+.engine-status{font-size:11px;line-height:1.9;color:#e4c985;background:#211e13;border:1px solid #6b5930;padding:10px;border-radius:10px;margin:10px 0}
+body.playing{background:#f6f5f0}
+body.playing header{height:48px;padding:0 12px;background:#ffffffee}
+body.playing header .brand small{display:none}
+body.playing main{max-width:none;padding:0}
+body.playing .intro,body.playing .home-extra{display:none!important}
+body.playing .game{display:block;width:100%;max-width:none;min-height:calc(100dvh - 48px);border:0;border-radius:0;padding:6px 0 10px;box-shadow:none;background:transparent}
+body.playing .game-nav{padding:0 12px;margin:0 0 5px}
+body.playing .player{padding:4px 12px 7px;min-height:42px}
+body.playing .player.you{padding:7px 12px 4px}
+body.playing .avatar{width:32px;height:32px}
+body.playing .board-card{padding:0;border:0;border-radius:0;background:transparent;width:100%;}
+body.playing .board-top{padding:0 12px 5px;font-size:9px}
+body.playing .board-wrap{width:min(100vw, calc(100dvh - 215px));max-width:none;margin:0 auto;overflow:hidden;touch-action:none}
+body.playing .board{width:100%;border:1px solid #b79b5a}
+body.playing .sq{font-size:clamp(28px,11.3vw,72px)}
+body.playing .board-bottom{padding:6px 12px 0}
+body.playing .actions{margin:7px 10px 0}
+body.playing .actions button{padding:9px;font-size:11px}
+body.playing .message{margin:7px 10px 0;padding:7px;font-size:11px}
+body.playing .controls{display:none}
+@media(max-width:480px){
+ main{padding:0 12px}
+ .intro{padding-top:26px}
+ body.playing .board-wrap{width:100vw;max-width:100vw}
+ body.playing .board{width:100vw;height:100vw;aspect-ratio:1;border-left:0;border-right:0}
+ body.playing .sq{font-size:12.3vw}
+ body.playing .hint{display:none}
+}
+@media(min-width:700px){body.playing .board-wrap{width:min(72vw,72dvh,720px);max-width:720px}body.playing .game{max-width:1100px;margin:0 auto}body.playing .board-card{width:100%}body.playing .player,body.playing .game-nav,body.playing .actions,body.playing .message{max-width:900px;margin-left:auto;margin-right:auto}}
 
-<div class="feature-overlay promotion-overlay" id="promotionModal" hidden>
-  <section class="feature-dialog promotion-dialog" role="dialog" aria-modal="true" aria-labelledby="promotionTitle">
-    <span class="section-kicker">ROYAL CHESS · PROMOTION</span>
-    <h2 id="promotionTitle">ترفیع پیاده</h2>
-    <p id="promotionDescription">مهره‌ای را برای تبدیل پیاده انتخاب کنید.</p>
-    <div class="promotion-choices">
-      <button type="button" data-promotion="q"><span class="promotion-piece">♕</span><b>وزیر</b></button>
-      <button type="button" data-promotion="r"><span class="promotion-piece">♖</span><b>رخ</b></button>
-      <button type="button" data-promotion="b"><span class="promotion-piece">♗</span><b>فیل</b></button>
-      <button type="button" data-promotion="n"><span class="promotion-piece">♘</span><b>اسب</b></button>
-    </div>
-    <button type="button" class="secondary-btn promotion-cancel" id="promotionCancel">لغو حرکت</button>
-  </section>
-</div>
+</style><meta name="mobile-web-app-capable" content="yes"></head><body><div class="glow"></div><header><div class="brand"><span class="crown">♛</span><div><b>ROYAL CHESS</b><small>THE ART OF STRATEGY</small></div></div><button id="settings" class="round" aria-label="تنظیمات">⚙</button></header><main><section id="homeScreen" class="home-screen"><section class="intro"><div class="eyebrow">YOUR PRIVATE CHESS SANCTUARY</div><h1>فراتر از یک <em>بازی</em></h1><p>هر حرکت، امضای ذهن توست.</p><div class="pill"><i></i> نسخه ۰٫۴ · اصلاح موتور و نمایشگر</div><div class="home-actions"><button id="homeStart" class="primary">شروع بازی ✦</button><button id="homeSettings" class="secondary">تنظیمات بازی ⚙</button></div></section></section><section class="game" id="gameScreen" hidden><div class="game-nav"><button id="backHome">‹ منو</button><b>ROYAL CHESS</b><button id="gameSettings">⚙</button></div><div class="player"><span class="avatar">♚</span><div><b>ROYAL OPPONENT</b><small id="blackInfo">حریف رایانه‌ای · سطح ۵</small></div><strong id="blackClock">—</strong></div><div class="board-card"><div class="board-top"><span>♜ &nbsp; THE ROYAL BOARD</span><button id="flip">چرخش تخته ↻</button></div><div class="board-wrap"><div id="board" class="board" role="grid" aria-label="صفحه شطرنج"></div></div><div class="board-bottom"><button id="zoomMinus">−</button><span id="zoomPct">۱۰۰٪</span><button id="zoomPlus">+</button><span class="hint">زوم دو انگشتی · کشیدن برای جابه‌جایی</span><button id="resetZoom">⟲</button></div></div><div class="player you"><span class="avatar">♔</span><div><b>YOU · WHITE</b><small id="whiteInfo">نوبت سفید</small></div><strong id="whiteClock">—</strong></div><div class="actions"><button class="primary" id="newGame">بازی جدید ✦</button><button id="undo">بازگشت حرکت ↶</button></div><div id="message" class="message" aria-live="polite">یک مهره سفید را انتخاب کن.</div><section class="stats home-extra"><div><b id="games">۰</b><small>بازی انجام‌شده</small></div><div><b id="wins">۰</b><small>پیروزی</small></div><div><b id="draws">۰</b><small>مساوی</small></div></section><section class="disclaimer home-extra"><b>وضعیت فنی نسخه</b><p>قوانین پایه و ویژه شطرنج در این نسخه پیاده‌سازی شده‌اند. فایل‌های Stockfish 18.0.8 Lite در بستهٔ کامل موجودند؛ اتصال آن‌ها به پشتیبانی مرورگر از Web Worker و مسیر WASM وابسته است. در صورت مسدود بودن، حریف داخلی به‌صورت خودکار فعال می‌شود. بسته پازل‌های ۱۰۰تایی و موسیقی نهایی در این نسخه قرار ندارند.</p></section><footer>ROYAL CHESS <span>•</span> BUILT FOR THE LOVE OF CHESS</footer></main><section id="settingsPage" class="settings-page" hidden><div class="dialog-head"><div><small>PERSONALIZE YOUR EXPERIENCE</small><h2>تنظیمات</h2></div><button id="closeSettings" class="round">‹</button></div><div class="setting"><h3>ظاهر صفحه</h3><label>پوسته تخته<select id="theme"><option value="emerald">زمردی</option><option value="classic">کلاسیک</option><option value="midnight">نیمه‌شب</option></select></label><label>رنگ مهره‌ها<select id="pieces"><option value="ivory">عاجی / مشکی</option><option value="gold">طلایی / زغالی</option></select></label></div><div class="setting"><h3>رفتار بازی</h3><label class="check"><input type="checkbox" id="showMoves" checked> نمایش خانه‌های مجاز</label><label class="check"><input type="checkbox" id="sound" checked> افکت صدای حرکت</label><label class="check"><input type="checkbox" id="vibrate"> لرزش هنگام حرکت</label></div><div class="setting"><h3>قدرت حریف</h3><label>سطح موتور<select id="level"><option value="1">1 · مبتدی</option><option value="2">2 · مبتدی</option><option value="3">3 · مبتدی</option><option value="4">4 · مبتدی</option><option value="5" selected>5 · آسان</option><option value="6">6 · آسان</option><option value="7">7 · آسان</option><option value="8">8 · آسان</option><option value="9">9 · متوسط</option><option value="10">10 · متوسط</option><option value="11">11 · متوسط</option><option value="12">12 · متوسط</option><option value="13">13 · متوسط</option><option value="14">14 · پیشرفته</option><option value="15">15 · پیشرفته</option><option value="16">16 · پیشرفته</option><option value="17">17 · پیشرفته</option><option value="18">18 · استاد</option><option value="19">19 · استاد</option><option value="20">20 · استاد</option></select></label><label>زمان بازی<select id="time"><option value="0">بدون محدودیت</option><option value="300">۵ دقیقه</option><option value="600" selected>۱۰ دقیقه</option><option value="900">۱۵ دقیقه</option></select></label></div><div class="engine-status" id="engineStatus">فایل‌های Stockfish 18.0.8 Lite در بستهٔ کامل قرار دارند؛ وضعیت اتصال پس از بررسی مرورگر مشخص می‌شود.</div><button class="primary full" id="saveSettings">ذخیره و بازگشت</button></section><script>
+/* ROYAL CHESS - compact rules engine. Coordinates: a1=0, h8=63. */
+(function(g){'use strict';
+const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const files='abcdefgh';
+function sq(s){return files.indexOf(s[0])+8*(+s[1]-1)} function name(i){return files[i%8]+(Math.floor(i/8)+1)}
+function clone(s){return {b:s.b.slice(),turn:s.turn,cast:s.cast,ep:s.ep,half:s.half,full:s.full,last:s.last?{...s.last}:null}}
+function parse(fen){let a=fen.split(/\s+/),b=[];for(let rank of a[0].split('/').reverse()){for(let c of rank){if(/[1-8]/.test(c))b.push(...Array(+c).fill(null));else b.push(c)}}return {b,turn:a[1]||'w',cast:a[2]||'-',ep:a[3]==='-'?-1:sq(a[3]),half:+a[4]||0,full:+a[5]||1,last:null};}
+function fen(s){let rows=[];for(let r=7;r>=0;r--){let x='',n=0;for(let f=0;f<8;f++){let p=s.b[r*8+f];if(!p)n++;else{if(n)x+=n,n=0;x+=p}}if(n)x+=n;rows.push(x)}return rows.join('/')+' '+s.turn+' '+(s.cast||'-')+' '+(s.ep<0?'-':name(s.ep))+' '+s.half+' '+s.full}
+function color(p){return p===p.toUpperCase()?'w':'b'} function inside(f,r){return f>=0&&f<8&&r>=0&&r<8}
+function attacked(s,target,by){let tf=target%8,tr=target>>3; // pawn
+let pr=tr+(by==='w'?-1:1);for(let df of [-1,1]){let f=tf+df;if(inside(f,pr)){let p=s.b[pr*8+f];if(p&&(p==='P'&&by==='w'||p==='p'&&by==='b'))return true}}
+for(let [df,dr] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]){let f=tf+df,r=tr+dr;if(inside(f,r)){let p=s.b[r*8+f];if(p&&(by==='w'?p==='N':p==='n'))return true}}
+for(let [df,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){let f=tf+df,r=tr+dr,step=1;while(inside(f,r)){let p=s.b[r*8+f];if(p){if(color(p)===by){let t=p.toLowerCase();if(t==='q'||(step===1&&t==='k')||(df===0||dr===0?t==='r':t==='b'))return true}break}f+=df;r+=dr;step++}}
+return false}
+function king(s,c){let k=c==='w'?'K':'k';return s.b.indexOf(k)}
+function check(s,c=s.turn){let k=king(s,c);return k<0||attacked(s,k,c==='w'?'b':'w')}
+function pseudo(s){let out=[],us=s.turn,dir=us==='w'?1:-1;const add=(from,to,promo=null,flags='')=>out.push({from,to,promo,flags});
+for(let i=0;i<64;i++){let p=s.b[i];if(!p||color(p)!==us)continue;let f=i%8,r=i>>3,t=p.toLowerCase();
+if(t==='p'){let nr=r+dir;if(inside(f,nr)&&!s.b[nr*8+f]){if(nr===0||nr===7){for(let q of 'qrbn')add(i,nr*8+f,q,'p')}else add(i,nr*8+f);let start=us==='w'?1:6,nn=r+2*dir;if(r===start&&!s.b[nn*8+f])add(i,nn*8+f,null,'d')}
+for(let df of [-1,1]){let nf=f+df;if(!inside(nf,nr))continue;let to=nr*8+nf,op=s.b[to];if(op&&color(op)!==us){if(nr===0||nr===7){for(let q of 'qrbn')add(i,to,q,'c')}else add(i,to,null,'c')}else if(to===s.ep)add(i,to,null,'e')}}
+else if(t==='n'){for(let [df,dr] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]){let nf=f+df,nr=r+dr;if(inside(nf,nr)){let to=nr*8+nf;if(!s.b[to]||color(s.b[to])!==us)add(i,to)}}}
+else{let dirs=t==='b'?[[1,1],[1,-1],[-1,1],[-1,-1]]:t==='r'?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];for(let [df,dr] of dirs){let nf=f+df,nr=r+dr;while(inside(nf,nr)){let to=nr*8+nf;if(!s.b[to])add(i,to);else{if(color(s.b[to])!==us)add(i,to,null,'c');break}if(t==='k')break;nf+=df;nr+=dr}}}
+}
+// castling
+if(us==='w'&&s.b[4]==='K'&&!check(s,'w')){if(s.cast.includes('K')&&s.b[5]===null&&s.b[6]===null&&s.b[7]==='R'&&!attacked(s,5,'b')&&!attacked(s,6,'b'))add(4,6,null,'k');if(s.cast.includes('Q')&&s.b[3]===null&&s.b[2]===null&&s.b[1]===null&&s.b[0]==='R'&&!attacked(s,3,'b')&&!attacked(s,2,'b'))add(4,2,null,'q')}
+if(us==='b'&&s.b[60]==='k'&&!check(s,'b')){if(s.cast.includes('k')&&s.b[61]===null&&s.b[62]===null&&s.b[63]==='r'&&!attacked(s,61,'w')&&!attacked(s,62,'w'))add(60,62,null,'k');if(s.cast.includes('q')&&s.b[59]===null&&s.b[58]===null&&s.b[57]===null&&s.b[56]==='r'&&!attacked(s,59,'w')&&!attacked(s,58,'w'))add(60,58,null,'q')}
+return out}
+function apply(s,m){let n=clone(s),p=n.b[m.from],cap=n.b[m.to];n.b[m.from]=null;if(m.flags==='e'){n.b[m.to+(s.turn==='w'?-8:8)]=null;cap=s.turn==='w'?'p':'P'}if(m.flags==='k'||m.flags==='q'){if(m.to===6)n.b[5]=n.b[7],n.b[7]=null;else if(m.to===2)n.b[3]=n.b[0],n.b[0]=null;else if(m.to===62)n.b[61]=n.b[63],n.b[63]=null;else if(m.to===58)n.b[59]=n.b[56],n.b[56]=null}
+n.b[m.to]=m.promo?(s.turn==='w'?m.promo.toUpperCase():m.promo):p;
+if(p==='K')n.cast=n.cast.replace(/[KQ]/g,'');if(p==='k')n.cast=n.cast.replace(/[kq]/g,'');if(m.from===0||m.to===0)n.cast=n.cast.replace('Q','');if(m.from===7||m.to===7)n.cast=n.cast.replace('K','');if(m.from===56||m.to===56)n.cast=n.cast.replace('q','');if(m.from===63||m.to===63)n.cast=n.cast.replace('k','');
+n.ep=m.flags==='d'?(m.from+m.to)>>1:-1;n.half=(p.toLowerCase()==='p'||cap)?0:n.half+1;if(s.turn==='b')n.full++;n.turn=s.turn==='w'?'b':'w';n.last={from:m.from,to:m.to};return n}
+function legal(s){return pseudo(s).filter(m=>!check(apply(s,m),s.turn))}
+function sanMove(s,from,to,promo){let m=legal(s).find(x=>x.from===from&&x.to===to&&(!x.promo||x.promo===promo));return m||null}
+function status(s){let ms=legal(s);if(!ms.length)return check(s)?(s.turn==='w'?'مات؛ سیاه برنده شد':'مات؛ سفید برنده شد'):'پات؛ مساوی';if(s.half>=100)return 'مساوی با قانون ۵۰ حرکت';return check(s)?'کیش!':'در جریان'}
+const vals={p:100,n:320,b:330,r:500,q:900,k:0};function evalBoard(s){let v=0;for(let i=0;i<64;i++){let p=s.b[i];if(!p)continue;let x=vals[p.toLowerCase()]+(p.toLowerCase()==='p'?((p==='P'?i>>3:7-(i>>3))*5):0);v+=(color(p)==='w'?x:-x)}return s.turn==='w'?v:-v}
+function search(s,depth,alpha,beta){let ms=legal(s);if(!ms.length)return check(s)?-100000-depth:0;if(depth===0)return evalBoard(s);let best=-Infinity;for(let m of ms){let v=-search(apply(s,m),depth-1,-beta,-alpha);if(v>best)best=v;if(v>alpha)alpha=v;if(alpha>=beta)break}return best}
+function bestMove(s,level){let ms=legal(s);if(!ms.length)return null;let depth=level<=4?1:level<=8?2:level<=13?3:level<=17?4:5;let scored=ms.map(m=>({m,v:-search(apply(s,m),depth-1,-Infinity,Infinity)+(Math.random()*(level<=4?260:level<=8?100:level<=13?35:level<=17?10:2))}));scored.sort((a,b)=>b.v-a.v);let pick=scored[0];if(level<=4){let pool=scored.slice(0,Math.max(1,Math.ceil(ms.length*(5-level)/7)));pick=pool[Math.floor(Math.random()*pool.length)]}return pick.m}
+g.RoyalChess={START,parse,fen,clone,legal,apply,check,status,bestMove,name,sq,evalBoard};
+})(window);
 
-<div class="feature-overlay analysis-overlay" id="analysisModal" hidden><section class="feature-dialog analysis-dialog" role="dialog" aria-modal="true" aria-labelledby="analysisTitle"><button class="modal-close" id="analysisClose" aria-label="بستن">×</button><span class="section-kicker">ROYAL CHESS · COACH</span><h2 id="analysisTitle">تحلیل هوشمند بازی</h2><p id="analysisStatus">در حال آماده‌سازی مرور حرکات…</p><div class="analysis-board-wrap"><div class="board" id="analysisBoard" role="img" aria-label="نمایش انیمیشنی حرکت‌ها"></div><svg id="analysisArrows" viewBox="0 0 800 800" aria-hidden="true"></svg></div><div class="analysis-comment" id="analysisComment" aria-live="polite"></div><div class="analysis-controls"><button id="analysisPrev">قبلی</button><button id="analysisPlay">▶ پخش خودکار</button><button id="analysisNext">بعدی</button></div><div class="analysis-move-meta" id="analysisMoveMeta"></div><div class="analysis-best" id="analysisBest"></div></section></div>
-<div class="modal-backdrop" id="settingsModal" hidden>
-  <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <button class="modal-close" id="settingsClose" aria-label="بستن">×</button>
-    <span class="section-kicker">PERSONALIZE YOUR ARENA</span><h2 id="settingsTitle">تنظیمات میدان</h2>
-    <label for="difficulty">قدرت حریف هوشمند</label>
-    <select id="difficulty" aria-label="قدرت حریف هوشمند">
-      <option value="1">سطح 1 · تازه‌کار</option><option value="2">سطح 2 · تازه‌کار</option><option value="3">سطح 3 · تازه‌کار</option><option value="4">سطح 4 · تازه‌کار</option><option value="5">سطح 5 · تازه‌کار</option><option value="6">سطح 6 · تازه‌کار</option><option value="7">سطح 7 · تازه‌کار</option><option value="8">سطح 8 · تازه‌کار</option><option value="9">سطح 9 · تازه‌کار</option><option value="10">سطح 10 · تازه‌کار</option><option value="11">سطح 11 · مبتدی</option><option value="12">سطح 12 · مبتدی</option><option value="13">سطح 13 · مبتدی</option><option value="14">سطح 14 · مبتدی</option><option value="15">سطح 15 · مبتدی</option><option value="16">سطح 16 · مبتدی</option><option value="17">سطح 17 · مبتدی</option><option value="18">سطح 18 · مبتدی</option><option value="19">سطح 19 · مبتدی</option><option value="20">سطح 20 · مبتدی</option><option value="21">سطح 21 · آموزشی</option><option value="22">سطح 22 · آموزشی</option><option value="23">سطح 23 · آموزشی</option><option value="24">سطح 24 · آموزشی</option><option value="25">سطح 25 · آموزشی</option><option value="26">سطح 26 · آموزشی</option><option value="27">سطح 27 · آموزشی</option><option value="28">سطح 28 · آموزشی</option><option value="29">سطح 29 · آموزشی</option><option value="30">سطح 30 · آموزشی</option><option value="31">سطح 31 · نوآموز</option><option value="32">سطح 32 · نوآموز</option><option value="33">سطح 33 · نوآموز</option><option value="34">سطح 34 · نوآموز</option><option value="35">سطح 35 · نوآموز</option><option value="36">سطح 36 · نوآموز</option><option value="37">سطح 37 · نوآموز</option><option value="38">سطح 38 · نوآموز</option><option value="39">سطح 39 · نوآموز</option><option value="40">سطح 40 · نوآموز</option><option value="41">سطح 41 · متوسط</option><option value="42">سطح 42 · متوسط</option><option value="43">سطح 43 · متوسط</option><option value="44">سطح 44 · متوسط</option><option value="45">سطح 45 · متوسط</option><option value="46">سطح 46 · متوسط</option><option value="47">سطح 47 · متوسط</option><option value="48">سطح 48 · متوسط</option><option value="49">سطح 49 · متوسط</option><option value="50">سطح 50 · متوسط</option><option value="51">سطح 51 · باتجربه</option><option value="52">سطح 52 · باتجربه</option><option value="53">سطح 53 · باتجربه</option><option value="54">سطح 54 · باتجربه</option><option value="55">سطح 55 · باتجربه</option><option value="56">سطح 56 · باتجربه</option><option value="57">سطح 57 · باتجربه</option><option value="58">سطح 58 · باتجربه</option><option value="59">سطح 59 · باتجربه</option><option value="60">سطح 60 · باتجربه</option><option value="61">سطح 61 · پیشرفته</option><option value="62">سطح 62 · پیشرفته</option><option value="63">سطح 63 · پیشرفته</option><option value="64">سطح 64 · پیشرفته</option><option value="65">سطح 65 · پیشرفته</option><option value="66">سطح 66 · پیشرفته</option><option value="67">سطح 67 · پیشرفته</option><option value="68">سطح 68 · پیشرفته</option><option value="69">سطح 69 · پیشرفته</option><option value="70">سطح 70 · پیشرفته</option><option value="71">سطح 71 · حرفه‌ای</option><option value="72">سطح 72 · حرفه‌ای</option><option value="73">سطح 73 · حرفه‌ای</option><option value="74">سطح 74 · حرفه‌ای</option><option value="75">سطح 75 · حرفه‌ای</option><option value="76">سطح 76 · حرفه‌ای</option><option value="77">سطح 77 · حرفه‌ای</option><option value="78">سطح 78 · حرفه‌ای</option><option value="79">سطح 79 · حرفه‌ای</option><option value="80">سطح 80 · حرفه‌ای</option><option value="81">سطح 81 · استاد</option><option value="82">سطح 82 · استاد</option><option value="83">سطح 83 · استاد</option><option value="84">سطح 84 · استاد</option><option value="85">سطح 85 · استاد</option><option value="86">سطح 86 · استاد</option><option value="87">سطح 87 · استاد</option><option value="88">سطح 88 · استاد</option><option value="89">سطح 89 · استاد</option><option value="90">سطح 90 · استاد</option><option value="91">سطح 91 · بزرگ‌استاد</option><option value="92">سطح 92 · بزرگ‌استاد</option><option value="93">سطح 93 · بزرگ‌استاد</option><option value="94">سطح 94 · بزرگ‌استاد</option><option value="95">سطح 95 · بزرگ‌استاد</option><option value="96">سطح 96 · بزرگ‌استاد</option><option value="97">سطح 97 · بزرگ‌استاد</option><option value="98">سطح 98 · بزرگ‌استاد</option><option value="99">سطح 99 · بزرگ‌استاد</option><option value="100">سطح 100 · بزرگ‌استاد</option></select>
-    <div class="setting-extra"><label for="boardStyle">طرح صفحه</label><select id="boardStyle"><option value="classic">مرمر و عاج</option><option value="emerald">زمردی سلطنتی</option><option value="midnight">شبِ سلطنتی</option></select>
-    <label for="pieceStyle">نمای مهره‌ها</label><select id="pieceStyle"><option value="classic">کلاسیک</option><option value="soft">نرم و روشن</option><option value="dramatic">کنتراست دراماتیک</option></select>
-    <label class="switch-row"><span><b>حالت تاریک</b><small>پوستهٔ تیره برای محیط بازی</small></span><input id="darkMode" type="checkbox"></label>
-    <label class="switch-row"><span><b>موسیقی کلاسیک</b><small>بازآفرینی دیجیتال آثار مشهور برای فضای بازی</small></span><input id="musicEnabled" type="checkbox"></label>
-    <div class="music-player">
-      <label for="musicTrack">انتخاب قطعه</label>
-      <select id="musicTrack">
-        <option value="user">موسیقی دلخواه من</option>
-        <option value="moonlight">سونات مهتاب · بتهوون</option>
-        <option value="bach">پیش‌درآمد دو ماژور · باخ</option>
-        <option value="mozart">Eine kleine Nachtmusik · موتسارت</option>
-        <option value="pachelbel">کانن در ر ماژور · پاخلبل</option>
-      </select>
-      <div class="music-now" id="musicTrackMeta">سونات مهتاب · موومان اول — لودویگ فان بتهوون</div>
-      <button type="button" class="secondary-btn music-play" id="musicPlayPause">▶ پخش موسیقی</button>
-      <input id="userMusicFile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" hidden>
-      <button type="button" class="secondary-btn music-pick" id="chooseUserMusic">♬ انتخاب آهنگ از گوشی</button>
-      <small class="music-file-name" id="userMusicName">هنوز آهنگی انتخاب نشده است.</small>
-      <audio id="userMusicAudio" preload="metadata" loop></audio>
-    </div>
-    <label class="volume-row" for="musicVolume"><span>بلندی موسیقی</span><input id="musicVolume" type="range" min="0" max="60" value="22"><small>برای شروع پخش، یک بار لمس کنید.</small></label>
-    <label for="languageSelect">زبان</label><select id="languageSelect"><option value="fa">فارسی</option><option value="en">English</option></select></div>
-    <label class="switch-row"><span><b>ذخیره تنظیمات</b><small>تنظیمات روی همین دستگاه نگهداری می‌شود.</small></span><input id="saveSettings" type="checkbox" checked></label>
-    <button class="primary-btn modal-save" id="settingsSave">ذخیره تنظیمات</button>
-  </section>
-</div>
+</script><script>
+(()=>{'use strict';const C=window.RoyalChess,$=id=>document.getElementById(id),getStore=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},setStore=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},glyph={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};let state=C.parse(C.START),history=[],selected=-1,legalFrom=[],flipped=false,level=5,thinking=false,finished=false,zoom=1,pan={x:0,y:0},touch0=null,clock=[600,600],timer=null,started=false;const keys=['K','Q','R','B','N','P','k','q','r','b','n','p'];
 
-<script src="./vendor/chess.js"></script>
-<script src="./assets/royal-chess/classic-staunton.js"></script>
-<script src="./app.js"></script>
-<script src="./royal-enhancements.js"></script>
-</body>
-</html>
+function stats(){let s=JSON.parse(getStore('royal-stats',null)||'{"games":0,"wins":0,"draws":0}');$('games').textContent=s.games;$('wins').textContent=s.wins;$('draws').textContent=s.draws}function saveResult(result){let s=JSON.parse(getStore('royal-stats',null)||'{"games":0,"wins":0,"draws":0}');s.games++;if(result==='win')s.wins++;if(result==='draw')s.draws++;setStore('royal-stats',JSON.stringify(s));stats()}
+function render(){let b=$('board');b.innerHTML='';let checkSq=C.check(state)?state.b.indexOf(state.turn==='w'?'K':'k'):-1;for(let row=0;row<8;row++)for(let col=0;col<8;col++){let f=flipped?7-col:col,r=flipped?row:7-row,i=r*8+f,p=state.b[i],el=document.createElement('button');el.type='button';el.className='sq '+((r+f)%2?'dark':'light');el.dataset.sq=i;if(state.last&&(state.last.from===i||state.last.to===i))el.classList.add('last');if(i===selected)el.classList.add('selected');if(i===checkSq)el.classList.add('check');let m=legalFrom.find(x=>x.to===i);if(m&&$('showMoves').checked)el.classList.add(p?'capture':'target');if(p){let span=document.createElement('span');span.className='piece '+(p===p.toUpperCase()?'whitepiece':'blackpiece');span.textContent=glyph[p];el.append(span)}if(f===0){let c=document.createElement('span');c.className='coord';c.textContent=String(r+1);el.append(c)}if(r===0){let c=document.createElement('span');c.className='coord';c.style.top='2px';c.style.bottom='auto';c.textContent='abcdefgh'[f];el.append(c)}el.addEventListener('click',()=>tap(i));b.append(el)}$('whiteInfo').textContent=state.turn==='w'?'نوبت شما':'در انتظار حرکت حریف';$('blackInfo').textContent=`حریف رایانه‌ای · سطح ${level}`;let st=C.status(state);if(st!=='در جریان'){ $('message').textContent=st; if(!finished){finished=true;clearInterval(timer);saveResult(st.includes('مساوی')?'draw':state.turn==='w'?'loss':'win')}}else $('message').textContent=C.check(state)?'کیش! با دقت حرکت کن.':state.turn==='w'?'نوبت توست؛ حرکتت را انتخاب کن.':'حریف در حال فکر کردن است…';}
+function startClock(){if(started||clock[0]===0)return;started=true;timer=setInterval(()=>{let idx=state.turn==='w'?0:1;clock[idx]--;drawClock();if(clock[idx]<=0){clearInterval(timer);finished=true;$('message').textContent=idx===0?'زمانت تمام شد؛ حریف برنده شد.':'زمان حریف تمام شد؛ تو برنده شدی.';saveResult(idx===0?'loss':'win')}},1000)}function fmt(n){return Math.floor(n/60).toString().padStart(2,'0')+':'+(n%60).toString().padStart(2,'0')}function drawClock(){$('whiteClock').textContent=clock[0]===600&&$('time').value==='600'&&!started?'10:00':fmt(clock[0]);$('blackClock').textContent=clock[1]===600&&$('time').value==='600'&&!started?'10:00':fmt(clock[1])}
+function tap(i){if(thinking||finished||state.turn!=='w')return;startClock();let p=state.b[i];if(selected>=0){let m=legalFrom.find(x=>x.to===i);if(m){if(m.promo){let answer=prompt('ترفیع پیاده: q=وزیر، r=رخ، b=فیل، n=اسب','q');m={...m,promo:'qrbn'.includes((answer||'q').toLowerCase())?(answer||'q').toLowerCase():'q'}}play(m);return}if(p&&p===p.toUpperCase()){select(i);return}selected=-1;legalFrom=[];render();return}if(p&&p===p.toUpperCase())select(i)}function select(i){selected=i;legalFrom=C.legal(state).filter(m=>m.from===i);render()}
+function play(m){history.push(C.clone(state));state=C.apply(state,m);selected=-1;legalFrom=[];render();drawClock();if(navigator.vibrate&&$('vibrate')?.checked)navigator.vibrate(18);if($('sound')?.checked)beep();if(!finished&&state.turn==='b')setTimeout(ai,180)}let engineWorker=null,engineReady=false,engineBusy=false,engineLines=[];
+function initEngine(){try{if(!window.Worker)throw Error('Worker ناموجود');engineWorker=new Worker(new URL('./engine/stockfish-loader.js', document.baseURI));engineWorker.onmessage=e=>{let line=typeof e.data==='string'?e.data:(e.data&&e.data.line)||'';if(line==='uciok'){engineWorker.postMessage('isready')}else if(line==='readyok'){engineReady=true;$('engineStatus').textContent='Stockfish 18.0.8 Lite (single-thread) با موفقیت متصل و آمادهٔ بازی است.'}else if(line.startsWith('bestmove')){let u=line.split(/\s+/)[1];engineBusy=false;thinking=false;if(u&&u!=='(none)'){let m=C.legal(state).find(x=>C.sq(x.from)+C.sq(x.to)+(x.promo||'')===u);if(m)playAI(m);else{engineReady=false;engineBusy=false;thinking=false;let fallback=C.bestMove(state,level);if(fallback)playAI(fallback);else render()}}else render()}};engineWorker.onerror=()=>{$('engineStatus').textContent='فایل‌های Stockfish در بسته موجودند، اما مرورگر نتوانست Worker را اجرا کند. اگر فایل را با content:// یا file:// باز کرده‌ای، محدودیت مرورگر مانع اتصال آفلاین موتور شده است؛ فعلاً حریف داخلی فعال است.';engineReady=false;engineBusy=false;thinking=false};engineWorker.postMessage('uci')}catch(e){engineReady=false;$('engineStatus').textContent='فایل‌های Stockfish 18.0.8 Lite همراه این بسته هستند. برای اتصال، پروژه باید از یک مبدأ محلیِ مجاز برای Web Worker اجرا شود؛ بازکردن مستقیم فایل از content:// ممکن است اتصال را مسدود کند. حریف داخلی تا آن زمان فعال می‌ماند.'}}
+function ai(){if(finished||state.turn!=='b')return;thinking=true;if(engineReady&&engineWorker&&!engineBusy){engineBusy=true;engineWorker.postMessage('position fen '+C.fen(state));engineWorker.postMessage('setoption name Hash value 128');engineWorker.postMessage('go movetime '+Math.max(250,Math.min(2500,level*110)));return}let m=C.bestMove(state,level);thinking=false;if(m)playAI(m);else{engineReady=false;engineBusy=false;thinking=false;let fallback=C.bestMove(state,level);if(fallback)playAI(fallback);else render()}}
+function playAI(m){history.push(C.clone(state));state=C.apply(state,m);render();drawClock();if($('sound')?.checked)beep()}
+function beep(){try{let A=window.AudioContext||window.webkitAudioContext,c=new A(),o=c.createOscillator(),v=c.createGain();o.connect(v);v.connect(c.destination);o.frequency.value=520;v.gain.setValueAtTime(.035,c.currentTime);v.gain.exponentialRampToValueAtTime(.001,c.currentTime+.09);o.start();o.stop(c.currentTime+.09);o.onended=()=>c.close()}catch(e){}}
+function fresh(){clearInterval(timer);state=C.parse(C.START);history=[];selected=-1;legalFrom=[];thinking=false;finished=false;started=false;let t=+$('time').value;clock=[t,t];drawClock();render()}$('newGame').onclick=fresh;$('undo').onclick=()=>{if(thinking||!history.length)return;state=history.pop();if(state.turn==='b'&&history.length)state=history.pop();selected=-1;legalFrom=[];finished=false;render()};$('level').onchange=e=>{level=+e.target.value;$('blackInfo').textContent=`حریف رایانه‌ای · سطح ${level}`};$('time').onchange=fresh;$('flip').onclick=()=>{flipped=!flipped;render()};
+function applyZoom(){let b=$('board');b.style.transform=`translate(${pan.x}px,${pan.y}px) scale(${zoom})`;b.style.transformOrigin='center center';$('zoomPct').textContent=Math.round(zoom*100)+'٪'}$('zoomPlus').onclick=()=>{zoom=Math.min(2.1,zoom+.1);applyZoom()};$('zoomMinus').onclick=()=>{zoom=Math.max(1,zoom-.1);if(zoom===1)pan={x:0,y:0};applyZoom()};$('resetZoom').onclick=()=>{zoom=1;pan={x:0,y:0};applyZoom()};let vp=$('board');vp.addEventListener('touchstart',e=>{if(e.touches.length===2){touch0={d:Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY),z:zoom,x:(e.touches[0].clientX+e.touches[1].clientX)/2,y:(e.touches[0].clientY+e.touches[1].clientY)/2,pan:{...pan}}}else if(e.touches.length===1&&zoom>1){touch0={x:e.touches[0].clientX,y:e.touches[0].clientY,pan:{...pan}}}},{passive:true});vp.addEventListener('touchmove',e=>{if(!touch0)return;if(e.touches.length===2){let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoom=Math.max(1,Math.min(2.1,touch0.z*d/touch0.d));applyZoom()}else if(e.touches.length===1&&zoom>1){pan.x=touch0.pan.x+e.touches[0].clientX-touch0.x;pan.y=touch0.pan.y+e.touches[0].clientY-touch0.y;applyZoom()}},{passive:true});vp.addEventListener('touchend',()=>touch0=null);let settingsReturn='home';function openSettings(){settingsReturn=$('gameScreen').hidden?'home':'game';document.body.classList.remove('playing');$('homeScreen').hidden=true;$('gameScreen').hidden=true;$('settingsPage').hidden=false;window.scrollTo(0,0)}function closeSettings(){ $('settingsPage').hidden=true;if(settingsReturn==='game'){$('homeScreen').hidden=true;$('gameScreen').hidden=false;document.body.classList.add('playing')}else{$('homeScreen').hidden=false;$('gameScreen').hidden=true;document.body.classList.remove('playing')}window.scrollTo(0,0)}
+function enterGame(){ $('homeScreen').hidden=true;$('settingsPage').hidden=true;$('gameScreen').hidden=false;document.body.classList.add('playing');fresh();window.scrollTo(0,0)}
+$('settings').onclick=openSettings;$('homeSettings').onclick=openSettings;$('gameSettings').onclick=openSettings;$('closeSettings').onclick=closeSettings;$('backHome').onclick=()=>{document.body.classList.remove('playing');$('gameScreen').hidden=true;$('homeScreen').hidden=false;window.scrollTo(0,0)};$('homeStart').onclick=enterGame;
+$('saveSettings').onclick=()=>{document.body.classList.toggle('theme-classic',$('theme').value==='classic');document.body.classList.toggle('theme-midnight',$('theme').value==='midnight');document.body.classList.toggle('pieces-gold',$('pieces').value==='gold');setStore('royal-settings',JSON.stringify({theme:$('theme').value,pieces:$('pieces').value,show:$('showMoves').checked,sound:$('sound').checked,vibrate:$('vibrate').checked,level:$('level').value,time:$('time').value}));level=+$('level').value;closeSettings();render()};let saved=JSON.parse(getStore('royal-settings','null')||'null');if(saved){$('theme').value=saved.theme;$('pieces').value=saved.pieces;$('showMoves').checked=saved.show;$('sound').checked=saved.sound;$('vibrate').checked=saved.vibrate;if(saved.level)$('level').value=saved.level;if(saved.time)$('time').value=saved.time;level=+$('level').value;document.body.classList.toggle('theme-classic',saved.theme==='classic');document.body.classList.toggle('theme-midnight',saved.theme==='midnight');document.body.classList.toggle('pieces-gold',saved.pieces==='gold')}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});stats();$('homeScreen').hidden=false;$('gameScreen').hidden=true;$('settingsPage').hidden=true;drawClock();initEngine();
+})();
+
+</script></body></html>
