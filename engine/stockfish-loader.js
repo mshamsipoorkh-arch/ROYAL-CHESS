@@ -1,17 +1,11 @@
-/* ROYAL CHESS — self-hosted Stockfish 18.0.8 Lite Single.
-   The matching JS and WASM files live together in engine/vendor/.
-   No third-party CDN or network access is required at runtime. */
+/* ROYAL CHESS — worker entry for the currently selected Stockfish.js Lite Single.
+   The service worker serves a verified GitHub release from its update cache when present,
+   otherwise these stable runtime paths fall back to the bundled Stockfish 18.0.8 files. */
 'use strict';
-
-const VENDOR_BASE = new URL('./vendor/', self.location.href).toString();
+const ENGINE_BASE = new URL('./runtime/', self.location.href).toString();
 self.Module = self.Module || {};
 self.Module.locateFile = function (path) {
-  // The upstream generated worker requests the generic name "stockfish.wasm".
-  // Map it to the version-pinned Lite Single binary stored in this folder.
-  if (String(path).endsWith('.wasm')) {
-    return new URL('stockfish-18-lite-single.wasm', VENDOR_BASE).toString();
-  }
-  return new URL(path, VENDOR_BASE).toString();
+  if (String(path).endsWith('.wasm')) return new URL('stockfish.wasm', ENGINE_BASE).toString();
+  return new URL(path, ENGINE_BASE).toString();
 };
-
-importScripts(VENDOR_BASE + 'stockfish-18-lite-single.js');
+importScripts(ENGINE_BASE + 'stockfish.js');
