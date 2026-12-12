@@ -1124,3 +1124,10 @@ body.royal-emerald .home-card:focus-visible,body.royal-emerald .landing-header .
 .academy-understood{border:1px solid #c6a65f;background:#d7b96e;color:#1b2a1d;font-weight:800}
 .academy-not-yet{border:1px solid #82977d;background:#15291c;color:#d8e1d1}
 @media(max-width:480px){.academy-comprehension>div{flex-direction:column}.academy-comprehension button{width:100%}}
+
+
+/* Screen isolation: the welcome page and chess arena are separate views. */
+#landingScreen[hidden],
+#gameScreen[hidden]{display:none!important}
+#landingScreen:not([hidden]){display:flex}
+#gameScreen:not([hidden]){display:flex}
