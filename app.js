@@ -6,7 +6,7 @@
   const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
   const files='abcdefgh';
   let game=null,selected=null,legal=[],flipped=false,lastMove=null;
-  let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1,engineJobKind='idle',engineSearchTimer=null,engineRecoveryAttempts=0,engineAwaitingSearchReady=false,queuedEngineFen=null;
+  let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1,engineJobKind='idle',engineSearchTimer=null,engineInitTimer=null,engineRecoveryAttempts=0,engineAwaitingSearchReady=false,queuedEngineFen=null;
   let reviewPosition=null,reviewMoves=[],reviewIndex=0,analysisQueue=[],analysisRunning=false,analysisCurrent=null,analysisResults=[],analysisTimer=null;
   let skill=Number(localStorage.getItem('royal.level')||(localStorage.getItem('royal.skill')?((Number(localStorage.getItem('royal.skill'))-1)*5+1):1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';
   function readSavedSkill(){const value=Number(localStorage.getItem('royal.level'));return Number.isInteger(value)&&value>=1&&value<=100?value:null;}
@@ -30,11 +30,11 @@
   function initEngine(){
     if(!('Worker'in window)){status('مرورگر از موتور پشتیبانی نمی‌کند');return;}
     try{
-      engine=new Worker(new URL('./engine/stockfish-loader.js',document.baseURI),{type:'classic'});
+      if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}\n      const initializingEngine=engine=new Worker(new URL('./engine/runtime/stockfish.js',document.baseURI),{type:'classic'});
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');applyEngineDifficulty();engine.postMessage('isready');return;}
-        if(line==='readyok'){engineReady=true;status('Stockfish 18 · آماده',true);if(engineAwaitingSearchReady){engineAwaitingSearchReady=false;startQueuedEngineSearch();return;}if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
+        if(line==='readyok'){if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}engineReady=true;status('Stockfish 18 · آماده',true);if(engineAwaitingSearchReady){engineAwaitingSearchReady=false;startQueuedEngineSearch();return;}if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
         if(line.startsWith('info ')){
           const depth=line.match(/\bdepth (\d+)/),cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/);
           if(depth&&engineThinking){status('Stockfish 18 · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
@@ -56,10 +56,10 @@
           playEngineMove(uci);
         }
       };
-      engine.onerror=e=>{clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('خطا در اجرای Stockfish');message.textContent='بارگذاری موتور ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
-      engine.onmessageerror=()=>{clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با موتور شطرنج قطع شد.';};
+      engine.onerror=e=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('خطا در اجرای Stockfish');message.textContent='بارگذاری موتور ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
+      engine.onmessageerror=()=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با موتور شطرنج قطع شد.';};
       engine.postMessage('uci');status('در حال بارگذاری مستقیم Stockfish 18…');
-      window.setTimeout(()=>{if(!engineReady){status('موتور پاسخ نمی‌دهد');message.textContent='Stockfish در مهلت مقرر آماده نشد؛ فایل موتور یا WASM بارگذاری نشده است.';}},20000);
+      engineInitTimer=window.setTimeout(()=>{if(engine===initializingEngine&&!engineReady){status('موتور پاسخ نمی‌دهد');message.textContent='Stockfish آماده نشد. خطای بارگذاری Worker یا فایل WASM رخ داده است؛ موتور را دوباره راه‌اندازی کنید.';}},20000);
     }catch(e){status('موتور در دسترس نیست');}
   }
   function buildReviewMoves(pgn){
