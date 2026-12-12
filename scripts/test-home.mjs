@@ -2,8 +2,8 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html, app, academy, css, build, sw, workflow] = await Promise.all([
-  read('index.html'), read('app.js'), read('academy.js'), read('royal-emerald-reference.css'),
+const [html, app, academy, css, mainCss, build, sw, workflow] = await Promise.all([
+  read('index.html'), read('app.js'), read('academy.js'), read('royal-emerald-reference.css'), read('styles.css'),
   read('scripts/build-web.mjs'), read('sw.js'), read('.github/workflows/android-apk.yml')
 ]);
 
@@ -41,4 +41,16 @@ assert.ok(html.includes('id="historyModal"') && html.includes('id="historyList"'
 assert.ok(build.includes('Verified Android/web source copies'), 'Build must verify byte-for-byte copies in the web bundle');
 assert.ok(css.includes('overflow-y:auto'), 'Responsive home must expose all content through vertical scrolling');
 
-console.log('PASS home navigation targets, AI entry, Academy access, cache/build and tablet portrait regression checks');
+
+// Regression checks for independent home/arena screens and real difficulty propagation.
+assert.ok(html.includes('<main id="landingScreen" class="landing-screen">'), 'Home must be a dedicated first screen');
+assert.ok(html.includes('<main id="gameScreen" class="game-screen" hidden>'), 'Arena must be a separate, initially hidden second screen');
+assert.ok(mainCss.includes('#landingScreen[hidden]') && mainCss.includes('#gameScreen[hidden]'), 'Hidden screens must remain hidden even when layout CSS assigns display');
+assert.ok(app.includes("landingScreen.style.display='none'") && app.includes("gameScreen.style.display='flex'"), 'Entering the arena must switch screens explicitly');
+assert.ok(app.includes("gameScreen.style.display='none'") && app.includes("landingScreen.style.display='flex'"), 'Home navigation must restore the first screen explicitly');
+assert.ok(app.includes("skill=chosen") && app.includes("localStorage.setItem('royal.level',String(skill))"), 'Selected difficulty must be validated and saved');
+assert.ok(app.includes("سطح '+skill+' از ۱۰۰ از بازی بعدی اعمال می‌شود") || app.includes("سطح '+skill+' از ۱۰۰ از بازی بعدی"), 'Settings confirmation must report the selected level');
+assert.ok(app.includes("status('حریف آموزشی · سطح '+skill+' از ۱۰۰',true)"), 'Engine status must show the exact selected level, not its difficulty band');
+assert.ok(app.includes("'سطح '+skill+' از ۱۰۰ · '+levelTitle(skill)"), 'New games must retain the selected difficulty label');
+
+console.log('PASS home navigation, independent screens, AI difficulty propagation, Academy access, cache/build and tablet portrait regression checks');
