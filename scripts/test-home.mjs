@@ -15,7 +15,7 @@ assert.ok(!html.includes('engine-updater.js'), 'Updater script must not ship');
 assert.ok(!build.includes('engine-updater.js'), 'Updater must not be copied into Android bundle');
 assert.ok(!sw.includes('royal-chess-engine-updates'), 'Service worker must not retain update cache');
 assert.ok(sw.includes('royal-chess-shell-v50'), 'Shell cache must be versioned');
-assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI entry remains connected');
+assert.ok(app.includes("new URL('./engine/runtime/stockfish.js',document.baseURI)"), 'Android loads the Stockfish worker directly from its colocated JS/WASM runtime');\nassert.ok(!app.includes("./engine/stockfish-loader.js"), 'No intermediate importScripts worker wrapper is used');\nassert.ok(sw.includes("'./engine/runtime/stockfish.js'") && sw.includes("'./engine/runtime/stockfish.wasm'"), 'Service worker precaches direct Stockfish JS and WASM');\nassert.ok(sw.includes('royal-chess-shell-v51'), 'Engine worker path change invalidates previous shell cache');\nassert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI entry remains connected');
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry remains connected');
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');
 assert.ok(app.includes("localStorage.setItem('royal.level',String(skill))"), 'Difficulty persistence remains');
