@@ -106,8 +106,12 @@ const cssVersion = bundledHtml.match(/royal-emerald-reference\.css\?v=([^"'&]+)/
 if (!cssVersion || !bundledSw.includes('royal-emerald-reference.css?v=' + cssVersion)) {
   throw new Error('HTML and service-worker stylesheet versions do not match');
 }
-if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"')) {
-  throw new Error('Required home navigation controls are missing from the built bundle');
+const requiredScreens = ['homeScreen','gameScreen','settingsPage','homeStart','homeSettings','backHome','gameSettings','closeSettings','saveSettings','newGame','undo','flip','zoomPlus','zoomMinus','resetZoom'];
+for (const id of requiredScreens) {
+  if (!bundledHtml.includes('id="' + id + '"')) throw new Error('Required original Royal Chess v0.4 control is missing: ' + id);
+}
+if (!bundledHtml.includes("new URL('./engine/stockfish-loader.js', document.baseURI)")) {
+  throw new Error('Saved Royal Chess UI is not connected to the bundled local Stockfish worker');
 }
 console.log('Verified Android/web source copies and matching stylesheet cache version.');
 console.log('Built local-first web bundle in ./www');
