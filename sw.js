@@ -1,4 +1,4 @@
-const CACHE='royal-chess-shell-v48';
+const CACHE='royal-chess-shell-v49';
 const ENGINE_UPDATES='royal-chess-engine-updates';
 const FILES=['./','./index.html','./styles.css?v=emerald-scene-02','./royal-emerald-reference.css?v=emerald-layout-08','./royal-premium-board.css?v=1','./app.js','./royal-enhancements.js','./academy.js','./puzzles/lichess-starter-300.csv','./academy/lessons.json','./manifest.json','./assets/icon.svg','./engine/stockfish-loader.js','./engine/vendor/stockfish-18-lite-single.js','./engine/vendor/stockfish-18-lite-single.wasm','./engine/runtime/stockfish.js','./engine/runtime/stockfish.wasm','./vendor/chess.js','./assets/royal-chess/classic-staunton.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
@@ -18,7 +18,7 @@ self.addEventListener('fetch',event=>{
     })());
     return;
   }
-  event.respondWith(caches.match(event.request).then(cached=>{
+  event.respondWith(caches.match(event.request,{ignoreSearch:true}).then(cached=>{
     if(cached)return cached;
     return fetch(event.request).then(response=>{
       if(response&&response.ok&&(response.type==='basic'||response.type==='cors')){
