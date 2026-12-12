@@ -393,7 +393,7 @@
     event.stopImmediatePropagation();
     const chosen=Number($('difficulty').value);
     if(!Number.isInteger(chosen)||chosen<1||chosen>100){message.textContent='سطح انتخاب‌شده معتبر نیست.';return;}
-    const closeUnfinishedMatch=!gameScreen.hidden&&game&&game.history().length>0;
+    const closeUnfinishedMatch=!!(game&&!game.game_over()&&game.history().length>0);
     skill=chosen;
     savePrefs=$('saveSettings').checked;
     if(savePrefs){
