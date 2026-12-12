@@ -28,7 +28,7 @@ assert.ok(css.includes('overflow-y:auto'), 'Mobile home must remain scrollable o
 assert.ok(academy.includes("$('academyLesson').dataset.phase=phase"), 'Academy must expose the current learning phase');
 assert.ok(css.includes('data-phase="exercise"') && css.includes('data-phase="transfer"'), 'Practice and transfer must use distinct layouts from teaching');
 assert.ok(build.includes("'royal-emerald-reference.css'"), 'Web and Android build must copy the home stylesheet');
-assert.ok(sw.includes("royal-chess-shell-v46"), 'Service worker cache must be versioned');
+assert.ok(sw.includes("royal-chess-shell-v47"), 'Service worker cache must be versioned');
 assert.ok(sw.includes("royal-emerald-reference.css?v=emerald-layout-08"), 'Precache URL must match index stylesheet version');
 assert.equal((sw.match(/'\.\/academy\.js'/g) || []).length, 1, 'Service worker must not duplicate Academy script');
 assert.ok(workflow.includes("royal-emerald-reference.css"), 'Android build must run when home stylesheet changes');
