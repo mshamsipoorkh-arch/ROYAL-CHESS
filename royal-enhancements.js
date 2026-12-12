@@ -18,17 +18,16 @@
     const node = document.querySelector(selector);
     if (node) html ? node.innerHTML = value : node.textContent = value;
   };
+  // Keep localization aligned with the three real home cards in index.html.
   const homeFa = [
-    ['بازی با هوش مصنوعی','حریف هوشمند · قدرت ۱ تا ۱۰۰'],['بازی آنلاین','رقابت با بازیکنان سراسر جهان'],
-    ['دوئل بلوتوث','بازی دونفره، بدون اینترنت'],['تورنمنت','مسابقات و رقابت‌های رسمی'],
-    ['معماهای شطرنجی','معماهای تاکتیکی منتخب و معتبر'],['سوابق و تحلیل بازی‌ها','مرور مسابقات و گزارش عملکرد'],
-    ['پروفایل و دستاوردها','کارنامه، پیروزی‌ها و نشان‌ها'],['تنظیمات','صفحه، مهره‌ها، پوسته، موسیقی و زبان']
+    ['بازی با هوش مصنوعی','حریف هوشمند · قدرت ۱ تا ۱۰۰'],
+    ['سوابق بازی‌ها و تحلیل','مرور بازی‌های ذخیره‌شده و تحلیل حرکت‌ها'],
+    ['تنظیمات','قدرت حریف، صفحه، مهره‌ها، صدا و زبان']
   ];
   const homeEn = [
-    ['Play against AI','Smart opponent · strength 1–100'],['Online play','Compete with players worldwide'],
-    ['Bluetooth duel','Two players · no internet'],['Tournaments','Official competitions and events'],
-    ['Chess puzzles','Curated, high-quality tactical puzzles'],['Game history & analysis','Review games and performance'],
-    ['Profile & achievements','Your record, victories and awards'],['Settings','Board, pieces, theme, music and language']
+    ['Play against AI','Smart opponent · strength 1–100'],
+    ['Game history & analysis','Review saved games and move analysis'],
+    ['Settings','Opponent strength, board, pieces, sound and language']
   ];
   function applyLanguage(lang) {
     currentLanguage=lang==='en'?'en':'fa';
