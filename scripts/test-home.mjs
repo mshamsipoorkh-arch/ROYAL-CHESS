@@ -25,6 +25,13 @@ assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry remains connected');
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');
 assert.ok(app.includes("localStorage.setItem('royal.level',String(skill))"), 'Difficulty persistence remains');
+assert.ok(html.includes('id="boardStyle"') && ['classic','emerald','midnight','walnut','marble','sapphire','ruby','amethyst','obsidian'].every(id=>html.includes('value="'+id+'"')), 'Nine distinct board themes are selectable');
+assert.ok(html.includes('id="pieceStyle"') && ['classic-staunton','royal-gold','ivory-marble','obsidian','neon','glass','unicode'].every(id=>html.includes('value="'+id+'"')), 'Seven piece appearances are selectable');
+assert.ok(html.includes('id="boardThemePreview"') && html.includes('id="pieceThemePreview"'), 'Settings provide a live board and piece preview');
+assert.ok(app.includes("board.classList.add('theme-'+boardStyle)") && app.includes("localStorage.setItem('royal.boardStyle'"), 'Board theme selection applies and persists');
+assert.ok(app.includes("span.className='piece '+(p.color==='w'?'white':'black')+' style-'+activePieceStyle") && app.includes("activePieceStyle!=='unicode'"), 'Piece appearance is applied to newly rendered pieces');
+assert.ok(app.includes("piecePreview.dataset.pieceStyle=pieceStyle"), 'Piece preview follows the selected appearance');
+assert.ok(sw.includes('royal-chess-shell-v53') && sw.includes('./royal-customization-gallery.css?v=1'), 'New customization stylesheet is cached for offline use');
 assert.ok(html.includes('id="playerColor"') && html.includes('value="w">سفید') && html.includes('value="b">سیاه'), 'Player can choose White or Black');
 assert.ok(app.includes("localStorage.setItem('royal.color',playerColor)"), 'Player color preference persists');
 assert.ok(app.includes("game.turn()===playerColor||game.game_over()"), 'AI moves whenever it is not the selected player color');
