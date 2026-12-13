@@ -88,6 +88,12 @@ assert.ok(app.includes('function saveAnalysisReport()') && app.includes("royal.a
 assert.ok(app.includes('analysisResults.length!==reviewMoves.length') && app.includes('saveAnalysisReport();'), 'only complete move-by-move analyses are saved as full reports');
 assert.ok(app.includes('profileCoachNote') && app.includes('reviewFlags'), 'player profile summarizes stored coach findings without inventing tactical labels');
 assert.ok(html.includes('id="profileCoachNote"'), 'player profile contains the saved coach report summary');
+assert.ok(app.includes("royal.academy.attempts.v1") && app.includes("e.event==='completed'"), 'profile reads real append-only Academy attempt evidence');
+assert.ok(app.includes("skillNames={fork:'چنگال'") && app.includes("completed.length>=3"), 'tactical skill map uses a defined taxonomy and minimum evidence threshold');
+assert.ok(app.includes("s.rate===null?0:Math.round(s.rate*100)") && app.includes('academy.skills.find(s=>s.completed>=3)'), 'skill mastery and training focus are derived from independent completed attempts');
+assert.ok(app.includes("event==='wrong_move'||e.event==='illegal_move'") && app.includes("e.event==='hint_used'") && app.includes("e.event==='solution_revealed'"), 'skill evidence distinguishes errors, hints, and revealed solutions');
+assert.ok(app.includes("events.slice(-5000)")===false, 'bounded event retention is enforced by the Academy controller rather than duplicated in profile code');
+
 
 console.log('PASS: independent SVG families, offline cache, piece selection, and existing navigation/engine/Bluetooth regressions.');
 
