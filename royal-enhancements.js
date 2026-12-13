@@ -58,7 +58,7 @@
       const dl=$('darkMode')?.closest('label');if(dl){dl.querySelector('b').textContent='Dark mode';dl.querySelector('small').textContent='A darker arena theme';}
       const sl=$('saveSettings')?.closest('label');if(sl){sl.querySelector('b').textContent='Save preferences';sl.querySelector('small').textContent='Keep settings on this device';}
       const vl=$('musicVolume')?.closest('label');if(vl){vl.querySelector('span').textContent='Music volume';vl.querySelector('small').textContent='Tap once to start playback.';}
-      if($('musicTrack')?.previousElementSibling)$('musicTrack').previousElementSibling.textContent='Choose a piece';
+      if($('musicTrack')?.previousElementSibling)$('musicTrack').previousElementSibling.textContent='Music source';
       const turnText=$('turnLabel')?.textContent||'';setNodeText('#turnLabel',turnText.includes('سیاه')?'Black to move':'White to move');
       setNodeText('#newGame','↻ New game',true);setNodeText('#undoMove','↶ Undo');setNodeText('#flipBoard','⇅ Flip board');setNodeText('#openAnalysis','✦ Analyze game');
       setNodeText('#backToHome','‹ <span>Home</span>',true);setNodeText('#analysisTitle','Game analysis');
@@ -70,7 +70,6 @@
       if($('musicTrack'))[...$('musicTrack').options].forEach(o=>{const names={user:'My own music',moonlight:'Moonlight Sonata · Beethoven',bach:'Prelude in C · Bach',mozart:'Eine kleine Nachtmusik · Mozart',pachelbel:'Canon in D · Pachelbel'};if(names[o.value])o.textContent=names[o.value];});
       if($('boardStyle')){const names={classic:'Ivory & dark wood',emerald:'Royal emerald',midnight:'Royal midnight',walnut:'Classic walnut',marble:'White marble',sapphire:'Sapphire blue',ruby:'Ruby red',amethyst:'Amethyst violet',obsidian:'Obsidian & gold'};[...$('boardStyle').options].forEach(o=>{if(names[o.value])o.textContent=names[o.value];});}
       if($('pieceStyle')){const names={'classic-staunton':'Classic Staunton','royal-gold':'Royal gold','ivory-marble':'Ivory marble',obsidian:'Obsidian',neon:'Futuristic neon',glass:'Crystal glass',unicode:'Minimal symbols'};[...$('pieceStyle').options].forEach(o=>{if(names[o.value])o.textContent=names[o.value];});}
-      setNodeText('.customization-preview-heading','Live appearance preview');setNodeText('#customizationPreviewLabel','Live preview · your choices apply instantly to the chessboard.');
       if($('difficulty'))[...$('difficulty').options].forEach(o=>{const m=o.textContent.match(/(\d+)/);if(m)o.textContent='Level '+m[1]+' · '+(Number(m[1])<=10?'Beginner':Number(m[1])<=30?'Novice':Number(m[1])<=50?'Intermediate':Number(m[1])<=70?'Advanced':Number(m[1])<=90?'Expert':'Grandmaster');});
     }else{
       setNodeText('.home-intro h1','به تالار <em>سلطنتی</em> خوش آمدید',true);setNodeText('.home-intro p','هر حرکت، آغاز یک افسانه است.');
@@ -87,7 +86,7 @@
       const dl=$('darkMode')?.closest('label');if(dl){dl.querySelector('b').textContent='حالت تاریک';dl.querySelector('small').textContent='پوستهٔ تیره برای محیط بازی';}
       const sl=$('saveSettings')?.closest('label');if(sl){sl.querySelector('b').textContent='ذخیره تنظیمات';sl.querySelector('small').textContent='تنظیمات روی همین دستگاه نگهداری می‌شود.';}
       const vl=$('musicVolume')?.closest('label');if(vl){vl.querySelector('span').textContent='بلندی موسیقی';vl.querySelector('small').textContent='برای شروع پخش، یک بار لمس کنید.';}
-      if($('musicTrack')?.previousElementSibling)$('musicTrack').previousElementSibling.textContent='انتخاب قطعه';
+      if($('musicTrack')?.previousElementSibling)$('musicTrack').previousElementSibling.textContent='منبع موسیقی';
       const turnText=$('turnLabel')?.textContent||'';setNodeText('#turnLabel',turnText.includes('سیاه')?'نوبت سیاه':'نوبت سفید');
       setNodeText('#newGame','<span>↻</span> بازی تازه',true);setNodeText('#undoMove','<span>↶</span> بازگشت',true);
       setNodeText('#flipBoard','<span>⇅</span> چرخش',true);setNodeText('#openAnalysis','<span>✦</span> تحلیل بازی',true);
