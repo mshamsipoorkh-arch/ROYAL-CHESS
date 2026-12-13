@@ -34,7 +34,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
     permissions = {
         @Permission(
             alias = "bluetoothConnect",
-            strings = { Manifest.permission.BLUETOOTH_CONNECT }
+            strings = { Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_ADVERTISE }
         )
     }
 )
@@ -61,8 +61,10 @@ public final class RoyalBluetoothPlugin extends Plugin {
 
     private boolean hasConnectPermission() {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
-            getContext().checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)
-                == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            (getContext().checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)
+                == android.content.pm.PackageManager.PERMISSION_GRANTED &&
+             getContext().checkSelfPermission(Manifest.permission.BLUETOOTH_ADVERTISE)
+                == android.content.pm.PackageManager.PERMISSION_GRANTED);
     }
 
     private void requirePermission(PluginCall call, String method) {
@@ -150,6 +152,8 @@ public final class RoyalBluetoothPlugin extends Plugin {
             io.execute(() -> {
                 try {
                     BluetoothSocket accepted = serverSocket.accept();
+                    try { serverSocket.close(); } catch (IOException ignored) {}
+                    serverSocket = null;
                     if (closed.get()) { accepted.close(); return; }
                     attachSocket(accepted);
                 } catch (IOException | SecurityException e) {
