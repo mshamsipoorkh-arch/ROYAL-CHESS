@@ -47,7 +47,7 @@ function openPuzzle(preserveEvidence=false){
  $('difficulty').textContent=p.difficulty;$('ratingLabel').textContent='درجهٔ معما '+p.rating;
  $('turnLabel').textContent='نوبت فعلی: '+(game.turn()==='w'?'سفید':'سیاه');
  $('questionTitle').textContent=pack.id==='legend'?'ترکیب را تا پایان محاسبه کن':pack.title+'؛ حرکت دقیق را پیدا کن';
- $('questionText').textContent=pack.id==='legend'?'این موقعیت در سطح پیشرفته انتخاب شده است. پس از حرکت اجباری حریف، بهترین ادامه را بدون حدس پیدا کن.':'حریف حرکت '+san(setup)+' را انجام داده است. حالا نوبت توست. بهترین ادامه را روی صفحه پیدا کن.';
+ $('questionText').textContent='حریف حرکت '+san(setup)+' را انجام داده است. حالا با مهره‌های '+playerColor+' بازی می‌کنی؛ خط حل این تمرین '+playerMoves+' حرکتِ توست. بهترین ادامه را روی صفحه پیدا کن.';
  $('feedback').className='feedback';$('feedback').textContent='مهره را انتخاب کن و سپس خانهٔ مقصد را لمس کن.';
  $('hintBox').hidden=true;$('explainBox').hidden=true;$('nextBtn').disabled=true;$('nextBtn').textContent=index===puzzles.length-1?'بازگشت به فصل‌ها':'معمای بعدی ←';
  $('sourceLink').href=p.source;$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
