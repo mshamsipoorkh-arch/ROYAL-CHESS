@@ -6,6 +6,8 @@ const [html, app, build, sw, enhancements] = await Promise.all([
 ]);
 const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'), html.indexOf('<div class="home-footer-note">'));
 assert.ok(menu.includes('id="enterArena"'), 'AI play remains on home');
+assert.ok(html.indexOf('id="openBluetoothDuel"') < html.indexOf('id="enterArena"'), 'Bluetooth duel card precedes AI card in the actual home markup');
+assert.ok(!html.includes('\\n'), 'Settings markup must not render literal escaped newline sequences');
 assert.ok(menu.includes('id="openHistory"') && menu.includes('سوابق و تحلیل بازی‌ها'), 'History and analysis remains on home');
 assert.ok(menu.includes('id="settingsOpenTile"') && menu.includes('تنظیمات'), 'Settings remains on home');
 for (const removed of ['openOnline','openTournament','openEngineUpdates','openProfile','royal-extra-menu']) {
@@ -36,7 +38,9 @@ const en = enhancements.slice(enhancements.indexOf('const homeEn ='), enhancemen
 assert.equal((fa.match(/\['/g) || []).length, 4, 'Persian home translations match four home cards');
 assert.equal((en.match(/\['/g) || []).length, 4, 'English home translations match four home cards');
 assert.ok(fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels map to history and settings');
+assert.ok(fa.indexOf("['دوئل بلوتوث'") < fa.indexOf("['بازی با هوش مصنوعی'"), 'Persian labels follow Bluetooth then AI card order');
 assert.ok(en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels map to history and settings');
+assert.ok(en.indexOf("['Bluetooth duel'") < en.indexOf("['Play against AI'"), 'English labels follow Bluetooth then AI card order');
 assert.ok(enhancements.includes('دوئل بلوتوث') && enhancements.includes('Bluetooth duel'), 'Bluetooth duel is localized in both languages');
 
 assert.ok(app.includes("go depth 11"), 'professional review uses a deeper local AI search');
