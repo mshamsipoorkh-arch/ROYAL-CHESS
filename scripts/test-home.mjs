@@ -1,3 +1,4 @@
+// Premium Emerald home regression coverage
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
