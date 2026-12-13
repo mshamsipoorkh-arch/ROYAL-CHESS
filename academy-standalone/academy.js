@@ -26,7 +26,7 @@ function openPuzzle(){
  $('questionText').textContent='حریف حرکت '+san(setup)+' را انجام داده است. حالا نوبت توست. بهترین ادامه را روی صفحه پیدا کن.';
  $('feedback').className='feedback';$('feedback').textContent='مهره را انتخاب کن و سپس خانهٔ مقصد را لمس کن.';
  $('hintBox').hidden=true;$('explainBox').hidden=true;$('nextBtn').disabled=true;$('nextBtn').textContent=index===puzzles.length-1?'بازگشت به فصل‌ها':'معمای بعدی ←';
- $('sourceLink').href=p.source;$('lessonProgress').textContent=solved.size+' / '+data.puzzles.length;
+ $('sourceLink').href=p.source;$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
  $('streakLabel').textContent='پیشرفت این فصل: '+Math.round(puzzles.filter(x=>solved.has(x.id)).length/puzzles.length*100)+'٪';
  draw();
 }
@@ -65,15 +65,15 @@ function tap(sq){
 }
 function feedback(msg,type){$('feedback').className='feedback '+(type||'');$('feedback').textContent=msg}
 function finish(){
- solved.add(puzzles[index].id);save();$('lessonProgress').textContent=solved.size+' / '+data.puzzles.length;
+ solved.add(puzzles[index].id);save();$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
  $('streakLabel').textContent='پیشرفت این فصل: '+Math.round(puzzles.filter(x=>solved.has(x.id)).length/puzzles.length*100)+'٪';
  feedback('آفرین! خط اصلی را درست پیدا کردی. حالا دلیل تاکتیکی حرکت را به خاطر بسپار.','good');
  $('explainBox').hidden=false;$('explainBox').textContent=pack.description;
  $('nextBtn').disabled=false;draw();
 }
 function hint(){
- const line=puzzles[index].solution;if(!line.length)return;
- hintStage=Math.min(2,hintStage+1);const first=line[0],from=first.slice(0,2),to=first.slice(2,4);
+ const line=puzzles[index].solution;if(expectedIndex>=line.length)return;
+ hintStage=Math.min(2,hintStage+1);const current=line[expectedIndex],from=current.slice(0,2),to=current.slice(2,4);
  $('hintBox').hidden=false;$('hintBox').textContent=hintStage===1?'راهنمایی اول: مهرهٔ درست را پیدا کن؛ از خانهٔ '+from+' شروع می‌شود.':'راهنمایی دوم: مهره را از '+from+' به '+to+' ببر.';
  draw(hintStage===1?[from]:[from,to]);
 }
