@@ -11,6 +11,12 @@ const data=puzzleContext.window.ROYAL_ACADEMY_DATA;
 assert.equal(data.schemaVersion,1);
 assert.equal(data.packs.length,4);
 assert.ok(data.puzzles.length>=25);
+const academyController=await readFile(new URL('../academy-standalone/academy.js',import.meta.url),'utf8');
+assert.ok(academyController.includes("const ATTEMPT_STORE='royal.academy.attempts.v1'"),'Academy must use a versioned append-only attempt evidence store');
+for(const event of ['started','illegal_move','wrong_move','correct_move','hint_used','solution_revealed','completed','reset'])assert.ok(academyController.includes("'"+event+"'"),'missing attempt evidence event '+event);
+assert.ok(academyController.includes("events.slice(-5000)"),'attempt history must be bounded for local storage safety');
+assert.ok(academyController.includes("clean,solutionPlies"),'completed attempts must record clean independent solves separately');
+
 const core=['fork','pin','skewer'];
 for(const id of core)assert.ok(data.packs.some(p=>p.id===id),'missing prerequisite course '+id);
 const legendCandidates=data.puzzles.filter(p=>p.rating>=1900&&p.solution.length>=5);
