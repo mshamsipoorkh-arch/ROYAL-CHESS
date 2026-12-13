@@ -76,7 +76,7 @@ if (!localEngineFiles.every(file => sw.includes(file))) {
   throw new Error('Service worker must precache the direct Stockfish worker and matching WASM files');
 }
 // Verify that the exact source files—not stale or previously generated variants—land in www.
-const mirroredFiles = ['index.html','styles.css','royal-emerald-reference.css','app.js','royal-enhancements.js','academy.js'];
+const mirroredFiles = ['index.html','styles.css','royal-emerald-reference.css','royal-premium-home.css','app.js','royal-enhancements.js','academy.js'];
 for (const file of mirroredFiles) {
   const source = await readFile(join(root, file));
   const bundled = await readFile(join(out, file));
