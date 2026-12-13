@@ -55,6 +55,20 @@ jobs:
         run: npm run build:web
       - name: Generate Android project
         run: npx cap add android
+      - name: Install custom Royal Chess launcher icon
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          RES=android/app/src/main/res
+          rm -rf "$RES/mipmap-anydpi-v26" "$RES/mipmap-anydpi-v33"
+          for spec in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            density="${spec%%:*}"
+            size="${spec##*:}"
+            mkdir -p "$RES/mipmap-$density"
+            rsvg-convert -w "$size" -h "$size" assets/icon.svg > "$RES/mipmap-$density/ic_launcher.png"
+            cp "$RES/mipmap-$density/ic_launcher.png" "$RES/mipmap-$density/ic_launcher_round.png"
+          done
+          test -s "$RES/mipmap-xxxhdpi/ic_launcher.png"
       - name: Install native Android back gesture bridge
         run: |
           cat > android/app/src/main/java/com/royalchess/app/MainActivity.java <<'JAVA'
