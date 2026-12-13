@@ -207,7 +207,8 @@
     const skills=Object.keys(skillNames).map(tag=>{
       const related=events.filter(e=>Array.isArray(e.themes)&&e.themes.includes(tag));
       const attempts=new Set(related.filter(e=>e.event==='started').map(e=>e.attemptId).filter(Boolean));
-      const completed=related.filter(e=>e.event==='completed');
+      const completedEvents=related.filter(e=>e.event==='completed'&&e.attemptId);
+      const completed=[...new Map(completedEvents.map(e=>[e.attemptId,e])).values()];
       const clean=completed.filter(e=>e.clean===true).length;
       const errors=related.filter(e=>e.event==='wrong_move'||e.event==='illegal_move').length;
       const hints=related.filter(e=>e.event==='hint_used').length;
