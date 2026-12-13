@@ -157,7 +157,7 @@
   function openPostGameAnalysis(){
     if(!game)return;
     if(engineThinking){message.textContent='ابتدا منتظر پایان محاسبه حرکت هوش مصنوعی بمانید.';return;}
-    reviewMoves=buildReviewMoves(game.pgn());reviewIndex=Math.max(0,reviewMoves.length-1);$('analysisModal').hidden=false;
+    reviewMoves=buildReviewMoves(game.pgn());reviewIndex=0;$('analysisModal').hidden=false;
     $('analysisTitle').textContent=game.game_over()?'تحلیل بازی پایان‌یافته':'تحلیل زنده بازی';
     if(!reviewMoves.length){$('analysisComment').textContent='هنوز حرکتی برای مرور ثبت نشده است.';$('analysisStatus').textContent='پس از انجام چند حرکت، تحلیل در دسترس خواهد بود.';return;}
     showReviewPosition();startEngineReview();
@@ -166,7 +166,7 @@
   $('analysisClose').addEventListener('click',()=>{$('analysisModal').hidden=true;if(analysisTimer){clearInterval(analysisTimer);analysisTimer=null;}if(analysisRunning){analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engineJobKind==='analysis'&&engine){engineJobKind='cancelled';engine.postMessage('stop');}if(engine&&engineReady)applyEngineDifficulty();}});
   $('analysisPrev').addEventListener('click',()=>{reviewIndex=Math.max(0,reviewIndex-1);showReviewPosition();});
   $('analysisNext').addEventListener('click',()=>{reviewIndex=Math.min(reviewMoves.length-1,reviewIndex+1);showReviewPosition();});
-  $('analysisPlay').addEventListener('click',()=>{if(analysisTimer){clearInterval(analysisTimer);analysisTimer=null;$('analysisPlay').textContent='▶ پخش خودکار';return;}$('analysisPlay').textContent='Ⅱ توقف';analysisTimer=setInterval(()=>{if(reviewIndex>=reviewMoves.length-1){clearInterval(analysisTimer);analysisTimer=null;$('analysisPlay').textContent='▶ پخش خودکار';return;}reviewIndex++;showReviewPosition();},1400);});
+  $('analysisPlay').addEventListener('click',()=>{if(analysisTimer){clearInterval(analysisTimer);analysisTimer=null;$('analysisPlay').textContent='▶ پخش خودکار';return;}if(reviewIndex>=reviewMoves.length-1){reviewIndex=0;showReviewPosition();}$('analysisPlay').textContent='Ⅱ توقف';analysisTimer=setInterval(()=>{if(reviewIndex>=reviewMoves.length-1){clearInterval(analysisTimer);analysisTimer=null;$('analysisPlay').textContent='▶ پخش خودکار';return;}reviewIndex++;showReviewPosition();},1400);});
   function readGameRecords(){try{return JSON.parse(localStorage.getItem('royal.records')||'[]');}catch(_){return[];}}
   let recordedEpoch=-1;
   function saveFinishedGame(){
