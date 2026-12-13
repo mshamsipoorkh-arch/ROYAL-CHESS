@@ -19,9 +19,15 @@ if (!activity.includes('RoyalBluetoothPlugin.class')) {
     'import com.getcapacitor.BridgeActivity;',
     'import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;'
   );
+  if (!activity.includes('import android.os.Bundle;')) {
+    activity = activity.replace(
+      'import com.getcapacitor.BridgeActivity;',
+      'import com.getcapacitor.BridgeActivity;\\nimport android.os.Bundle;'
+    );
+  }
   activity = activity.replace(
-    /public class MainActivity extends BridgeActivity\s*\{\s*\}/,
-    'public class MainActivity extends BridgeActivity {\n  @Override\n  public void onCreate(Bundle savedInstanceState) {\n    registerPlugin(RoyalBluetoothPlugin.class);\n    super.onCreate(savedInstanceState);\n  }\n}'
+    'super.onCreate(savedInstanceState);',
+    'registerPlugin(RoyalBluetoothPlugin.class);\\n    super.onCreate(savedInstanceState);'
   );
   if (!activity.includes('RoyalBluetoothPlugin.class')) {
     throw new Error('Could not safely register RoyalBluetoothPlugin in generated MainActivity.');
