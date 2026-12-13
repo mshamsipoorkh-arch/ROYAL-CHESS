@@ -19,7 +19,7 @@ for (const removed of ['openOnline','openTournament','openEngineUpdates','openPr
 assert.ok(!html.includes('engine-updater.js'), 'Updater script must not ship');
 assert.ok(!build.includes('engine-updater.js'), 'Updater must not be copied into Android bundle');
 assert.ok(!sw.includes('royal-chess-engine-updates'), 'Service worker must not retain update cache');
-assert.ok(sw.includes('royal-chess-shell-v55'), 'Shell cache must be versioned');
+assert.ok(sw.includes('royal-chess-shell-v56'), 'Shell cache must be versioned');
 assert.ok(app.includes("new URL('./engine/runtime/stockfish.js',document.baseURI)"), 'Android loads the Stockfish worker directly from its colocated JS/WASM runtime');
 assert.ok(!app.includes("./engine/stockfish-loader.js"), 'No intermediate importScripts worker wrapper is used');
 assert.ok(sw.includes("'./engine/runtime/stockfish.js'") && sw.includes("'./engine/runtime/stockfish.wasm'"), 'Service worker precaches direct Stockfish JS and WASM');
@@ -29,7 +29,7 @@ assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)")
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');
 assert.ok(app.includes("localStorage.setItem('royal.level',String(skill))"), 'Difficulty persistence remains');
 assert.ok(html.includes('id="boardStyle"') && ['classic','emerald','midnight','walnut','marble','sapphire','ruby','amethyst','obsidian'].every(id=>html.includes('value="'+id+'"')), 'Nine distinct board themes are selectable');
-assert.ok(html.includes('id="pieceStyle"') && ['classic-staunton','royal-gold','ivory-marble','obsidian','neon','glass','unicode'].every(id=>html.includes('value="'+id+'"')), 'Seven piece appearances are selectable');
+assert.ok(html.includes('id="pieceStyle"') && ['classic-staunton','neo-classic','royal-ornate','unicode'].every(id=>html.includes('value="'+id+'"')), 'Seven piece appearances are selectable');
 assert.ok(!html.includes('customization-preview') && !html.includes('boardThemePreview') && !html.includes('pieceThemePreview'), 'Live customization preview is removed to keep settings compact');
 assert.ok(html.includes('id="chooseUserMusic"') && html.includes('id="userMusicFile"') && html.includes('id="musicPlayPause"'), 'Phone music picker and playback controls remain available');
 assert.ok(app.includes("p.classList.add('style-'+pieceStyle)"), 'Selected piece appearance is applied to pieces already on the board');
@@ -37,7 +37,7 @@ assert.ok(html.includes('id="musicTrack"') && html.includes('id="musicVolume"'),
 assert.ok(app.includes("board.classList.add('theme-'+boardStyle)") && app.includes("localStorage.setItem('royal.boardStyle'"), 'Board theme selection applies and persists');
 assert.ok(app.includes("span.className='piece '+(p.color==='w'?'white':'black')+' style-'+activePieceStyle") && app.includes("activePieceStyle!=='unicode'"), 'Piece appearance is applied to newly rendered pieces');
 
-assert.ok(sw.includes('royal-chess-shell-v55') && sw.includes('./royal-customization-gallery.css?v=1'), 'Refined customization stylesheet is cached for offline use');
+assert.ok(sw.includes('royal-chess-shell-v56') && sw.includes('./royal-customization-gallery.css?v=1'), 'Refined customization stylesheet is cached for offline use');
 assert.ok(html.includes('id="playerColor"') && html.includes('value="w">سفید') && html.includes('value="b">سیاه'), 'Player can choose White or Black');
 assert.ok(app.includes("localStorage.setItem('royal.color',playerColor)"), 'Player color preference persists');
 assert.ok(app.includes("game.turn()===playerColor||game.game_over()"), 'AI moves whenever it is not the selected player color');
@@ -65,7 +65,10 @@ assert.ok(menu.includes('id="openBluetoothDuel"') && html.includes('id="bluetoot
 assert.ok(app.includes('Bluetooth Classic duel:') && app.includes("type:'move'") && app.includes('m.before!==game.fen()'), 'Bluetooth protocol validates and synchronizes legal moves against the expected position');
 assert.ok(app.includes("if(duelActive||!game||game.turn()===playerColor||game.game_over())"), 'AI never moves during Bluetooth duel and waits for the selected player color turn');
 assert.ok(app.includes("if(duelActive){message.textContent='برای شروع بازی تازه"), 'new game cannot desynchronize a live duel');
-console.log('PASS: four home cards, Persian/English localization, offline Bluetooth duel UI and move synchronization guards, AI/settings/history handlers and clean update cache.');
+assert.ok(html.includes('piece-families.js') && sw.includes('./assets/royal-chess/piece-families.js'), 'independent SVG piece families are loaded and cached offline');
+assert.ok(app.includes('window.ChessmenPieceSets[activePieceStyle]'), 'selected family chooses its own SVG art instead of reusing the Staunton set');
+assert.ok(['neo-classic','royal-ornate'].every(id=>css.includes('.piece.style-'+id)), 'new piece families have dedicated visual styling');
+console.log('PASS: independent SVG families, offline cache, piece selection, and existing navigation/engine/Bluetooth regressions.');
 
 assert.ok(app.includes("reviewIndex=0"), 'analysis review opens at the first move');
 assert.ok(app.includes("if(reviewIndex>=reviewMoves.length-1){reviewIndex=0;showReviewPosition();}"), 'autoplay restarts from the first move when already at the end');
