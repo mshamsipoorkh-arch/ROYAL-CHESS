@@ -48,7 +48,7 @@
         if(line.startsWith('bestmove ')){
           const uci=line.split(/\s+/)[1],completedJob=engineJobKind;
           clearEngineSearchTimer();engineRecoveryAttempts=0;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';
-          if(completedJob==='cancelled'){if(enginePending&&engineReady){enginePending=false;requestEngineMove();}return;}
+          if(completedJob==='cancelled'){applyEngineDifficulty();if(enginePending&&engineReady){enginePending=false;requestEngineMove();}return;}
           if(completedJob==='analysis'){
             if(!analysisRunning||!analysisCurrent){runNextAnalysisPosition();return;}
             if(analysisCurrent.phase==='before'){
@@ -151,6 +151,7 @@
     if(!engine||!engineReady){$('analysisStatus').textContent='هوش مصنوعی هنوز آماده نیست؛ به‌محض آماده‌شدن، بررسی بازی را آغاز می‌کند.';return;}
     if(analysisRunning)return;
     analysisResults=[];analysisQueue=reviewMoves.map((m,i)=>({...m,index:i}));analysisRunning=true;
+    engine.postMessage('setoption name UCI_LimitStrength value false');engine.postMessage('setoption name Skill Level value 20');engine.postMessage('setoption name MultiPV value 1');
     analysisSummary();runNextAnalysisPosition();
   }
   function openPostGameAnalysis(){
@@ -162,7 +163,7 @@
     showReviewPosition();startEngineReview();
   }
   $('openAnalysis').addEventListener('click',openPostGameAnalysis);
-  $('analysisClose').addEventListener('click',()=>{$('analysisModal').hidden=true;if(analysisTimer){clearInterval(analysisTimer);analysisTimer=null;}if(analysisRunning){analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engineJobKind==='analysis'&&engine){engineJobKind='cancelled';engine.postMessage('stop');}}});
+  $('analysisClose').addEventListener('click',()=>{$('analysisModal').hidden=true;if(analysisTimer){clearInterval(analysisTimer);analysisTimer=null;}if(analysisRunning){analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engineJobKind==='analysis'&&engine){engineJobKind='cancelled';engine.postMessage('stop');}if(engine&&engineReady)applyEngineDifficulty();}});
   $('analysisPrev').addEventListener('click',()=>{reviewIndex=Math.max(0,reviewIndex-1);showReviewPosition();});
   $('analysisNext').addEventListener('click',()=>{reviewIndex=Math.min(reviewMoves.length-1,reviewIndex+1);showReviewPosition();});
   $('analysisPlay').addEventListener('click',()=>{if(analysisTimer){clearInterval(analysisTimer);analysisTimer=null;$('analysisPlay').textContent='▶ پخش خودکار';return;}$('analysisPlay').textContent='Ⅱ توقف';analysisTimer=setInterval(()=>{if(reviewIndex>=reviewMoves.length-1){clearInterval(analysisTimer);analysisTimer=null;$('analysisPlay').textContent='▶ پخش خودکار';return;}reviewIndex++;showReviewPosition();},1400);});
