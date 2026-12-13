@@ -231,3 +231,38 @@ body.royal-emerald .feature-dialog{backdrop-filter:blur(16px)}
  body.royal-emerald .top-brand-mark{width:34px;height:34px;border-radius:10px;padding:2px}
  body.royal-emerald .top-brand-mark img{border-radius:7px}
 }
+
+/* Compact home cards: override earlier tablet/phone sizing rules decisively. */
+body.royal-emerald .home-menu.royal-main-menu .royal-action{
+ min-height:58px!important;padding:7px 12px!important;gap:10px!important;border-radius:13px!important;
+}
+body.royal-emerald .royal-action .home-card-icon{
+ width:34px!important;height:34px!important;flex-basis:34px!important;font-size:20px!important;border-radius:10px!important;
+}
+body.royal-emerald .royal-action .home-card-copy b{font-size:12px!important;line-height:1.35!important}
+body.royal-emerald .royal-action .home-card-copy small{font-size:8px!important;line-height:1.35!important;margin-top:2px!important}
+body.royal-emerald .royal-action .home-card-arrow{width:22px!important;height:22px!important;flex-basis:22px!important}
+@media(max-width:700px){
+ body.royal-emerald .home-menu.royal-main-menu{gap:8px!important}
+ body.royal-emerald .home-menu.royal-main-menu .royal-action{min-height:54px!important;padding:6px 10px!important}
+ body.royal-emerald .royal-action .home-card-icon{width:31px!important;height:31px!important;flex-basis:31px!important;font-size:18px!important}
+ body.royal-emerald .royal-action .home-card-copy b{font-size:11px!important}
+ body.royal-emerald .royal-action .home-card-copy small{font-size:7.5px!important}
+}
+/* Settings now scroll as one panel; music controls remain inside the viewport. */
+body.royal-emerald .settings-modal{
+ box-sizing:border-box!important;width:min(520px,calc(100vw - 24px))!important;
+ max-height:calc(100dvh - 20px)!important;overflow-y:auto!important;overscroll-behavior:contain;
+ padding:20px 18px!important;scrollbar-width:thin;
+}
+body.royal-emerald .settings-modal .music-player{min-width:0;width:100%;box-sizing:border-box;margin:9px 0 6px;padding:11px;gap:7px}
+body.royal-emerald .settings-modal .music-pick,
+body.royal-emerald .settings-modal .music-play{min-height:40px}
+body.royal-emerald .settings-modal .music-file-name{overflow-wrap:anywhere;word-break:break-word}
+body.royal-emerald .settings-modal .volume-row{display:grid;grid-template-columns:1fr;gap:6px}
+@media(max-width:480px){
+ body.royal-emerald .settings-modal{padding:17px 13px!important;border-radius:16px!important}
+ body.royal-emerald .settings-modal h2{margin:6px 0 14px;font-size:19px}
+ body.royal-emerald .settings-modal>label:not(.switch-row){margin:10px 0 6px}
+ body.royal-emerald .settings-modal select{padding:10px!important}
+}
