@@ -84,6 +84,7 @@ function renderHome(){
  $('packGrid').innerHTML=data.packs.map(p=>{const list=data.puzzles.filter(x=>x.pack===p.id),done=list.filter(x=>solved.has(x.id)).length,ratio=list.length?done/list.length*100:0;
  return '<button class="pack-card" data-pack="'+p.id+'"><span class="pack-icon">'+p.icon+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.subtitle)+'</p><div class="pack-foot"><span>'+list.length+' معما در نمونه</span><b>'+done+' حل‌شده</b></div><div class="pack-progress"><i style="width:'+ratio+'%"></i></div></button>'}).join('');
  document.querySelectorAll('[data-pack]').forEach(b=>b.addEventListener('click',()=>openPack(b.dataset.pack)));
+ document.querySelectorAll('.mentor-card').forEach(card=>{const portrait=card.querySelector('.mentor-portrait');if(portrait)portrait.innerHTML=mentorPortrait(card.dataset.mentor,card.classList.contains('is-active')?'calm':'calm')});
  renderLegendGate();
 }
 function openPack(id){pack=data.packs.find(p=>p.id===id);puzzles=data.puzzles.filter(p=>p.pack===id);index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مسیر یادگیری · '+pack.tone;$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle();setMentor(activeMentor,'start')}
@@ -169,5 +170,5 @@ function solution(){
 function reset(){openPuzzle(true)}
 function next(){if(index>=puzzles.length-1){renderHome();return}index++;openPuzzle();setMentor(activeMentor,'start')}
 document.querySelectorAll('[data-mentor]').forEach(b=>b.addEventListener('click',()=>setMentor(b.dataset.mentor,'start')));$('homeMentorSpeak')?.addEventListener('click',speakMentor);$('lessonMentorSpeak')?.addEventListener('click',speakMentor);$('enterLegend').addEventListener('click',openLegend);$('backHome').addEventListener('click',renderHome);$('resetBtn').addEventListener('click',reset);$('hintBtn').addEventListener('click',hint);$('solutionBtn').addEventListener('click',solution);$('nextBtn').addEventListener('click',next);
-loadProgress();renderHome();
+loadProgress();renderHome();setMentor(activeMentor,'start');
 })();
