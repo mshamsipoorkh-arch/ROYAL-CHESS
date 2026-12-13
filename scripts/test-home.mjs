@@ -1,11 +1,15 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html, app, build, sw, enhancements] = await Promise.all([
-  read('index.html'), read('app.js'), read('scripts/build-web.mjs'), read('sw.js'), read('royal-enhancements.js')
+const [html, app, build, sw, enhancements, premiumHome] = await Promise.all([
+  read('index.html'), read('app.js'), read('scripts/build-web.mjs'), read('sw.js'), read('royal-enhancements.js'), read('royal-premium-home.css')
 ]);
 const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'), html.indexOf('<div class="home-footer-note">'));
 assert.ok(menu.includes('id="enterArena"'), 'AI play remains on home');
+assert.ok(html.includes('royal-premium-home.css?v=royal-home-01'), 'Premium emerald home stylesheet is loaded');
+assert.ok(build.includes("'royal-premium-home.css'"), 'Premium home stylesheet is copied into the web/Android bundle');
+assert.ok(sw.includes("'./royal-premium-home.css?v=royal-home-01'") && sw.includes('royal-chess-shell-v53'), 'Premium home stylesheet is precached with a fresh shell cache');
+assert.ok(premiumHome.includes('.royal-action:first-child') && premiumHome.includes('@media(max-width:700px)'), 'Premium home preserves a clear primary AI action and responsive mobile layout');
 assert.ok(html.indexOf('id="enterArena"') < html.indexOf('id="openBluetoothDuel"'), 'AI card precedes Bluetooth duel card in the actual home markup');
 assert.ok(!html.includes('\\n'), 'Settings markup must not render literal escaped newline sequences');
 assert.ok(menu.includes('id="openHistory"') && menu.includes('سوابق و تحلیل بازی‌ها'), 'History and analysis remains on home');
