@@ -2,7 +2,7 @@ name: Build ROYAL CHESS Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'fix/**']
+    branches: [main, 'fix/**', 'feature/**']
     paths:
       - 'app.js'
       - 'engine-updater.js'
@@ -17,6 +17,7 @@ on:
       - 'assets/**'
       - 'engine/**'
       - 'scripts/**'
+      - 'native/**'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-apk.yml'
@@ -93,6 +94,8 @@ jobs:
             }
           }
           JAVA
+      - name: Install Royal Chess Bluetooth Classic bridge
+        run: node scripts/install-android-bluetooth.mjs
       - name: Sync Android assets
         run: npx cap sync android
       - name: Verify Android WebView payload matches the tested web bundle
