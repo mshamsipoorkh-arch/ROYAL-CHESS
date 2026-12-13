@@ -27,7 +27,8 @@ assert.ok(html.includes('id="playerColor"') && html.includes('value="w">سفید
 assert.ok(app.includes("localStorage.setItem('royal.color',playerColor)"), 'Player color preference persists');
 assert.ok(app.includes("game.turn()===playerColor||game.game_over()"), 'AI moves whenever it is not the selected player color');
 assert.ok(app.includes("if(playerColor==='b')requestEngineMove()"), 'AI opens the game when player chooses Black');
-assert.ok(app.includes("$('playerColor').value=playerColor") && app.includes("window.scrollTo({top:0,behavior:'instant'});\n    fresh();"), 'Entering AI arena always starts a new game using saved color and level');
+const enterArenaBlock=app.slice(app.indexOf('async function enterArena(){'),app.indexOf('async function leaveArena('));
+assert.ok(enterArenaBlock.includes("$('playerColor').value=playerColor") && enterArenaBlock.includes('fresh();'), 'Entering AI arena always starts a new game using saved color and level');
 assert.ok(app.includes("else fresh();});") && app.includes("if(gameScreen.hidden)enterArena();else fresh();"), 'Selecting a difficulty automatically starts a fresh game');
 assert.ok(app.includes("closeUnfinishedMatch") && app.includes("fresh();leaveArena()"), 'Saving a new level closes an unfinished match and returns home');
 const fa = enhancements.slice(enhancements.indexOf('const homeFa ='), enhancements.indexOf('const homeEn ='));
