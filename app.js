@@ -35,10 +35,10 @@
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');applyEngineDifficulty();engine.postMessage('isready');return;}
-        if(line==='readyok'){if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}engineReady=true;status('Stockfish 18 · آماده',true);if(engineAwaitingSearchReady){engineAwaitingSearchReady=false;startQueuedEngineSearch();return;}if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
+        if(line==='readyok'){if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}engineReady=true;status('Stockfish 19 · آماده',true);if(engineAwaitingSearchReady){engineAwaitingSearchReady=false;startQueuedEngineSearch();return;}if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
         if(line.startsWith('info ')){
           const depth=line.match(/\bdepth (\d+)/),cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/);
-          if(depth&&engineThinking){status('Stockfish 18 · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
+          if(depth&&engineThinking){status('Stockfish 19 · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
           if(cp||mate){const scoreSign=game.turn()==='w'?1:-1;const numeric=cp?Number(cp[1])/100*scoreSign:(Number(mate[1])>0?10*scoreSign:-10*scoreSign);evaluationText.textContent=mate?'#'+mate[1]:(numeric>0?'+':'')+numeric.toFixed(2);evaluationFill.style.width=(Math.max(3,Math.min(97,50+numeric*5)))+'%';}
           if(analysisRunning&&analysisCurrent&&(cp||mate)){analysisCurrent.score=cp?Number(cp[1])/100:Number(mate[1])>0?99:-99;}
           const pvMatch=line.match(/\bpv (.*)$/);
@@ -59,7 +59,7 @@
       };
       engine.onerror=e=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('خطا در اجرای Stockfish');message.textContent='بارگذاری موتور ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
       engine.onmessageerror=()=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با موتور شطرنج قطع شد.';};
-      engine.postMessage('uci');status('در حال بارگذاری مستقیم Stockfish 18…');
+      engine.postMessage('uci');status('در حال بارگذاری مستقیم Stockfish 19…');
       engineInitTimer=window.setTimeout(()=>{if(engine===initializingEngine&&!engineReady){status('موتور پاسخ نمی‌دهد');message.textContent='Stockfish آماده نشد. خطای بارگذاری Worker یا فایل WASM رخ داده است؛ موتور را دوباره راه‌اندازی کنید.';}},20000);
     }catch(e){status('موتور در دسترس نیست');}
   }
@@ -85,9 +85,9 @@
     const who=item.color==='w'?'سفید':'سیاه';
     const good=result&&result.best===item.uci;
     $('analysisTitle').textContent='تحلیل حرکت '+item.number+' · '+who;
-    $('analysisComment').textContent=result&&result.best?(good?'آفرین! این حرکت با انتخاب اول Stockfish 18 مطابقت دارد.':'این حرکت با انتخاب اول موتور تفاوت دارد؛ فلش سبز مسیر حرکت انجام‌شده را نشان می‌دهد.'):'حرکت ثبت‌شده در حال مرور است؛ موتور پیشنهاد خود را محاسبه می‌کند.';
+    $('analysisComment').textContent=result&&result.best?(good?'آفرین! این حرکت با انتخاب اول Stockfish 19 مطابقت دارد.':'این حرکت با انتخاب اول موتور تفاوت دارد؛ فلش سبز مسیر حرکت انجام‌شده را نشان می‌دهد.'):'حرکت ثبت‌شده در حال مرور است؛ موتور پیشنهاد خود را محاسبه می‌کند.';
     $('analysisMoveMeta').textContent='حرکت '+item.san+' · '+(good?'انتخاب اول موتور':'مرور حرکت')+' · '+(reviewIndex+1)+' از '+reviewMoves.length;
-    $('analysisBest').textContent=result&&result.best?'پیشنهاد Stockfish 18: '+result.best.slice(0,2)+' به '+result.best.slice(2,4)+(result.score!=null?' · ارزیابی: '+(result.score>0?'+':'')+result.score.toFixed(2):''):'پیشنهاد موتور در حال محاسبه است.';
+    $('analysisBest').textContent=result&&result.best?'پیشنهاد Stockfish 19: '+result.best.slice(0,2)+' به '+result.best.slice(2,4)+(result.score!=null?' · ارزیابی: '+(result.score>0?'+':'')+result.score.toFixed(2):''):'پیشنهاد موتور در حال محاسبه است.';
     $('analysisStatus').textContent='بازبینی گام‌به‌گام بازی؛ فلش سبز حرکت واقعی را نشان می‌دهد.';
   }
   function runNextAnalysisPosition(){
@@ -204,7 +204,7 @@
     if(!engine||!engineReady){enginePending=true;status('در انتظار آماده‌شدن موتور…');return;}
     applyEngineDifficulty();
     engineThinking=true;engineJobKind='move';queuedEngineFen=game.fen();engineAwaitingSearchReady=true;
-    status('Stockfish 18 · در حال فکرکردن',true);
+    status('Stockfish 19 · در حال فکرکردن',true);
     // Synchronize after option changes before each search. This prevents a new
     // search from racing a pending UCI option/readiness command on mobile WebView.
     engine.postMessage('isready');
