@@ -21,3 +21,21 @@
 .lesson-mentor-tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:12px 0 0}.lesson-mentor-tabs button:not(.mentor-speak){padding:7px 10px;border:1px solid #ffffff17;border-radius:9px;background:#ffffff08;color:#bdcbbf;font:inherit;font-size:10px;cursor:pointer}.lesson-mentor-tabs button.is-active:not(.mentor-speak){border-color:#d7b66a99;background:#d7b66a19;color:var(--gold2)}.lesson-mentor-tabs .mentor-speak{margin-right:auto}.mentor-speech{margin:10px 0 17px;padding:12px 14px;border-right:3px solid var(--gold);border-radius:0 11px 11px 0;background:linear-gradient(100deg,#d7b66a0b,#ffffff08);min-height:62px}.mentor-speech p{margin:0;color:#e3d8b9;font-size:12px;line-height:2.1}
 @media(max-width:760px){.mentor-lounge{padding:16px;margin-bottom:28px}.mentor-lounge-head{align-items:start;flex-direction:column}.mentor-roster{grid-template-columns:1fr;gap:8px}.mentor-card{padding:10px}.mentor-portrait{width:43px;height:43px;flex-basis:43px}.mentor-card-copy em{font-size:10px}.mentor-welcome{align-items:flex-start}.mentor-welcome p{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.mentor-card{transition:none}.mentor-card:hover,.mentor-card.is-active{transform:none}}
+
+/* Living mentor portraits: compact, responsive in-game character art */
+.mentor-portrait,.coach-avatar,.mentor-welcome-icon{overflow:hidden;position:relative;padding:0!important}
+.mentor-portrait svg,.coach-avatar svg,.mentor-welcome-icon svg{display:block;width:100%;height:100%;object-fit:cover;animation:mentor-breathe 5s ease-in-out infinite;transform-origin:50% 90%}
+.mentor-card .mentor-portrait{width:58px;height:58px;flex-basis:58px;border-radius:15px}
+.coach-avatar{width:52px;height:52px;flex:0 0 52px;border-radius:15px}
+.mentor-welcome-icon{width:58px;height:58px;flex:0 0 58px;border-radius:17px}
+.mentor-face .mouth{transition:all .22s ease;transform-origin:80px 116px}
+.mentor-face.mood-happy .mouth{d:path("M66 113q14 16 28 0")}
+.mentor-face.mood-proud .mouth{d:path("M67 115q13 12 26 0")}
+.mentor-face.mood-concerned .mouth{d:path("M68 121q12-9 24 0")}
+.mentor-face.mood-focused .eyes{transform:translateY(2px) scaleY(.82);transform-origin:center}
+.mentor-face.mood-concerned .eyes{transform:translateY(1px) scaleY(1.12);transform-origin:center}
+.mentor-face.mood-happy .eyes{transform:scaleY(.82);transform-origin:center}
+@keyframes mentor-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+.mentor-card.is-active .mentor-portrait{box-shadow:0 0 0 2px #d7b66a,0 0 20px #d7b66a55}
+.mentor-welcome{align-items:center}
+@media(prefers-reduced-motion:reduce){.mentor-portrait svg,.coach-avatar svg,.mentor-welcome-icon svg{animation:none}}
