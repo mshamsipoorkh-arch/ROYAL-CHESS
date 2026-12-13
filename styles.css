@@ -1131,3 +1131,8 @@ body.royal-emerald .home-card:focus-visible,body.royal-emerald .landing-header .
 #gameScreen[hidden]{display:none!important}
 #landingScreen:not([hidden]){display:flex}
 #gameScreen:not([hidden]){display:flex}
+
+
+.analysis-summary{margin:12px 0;padding:12px;border:1px solid #c9b477;border-radius:12px;background:linear-gradient(135deg,#f8f1dd,#fffdf7);color:#344235;font-size:12px;line-height:1.9;text-align:right}
+.analysis-summary-counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.analysis-summary-counts span{padding:3px 8px;border-radius:20px;background:#e8dfc6;color:#304637;font-weight:700}
