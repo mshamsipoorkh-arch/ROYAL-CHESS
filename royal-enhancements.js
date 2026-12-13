@@ -68,8 +68,9 @@
       setNodeText('.arena-bottom-note','✦ Every move is checked against the rules of chess. <b class="creator-credit">Game created by Meysam Shamsipoor</b>',true);
       if($('puzzleDifficulty'))[...$('puzzleDifficulty').options].forEach((o,i)=>o.textContent=['Curated','Under 1600','1600–1999','2000+','All puzzles'][i]||o.textContent);
       if($('musicTrack'))[...$('musicTrack').options].forEach(o=>{const names={user:'My own music',moonlight:'Moonlight Sonata · Beethoven',bach:'Prelude in C · Bach',mozart:'Eine kleine Nachtmusik · Mozart',pachelbel:'Canon in D · Pachelbel'};if(names[o.value])o.textContent=names[o.value];});
-      if($('boardStyle'))[...$('boardStyle').options].forEach((o,i)=>o.textContent=['Marble & ivory','Royal emerald','Royal midnight'][i]||o.textContent);
-      if($('pieceStyle'))[...$('pieceStyle').options].forEach((o,i)=>o.textContent=['Classic','Soft & light','Dramatic contrast'][i]||o.textContent);
+      if($('boardStyle')){const names={classic:'Ivory & dark wood',emerald:'Royal emerald',midnight:'Royal midnight',walnut:'Classic walnut',marble:'White marble',sapphire:'Sapphire blue',ruby:'Ruby red',amethyst:'Amethyst violet',obsidian:'Obsidian & gold'};[...$('boardStyle').options].forEach(o=>{if(names[o.value])o.textContent=names[o.value];});}
+      if($('pieceStyle')){const names={'classic-staunton':'Classic Staunton','royal-gold':'Royal gold','ivory-marble':'Ivory marble',obsidian:'Obsidian',neon:'Futuristic neon',glass:'Crystal glass',unicode:'Minimal symbols'};[...$('pieceStyle').options].forEach(o=>{if(names[o.value])o.textContent=names[o.value];});}
+      setNodeText('.customization-preview-heading','Live appearance preview');setNodeText('#customizationPreviewLabel','Live preview · your choices apply instantly to the chessboard.');
       if($('difficulty'))[...$('difficulty').options].forEach(o=>{const m=o.textContent.match(/(\d+)/);if(m)o.textContent='Level '+m[1]+' · '+(Number(m[1])<=10?'Beginner':Number(m[1])<=30?'Novice':Number(m[1])<=50?'Intermediate':Number(m[1])<=70?'Advanced':Number(m[1])<=90?'Expert':'Grandmaster');});
     }else{
       setNodeText('.home-intro h1','به تالار <em>سلطنتی</em> خوش آمدید',true);setNodeText('.home-intro p','هر حرکت، آغاز یک افسانه است.');
@@ -98,8 +99,9 @@
       setNodeText('.arena-bottom-note','✦ هر حرکت با قوانین کامل شطرنج بررسی می‌شود. <b class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</b>',true);
       if($('puzzleDifficulty'))[...$('puzzleDifficulty').options].forEach((o,i)=>o.textContent=['منتخب و معتبر','زیر ۱۶۰۰','۱۶۰۰ تا ۱۹۹۹','۲۰۰۰ به بالا','همه معماها'][i]||o.textContent);
       if($('musicTrack'))[...$('musicTrack').options].forEach(o=>{const names={user:'موسیقی دلخواه من',moonlight:'سونات مهتاب · بتهوون',bach:'پیش‌درآمد دو ماژور · باخ',mozart:'یک موسیقی کوچک شبانه · موتسارت',pachelbel:'کانن در ر ماژور · پاخلبل'};if(names[o.value])o.textContent=names[o.value];});
-      if($('boardStyle'))[...$('boardStyle').options].forEach((o,i)=>o.textContent=['مرمر و عاج','زمردی سلطنتی','شبِ سلطنتی'][i]||o.textContent);
-      if($('pieceStyle'))[...$('pieceStyle').options].forEach((o,i)=>o.textContent=['کلاسیک','نرم و روشن','کنتراست دراماتیک'][i]||o.textContent);
+      if($('boardStyle')){const names={classic:'کلاسیک · عاج و چوب تیره',emerald:'زمردی سلطنتی',midnight:'شبِ سلطنتی',walnut:'گردویی کلاسیک',marble:'مرمر سفید و خاکستری',sapphire:'یاقوت کبود',ruby:'یاقوت سرخ',amethyst:'آمتیست بنفش',obsidian:'ابسیدین و طلایی'};[...$('boardStyle').options].forEach(o=>{if(names[o.value])o.textContent=names[o.value];});}
+      if($('pieceStyle')){const names={'classic-staunton':'استاونتون کلاسیک','royal-gold':'طلایی سلطنتی','ivory-marble':'مرمر و عاج',obsidian:'ابسیدین تیره',neon:'نئون آینده‌گرا',glass:'کریستال شیشه‌ای',unicode:'نمادهای مینیمال'};[...$('pieceStyle').options].forEach(o=>{if(names[o.value])o.textContent=names[o.value];});}
+      setNodeText('.customization-preview-heading','پیش‌نمایش زندهٔ انتخاب‌ها');setNodeText('#customizationPreviewLabel','پیش‌نمایش زنده · انتخاب شما بلافاصله روی صفحهٔ بازی اعمال می‌شود.');
       if($('difficulty'))[...$('difficulty').options].forEach(o=>{const m=o.textContent.match(/(\d+)/);if(m)o.textContent='سطح '+m[1]+' · '+(Number(m[1])<=10?'تازه‌کار':Number(m[1])<=20?'مبتدی':Number(m[1])<=30?'آموزشی':Number(m[1])<=40?'نوآموز':Number(m[1])<=50?'متوسط':Number(m[1])<=60?'باتجربه':Number(m[1])<=70?'پیشرفته':Number(m[1])<=80?'حرفه‌ای':Number(m[1])<=90?'استاد':'بزرگ‌استاد');});
     }
     updateMusicMeta();updatePuzzleMeta();
