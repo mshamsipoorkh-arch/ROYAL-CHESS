@@ -23,6 +23,11 @@ assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry remains connected');
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');
 assert.ok(app.includes("localStorage.setItem('royal.level',String(skill))"), 'Difficulty persistence remains');
+assert.ok(html.includes('id="playerColor"') && html.includes('value="w">سفید') && html.includes('value="b">سیاه'), 'Player can choose White or Black');
+assert.ok(app.includes("localStorage.setItem('royal.color',playerColor)"), 'Player color preference persists');
+assert.ok(app.includes("game.turn()===playerColor||game.game_over()"), 'AI moves whenever it is not the selected player color');
+assert.ok(app.includes("if(playerColor==='b')requestEngineMove()"), 'AI opens the game when player chooses Black');
+assert.ok(app.includes("else fresh();});") && app.includes("if(gameScreen.hidden)enterArena();else fresh();"), 'Selecting a difficulty automatically starts a fresh game');
 assert.ok(app.includes("closeUnfinishedMatch") && app.includes("fresh();leaveArena()"), 'Saving a new level closes an unfinished match and returns home');
 const fa = enhancements.slice(enhancements.indexOf('const homeFa ='), enhancements.indexOf('const homeEn ='));
 const en = enhancements.slice(enhancements.indexOf('const homeEn ='), enhancements.indexOf('function applyLanguage'));
