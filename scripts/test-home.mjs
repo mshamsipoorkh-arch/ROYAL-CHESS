@@ -23,13 +23,13 @@ assert.ok(sw.includes('royal-chess-shell-v56'), 'Shell cache must be versioned')
 assert.ok(app.includes("new URL('./engine/runtime/stockfish.js',document.baseURI)"), 'Android loads the Stockfish worker directly from its colocated JS/WASM runtime');
 assert.ok(!app.includes("./engine/stockfish-loader.js"), 'No intermediate importScripts worker wrapper is used');
 assert.ok(sw.includes("'./engine/runtime/stockfish.js'") && sw.includes("'./engine/runtime/stockfish.wasm'"), 'Service worker precaches direct Stockfish JS and WASM');
-assert.ok(sw.includes('royal-chess-shell-v55'), 'Settings and icon changes invalidate previous shell cache');
+assert.ok(sw.includes('royal-chess-shell-v56'), 'Settings and icon changes invalidate previous shell cache');
 assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI entry remains connected');
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry remains connected');
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');
 assert.ok(app.includes("localStorage.setItem('royal.level',String(skill))"), 'Difficulty persistence remains');
 assert.ok(html.includes('id="boardStyle"') && ['classic','emerald','midnight','walnut','marble','sapphire','ruby','amethyst','obsidian'].every(id=>html.includes('value="'+id+'"')), 'Nine distinct board themes are selectable');
-assert.ok(html.includes('id="pieceStyle"') && ['classic-staunton','neo-classic','royal-ornate','unicode'].every(id=>html.includes('value="'+id+'"')), 'Seven piece appearances are selectable');
+assert.ok(html.includes('id="pieceStyle"') && ['classic-staunton','neo-classic','royal-ornate','unicode'].every(id=>html.includes('value="'+id+'"')), 'Three independent SVG families plus Unicode symbols are selectable');
 assert.ok(!html.includes('customization-preview') && !html.includes('boardThemePreview') && !html.includes('pieceThemePreview'), 'Live customization preview is removed to keep settings compact');
 assert.ok(html.includes('id="chooseUserMusic"') && html.includes('id="userMusicFile"') && html.includes('id="musicPlayPause"'), 'Phone music picker and playback controls remain available');
 assert.ok(app.includes("p.classList.add('style-'+pieceStyle)"), 'Selected piece appearance is applied to pieces already on the board');
@@ -67,6 +67,7 @@ assert.ok(app.includes("if(duelActive||!game||game.turn()===playerColor||game.ga
 assert.ok(app.includes("if(duelActive){message.textContent='برای شروع بازی تازه"), 'new game cannot desynchronize a live duel');
 assert.ok(html.includes('piece-families.js') && sw.includes('./assets/royal-chess/piece-families.js'), 'independent SVG piece families are loaded and cached offline');
 assert.ok(app.includes('window.ChessmenPieceSets[activePieceStyle]'), 'selected family chooses its own SVG art instead of reusing the Staunton set');
+assert.ok(app.includes("pieceStyle!=='unicode'&&art"), 'changing the selector immediately swaps the live SVG artwork');
 assert.ok(['neo-classic','royal-ornate'].every(id=>css.includes('.piece.style-'+id)), 'new piece families have dedicated visual styling');
 console.log('PASS: independent SVG families, offline cache, piece selection, and existing navigation/engine/Bluetooth regressions.');
 
