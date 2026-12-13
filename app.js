@@ -6,6 +6,7 @@
   const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
   const files='abcdefgh';
   let game=null,selected=null,legal=[],flipped=false,lastMove=null;
+  let playerColor=localStorage.getItem('royal.color')==='b'?'b':'w';
   let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1,engineJobKind='idle',engineSearchTimer=null,engineInitTimer=null,engineRecoveryAttempts=0,engineAwaitingSearchReady=false,queuedEngineFen=null;
   let reviewPosition=null,reviewMoves=[],reviewIndex=0,analysisQueue=[],analysisRunning=false,analysisCurrent=null,analysisResults=[],analysisTimer=null;
   let skill=Number(localStorage.getItem('royal.level')||(localStorage.getItem('royal.skill')?((Number(localStorage.getItem('royal.skill'))-1)*5+1):1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';
@@ -244,7 +245,7 @@
     armEngineSearchWatchdog(searchEpoch);
   }
   function requestEngineMove(){
-    if(duelActive||!game||game.turn()!=='b'||game.game_over())return;
+    if(duelActive||!game||game.turn()===playerColor||game.game_over())return;
     if(engineJobKind!=='idle'){enginePending=true;status('در انتظار پایان فکر قبلی هوش مصنوعی…');return;}
     searchEpoch=gameEpoch;
     const chance=weakMoveChance();
@@ -341,16 +342,16 @@
         if(duelActive){try{const seq=duelSeq+1;await duelSend({type:'move',session:duelSession,seq,uci:result.from+result.to+(result.promotion||''),before,after:game.fen()});duelSeq=seq;}catch(e){game.undo();message.textContent='حرکت ارسال نشد؛ آن را برگرداندم تا دو صفحه ناهماهنگ نشوند. '+e.message;selected=null;legal=[];render();return;}}
         lastMove={from:result.from,to:result.to,color:result.color,san:result.san};bestLine.textContent=duelActive?'بازی دونفرهٔ آفلاین':'در انتظار ارزیابی موقعیت…';engineDepth.textContent=duelActive?'بلوتوث متصل':'در حال تحلیل';persistGame();saveFinishedGame();selected=null;legal=[];render();if(!duelActive&&!game.game_over())requestEngineMove();return;}
     }
-    const p=game.get(sq);if(p&&p.color===game.turn()&&(!duelActive||p.color===duelColor)){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
-    else{selected=null;legal=[];message.textContent=duelActive?'در انتظار نوبت شماست.':(game.turn()==='b'?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.');}render();
+    const p=game.get(sq);if(p&&p.color===game.turn()&&(duelActive?p.color===duelColor:p.color===playerColor)){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
+    else{selected=null;legal=[];message.textContent=duelActive?'در انتظار نوبت شماست.':(game.turn()!==playerColor?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.');}render();
   }
-  function fresh(){if(duelActive){message.textContent='برای شروع بازی تازه، ابتدا دوئل بلوتوث را قطع کنید.';return;}const wasAwaitingSearchReady=engineAwaitingSearchReady;clearEngineSearchTimer();engineAwaitingSearchReady=false;queuedEngineFen=null;engineDepth.textContent='آماده‌به‌کار';evaluationText.textContent='۰٫۰';evaluationFill.style.width='50%';bestLine.textContent='پس از آغاز بازی نمایش داده می‌شود';gameEpoch++;enginePending=false;engineThinking=false;analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engine&&engineJobKind!=='idle'){if(wasAwaitingSearchReady){engineJobKind='idle';}else{engineJobKind='cancelled';engine.postMessage('stop');}}else engineJobKind='idle';if(engine){engine.postMessage('ucinewgame');applyEngineDifficulty();}game.reset();selected=null;legal=[];lastMove=null;$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);persistGame();render();message.textContent='بازی تازه آغاز شد؛ قدرت حریف روی سطح '+skill+' از ۱۰۰ تنظیم است.';}
+  function fresh(){if(duelActive){message.textContent='برای شروع بازی تازه، ابتدا دوئل بلوتوث را قطع کنید.';return;}const wasAwaitingSearchReady=engineAwaitingSearchReady;clearEngineSearchTimer();engineAwaitingSearchReady=false;queuedEngineFen=null;engineDepth.textContent='آماده‌به‌کار';evaluationText.textContent='۰٫۰';evaluationFill.style.width='50%';bestLine.textContent='پس از آغاز بازی نمایش داده می‌شود';gameEpoch++;enginePending=false;engineThinking=false;analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engine&&engineJobKind!=='idle'){if(wasAwaitingSearchReady){engineJobKind='idle';}else{engineJobKind='cancelled';engine.postMessage('stop');}}else engineJobKind='idle';if(engine){engine.postMessage('ucinewgame');applyEngineDifficulty();}game.reset();selected=null;legal=[];lastMove=null;$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);persistGame();flipped=playerColor==='b';render();const colorName=playerColor==='w'?'سفید':'سیاه';message.textContent='بازی تازه آغاز شد؛ شما '+colorName+' هستید · سطح '+skill+' از ۱۰۰.';const userName=$('.user-strip .player-info b'),opponentName=$('.opponent-strip .player-info b');if(userName)userName.textContent='شما · '+colorName;if(opponentName)opponentName.textContent='هوش مصنوعی رویال · '+(playerColor==='w'?'سیاه':'سفید');if(playerColor==='b')requestEngineMove();}
   $('newGame').addEventListener('click',fresh);
-  $('undoMove').addEventListener('click',()=>{if(duelActive){message.textContent='بازگشت حرکت در دوئل غیرفعال است تا صفحه‌ها هماهنگ بمانند.';return;}if(engineThinking&&engine){engine.postMessage('stop');engineThinking=false;engineJobKind='cancelled';}let undone=game.undo();if(undone&&game.turn()==='b')game.undo();if(undone){gameEpoch++;enginePending=false;selected=null;legal=[];lastMove=null;if(engine)engine.postMessage('ucinewgame');persistGame();render();message.textContent='آخرین نوبت بازگردانده شد.';}else message.textContent='حرکتی برای بازگشت وجود ندارد.';});
+  $('undoMove').addEventListener('click',()=>{if(duelActive){message.textContent='بازگشت حرکت در دوئل غیرفعال است تا صفحه‌ها هماهنگ بمانند.';return;}if(engineThinking&&engine){engine.postMessage('stop');engineThinking=false;engineJobKind='cancelled';}let undone=game.undo();if(undone&&game.turn()!==playerColor)game.undo();if(undone){gameEpoch++;enginePending=false;selected=null;legal=[];lastMove=null;if(engine)engine.postMessage('ucinewgame');persistGame();render();message.textContent='آخرین نوبت بازگردانده شد.';}else message.textContent='حرکتی برای بازگشت وجود ندارد.';});
   $('flipBoard').addEventListener('click',()=>{flipped=!flipped;render();});
   // The journey/map button is not part of this build; do not bind to a missing DOM node.
   const modal=$('settingsModal');
-  function openSettings(){modal.hidden=false;modal.setAttribute('aria-hidden','false');$('difficulty').value=String(skill);$('saveSettings').checked=savePrefs;requestAnimationFrame(()=>$('difficulty').focus());}
+  function openSettings(){modal.hidden=false;modal.setAttribute('aria-hidden','false');$('difficulty').value=String(skill);$('playerColor').value=playerColor;$('saveSettings').checked=savePrefs;requestAnimationFrame(()=>$('difficulty').focus());}
   function closeSettings(){modal.hidden=true;modal.setAttribute('aria-hidden','true');}
   $('settingsOpen').addEventListener('click',openSettings);
   $('languageFa').addEventListener('click',()=>{localStorage.setItem('royal.language','fa');$('languageSelect').value='fa';window.RoyalChessI18n?.apply?.('fa');$('languageFa').classList.add('is-active');$('languageEn').classList.remove('is-active');});
@@ -362,7 +363,8 @@
   modal.addEventListener('click',e=>{if(e.target===modal)closeSettings();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSettings();});
   $('settingsOpenTile').addEventListener('click',openSettings);
-  $('difficulty').addEventListener('change',()=>{const chosen=Number($('difficulty').value);if(!Number.isInteger(chosen)||chosen<1||chosen>100)return;skill=chosen;$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}});
+  $('difficulty').addEventListener('change',()=>{const chosen=Number($('difficulty').value);if(!Number.isInteger(chosen)||chosen<1||chosen>100)return;skill=chosen;savePrefs=$('saveSettings').checked;playerColor=$('playerColor').value==='b'?'b':'w';localStorage.setItem('royal.color',playerColor);if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.level');localStorage.removeItem('royal.skill');localStorage.setItem('royal.save','false');}$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);closeSettings();if(gameScreen.hidden)enterArena();else fresh();});
+  $('playerColor').addEventListener('change',()=>{playerColor=$('playerColor').value==='b'?'b':'w';localStorage.setItem('royal.color',playerColor);});
   $('openHistory').addEventListener('click',showHistory);
   $('featureClose').addEventListener('click',closeFeature);$('featureOk').addEventListener('click',closeFeature);
   $('featureModal').addEventListener('click',e=>{if(e.target===$('featureModal'))closeFeature();});
