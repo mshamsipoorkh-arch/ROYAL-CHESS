@@ -10,7 +10,8 @@ All chess rules, puzzle data, progress tracking, and attempt evidence are local.
 
 ## Current learning features
 - Persian RTL responsive layout, designed for touch and desktop input.
-- Four foundation collections: fork, pin, skewer, and Queen's Gambit.\n- A separate Legend gateway that unlocks after clean mastery of the three core tactics. The release build generates up to 50 additional multi-motif positions from a pinned CC0 Lichess-derived benchmark and bundles them locally for offline play.
+- Four foundation collections: fork, pin, skewer, and Queen's Gambit.
+- A separate Legend gateway that unlocks after clean mastery of the three core tactics. The release build generates up to 50 additional multi-motif positions from a pinned CC0 Lichess-derived benchmark and bundles them locally for offline play.
 - Interactive board with legal move validation, forced opponent replies, hints, solution reveal, and local progress.
 - Append-only attempt evidence in `royal.academy.attempts.v1`: puzzle start, legal/illegal wrong moves, correct moves, hints, solution reveals, completion, and resets.
 - Clean independent completion is recorded separately from ordinary completion. Hints, mistakes, and solution reveals do not count as clean mastery.
