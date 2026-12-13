@@ -266,3 +266,53 @@ body.royal-emerald .settings-modal .volume-row{display:grid;grid-template-column
  body.royal-emerald .settings-modal>label:not(.switch-row){margin:10px 0 6px}
  body.royal-emerald .settings-modal select{padding:10px!important}
 }
+
+
+/* Arena header spacing: pin controls to the outer corners and keep the
+   decorative laurel/crown area around the centered wordmark unobstructed. */
+body.arena-active .arena-topbar{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-height:72px!important;
+  padding:0 0 12px!important;
+  margin:0 auto 14px!important;
+  box-sizing:border-box!important;
+}
+body.arena-active .arena-topbar .arena-brand{
+  position:relative!important;
+  z-index:1!important;
+  flex:0 1 auto!important;
+  margin:0 auto!important;
+  max-width:calc(100% - 132px)!important;
+  text-align:center!important;
+}
+body.arena-active .arena-topbar .arena-back{
+  position:absolute!important;
+  z-index:3!important;
+  top:50%!important;
+  right:0!important;
+  left:auto!important;
+  transform:translateY(-50%)!important;
+  margin:0!important;
+}
+body.arena-active .arena-topbar .arena-settings{
+  position:absolute!important;
+  z-index:3!important;
+  top:50%!important;
+  left:0!important;
+  right:auto!important;
+  transform:translateY(-50%)!important;
+  margin:0!important;
+}
+@media(max-width:390px){
+  body.arena-active .arena-topbar{min-height:64px!important}
+  body.arena-active .arena-topbar .arena-back,
+  body.arena-active .arena-topbar .arena-settings{width:46px!important;height:46px!important}
+  body.arena-active .arena-topbar .arena-brand{max-width:calc(100% - 112px)!important}
+  body.arena-active .arena-topbar .arena-brand:before,
+  body.arena-active .arena-topbar .arena-brand:after{font-size:30px!important}
+}
