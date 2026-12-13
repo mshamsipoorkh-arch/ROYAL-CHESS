@@ -7,7 +7,7 @@ const [html, app, build, sw, enhancements] = await Promise.all([
 const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'), html.indexOf('<div class="home-footer-note">'));
 assert.ok(menu.includes('id="enterArena"'), 'AI play remains on home');
 assert.ok(html.indexOf('id="openBluetoothDuel"') < html.indexOf('id="enterArena"'), 'Bluetooth duel card precedes AI card in the actual home markup');
-assert.ok(!html.includes('\\\\n'), 'Settings markup must not render literal escaped newline sequences');
+assert.ok(!html.includes('\\n'), 'Settings markup must not render literal escaped newline sequences');
 assert.ok(menu.includes('id="openHistory"') && menu.includes('سوابق و تحلیل بازی‌ها'), 'History and analysis remains on home');
 assert.ok(menu.includes('id="settingsOpenTile"') && menu.includes('تنظیمات'), 'Settings remains on home');
 for (const removed of ['openOnline','openTournament','openEngineUpdates','openProfile','royal-extra-menu']) {
