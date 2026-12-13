@@ -2,6 +2,15 @@
 const $=id=>document.getElementById(id),data=window.ROYAL_ACADEMY_DATA;
 const STORE='royal.academy.standalone.v2';
 const LEGACY_STORE='royal.academy.standalone.v1';
+const ATTEMPT_STORE='royal.academy.attempts.v1';
+let currentAttemptId=null;
+function readAttemptEvents(){try{const events=JSON.parse(localStorage.getItem(ATTEMPT_STORE)||'[]');return Array.isArray(events)?events:[]}catch{return[]}}
+function recordAttemptEvent(type,extra={}){
+ const p=puzzles[index];if(!p)return;
+ const events=readAttemptEvents();
+ events.push({attemptId:currentAttemptId,puzzleId:p.id,pack:p.pack,themes:Array.isArray(p.themes)?p.themes:[],event:type,at:new Date().toISOString(),hintStage,mistakes,...extra});
+ try{localStorage.setItem(ATTEMPT_STORE,JSON.stringify(events.slice(-5000)))}catch(error){console.warn('Academy evidence could not be saved',error)}
+}
 const CORE_PACKS=['fork','pin','skewer'];
 const GLYPH={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
 let pack=null,puzzles=[],index=0,game=null,selected=null,expectedIndex=0,hintStage=0,solved=new Set(),cleanSolved=new Set(),attempts=0,showingSolution=false,mistakes=0,solverColor='w';
@@ -36,7 +45,7 @@ function openLegend(){
 }
 function openPuzzle(preserveEvidence=false){
  if(!puzzles.length)return;
- const p=puzzles[index];game=new Chess(p.fen);selected=null;expectedIndex=0;if(!preserveEvidence){hintStage=0;showingSolution=false;attempts=0;mistakes=0;}
+ const p=puzzles[index];game=new Chess(p.fen);selected=null;expectedIndex=0;if(!preserveEvidence){hintStage=0;showingSolution=false;attempts=0;mistakes=0;currentAttemptId='academy-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);recordAttemptEvent('started');}else recordAttemptEvent('reset');
  const setup=applyUci(p.setupMove);if(!setup)throw new Error('Invalid forced setup move: '+p.id);solverColor=game.turn();
  const playerColor=solverColor==='w'?'سفید':'سیاه';
  const playerMoves=Math.ceil(p.solution.length/2);
@@ -76,10 +85,10 @@ function tap(sq){
  if(piece&&piece.color===game.turn()){selected=sq;draw(game.moves({square:sq,verbose:true}).map(m=>m.to));return}
  const from=selected;selected=null;attempts++;
  let move=null;try{move=game.move({from,to:sq,promotion:'q'})}catch{}
- if(!move){mistakes++;draw();feedback('این حرکت قانونی نیست. مسیر مهره را دوباره بررسی کن.','bad');return}
+ if(!move){mistakes++;recordAttemptEvent('illegal_move',{from,to:sq});draw();feedback('این حرکت قانونی نیست. مسیر مهره را دوباره بررسی کن.','bad');return}
  const uci=move.from+move.to+(move.promotion||'');const expected=puzzles[index].solution[expectedIndex];
- if(uci!==expected){mistakes++;game.undo();draw();feedback('حرکت قانونی است، اما بهترین ادامه نیست. تهدید حریف و خانه‌های حساس را دوباره بررسی کن.','bad');return}
- expectedIndex++;draw();
+ if(uci!==expected){mistakes++;recordAttemptEvent('wrong_move',{uci,expectedIndex});game.undo();draw();feedback('حرکت قانونی است، اما بهترین ادامه نیست. تهدید حریف و خانه‌های حساس را دوباره بررسی کن.','bad');return}
+ recordAttemptEvent('correct_move',{uci,ply:expectedIndex+1});expectedIndex++;draw();
  if(expectedIndex>=puzzles[index].solution.length){finish();return}
  const reply=puzzles[index].solution[expectedIndex];const replyMove=applyUci(reply);
  if(!replyMove){feedback('خط پاسخ این معما نیاز به بازبینی دارد. این مورد را گزارش کن.','bad');return}
@@ -89,7 +98,8 @@ function tap(sq){
 }
 function feedback(msg,type){$('feedback').className='feedback '+(type||'');$('feedback').textContent=msg}
 function finish(){
- solved.add(puzzles[index].id);if(mistakes===0&&hintStage===0&&!showingSolution)cleanSolved.add(puzzles[index].id);save();$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
+ const clean=mistakes===0&&hintStage===0&&!showingSolution;recordAttemptEvent('completed',{clean,solutionPlies:puzzles[index].solution.length});
+ solved.add(puzzles[index].id);if(clean)cleanSolved.add(puzzles[index].id);save();$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
  $('streakLabel').textContent='پیشرفت این فصل: '+Math.round(puzzles.filter(x=>solved.has(x.id)).length/puzzles.length*100)+'٪';
  feedback('آفرین! خط اصلی را درست پیدا کردی. حالا دلیل تاکتیکی حرکت را به خاطر بسپار.','good');
  $('explainBox').hidden=false;$('explainBox').textContent=pack.id==='legend'?'این خط چندمرحله‌ای را یک‌بار دیگر مرور کن: کدام حرکت حریف را مجبور کرد و کدام پاسخ، هدف ترکیب را کامل کرد؟ امتیاز معما: '+puzzles[index].rating+'.':'این الگوی تاکتیکی را در موقعیت‌های تازه هم جست‌وجو کن: '+pack.description;
@@ -97,12 +107,12 @@ function finish(){
 }
 function hint(){
  const line=puzzles[index].solution;if(expectedIndex>=line.length)return;
- hintStage=Math.min(2,hintStage+1);const current=line[expectedIndex],from=current.slice(0,2),to=current.slice(2,4);
+ hintStage=Math.min(2,hintStage+1);recordAttemptEvent('hint_used',{stage:hintStage});const current=line[expectedIndex],from=current.slice(0,2),to=current.slice(2,4);
  $('hintBox').hidden=false;$('hintBox').textContent=hintStage===1?'راهنمایی اول: مهرهٔ درست را پیدا کن؛ از خانهٔ '+from+' شروع می‌شود.':'راهنمایی دوم: مهره را از '+from+' به '+to+' ببر.';
  draw(hintStage===1?[from]:[from,to]);
 }
 function solution(){
- showingSolution=true;
+ showingSolution=true;recordAttemptEvent('solution_revealed');
  const line=puzzles[index].solution;while(expectedIndex<line.length){const m=applyUci(line[expectedIndex]);if(!m){feedback('راه‌حل این موقعیت نیاز به بازبینی دارد.','bad');return}expectedIndex++}
  draw();feedback('راه‌حل کامل نمایش داده شد. این معما را به‌عنوان پاسخ مستقل ثبت نمی‌کنیم.','');$('hintBox').hidden=false;$('hintBox').textContent='پس از دیدن راه‌حل، بهتر است این معما را بعداً دوباره از ابتدا حل کنی.';$('nextBtn').disabled=false;
 }
