@@ -1,11 +1,16 @@
+// Premium Emerald home regression coverage
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html, app, build, sw, enhancements] = await Promise.all([
-  read('index.html'), read('app.js'), read('scripts/build-web.mjs'), read('sw.js'), read('royal-enhancements.js')
+const [html, app, build, sw, enhancements, premiumHome] = await Promise.all([
+  read('index.html'), read('app.js'), read('scripts/build-web.mjs'), read('sw.js'), read('royal-enhancements.js'), read('royal-premium-home.css')
 ]);
 const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'), html.indexOf('<div class="home-footer-note">'));
 assert.ok(menu.includes('id="enterArena"'), 'AI play remains on home');
+assert.ok(html.includes('royal-premium-home.css?v=royal-home-01'), 'Premium emerald home stylesheet is loaded');
+assert.ok(build.includes("'royal-premium-home.css'"), 'Premium home stylesheet is copied into the web/Android bundle');
+assert.ok(sw.includes("'./royal-premium-home.css?v=royal-home-01'") && sw.includes('royal-chess-shell-v53'), 'Premium home stylesheet is precached with a fresh shell cache');
+assert.ok(premiumHome.includes('.royal-action:first-child') && premiumHome.includes('@media(max-width:700px)'), 'Premium home preserves a clear primary AI action and responsive mobile layout');
 assert.ok(html.indexOf('id="enterArena"') < html.indexOf('id="openBluetoothDuel"'), 'AI card precedes Bluetooth duel card in the actual home markup');
 assert.ok(!html.includes('\\n'), 'Settings markup must not render literal escaped newline sequences');
 assert.ok(menu.includes('id="openHistory"') && menu.includes('سوابق و تحلیل بازی‌ها'), 'History and analysis remains on home');
@@ -16,11 +21,11 @@ for (const removed of ['openOnline','openTournament','openEngineUpdates','openPr
 assert.ok(!html.includes('engine-updater.js'), 'Updater script must not ship');
 assert.ok(!build.includes('engine-updater.js'), 'Updater must not be copied into Android bundle');
 assert.ok(!sw.includes('royal-chess-engine-updates'), 'Service worker must not retain update cache');
-assert.ok(sw.includes('royal-chess-shell-v52'), 'Shell cache must be versioned');
+assert.ok(sw.includes('royal-chess-shell-v53'), 'Shell cache must be versioned');
 assert.ok(app.includes("new URL('./engine/runtime/stockfish.js',document.baseURI)"), 'Android loads the Stockfish worker directly from its colocated JS/WASM runtime');
 assert.ok(!app.includes("./engine/stockfish-loader.js"), 'No intermediate importScripts worker wrapper is used');
 assert.ok(sw.includes("'./engine/runtime/stockfish.js'") && sw.includes("'./engine/runtime/stockfish.wasm'"), 'Service worker precaches direct Stockfish JS and WASM');
-assert.ok(sw.includes('royal-chess-shell-v52'), 'Engine worker path change invalidates previous shell cache');
+assert.ok(sw.includes('royal-chess-shell-v53'), 'Engine worker path change invalidates previous shell cache');
 assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI entry remains connected');
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry remains connected');
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');

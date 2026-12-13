@@ -2,7 +2,7 @@ name: Build ROYAL CHESS Windows Desktop
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'fix/**', 'feature/**']
+    branches: [main, 'fix/**', 'feature/**', 'design/**', 'ui/**']
     paths:
       - 'app.js'
       - 'royal-enhancements.js'
@@ -10,6 +10,7 @@ on:
       - 'styles.css'
       - 'royal-emerald-reference.css'
       - 'royal-premium-board.css'
+      - 'royal-premium-home.css'
       - 'manifest.json'
       - 'assets/**'
       - 'engine/**'
