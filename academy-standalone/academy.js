@@ -61,12 +61,6 @@ function setMentor(id,kind='start'){
  const homeIcon=$('homeMentorIcon'),homeName=$('homeMentorName'),homeLine=$('homeMentorLine');
  if(homeIcon)homeIcon.innerHTML=mentorPortrait(id,MENTOR_MOODS[kind]||'calm');if(homeName)homeName.textContent=m.name+' · '+m.role;if(homeLine)homeLine.textContent=m.home;
 }
-function speakMentor(){
- const inLesson=!$('lessonView')?.hidden;const text=inLesson?($('mentorSpeech')?.textContent||''):($('homeMentorLine')?.textContent||'');if(!text)return;
- if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){feedback('خواندن صوتی در این دستگاه در دسترس نیست؛ گفت‌وگوی نوشتاری فعال است.','');return;}
- window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='fa-IR';utterance.rate=.92;utterance.pitch=1;window.speechSynthesis.speak(utterance);
-}
-
 function read(){try{return JSON.parse(localStorage.getItem(STORE)||localStorage.getItem(LEGACY_STORE)||'{}')}catch{return{}}}
 function save(){try{localStorage.setItem(STORE,JSON.stringify({schemaVersion:2,solved:[...solved],cleanSolved:[...cleanSolved]}))}catch{}}
 function loadProgress(){const p=read();solved=new Set(Array.isArray(p.solved)?p.solved:[]);cleanSolved=new Set(Array.isArray(p.cleanSolved)?p.cleanSolved:[])}
