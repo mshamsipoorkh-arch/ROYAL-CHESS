@@ -35,12 +35,12 @@
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');applyEngineDifficulty();engine.postMessage('isready');return;}
-        if(line==='readyok'){if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}engineReady=true;status('Stockfish 19 Full · آماده',true);if(engineAwaitingSearchReady){engineAwaitingSearchReady=false;startQueuedEngineSearch();return;}if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
+        if(line==='readyok'){if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}engineReady=true;status('هوش مصنوعی آماده است',true);if(engineAwaitingSearchReady){engineAwaitingSearchReady=false;startQueuedEngineSearch();return;}if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
         if(line.startsWith('info ')){
           const depth=line.match(/\bdepth (\d+)/),cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/);
-          if(depth&&engineThinking){status('Stockfish 19 Full · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
+          if(depth&&engineThinking){status('هوش مصنوعی در حال فکر · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
           if(cp||mate){const scoreSign=game.turn()==='w'?1:-1;const numeric=cp?Number(cp[1])/100*scoreSign:(Number(mate[1])>0?10*scoreSign:-10*scoreSign);evaluationText.textContent=mate?'#'+mate[1]:(numeric>0?'+':'')+numeric.toFixed(2);evaluationFill.style.width=(Math.max(3,Math.min(97,50+numeric*5)))+'%';}
-          if(analysisRunning&&analysisCurrent&&(cp||mate)){analysisCurrent.score=cp?Number(cp[1])/100:Number(mate[1])>0?99:-99;}
+          if(analysisRunning&&analysisCurrent&&(cp||mate)){analysisCurrent.phaseScore=cp?Number(cp[1])/100:(Number(mate[1])>0?20:-20);}
           const pvMatch=line.match(/\bpv (.*)$/);
           if(pvMatch){const pvFen=analysisCurrent&&analysisRunning?analysisCurrent.before:game.fen();const probe=new Chess(pvFen),moves=[];for(const u of pvMatch[1].split(/\s+/).slice(0,5)){const m=probe.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;moves.push(m.san);}if(moves.length)bestLine.textContent=moves.join(' · ');}
           return;
@@ -50,18 +50,33 @@
           clearEngineSearchTimer();engineRecoveryAttempts=0;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';
           if(completedJob==='cancelled'){if(enginePending&&engineReady){enginePending=false;requestEngineMove();}return;}
           if(completedJob==='analysis'){
-            if(analysisRunning&&analysisCurrent){analysisCurrent.best=uci&&uci!=='(none)'?uci:'';analysisResults.push(analysisCurrent);analysisCurrent=null;}
+            if(!analysisRunning||!analysisCurrent){runNextAnalysisPosition();return;}
+            if(analysisCurrent.phase==='before'){
+              analysisCurrent.best=uci&&uci!=='(none)'?uci:'';
+              analysisCurrent.beforeScore=analysisCurrent.phaseScore;
+              analysisCurrent.phase='after';analysisCurrent.phaseScore=null;
+              engineJobKind='analysis';
+              engine.postMessage('position fen '+analysisCurrent.after);
+              engine.postMessage('go depth 11');
+              return;
+            }
+            analysisCurrent.afterScore=analysisCurrent.phaseScore;
+            const before=analysisCurrent.beforeScore,after=analysisCurrent.afterScore;
+            const loss=Number.isFinite(before)&&Number.isFinite(after)?Math.max(0,before+after):null;
+            analysisCurrent.loss=loss;
+            analysisCurrent.grade=loss===null?'بررسی‌شده':(loss<=0.25?'عالی':loss<=0.55?'خوب':loss<=1.1?'قابل‌قبول':loss<=2.2?'نادقیق':loss<=4?'اشتباه':'اشتباه فاحش');
+            analysisResults.push(analysisCurrent);analysisCurrent=null;
             runNextAnalysisPosition();return;
           }
           if(completedJob!=='move'||searchEpoch!==gameEpoch)return;
           playEngineMove(uci);
         }
       };
-      engine.onerror=e=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('خطا در اجرای Stockfish');message.textContent='بارگذاری موتور ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
-      engine.onmessageerror=()=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با موتور شطرنج قطع شد.';};
-      engine.postMessage('uci');status('در حال بارگذاری مستقیم Stockfish 19 Full…');
-      engineInitTimer=window.setTimeout(()=>{if(engine===initializingEngine&&!engineReady){status('موتور پاسخ نمی‌دهد');message.textContent='Stockfish آماده نشد. خطای بارگذاری Worker یا فایل WASM رخ داده است؛ موتور را دوباره راه‌اندازی کنید.';}},45000);
-    }catch(e){status('موتور در دسترس نیست');}
+      engine.onerror=e=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('خطا در اجرای Stockfish');message.textContent='آماده‌سازی هوش مصنوعی ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
+      engine.onmessageerror=()=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با هوش مصنوعی شطرنج قطع شد.';};
+      engine.postMessage('uci');status('در حال آماده‌سازی هوش مصنوعی…');
+      engineInitTimer=window.setTimeout(()=>{if(engine===initializingEngine&&!engineReady){status('هوش مصنوعی پاسخ نمی‌دهد');message.textContent='Stockfish آماده نشد. خطای بارگذاری Worker یا فایل WASM رخ داده است؛ موتور را دوباره راه‌اندازی کنید.';}},45000);
+    }catch(e){status('هوش مصنوعی در دسترس نیست');}
   }
   function buildReviewMoves(pgn){
     const replay=new Chess();if(!replay.load_pgn(pgn))return [];
@@ -76,32 +91,67 @@
     if(bestFrom&&bestTo&&(bestFrom!==from||bestTo!==to))lines+='<line class="best-arrow" x1="'+cx(bestFrom)+'" y1="'+cy(bestFrom)+'" x2="'+cx(bestTo)+'" y2="'+cy(bestTo)+'" marker-end="url(#bestArrowHead)"/>';
     $('analysisArrows').innerHTML=lines;
   }
+  function analysisSummary(){
+    const done=analysisResults.length,total=reviewMoves.length;
+    const counts={'عالی':0,'خوب':0,'قابل‌قبول':0,'نادقیق':0,'اشتباه':0,'اشتباه فاحش':0};
+    analysisResults.forEach(r=>{if(counts[r.grade]!==undefined)counts[r.grade]++;});
+    const loss=analysisResults.filter(r=>Number.isFinite(r.loss)).map(r=>r.loss);
+    const avg=loss.length?loss.reduce((a,b)=>a+b,0)/loss.length:null;
+    let node=$('analysisSummary');
+    if(!node){node=document.createElement('section');node.id='analysisSummary';node.className='analysis-summary';$('analysisStatus').insertAdjacentElement('afterend',node);}
+    node.textContent=done+' از '+total+' حرکت بررسی شد'+(avg===null?'':' · میانگین افت ارزیابی: '+avg.toFixed(2)+' پیاده');
+    const details=document.createElement('div');details.className='analysis-summary-counts';
+    Object.entries(counts).forEach(([label,count])=>{if(!count)return;const chip=document.createElement('span');chip.textContent=label+' '+count;details.appendChild(chip);});
+    node.appendChild(details);
+  }
   function showReviewPosition(){
     if(!reviewMoves.length)return;
     const item=reviewMoves[reviewIndex],snapshot=new Chess(item.after),board=$('analysisBoard');
     const matrix=snapshot.board();board.innerHTML='';
     for(let r=0;r<8;r++)for(let c=0;c<8;c++){const sq=document.createElement('div');sq.className='square '+((r+c)%2?'dark':'light');const p=matrix[r][c];if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white':'black');span.textContent=glyph[p.color+p.type];sq.appendChild(span);}board.appendChild(sq);}
-    const result=analysisResults.find(x=>x.index===reviewIndex);$('analysisArrows').innerHTML='';drawAnalysisArrow(item.from,item.to,result&&result.best?result.best.slice(0,2):'',result&&result.best?result.best.slice(2,4):'');
+    const result=analysisResults.find(x=>x.index===reviewIndex);
+    $('analysisArrows').innerHTML='';
+    drawAnalysisArrow(item.from,item.to,result&&result.best?result.best.slice(0,2):'',result&&result.best?result.best.slice(2,4):'');
     const who=item.color==='w'?'سفید':'سیاه';
-    const good=result&&result.best===item.uci;
-    $('analysisTitle').textContent='تحلیل حرکت '+item.number+' · '+who;
-    $('analysisComment').textContent=result&&result.best?(good?'آفرین! این حرکت با انتخاب اول Stockfish 19 Full مطابقت دارد.':'این حرکت با انتخاب اول موتور تفاوت دارد؛ فلش سبز مسیر حرکت انجام‌شده را نشان می‌دهد.'):'حرکت ثبت‌شده در حال مرور است؛ موتور پیشنهاد خود را محاسبه می‌کند.';
-    $('analysisMoveMeta').textContent='حرکت '+item.san+' · '+(good?'انتخاب اول موتور':'مرور حرکت')+' · '+(reviewIndex+1)+' از '+reviewMoves.length;
-    $('analysisBest').textContent=result&&result.best?'پیشنهاد Stockfish 19 Full: '+result.best.slice(0,2)+' به '+result.best.slice(2,4)+(result.score!=null?' · ارزیابی: '+(result.score>0?'+':'')+result.score.toFixed(2):''):'پیشنهاد موتور در حال محاسبه است.';
-    $('analysisStatus').textContent='بازبینی گام‌به‌گام بازی؛ فلش سبز حرکت واقعی را نشان می‌دهد.';
+    const ready=!!(result&&result.best);
+    const chosen=result&&result.best===item.uci;
+    const grade=result&&result.grade?result.grade:'در صف بررسی';
+    $('analysisTitle').textContent='حرکت '+item.number+' · '+who;
+    $('analysisComment').textContent=!ready?'دارم این حرکت را بررسی می‌کنم؛ کمی صبر کن تا نتیجه دقیق‌تر آماده شود.':
+      (chosen?'آفرین! این حرکت بهترین انتخابِ بررسی‌شده‌ی هوش مصنوعی بوده است. ':
+      (grade==='اشتباه فاحش'?'این حرکت برتری مهمی را از دست داده یا خطر جدی ایجاد کرده است.':
+      grade==='اشتباه'?'اینجا انتخاب بهتری وجود داشته؛ با هم آن را مرور کنیم.':
+      grade==='نادقیق'?'حرکت قابل‌بازی بود، اما گزینه دقیق‌تری هم وجود داشت.':
+      grade==='عالی'?'حرکت بسیار دقیقی بود؛ موقعیت را خوب خواندی.':
+      grade==='خوب'?'حرکت خوبی بود و وضعیت را تا حد زیادی حفظ کرد.':'حرکت قابل‌قبولی بود.')));
+    $('analysisMoveMeta').textContent='حرکت '+item.san+' · '+grade+' · '+(reviewIndex+1)+' از '+reviewMoves.length;
+    $('analysisBest').textContent=ready?'پیشنهاد هوش مصنوعی: '+result.best.slice(0,2)+' به '+result.best.slice(2,4)+
+      (result.loss!=null?' · تغییر ارزیابی: '+result.loss.toFixed(2)+' پیاده':'')+
+      (chosen?' · همان حرکت برتر را انتخاب کردی.':''):'پیشنهاد هوش مصنوعی پس از بررسی این موقعیت نمایش داده می‌شود.';
+    $('analysisStatus').textContent=analysisRunning?'هوش مصنوعی در حال بررسی حرکت‌هاست؛ نتیجه‌ها به‌تدریج کامل می‌شوند.':'بررسی این بازی کامل شد. برای دیدن هر حرکت از دکمه‌های قبلی و بعدی استفاده کن.';
+    analysisSummary();
   }
   function runNextAnalysisPosition(){
     if(!analysisRunning)return;
-    if(!analysisQueue.length){analysisRunning=false;analysisCurrent=null;showReviewPosition();$('analysisStatus').textContent='تحلیل موقعیت‌ها تکمیل شد.';if(enginePending&&engineReady){enginePending=false;requestEngineMove();}return;}
+    if(!analysisQueue.length){
+      analysisRunning=false;analysisCurrent=null;showReviewPosition();
+      $('analysisStatus').textContent='بررسی بازی کامل شد؛ همه حرکت‌ها ارزیابی شدند.';
+      if(enginePending&&engineReady){enginePending=false;requestEngineMove();}
+      return;
+    }
     if(engineJobKind!=='idle')return;
-    analysisCurrent=analysisQueue.shift();analysisCurrent.score=null;
+    analysisCurrent=analysisQueue.shift();
+    analysisCurrent.phase='before';analysisCurrent.phaseScore=null;analysisCurrent.beforeScore=null;
     engineJobKind='analysis';
-    engine.postMessage('position fen '+analysisCurrent.before);engine.postMessage('go depth 9');
+    engine.postMessage('position fen '+analysisCurrent.before);
+    engine.postMessage('go depth 11');
+    showReviewPosition();
   }
   function startEngineReview(){
-    if(!engine||!engineReady){$('analysisStatus').textContent='موتور هنوز آماده نیست؛ مرور حرکات در دسترس است و تحلیل موتور پس از آماده‌شدن اجرا می‌شود.';return;}
+    if(!engine||!engineReady){$('analysisStatus').textContent='هوش مصنوعی هنوز آماده نیست؛ به‌محض آماده‌شدن، بررسی بازی را آغاز می‌کند.';return;}
     if(analysisRunning)return;
-    analysisResults=[];analysisQueue=reviewMoves.map((m,i)=>({...m,index:i}));analysisRunning=true;runNextAnalysisPosition();
+    analysisResults=[];analysisQueue=reviewMoves.map((m,i)=>({...m,index:i}));analysisRunning=true;
+    analysisSummary();runNextAnalysisPosition();
   }
   function openPostGameAnalysis(){
     if(!game)return;
@@ -160,7 +210,7 @@
     if(!uci||uci==='(none)'){render();return;}
     const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});
     if(result){lastMove={from:result.from,to:result.to,color:result.color,san:result.san};persistGame();saveFinishedGame();selected=null;legal=[];render();announcePosition(result.san);}
-    else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';
+    else message.textContent='ربات خشمگین نتوانست حرکت معتبری پیدا کند؛ یک بار بازی را تازه کن.';
   }
   function clearEngineSearchTimer(){
     if(engineSearchTimer){clearTimeout(engineSearchTimer);engineSearchTimer=null;}
@@ -175,7 +225,7 @@
         const unresponsiveEngine=engine;engine=null;engineReady=false;
         try{unresponsiveEngine&&unresponsiveEngine.terminate();}catch(_){}
         status('موتور پاسخ نداد؛ بازی متوقف شد');
-        message.textContent='Stockfish پس از تلاش مجدد هم پاسخ نداد. برای جلوگیری از قفل‌شدن بازی، موتور متوقف شد.';
+        message.textContent='ربات خشمگین پس از تلاش دوباره هم پاسخ نداد. برای جلوگیری از قفل‌شدن بازی، موتور متوقف شد.';
         return;
       }
       engineRecoveryAttempts++;enginePending=true;engineJobKind='idle';
