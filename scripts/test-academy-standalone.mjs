@@ -66,7 +66,7 @@ for(const pack of data.packs){
 }
 console.log('PASS standalone academy: '+data.packs.length+' foundation packs, '+data.puzzles.length+' foundation puzzles, '+data.legendPuzzles.length+' offline Legend positions; every FEN, setup move and full solution line is legal.');
 
-assert.match(academyJs, /function mentorPortrait\(/, 'Mentor portraits are rendered as in-app SVG artwork');
-assert.match(academyJs, /paintMentorMood\(/, 'Mentor portraits react to lesson outcomes');
-assert.match(academyJs, /function feedback\(msg,type\).*mentorLine\(mentorKind\)/s, 'Feedback updates the selected mentor dialogue');
-assert.match(academyJs, /mentorPortrait\(id,/, 'Selected mentor avatar updates with mentor identity');
+assert.ok(academyController.includes('function mentorPortrait('), 'Mentor portraits are rendered as in-app SVG artwork');
+assert.ok(academyController.includes('function paintMentorMood('), 'Mentor portraits react to lesson outcomes');
+assert.ok(academyController.includes('function feedback(msg,type)')&&academyController.includes('mentorLine(mentorKind)'), 'Feedback updates the selected mentor dialogue');
+assert.ok(academyController.includes('mentorPortrait(id,'), 'Selected mentor avatar updates with mentor identity');
