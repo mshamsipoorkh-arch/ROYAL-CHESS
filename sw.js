@@ -1,4 +1,4 @@
-const CACHE='royal-chess-shell-v57';
+const CACHE='royal-chess-shell-v58';
 const FILES=['./','./index.html','./styles.css?v=emerald-scene-02','./royal-emerald-reference.css?v=emerald-layout-08','./royal-premium-board.css?v=1','./royal-emerald-design-upgrade.css?v=1','./royal-customization-gallery.css?v=1','./app.js','./royal-enhancements.js','./academy.js','./puzzles/lichess-starter-300.csv','./academy/lessons.json','./manifest.json','./assets/icon.svg','./engine/runtime/stockfish.js','./engine/runtime/stockfish.wasm','./vendor/chess.js','./assets/royal-chess/classic-staunton.js','./assets/royal-chess/piece-families.js','./academy-standalone/index.html','./academy-standalone/academy.css','./academy-standalone/academy.js','./academy-standalone/puzzles.js','./academy-standalone/vendor/chess.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('royal-chess-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
