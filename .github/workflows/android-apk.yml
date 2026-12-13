@@ -9,6 +9,7 @@ on:
       - 'royal-enhancements.js'
       - 'academy.js'
       - 'academy/**'
+      - 'academy-standalone/**'
       - 'sw.js'
       - 'index.html'
       - 'styles.css'
@@ -50,7 +51,7 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Run navigation and engine regression tests
-        run: npm run test:home && npm run test:engine && npm run test:bluetooth
+        run: npm run test:home && npm run test:engine && npm run test:bluetooth && npm run test:academy-standalone
       - name: Build local-first web bundle
         run: npm run build:web
       - name: Generate Android project
