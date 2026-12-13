@@ -15,19 +15,15 @@ await cp(nativeSource, pluginTarget);
 
 let activity = await readFile(activityPath, 'utf8');
 if (!activity.includes('RoyalBluetoothPlugin.class')) {
-  activity = activity.replace(
-    'import com.getcapacitor.BridgeActivity;',
-    'import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;'
-  );
   if (!activity.includes('import android.os.Bundle;')) {
     activity = activity.replace(
       'import com.getcapacitor.BridgeActivity;',
-      'import com.getcapacitor.BridgeActivity;\\nimport android.os.Bundle;'
+      'import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;'
     );
   }
   activity = activity.replace(
     'super.onCreate(savedInstanceState);',
-    'registerPlugin(RoyalBluetoothPlugin.class);\\n    super.onCreate(savedInstanceState);'
+    'registerPlugin(RoyalBluetoothPlugin.class);\n    super.onCreate(savedInstanceState);'
   );
   if (!activity.includes('RoyalBluetoothPlugin.class')) {
     throw new Error('Could not safely register RoyalBluetoothPlugin in generated MainActivity.');
