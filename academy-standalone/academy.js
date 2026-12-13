@@ -83,7 +83,7 @@ function renderLegendGate(){
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderHome(){
- $('homeView').hidden=false;$('lessonView').hidden=true;
+ $('homeView').hidden=false;$('lessonView').hidden=true;$('legendView').hidden=true;
  $('totalCount').textContent=data.puzzles.length+' معمای پایه · '+(Array.isArray(data.legendPuzzles)?data.legendPuzzles.length:0)+' چالش لجند';
  $('packGrid').innerHTML=data.packs.map(p=>{const list=data.puzzles.filter(x=>x.pack===p.id),done=list.filter(x=>solved.has(x.id)).length,ratio=list.length?done/list.length*100:0;
  return '<button class="pack-card" data-pack="'+p.id+'"><span class="pack-icon">'+p.icon+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.subtitle)+'</p><div class="pack-foot"><span>'+list.length+' معما در نمونه</span><b>'+done+' حل‌شده</b></div><div class="pack-progress"><i style="width:'+ratio+'%"></i></div></button>'}).join('');
@@ -92,7 +92,14 @@ function renderHome(){
  renderLegendGate();
 }
 function openPack(id){pack=data.packs.find(p=>p.id===id);puzzles=data.puzzles.filter(p=>p.pack===id);index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مسیر یادگیری · '+pack.tone;$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle();setMentor(activeMentor,'start')}
-function openLegend(){
+function showLegendHall(){
+ const candidates=Array.isArray(data.legendPuzzles)?data.legendPuzzles:[];
+ if(!legendGate().unlocked||candidates.length<30)return;
+ $('homeView').hidden=true;$('lessonView').hidden=true;$('legendView').hidden=false;
+ $('legendHallCount').textContent=candidates.length+' موقعیت ترکیبی در بستهٔ فعلی';
+ const guide=MENTORS.endgame;$('legendGuideName').textContent=guide.name+' · راهنمای تالار';$('legendGuideLine').textContent='اینجا هر حرکت باید دلیل داشته باشد. چند ایده را هم‌زمان ببین، پاسخ حریف را محاسبه کن و تا پایان خط پیش برو.';$('legendGuideAvatar').innerHTML=mentorPortrait('endgame','focused');
+ }
+ function openLegend(){
  const candidates=Array.isArray(data.legendPuzzles)?data.legendPuzzles:[];
  if(!legendGate().unlocked||candidates.length<30)return;
  pack={id:'legend',title:'آکادمی لجند',tone:'محاسبهٔ چندمرحله‌ای',description:'در این چالش‌ها باید خط اصلی را چند حرکت جلوتر ببینی. پس از هر حرکت، پاسخ اجباری حریف را روی صفحه دنبال کن و ایدهٔ ترکیب را تا پایان محاسبه کن.'};
@@ -173,6 +180,6 @@ function solution(){
 }
 function reset(){openPuzzle(true)}
 function next(){if(index>=puzzles.length-1){renderHome();return}index++;openPuzzle();setMentor(activeMentor,'start')}
-document.querySelectorAll('[data-mentor]').forEach(b=>b.addEventListener('click',()=>setMentor(b.dataset.mentor,'start')));$('homeMentorSpeak')?.addEventListener('click',speakMentor);$('lessonMentorSpeak')?.addEventListener('click',speakMentor);$('enterLegend').addEventListener('click',openLegend);$('backHome').addEventListener('click',renderHome);$('resetBtn').addEventListener('click',reset);$('hintBtn').addEventListener('click',hint);$('solutionBtn').addEventListener('click',solution);$('nextBtn').addEventListener('click',next);
+document.querySelectorAll('[data-mentor]').forEach(b=>b.addEventListener('click',()=>setMentor(b.dataset.mentor,'start')));$('enterLegend').addEventListener('click',showLegendHall);$('startLegendTrial').addEventListener('click',openLegend);$('legendBack').addEventListener('click',renderHome);$('backHome').addEventListener('click',renderHome);$('resetBtn').addEventListener('click',reset);$('hintBtn').addEventListener('click',hint);$('solutionBtn').addEventListener('click',solution);$('nextBtn').addEventListener('click',next);
 loadProgress();renderHome();setMentor(activeMentor,'start');
 })();
