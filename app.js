@@ -135,8 +135,14 @@
   function readAnalysisReports(){try{const reports=JSON.parse(localStorage.getItem('royal.analysis.reports')||'[]');return Array.isArray(reports)?reports:[];}catch(_){return[];}}
   function saveAnalysisReport(){
     if(!game||!analysisResults.length||analysisResults.length!==reviewMoves.length)return;
-    const pgn=game.pgn(),results=analysisResults.map(r=>({index:r.index,san:r.san,uci:r.uci,best:r.best||'',grade:r.grade||'بررسی‌شده',loss:Number.isFinite(r.loss)?r.loss:null}));
-    const report={pgn,updatedAt:new Date().toISOString(),moveCount:reviewMoves.length,results};
+    const pgn=game.pgn(),results=analysisResults.map(r=>{
+      const best=r.best||'',same=!!best&&best===r.uci,grade=r.grade||'بررسی‌شده';
+      const bestSquares=best?best.slice(0,2)+' به '+best.slice(2,4):'';
+      const note=same?'حرکت انتخابی با بهترین حرکت بررسی‌شدهٔ هوش مصنوعی یکسان است.':
+        (best?'هوش مصنوعی ادامهٔ دقیق‌تری را پیشنهاد می‌دهد: '+bestSquares+'. این پیشنهاد بر پایهٔ تحلیل محلی همین موقعیت است.':'برای این حرکت هنوز پیشنهاد قطعی ثبت نشده است.');
+      return{index:r.index,san:r.san,uci:r.uci,color:r.color,best,grade,loss:Number.isFinite(r.loss)?r.loss:null,beforeScore:Number.isFinite(r.beforeScore)?r.beforeScore:null,afterScore:Number.isFinite(r.afterScore)?r.afterScore:null,coachNote:note};
+    });
+    const report={pgn,playerColor,updatedAt:new Date().toISOString(),moveCount:reviewMoves.length,results};
     const reports=readAnalysisReports().filter(item=>item.pgn!==pgn);
     reports.unshift(report);
     try{localStorage.setItem('royal.analysis.reports',JSON.stringify(reports.slice(0,100)));}catch(error){console.warn('Analysis report could not be saved',error);}
@@ -224,7 +230,7 @@
     const records=readGameRecords(),wins=records.filter(x=>x.outcome==='win').length,losses=records.filter(x=>x.outcome==='loss').length,draws=records.filter(x=>x.outcome==='draw').length,total=records.length;
     const academy=readAcademyProgress(),reports=readAnalysisReports();
     const reviewedMoves=reports.reduce((sum,report)=>sum+(Array.isArray(report.results)?report.results.length:0),0);
-    const reviewFlags=reports.reduce((sum,report)=>sum+(Array.isArray(report.results)?report.results.filter(item=>['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0),0);
+    const reviewFlags=reports.reduce((sum,report)=>sum+(Array.isArray(report.results)?report.results.filter(item=>item.color===report.playerColor&&['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0),0);
     $('profileStats').innerHTML=[[''+total,'کل بازی‌ها'],[''+wins,'پیروزی'],[''+losses,'شکست'],[''+draws,'مساوی'],[(total?Math.round(wins/total*100):0)+'٪','درصد پیروزی'],[''+academy.solved,'معمای حل‌شده'],[''+academy.clean,'حل مستقل بدون راهنما'],[''+reports.length,'گزارش تحلیل ذخیره‌شده'],[''+reviewFlags,'حرکت نیازمند بازبینی'],[''+(records.reduce((m,x)=>Math.max(m,x.moves||0),0)),'بیشترین تعداد حرکت']].map(x=>'<div class="profile-stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
     const core=academy.packs.filter(p=>['fork','pin','skewer'].includes(p.id));
     const badgeRows=[
@@ -271,7 +277,7 @@
       const focus=academy.skills.find(s=>s.completed>=3);
       $('profileAcademyNote').textContent=focus?'اولویت تمرین پیشنهادی: «'+focus.title+'»؛ نسبت حل مستقل در '+focus.completed+' تلاش تکمیل‌شده، '+Math.round(focus.rate*100)+'٪ است. این شاخص آموزشی است و رتبه قدرت بازی محسوب نمی‌شود.':'هنوز برای پیشنهاد ضعف تاکتیکی، نمونهٔ کافی نداریم. دست‌کم سه تلاش تکمیل‌شده در یک مهارت لازم است؛ راهنما و نمایش پاسخ نیز به‌عنوان شواهد مستقل شمرده نمی‌شوند.';
     }
-    const latest=reports[0],latestFlags=latest&&Array.isArray(latest.results)?latest.results.filter(item=>['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0;
+    const latest=reports[0],latestFlags=latest&&Array.isArray(latest.results)?latest.results.filter(item=>item.color===latest.playerColor&&['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0;
     $('profileCoachNote').textContent=latest?'آخرین گزارش مربی: '+latest.moveCount+' حرکت بررسی شده و '+latestFlags+' حرکت برای بازبینی آموزشی علامت‌گذاری شده است. این گزارش از تحلیل محلی ذخیره‌شده می‌آید؛ برای دیدن شاخه‌ها و توضیح هر حرکت، تحلیل همان بازی را باز کن.':'هنوز گزارش تحلیل کاملی ذخیره نشده است. پس از پایان یک بازی، از بخش «تحلیل بازی» بررسی همه حرکت‌ها را تا پایان اجرا کن تا گزارش مربی در اینجا ثبت شود.';
     $('profileRecent').innerHTML=records.slice(0,8).map(x=>'<div class="recent-game"><span>'+({win:'پیروزی',loss:'شکست',draw:'مساوی'}[x.outcome])+' · سطح '+x.level+'</span><span>'+new Date(x.date).toLocaleDateString('fa-IR')+'</span></div>').join('')||'<p class="muted">هنوز بازی پایان‌یافته‌ای ثبت نشده است.</p>';
     $('profileModal').hidden=false;
