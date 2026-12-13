@@ -36,13 +36,13 @@ if (!existsSync(chess)) throw new Error('Pinned chess.js browser bundle not foun
 await cp(chess, join(out, 'vendor/chess.js'));
 
 const sfDir = join(root, 'node_modules/stockfish/bin');
-for (const file of ['stockfish-18-lite-single.js', 'stockfish-18-lite-single.wasm']) {
+for (const file of ['stockfish-19-lite-single.js', 'stockfish-19-lite-single.wasm']) {
   const source = join(sfDir, file);
   if (!existsSync(source)) throw new Error('Missing Stockfish distribution file: ' + file);
   await cp(source, join(out, 'engine/vendor', file));
 }
-await cp(join(sfDir, 'stockfish-18-lite-single.js'), join(out, 'engine/runtime/stockfish.js'));
-await cp(join(sfDir, 'stockfish-18-lite-single.wasm'), join(out, 'engine/runtime/stockfish.wasm'));
+await cp(join(sfDir, 'stockfish-19-lite-single.js'), join(out, 'engine/runtime/stockfish.js'));
+await cp(join(sfDir, 'stockfish-19-lite-single.wasm'), join(out, 'engine/runtime/stockfish.wasm'));
 const license = join(root, 'node_modules/stockfish/Copying.txt');
 if (existsSync(license)) await cp(license, join(out, 'THIRD_PARTY_STOCKFISH_GPL-3.0.txt'));
 const chessLicense = join(root, 'node_modules/chess.js/LICENSE');
@@ -50,11 +50,11 @@ if (existsSync(chessLicense)) await cp(chessLicense, join(out, 'THIRD_PARTY_CHES
 
 const notices = `ROYAL CHESS third-party notices
 
-Stockfish.js 18.0.8
+Stockfish.js 19.0.2
 Copyright (C) Stockfish developers and Stockfish.js contributors.
 License: GNU General Public License v3.0 (GPL-3.0).
 The distributed WebAssembly worker is the unmodified lite single-threaded build.
-Corresponding source: https://github.com/nmrugg/stockfish.js/tree/v18.0.8
+Corresponding source: https://github.com/nmrugg/stockfish.js/tree/v19.0.2
 Upstream Stockfish source: https://github.com/official-stockfish/Stockfish
 The full GPL-3.0 text is included as THIRD_PARTY_STOCKFISH_GPL-3.0.txt.
 
