@@ -2,6 +2,15 @@
 const $=id=>document.getElementById(id),data=window.ROYAL_ACADEMY_DATA;
 const STORE='royal.academy.standalone.v2';
 const LEGACY_STORE='royal.academy.standalone.v1';
+const ATTEMPT_STORE='royal.academy.attempts.v1';
+let currentAttemptId=null;
+function readAttemptEvents(){try{const events=JSON.parse(localStorage.getItem(ATTEMPT_STORE)||'[]');return Array.isArray(events)?events:[]}catch{return[]}}
+function recordAttemptEvent(type,extra={}){
+ const p=puzzles[index];if(!p)return;
+ const events=readAttemptEvents();
+ events.push({attemptId:currentAttemptId,puzzleId:p.id,pack:p.pack,themes:Array.isArray(p.themes)?p.themes:[],event:type,at:new Date().toISOString(),hintStage,mistakes,...extra});
+ try{localStorage.setItem(ATTEMPT_STORE,JSON.stringify(events.slice(-5000)))}catch(error){console.warn('Academy evidence could not be saved',error)}
+}
 const CORE_PACKS=['fork','pin','skewer'];
 const GLYPH={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
 let pack=null,puzzles=[],index=0,game=null,selected=null,expectedIndex=0,hintStage=0,solved=new Set(),cleanSolved=new Set(),attempts=0,showingSolution=false,mistakes=0,solverColor='w';
@@ -15,13 +24,14 @@ function legendGate(){
 function renderLegendGate(){
  const gate=legendGate(),host=$('legendProgress'),button=$('enterLegend');
  host.innerHTML=gate.rows.map(r=>{const title=data.packs.find(p=>p.id===r.id)?.title||r.id;const pct=r.total?Math.min(100,Math.round(r.clean/r.required*100)):0;return '<div class="legend-skill"><div><span>'+esc(title)+'</span><b>'+r.clean+' / '+r.required+'</b></div><div class="legend-meter"><i style="width:'+pct+'%"></i></div></div>'}).join('');
- $('legendStatus').textContent=gate.unlocked?'شایستگی ورود تأیید شد؛ آمادهٔ چالش نهایی هستی.':'برای ورود، دست‌کم ۸۰٪ هر فصل تاکتیکی را در تلاش اول و بدون راهنما حل کن.';
- button.disabled=!gate.unlocked;button.innerHTML=gate.unlocked?'ورود به آکادمی لجند <span>♜</span>':'دروازه هنوز بسته است <span>♜</span>';
+ const contentReady=Array.isArray(data.legendPuzzles)&&data.legendPuzzles.length>=30;
+ $('legendStatus').textContent=!contentReady?'بستهٔ چالش‌های لجند در نسخهٔ توسعه بارگذاری نشده است؛ نسخهٔ کامل هنگام ساخت برنامه دریافت و به‌صورت آفلاین بسته‌بندی می‌شود.':gate.unlocked?'شایستگی ورود تأیید شد؛ '+data.legendPuzzles.length+' چالش چندایده‌ای آماده است.':'برای ورود، دست‌کم ۸۰٪ هر فصل تاکتیکی را در تلاش اول و بدون راهنما حل کن.';
+ button.disabled=!gate.unlocked||!contentReady;button.innerHTML=!contentReady?'بستهٔ لجند آماده نیست <span>♜</span>':gate.unlocked?'ورود به آکادمی لجند <span>♜</span>':'دروازه هنوز بسته است <span>♜</span>';
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderHome(){
  $('homeView').hidden=false;$('lessonView').hidden=true;
- $('totalCount').textContent=data.puzzles.length+' معمای معتبر';
+ $('totalCount').textContent=data.puzzles.length+' معمای پایه · '+(Array.isArray(data.legendPuzzles)?data.legendPuzzles.length:0)+' چالش لجند';
  $('packGrid').innerHTML=data.packs.map(p=>{const list=data.puzzles.filter(x=>x.pack===p.id),done=list.filter(x=>solved.has(x.id)).length,ratio=list.length?done/list.length*100:0;
  return '<button class="pack-card" data-pack="'+p.id+'"><span class="pack-icon">'+p.icon+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.subtitle)+'</p><div class="pack-foot"><span>'+list.length+' معما در نمونه</span><b>'+done+' حل‌شده</b></div><div class="pack-progress"><i style="width:'+ratio+'%"></i></div></button>'}).join('');
  document.querySelectorAll('[data-pack]').forEach(b=>b.addEventListener('click',()=>openPack(b.dataset.pack)));
@@ -29,14 +39,14 @@ function renderHome(){
 }
 function openPack(id){pack=data.packs.find(p=>p.id===id);puzzles=data.puzzles.filter(p=>p.pack===id);index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مسیر یادگیری · '+pack.tone;$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle()}
 function openLegend(){
- const candidates=data.puzzles.filter(p=>p.rating>=1900&&p.solution.length>=5).sort((a,b)=>a.rating-b.rating);
- if(!legendGate().unlocked||!candidates.length)return;
+ const candidates=Array.isArray(data.legendPuzzles)?data.legendPuzzles:[];
+ if(!legendGate().unlocked||candidates.length<30)return;
  pack={id:'legend',title:'آکادمی لجند',tone:'محاسبهٔ چندمرحله‌ای',description:'در این چالش‌ها باید خط اصلی را چند حرکت جلوتر ببینی. پس از هر حرکت، پاسخ اجباری حریف را روی صفحه دنبال کن و ایدهٔ ترکیب را تا پایان محاسبه کن.'};
  puzzles=candidates;index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مرحلهٔ نخبگان · LEGEND TRIAL';$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle();
 }
 function openPuzzle(preserveEvidence=false){
  if(!puzzles.length)return;
- const p=puzzles[index];game=new Chess(p.fen);selected=null;expectedIndex=0;if(!preserveEvidence){hintStage=0;showingSolution=false;attempts=0;mistakes=0;}
+ const p=puzzles[index];game=new Chess(p.fen);selected=null;expectedIndex=0;if(!preserveEvidence){hintStage=0;showingSolution=false;attempts=0;mistakes=0;currentAttemptId='academy-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);recordAttemptEvent('started');}else recordAttemptEvent('reset');
  const setup=applyUci(p.setupMove);if(!setup)throw new Error('Invalid forced setup move: '+p.id);solverColor=game.turn();
  const playerColor=solverColor==='w'?'سفید':'سیاه';
  const playerMoves=Math.ceil(p.solution.length/2);
@@ -76,10 +86,10 @@ function tap(sq){
  if(piece&&piece.color===game.turn()){selected=sq;draw(game.moves({square:sq,verbose:true}).map(m=>m.to));return}
  const from=selected;selected=null;attempts++;
  let move=null;try{move=game.move({from,to:sq,promotion:'q'})}catch{}
- if(!move){mistakes++;draw();feedback('این حرکت قانونی نیست. مسیر مهره را دوباره بررسی کن.','bad');return}
+ if(!move){mistakes++;recordAttemptEvent('illegal_move',{from,to:sq});draw();feedback('این حرکت قانونی نیست. مسیر مهره را دوباره بررسی کن.','bad');return}
  const uci=move.from+move.to+(move.promotion||'');const expected=puzzles[index].solution[expectedIndex];
- if(uci!==expected){mistakes++;game.undo();draw();feedback('حرکت قانونی است، اما بهترین ادامه نیست. تهدید حریف و خانه‌های حساس را دوباره بررسی کن.','bad');return}
- expectedIndex++;draw();
+ if(uci!==expected){mistakes++;recordAttemptEvent('wrong_move',{uci,expectedIndex});game.undo();draw();feedback('حرکت قانونی است، اما بهترین ادامه نیست. تهدید حریف و خانه‌های حساس را دوباره بررسی کن.','bad');return}
+ recordAttemptEvent('correct_move',{uci,ply:expectedIndex+1});expectedIndex++;draw();
  if(expectedIndex>=puzzles[index].solution.length){finish();return}
  const reply=puzzles[index].solution[expectedIndex];const replyMove=applyUci(reply);
  if(!replyMove){feedback('خط پاسخ این معما نیاز به بازبینی دارد. این مورد را گزارش کن.','bad');return}
@@ -89,20 +99,21 @@ function tap(sq){
 }
 function feedback(msg,type){$('feedback').className='feedback '+(type||'');$('feedback').textContent=msg}
 function finish(){
- solved.add(puzzles[index].id);if(mistakes===0&&hintStage===0&&!showingSolution)cleanSolved.add(puzzles[index].id);save();$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
+ const clean=mistakes===0&&hintStage===0&&!showingSolution;recordAttemptEvent('completed',{clean,solutionPlies:puzzles[index].solution.length});
+ solved.add(puzzles[index].id);if(clean)cleanSolved.add(puzzles[index].id);save();$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
  $('streakLabel').textContent='پیشرفت این فصل: '+Math.round(puzzles.filter(x=>solved.has(x.id)).length/puzzles.length*100)+'٪';
  feedback('آفرین! خط اصلی را درست پیدا کردی. حالا دلیل تاکتیکی حرکت را به خاطر بسپار.','good');
- $('explainBox').hidden=false;$('explainBox').textContent=pack.id==='legend'?'این خط چندمرحله‌ای را یک‌بار دیگر مرور کن: کدام حرکت حریف را مجبور کرد و کدام پاسخ، هدف ترکیب را کامل کرد؟ امتیاز معما: '+puzzles[index].rating+'.':'این الگوی تاکتیکی را در موقعیت‌های تازه هم جست‌وجو کن: '+pack.description;
+ $('explainBox').hidden=false;$('explainBox').textContent=pack.id==='legend'?'این خط چندمرحله‌ای را دوباره مرور کن. برچسب‌های ثبت‌شده برای این موقعیت: '+(Array.isArray(puzzles[index].motifsFa)?puzzles[index].motifsFa.join('، '):'ترکیب چندایده‌ای')+'. درجهٔ منبع: '+puzzles[index].rating+'.':'این الگوی تاکتیکی را در موقعیت‌های تازه هم جست‌وجو کن: '+pack.description;
  $('nextBtn').disabled=false;draw();
 }
 function hint(){
  const line=puzzles[index].solution;if(expectedIndex>=line.length)return;
- hintStage=Math.min(2,hintStage+1);const current=line[expectedIndex],from=current.slice(0,2),to=current.slice(2,4);
+ hintStage=Math.min(2,hintStage+1);recordAttemptEvent('hint_used',{stage:hintStage});const current=line[expectedIndex],from=current.slice(0,2),to=current.slice(2,4);
  $('hintBox').hidden=false;$('hintBox').textContent=hintStage===1?'راهنمایی اول: مهرهٔ درست را پیدا کن؛ از خانهٔ '+from+' شروع می‌شود.':'راهنمایی دوم: مهره را از '+from+' به '+to+' ببر.';
  draw(hintStage===1?[from]:[from,to]);
 }
 function solution(){
- showingSolution=true;
+ showingSolution=true;recordAttemptEvent('solution_revealed');
  const line=puzzles[index].solution;while(expectedIndex<line.length){const m=applyUci(line[expectedIndex]);if(!m){feedback('راه‌حل این موقعیت نیاز به بازبینی دارد.','bad');return}expectedIndex++}
  draw();feedback('راه‌حل کامل نمایش داده شد. این معما را به‌عنوان پاسخ مستقل ثبت نمی‌کنیم.','');$('hintBox').hidden=false;$('hintBox').textContent='پس از دیدن راه‌حل، بهتر است این معما را بعداً دوباره از ابتدا حل کنی.';$('nextBtn').disabled=false;
 }

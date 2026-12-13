@@ -18,6 +18,8 @@ assert.ok(html.includes('id="academyScreen"') && html.includes('id="academyFrame
 assert.ok(app.includes("$('openAcademy')?.addEventListener('click',openAcademy)") && app.includes('function closeAcademy()'), 'Academy entry and back navigation are connected');
 assert.ok(build.includes("cp(join(root, 'academy-standalone'), join(out, 'academy-standalone')"), 'Academy files are included in the Android web build');
 assert.ok(sw.includes('./academy-standalone/index.html') && sw.includes('./academy-standalone/vendor/chess.js'), 'Academy HTML and chess rules library are precached for offline use');
+assert.ok(sw.includes('./academy-standalone/legend-puzzles.js'), 'generated Legend curriculum is precached for offline use');
+assert.ok(build.includes('build-legend-puzzles.mjs') && build.includes('legend-puzzles.js'), 'Android/web build generates and bundles the CC0 multi-motif Legend curriculum');
 assert.ok(menu.includes('id="enterArena"'), 'AI play remains on home');
 assert.ok(html.indexOf('id="enterArena"') < html.indexOf('id="openBluetoothDuel"'), 'AI card precedes Bluetooth duel card in the actual home markup');
 assert.ok(!html.includes('\\n'), 'Settings markup must not render literal escaped newline sequences');
@@ -29,11 +31,11 @@ for (const removed of ['openOnline','openTournament','openEngineUpdates','openPr
 assert.ok(!html.includes('engine-updater.js'), 'Updater script must not ship');
 assert.ok(!build.includes('engine-updater.js'), 'Updater must not be copied into Android bundle');
 assert.ok(!sw.includes('royal-chess-engine-updates'), 'Service worker must not retain update cache');
-assert.ok(sw.includes('royal-chess-shell-v58'), 'Shell cache must be versioned');
+assert.ok(sw.includes('royal-chess-shell-v59'), 'Shell cache must be versioned');
 assert.ok(app.includes("new URL('./engine/runtime/stockfish.js',document.baseURI)"), 'Android loads the Stockfish worker directly from its colocated JS/WASM runtime');
 assert.ok(!app.includes("./engine/stockfish-loader.js"), 'No intermediate importScripts worker wrapper is used');
 assert.ok(sw.includes("'./engine/runtime/stockfish.js'") && sw.includes("'./engine/runtime/stockfish.wasm'"), 'Service worker precaches direct Stockfish JS and WASM');
-assert.ok(sw.includes('royal-chess-shell-v58'), 'Settings and icon changes invalidate previous shell cache');
+assert.ok(sw.includes('royal-chess-shell-v59'), 'Settings and icon changes invalidate previous shell cache');
 assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI entry remains connected');
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry remains connected');
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');
@@ -47,7 +49,7 @@ assert.ok(html.includes('id="musicTrack"') && html.includes('id="musicVolume"'),
 assert.ok(app.includes("board.classList.add('theme-'+boardStyle)") && app.includes("localStorage.setItem('royal.boardStyle'"), 'Board theme selection applies and persists');
 assert.ok(app.includes("span.className='piece '+(p.color==='w'?'white':'black')+' style-'+activePieceStyle") && app.includes("activePieceStyle!=='unicode'"), 'Piece appearance is applied to newly rendered pieces');
 
-assert.ok(sw.includes('royal-chess-shell-v58') && sw.includes('./royal-customization-gallery.css?v=1'), 'Refined customization stylesheet is cached for offline use');
+assert.ok(sw.includes('royal-chess-shell-v59') && sw.includes('./royal-customization-gallery.css?v=1'), 'Refined customization stylesheet is cached for offline use');
 assert.ok(html.includes('id="playerColor"') && html.includes('value="w">سفید') && html.includes('value="b">سیاه'), 'Player can choose White or Black');
 assert.ok(app.includes("localStorage.setItem('royal.color',playerColor)"), 'Player color preference persists');
 assert.ok(app.includes("game.turn()===playerColor||game.game_over()"), 'AI moves whenever it is not the selected player color');
@@ -79,6 +81,27 @@ assert.ok(html.includes('piece-families.js') && sw.includes('./assets/royal-ches
 assert.ok(app.includes('window.ChessmenPieceSets[activePieceStyle]'), 'selected family chooses its own SVG art instead of reusing the Staunton set');
 assert.ok(app.includes("pieceStyle!=='unicode'&&art"), 'changing the selector immediately swaps the live SVG artwork');
 assert.ok(['neo-classic','royal-ornate'].every(id=>css.includes('.piece.style-'+id)), 'new piece families have dedicated visual styling');
+assert.ok(app.includes('function readAcademyProgress()') && app.includes("royal.academy.standalone.v2"), 'player profile reads the real standalone Academy progress store');
+assert.ok(app.includes('cleanSolved') && app.includes('p.clean>=p.required'), 'clean mastery is calculated from independent solves and real per-pack thresholds');
+assert.ok(app.includes("['fork','pin','skewer'].includes(p.id)"), 'profile evaluates the three actual foundation packs');
+assert.ok(html.includes('id="profileAcademy"') && html.includes('id="profileAcademyNote"'), 'profile includes an Academy skill progress area and an explanatory note');
+assert.ok(!app.includes("['🔥','سه برد پیاپی',false]") && !app.includes("['🧠','استاد معماها',false]") && !app.includes("['🏆','قهرمان تورنمنت',false]"), 'profile no longer displays permanently hard-coded placeholder achievements');
+assert.ok(app.includes('function saveAnalysisReport()') && app.includes("royal.analysis.reports"), 'completed engine reviews are persisted locally as coach reports');
+assert.ok(app.includes('analysisResults.length!==reviewMoves.length') && app.includes('saveAnalysisReport();'), 'only complete move-by-move analyses are saved as full reports');
+assert.ok(app.includes('profileCoachNote') && app.includes('reviewFlags'), 'player profile summarizes stored coach findings without inventing tactical labels');
+assert.ok(app.includes('coachNote:note') && app.includes("هوش مصنوعی ادامهٔ دقیق‌تری را پیشنهاد می‌دهد"), 'saved coach notes are grounded in the best move returned by local engine analysis');
+assert.ok(app.includes('analysisCurrent.pv=') && app.includes('خط محاسبه‌شدهٔ هوش مصنوعی'), 'analysis coach displays the validated local-engine principal variation in Persian');
+assert.ok(app.includes('pvSan') && app.includes('pv:Array.isArray(r.pv)'), 'saved coach reports retain a replayable principal variation');
+assert.ok(app.includes('item.color===report.playerColor') && app.includes('playerColor,updatedAt'), "profile weakness counts are restricted to the human player's own moves");
+
+assert.ok(html.includes('id="profileCoachNote"'), 'player profile contains the saved coach report summary');
+assert.ok(app.includes("royal.academy.attempts.v1") && app.includes("e.event==='completed'"), 'profile reads real append-only Academy attempt evidence');
+assert.ok(app.includes("skillNames={fork:'چنگال'") && app.includes("completed.length>=3"), 'tactical skill map uses a defined taxonomy and minimum evidence threshold');
+assert.ok(app.includes("skill.rate===null?0:Math.round(skill.rate*100)") && app.includes('academy.skills.find(s=>s.completed>=3)'), 'skill mastery and training focus are derived from independent completed attempts');
+assert.ok(app.includes("event==='wrong_move'||e.event==='illegal_move'") && app.includes("e.event==='hint_used'") && app.includes("e.event==='solution_revealed'"), 'skill evidence distinguishes errors, hints, and revealed solutions');
+assert.ok(app.includes("events.slice(-5000)")===false, 'bounded event retention is enforced by the Academy controller rather than duplicated in profile code');
+
+
 console.log('PASS: independent SVG families, offline cache, piece selection, and existing navigation/engine/Bluetooth regressions.');
 
 assert.ok(app.includes("reviewIndex=0"), 'analysis review opens at the first move');

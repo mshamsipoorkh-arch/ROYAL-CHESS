@@ -43,7 +43,7 @@
           if(cp||mate){const scoreSign=game.turn()==='w'?1:-1;const numeric=cp?Number(cp[1])/100*scoreSign:(Number(mate[1])>0?10*scoreSign:-10*scoreSign);evaluationText.textContent=mate?'#'+mate[1]:(numeric>0?'+':'')+numeric.toFixed(2);evaluationFill.style.width=(Math.max(3,Math.min(97,50+numeric*5)))+'%';}
           if(analysisRunning&&analysisCurrent&&(cp||mate)){analysisCurrent.phaseScore=cp?Number(cp[1])/100:(Number(mate[1])>0?20:-20);}
           const pvMatch=line.match(/\bpv (.*)$/);
-          if(pvMatch){const pvFen=analysisCurrent&&analysisRunning?analysisCurrent.before:game.fen();const probe=new Chess(pvFen),moves=[];for(const u of pvMatch[1].split(/\s+/).slice(0,5)){const m=probe.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;moves.push(m.san);}if(moves.length)bestLine.textContent=moves.join(' · ');}
+          if(pvMatch){if(analysisRunning&&analysisCurrent&&analysisCurrent.phase==='before')analysisCurrent.pv=pvMatch[1].split(/\s+/).slice(0,8);const pvFen=analysisCurrent&&analysisRunning?analysisCurrent.before:game.fen();const probe=new Chess(pvFen),moves=[];for(const u of pvMatch[1].split(/\s+/).slice(0,5)){const m=probe.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;moves.push(m.san);}if(moves.length)bestLine.textContent=moves.join(' · ');}
           return;
         }
         if(line.startsWith('bestmove ')){
@@ -118,13 +118,16 @@
     const chosen=result&&result.best===item.uci;
     const grade=result&&result.grade?result.grade:'در صف بررسی';
     $('analysisTitle').textContent='حرکت '+item.number+' · '+who;
-    $('analysisComment').textContent=!ready?'دارم این حرکت را بررسی می‌کنم؛ کمی صبر کن تا نتیجه دقیق‌تر آماده شود.':
+    const baseComment=!ready?'دارم این حرکت را بررسی می‌کنم؛ کمی صبر کن تا نتیجه دقیق‌تر آماده شود.':
       (chosen?'آفرین! این حرکت بهترین انتخابِ بررسی‌شده‌ی هوش مصنوعی بوده است. ':
       (grade==='اشتباه فاحش'?'این حرکت برتری مهمی را از دست داده یا خطر جدی ایجاد کرده است.':
       grade==='اشتباه'?'اینجا انتخاب بهتری وجود داشته؛ با هم آن را مرور کنیم.':
       grade==='نادقیق'?'حرکت قابل‌بازی بود، اما گزینه دقیق‌تری هم وجود داشت.':
       grade==='عالی'?'حرکت بسیار دقیقی بود؛ موقعیت را خوب خواندی.':
       grade==='خوب'?'حرکت خوبی بود و وضعیت را تا حد زیادی حفظ کرد.':'حرکت قابل‌قبولی بود.'));
+    const pvProbe=new Chess(item.before),pvSan=[];
+    for(const uci of (result&&Array.isArray(result.pv)?result.pv:[]).slice(0,6)){const move=pvProbe.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(!move)break;pvSan.push(move.san);}
+    $('analysisComment').textContent=baseComment+(pvSan.length?' خط محاسبه‌شدهٔ هوش مصنوعی: '+pvSan.join('، ')+'.':'');
     $('analysisMoveMeta').textContent='حرکت '+item.san+' · '+grade+' · '+(reviewIndex+1)+' از '+reviewMoves.length;
     $('analysisBest').textContent=ready?'پیشنهاد هوش مصنوعی: '+result.best.slice(0,2)+' به '+result.best.slice(2,4)+
       (result.loss!=null?' · تغییر ارزیابی: '+result.loss.toFixed(2)+' پیاده':'')+
@@ -132,9 +135,28 @@
     $('analysisStatus').textContent=analysisRunning?'هوش مصنوعی در حال بررسی حرکت‌هاست؛ نتیجه‌ها به‌تدریج کامل می‌شوند.':'بررسی این بازی کامل شد. برای دیدن هر حرکت از دکمه‌های قبلی و بعدی استفاده کن.';
     analysisSummary();
   }
+  function readAnalysisReports(){try{const reports=JSON.parse(localStorage.getItem('royal.analysis.reports')||'[]');return Array.isArray(reports)?reports:[];}catch(_){return[];}}
+  function saveAnalysisReport(){
+    if(!game||!analysisResults.length||analysisResults.length!==reviewMoves.length)return;
+    const pgn=game.pgn(),results=analysisResults.map(r=>{
+      const best=r.best||'',same=!!best&&best===r.uci,grade=r.grade||'بررسی‌شده';
+      const bestSquares=best?best.slice(0,2)+' به '+best.slice(2,4):'';
+      const probe=new Chess(r.before),pvSan=[];
+      for(const uci of (Array.isArray(r.pv)?r.pv:[]).slice(0,6)){const move=probe.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(!move)break;pvSan.push(move.san);}
+      const lineNote=pvSan.length?' خط محاسبه‌شده: '+pvSan.join('، ')+'.':'';
+      const note=same?'حرکت انتخابی با بهترین حرکت بررسی‌شدهٔ هوش مصنوعی یکسان است.'+lineNote:
+        (best?'هوش مصنوعی ادامهٔ دقیق‌تری را پیشنهاد می‌دهد: '+bestSquares+'. این پیشنهاد بر پایهٔ تحلیل محلی همین موقعیت است.'+lineNote:'برای این حرکت هنوز پیشنهاد قطعی ثبت نشده است.');
+      return{index:r.index,san:r.san,uci:r.uci,color:r.color,best,pv:Array.isArray(r.pv)?r.pv.slice(0,8):[],pvSan,grade,loss:Number.isFinite(r.loss)?r.loss:null,beforeScore:Number.isFinite(r.beforeScore)?r.beforeScore:null,afterScore:Number.isFinite(r.afterScore)?r.afterScore:null,coachNote:note};
+    });
+    const report={pgn,playerColor,updatedAt:new Date().toISOString(),moveCount:reviewMoves.length,results};
+    const reports=readAnalysisReports().filter(item=>item.pgn!==pgn);
+    reports.unshift(report);
+    try{localStorage.setItem('royal.analysis.reports',JSON.stringify(reports.slice(0,100)));}catch(error){console.warn('Analysis report could not be saved',error);}
+  }
   function runNextAnalysisPosition(){
     if(!analysisRunning)return;
     if(!analysisQueue.length){
+      saveAnalysisReport();
       analysisRunning=false;analysisCurrent=null;showReviewPosition();
       $('analysisStatus').textContent='بررسی بازی کامل شد؛ همه حرکت‌ها ارزیابی شدند.';
       if(enginePending&&engineReady){enginePending=false;requestEngineMove();}
@@ -181,11 +203,93 @@
   }
   function showFeature(title,description){$('featureTitle').textContent=title;$('featureText').textContent=description;$('featureModal').hidden=false;}
   function closeFeature(){$('featureModal').hidden=true;}
+  function readAcademyProgress(){
+    let progress={};
+    try{progress=JSON.parse(localStorage.getItem('royal.academy.standalone.v2')||localStorage.getItem('royal.academy.standalone.v1')||'{}');}catch(_){progress={};}
+    const solved=new Set(Array.isArray(progress.solved)?progress.solved:[]);
+    const cleanSolved=new Set(Array.isArray(progress.cleanSolved)?progress.cleanSolved:[]);
+    let events=[];try{const stored=JSON.parse(localStorage.getItem('royal.academy.attempts.v1')||'[]');if(Array.isArray(stored))events=stored;}catch(_){}
+    const skillNames={fork:'چنگال',pin:'آچمزی',skewer:'سیخ‌کشی',deflection:'منحرف‌سازی',attraction:'کشاندن مهره',clearance:'تخلیه خانه یا مسیر',discoveredAttack:'حملهٔ کشف‌شده',discoveredCheck:'کیش کشف‌شده',doubleCheck:'کیش دوگانه',sacrifice:'فداکاری',interference:'اخلال در ارتباط مهره‌ها',hangingPiece:'مهرهٔ بدون دفاع',trappedPiece:'مهرهٔ محبوس',overloadedPiece:'مهرهٔ بیش‌بار',xRayAttack:'حملهٔ اشعه ایکس',underPromotion:'ترفیع ویژه',capturingDefender:'حذف مدافع',intermezzo:'حرکت بینابینی',backRankMate:'مات عرض آخر',mate:'الگوهای مات'};
+    const skills=Object.keys(skillNames).map(tag=>{
+      const related=events.filter(e=>Array.isArray(e.themes)&&e.themes.includes(tag));
+      const attempts=new Set(related.filter(e=>e.event==='started').map(e=>e.attemptId).filter(Boolean));
+      const completedEvents=related.filter(e=>e.event==='completed'&&e.attemptId);
+      const completed=[...new Map(completedEvents.map(e=>[e.attemptId,e])).values()];
+      const clean=completed.filter(e=>e.clean===true).length;
+      const errors=related.filter(e=>e.event==='wrong_move'||e.event==='illegal_move').length;
+      const hints=related.filter(e=>e.event==='hint_used').length;
+      const reveals=related.filter(e=>e.event==='solution_revealed').length;
+      return{id:tag,title:skillNames[tag],attempts:attempts.size,completed:completed.length,clean,errors,hints,reveals,confidence:completed.length>=3?'شواهد اولیه کافی':'شواهد در حال جمع‌آوری',rate:completed.length?clean/completed.length:null};
+    }).filter(s=>s.attempts>0).sort((a,b)=>(a.rate??-1)-(b.rate??-1));
+    let data=null;
+    try{const frame=$('academyFrame');data=frame&&frame.contentWindow&&frame.contentWindow.ROYAL_ACADEMY_DATA||null;}catch(_){data=null;}
+    if(!data||!Array.isArray(data.packs)||!Array.isArray(data.puzzles))return{available:false,solved:solved.size,clean:cleanSolved.size,packs:[],skills,events:events.length};
+    const packs=data.packs.map(pack=>{
+      const items=data.puzzles.filter(p=>p.pack===pack.id);
+      const ids=new Set(items.map(p=>p.id));
+      const solvedCount=[...solved].filter(id=>ids.has(id)).length;
+      const cleanCount=[...cleanSolved].filter(id=>ids.has(id)).length;
+      return{id:pack.id,title:pack.title,total:items.length,solved:solvedCount,clean:cleanCount,required:Math.ceil(items.length*.8)};
+    });
+    if(Array.isArray(data.legendPuzzles)&&data.legendPuzzles.length){
+      const ids=new Set(data.legendPuzzles.map(p=>p.id));
+      packs.push({id:'legend',title:'آکادمی لجند',total:ids.size,solved:[...solved].filter(id=>ids.has(id)).length,clean:[...cleanSolved].filter(id=>ids.has(id)).length,required:Math.ceil(ids.size*.8)});
+    }
+    return{available:true,solved:packs.reduce((n,p)=>n+p.solved,0),clean:packs.reduce((n,p)=>n+p.clean,0),packs,skills,events:events.length};
+  }
   function showProfile(){
     const records=readGameRecords(),wins=records.filter(x=>x.outcome==='win').length,losses=records.filter(x=>x.outcome==='loss').length,draws=records.filter(x=>x.outcome==='draw').length,total=records.length;
-    $('profileStats').innerHTML=[[''+total,'کل بازی‌ها'],[''+wins,'پیروزی'],[''+losses,'شکست'],[''+draws,'مساوی'],[(total?Math.round(wins/total*100):0)+'٪','درصد پیروزی'],[''+(records.reduce((m,x)=>Math.max(m,x.moves||0),0)),'بیشترین تعداد حرکت']].map(x=>'<div class="profile-stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
-    const badges=[['♛','اولین پیروزی',wins>=1],['⚔','ده پیروزی',wins>=10],['🔥','سه برد پیاپی',false],['🧠','استاد معماها',false],['🏆','قهرمان تورنمنت',false],['♜','صد بازی',total>=100]];
-    $('achievementGrid').innerHTML=badges.map(x=>'<div class="achievement '+(x[2]?'':'locked')+'"><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
+    const academy=readAcademyProgress(),reports=readAnalysisReports();
+    const reviewedMoves=reports.reduce((sum,report)=>sum+(Array.isArray(report.results)?report.results.length:0),0);
+    const reviewFlags=reports.reduce((sum,report)=>sum+(Array.isArray(report.results)?report.results.filter(item=>item.color===report.playerColor&&['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0),0);
+    $('profileStats').innerHTML=[[''+total,'کل بازی‌ها'],[''+wins,'پیروزی'],[''+losses,'شکست'],[''+draws,'مساوی'],[(total?Math.round(wins/total*100):0)+'٪','درصد پیروزی'],[''+academy.solved,'معمای حل‌شده'],[''+academy.clean,'حل مستقل بدون راهنما'],[''+reports.length,'گزارش تحلیل ذخیره‌شده'],[''+reviewFlags,'حرکت نیازمند بازبینی'],[''+(records.reduce((m,x)=>Math.max(m,x.moves||0),0)),'بیشترین تعداد حرکت']].map(x=>'<div class="profile-stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
+    const core=academy.packs.filter(p=>['fork','pin','skewer'].includes(p.id));
+    const badgeRows=[
+      ['♛','اولین پیروزی',wins>=1],
+      ['⚔','ده پیروزی',wins>=10],
+      ['♞','نخستین معمای تاکتیکی',academy.solved>=1],
+      ['♝','آچمزی بی‌راهنما',!!core.find(p=>p.id==='pin'&&p.total>0&&p.clean>=p.required)],
+      ['👑','سه‌گانه تاکتیکی',core.length===3&&core.every(p=>p.total>0&&p.clean>=p.required)],
+      ['♜','صد بازی',total>=100]
+    ];
+    $('achievementGrid').innerHTML=badgeRows.map(x=>'<div class="achievement '+(x[2]?'':'locked')+'"><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
+    const academyHost=$('profileAcademy');academyHost.replaceChildren();
+    if(!academy.available){
+      const unavailable=document.createElement('p');unavailable.className='muted';unavailable.textContent='برای نمایش جزئیات فصل‌ها، یک‌بار آکادمی را باز کن تا داده‌های آموزشی بارگذاری شوند.';academyHost.appendChild(unavailable);
+      $('profileAcademyNote').textContent='پیشرفت ذخیره‌شده حفظ شده است؛ جزئیات فصل‌ها هنوز در دسترس نیست.';
+    }else{
+      academy.packs.forEach(pack=>{
+        const card=document.createElement('div');card.className='profile-skill';
+        const top=document.createElement('div');top.className='profile-skill-head';
+        const title=document.createElement('b');title.textContent=pack.title;
+        const count=document.createElement('span');count.textContent=pack.solved+' از '+pack.total+' · مستقل: '+pack.clean;
+        top.append(title,count);
+        const track=document.createElement('div');track.className='profile-skill-track';
+        const fill=document.createElement('i');fill.style.width=(pack.total?Math.min(100,Math.round(pack.solved/pack.total*100)):0)+'%';track.appendChild(fill);
+        const foot=document.createElement('small');foot.textContent='برای احراز تسلط مستقل: '+pack.required+' حل بدون راهنما و خطا';
+        card.append(top,track,foot);academyHost.appendChild(card);
+      });
+      const skillTitle=document.createElement('h4');skillTitle.className='profile-skill-section-title';skillTitle.textContent='مهارت‌های تاکتیکی بر اساس تلاش‌های ثبت‌شده';academyHost.appendChild(skillTitle);
+      if(academy.skills.length){
+        academy.skills.forEach(skill=>{
+          const card=document.createElement('div');card.className='profile-skill profile-skill-evidence';
+          const top=document.createElement('div');top.className='profile-skill-head';
+          const title=document.createElement('b');title.textContent=skill.title;
+          const count=document.createElement('span');count.textContent=skill.completed+' تکمیل · '+skill.clean+' مستقل';
+          top.append(title,count);
+          const track=document.createElement('div');track.className='profile-skill-track';
+          const fill=document.createElement('i');fill.style.width=(skill.rate===null?0:Math.round(skill.rate*100))+'%';track.appendChild(fill);
+          const foot=document.createElement('small');foot.textContent=skill.confidence+' · خطا: '+skill.errors+' · راهنما: '+skill.hints+' · نمایش پاسخ: '+skill.reveals;
+          card.append(top,track,foot);academyHost.appendChild(card);
+        });
+      }else{
+        const empty=document.createElement('p');empty.className='muted';empty.textContent='پس از ثبت چند تلاش در معماها، نقشهٔ مهارت‌ها با شواهد واقعی شکل می‌گیرد.';academyHost.appendChild(empty);
+      }
+      const focus=academy.skills.find(s=>s.completed>=3);
+      $('profileAcademyNote').textContent=focus?'اولویت تمرین پیشنهادی: «'+focus.title+'»؛ نسبت حل مستقل در '+focus.completed+' تلاش تکمیل‌شده، '+Math.round(focus.rate*100)+'٪ است. این شاخص آموزشی است و رتبه قدرت بازی محسوب نمی‌شود.':'هنوز برای پیشنهاد ضعف تاکتیکی، نمونهٔ کافی نداریم. دست‌کم سه تلاش تکمیل‌شده در یک مهارت لازم است؛ راهنما و نمایش پاسخ نیز به‌عنوان شواهد مستقل شمرده نمی‌شوند.';
+    }
+    const latest=reports[0],latestFlags=latest&&Array.isArray(latest.results)?latest.results.filter(item=>item.color===latest.playerColor&&['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0;
+    $('profileCoachNote').textContent=latest?'آخرین گزارش مربی: '+latest.moveCount+' حرکت بررسی شده و '+latestFlags+' حرکت برای بازبینی آموزشی علامت‌گذاری شده است. این گزارش از تحلیل محلی ذخیره‌شده می‌آید؛ برای دیدن شاخه‌ها و توضیح هر حرکت، تحلیل همان بازی را باز کن.':'هنوز گزارش تحلیل کاملی ذخیره نشده است. پس از پایان یک بازی، از بخش «تحلیل بازی» بررسی همه حرکت‌ها را تا پایان اجرا کن تا گزارش مربی در اینجا ثبت شود.';
     $('profileRecent').innerHTML=records.slice(0,8).map(x=>'<div class="recent-game"><span>'+({win:'پیروزی',loss:'شکست',draw:'مساوی'}[x.outcome])+' · سطح '+x.level+'</span><span>'+new Date(x.date).toLocaleDateString('fa-IR')+'</span></div>').join('')||'<p class="muted">هنوز بازی پایان‌یافته‌ای ثبت نشده است.</p>';
     $('profileModal').hidden=false;
   }

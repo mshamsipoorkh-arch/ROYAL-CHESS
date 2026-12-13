@@ -1,6 +1,6 @@
-/* ROYAL CHESS — worker entry for the currently selected Stockfish.js Lite Single.
-   The service worker serves a verified GitHub release from its update cache when present,
-   otherwise these stable runtime paths fall back to the bundled Stockfish 18.0.8 files. */
+/* ROYAL CHESS — compatibility worker loader for the locally bundled Stockfish.js 19.0.2 Full Single build.
+   The production app currently creates the worker directly from engine/runtime/stockfish.js;
+   this wrapper is retained for compatibility and also resolves its matching local WASM file. */
 'use strict';
 const ENGINE_BASE = new URL('./runtime/', self.location.href).toString();
 self.Module = self.Module || {};
