@@ -22,7 +22,7 @@ for(const [rowIndex,line] of lines.slice(1).entries()){
  const [id,fen,movesText,ratingText,,popularityText,,themesText,gameUrl,openingTags,canonicalTheme,,sourceGameId]=c;
  const rating=Number(ratingText),moves=movesText.split(/\s+/).filter(Boolean),themes=themesText.split(/\s+/).filter(Boolean);
  const motifs=[...new Set(themes.filter(tag=>motifTags.has(tag)))];
- if(baseIds.has(id)||rating<1000||moves.length<5||motifs.length<2||!sourceGameId||!gameUrl)continue;
+ if(baseIds.has(id)||rating<1000||moves.length<5||moves.length%2!==0||motifs.length<2||!sourceGameId||!gameUrl)continue;
  const game=new Chess(fen);
  for(const uci of moves){
   const move=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});
