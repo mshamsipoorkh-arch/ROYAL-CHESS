@@ -1,0 +1,24 @@
+name: Standalone Tactical Academy
+on:
+  push:
+    branches: [academy/standalone-html-prototype]
+    paths:
+      - 'academy-standalone/**'
+      - '.github/workflows/academy-standalone.yml'
+      - 'package-lock.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --check academy-standalone/academy.js
+      - run: node scripts/test-academy-standalone.mjs
+      - run: npm run test:home
