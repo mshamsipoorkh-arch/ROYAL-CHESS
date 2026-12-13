@@ -29,7 +29,7 @@ assert.equal(new Chess('7k/5Q2/6K1/8/8/8/8/8 b - - 0 1').in_stalemate(), true, '
 // Exercise repeated searches in one persistent Stockfish process. A single
 // successful first move is not enough: the app must get valid replies on
 // consecutive turns without recreating the engine after every move.
-const enginePath = require.resolve('stockfish/bin/stockfish-18-lite-single.js');
+const enginePath = require.resolve('stockfish/bin/stockfish-19-lite-single.js');
 const requiredEngineTurns = 8;
 const result = await new Promise((resolve, reject) => {
   const engine = spawn(process.execPath, [enginePath], { stdio: ['pipe', 'pipe', 'pipe'] });
@@ -114,4 +114,4 @@ const result = await new Promise((resolve, reject) => {
 });
 
 console.log('PASS chess.js special rules: castling, en passant, all promotions, checkmate, stalemate');
-console.log('PASS Stockfish 18.0.8 Lite: ' + result.engineTurns + ' consecutive legal engine replies in one persistent process (last ' + result.lastMove + ')');
+console.log('PASS Stockfish 19.0.2 Lite: ' + result.engineTurns + ' consecutive legal engine replies in one persistent process (last ' + result.lastMove + ')');
