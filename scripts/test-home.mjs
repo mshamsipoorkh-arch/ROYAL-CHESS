@@ -26,18 +26,22 @@ assert.ok(app.includes("localStorage.setItem('royal.level',String(skill))"), 'Di
 assert.ok(app.includes("closeUnfinishedMatch") && app.includes("fresh();leaveArena()"), 'Saving a new level closes an unfinished match and returns home');
 const fa = enhancements.slice(enhancements.indexOf('const homeFa ='), enhancements.indexOf('const homeEn ='));
 const en = enhancements.slice(enhancements.indexOf('const homeEn ='), enhancements.indexOf('function applyLanguage'));
-assert.equal((fa.match(/\['/g) || []).length, 3, 'Persian home translations match exactly three cards');
-assert.equal((en.match(/\['/g) || []).length, 3, 'English home translations match exactly three cards');
+assert.equal((fa.match(/\['/g) || []).length, 4, 'Persian home translations match four home cards');
+assert.equal((en.match(/\['/g) || []).length, 4, 'English home translations match four home cards');
 assert.ok(fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels map to history and settings');
 assert.ok(en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels map to history and settings');
-assert.ok(!enhancements.includes('بازی آنلاین') && !enhancements.includes('دوئل بلوتوث') && !enhancements.includes('Online play') && !enhancements.includes('Bluetooth duel'), 'Legacy online and Bluetooth labels are removed from localization');
+assert.ok(enhancements.includes('دوئل بلوتوث') && enhancements.includes('Bluetooth duel'), 'Bluetooth duel is localized in both languages');
 
 assert.ok(app.includes("go depth 11"), 'professional review uses a deeper local AI search');
 assert.ok(app.includes("analysisCurrent.phase==='before'") && app.includes("analysisCurrent.after"), 'each move is compared before and after');
 assert.ok(app.includes('اشتباه فاحش') && app.includes('میانگین افت ارزیابی'), 'analysis grades moves and summarizes the game');
 assert.ok(app.includes('پیشنهاد هوش مصنوعی') && !app.includes('پیشنهاد Stockfish'), 'player-facing analysis uses friendly AI language');
 
-console.log('PASS: three home cards, correct Persian/English labels, no legacy online/Bluetooth/tournament labels, unfinished-game close behavior, AI/settings/history handlers and clean update cache.');
+assert.ok(menu.includes('id="openBluetoothDuel"') && html.includes('id="bluetoothModal"'), 'Bluetooth duel entry and setup dialog are present');
+assert.ok(app.includes('Bluetooth Classic duel:') && app.includes("type:'move'") && app.includes('m.before!==game.fen()'), 'Bluetooth protocol validates and synchronizes legal moves against the expected position');
+assert.ok(app.includes("if(duelActive||!game||game.turn()!=='b'"), 'AI never takes a turn during Bluetooth duel');
+assert.ok(app.includes("if(duelActive){message.textContent='برای شروع بازی تازه"), 'new game cannot desynchronize a live duel');
+console.log('PASS: four home cards, Persian/English localization, offline Bluetooth duel UI and move synchronization guards, AI/settings/history handlers and clean update cache.');
 
 assert.ok(app.includes("reviewIndex=0"), 'analysis review opens at the first move');
 assert.ok(app.includes("if(reviewIndex>=reviewMoves.length-1){reviewIndex=0;showReviewPosition();}"), 'autoplay restarts from the first move when already at the end');
