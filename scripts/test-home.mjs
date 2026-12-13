@@ -1,9 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { runInNewContext } from 'node:vm';
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const [html, app, build, sw, enhancements, manifest, icon, pkg] = await Promise.all([
-  read('index.html'), read('app.js'), read('scripts/build-web.mjs'), read('sw.js'), read('royal-enhancements.js'), read('manifest.json'), read('assets/icon.svg'), read('package.json')
+  read('index.html'), read('app.js'), read('scripts/build-web.mjs'), read('sw.js'), read('royal-enhancements.js'), read('manifest.json'), read('assets/icon.svg'), read('package.json'), read('assets/royal-chess/piece-families.js')
 ]);
+const pieceRegistry={ChessmenPieceSets:{'classic-staunton':{marker:'preserved'}}};
+runInNewContext(await read('assets/royal-chess/piece-families.js'),{window:pieceRegistry});
+assert.equal(pieceRegistry.ChessmenPieceSets['classic-staunton'].marker,'preserved','original Staunton family remains untouched');
+for(const family of ['neo-classic','royal-ornate'])assert.equal(Object.keys(pieceRegistry.ChessmenPieceSets[family].pieces).length,12,family+' supplies six pieces for both colors');
 assert.ok(pkg.includes('"version": "1.0.0"'), 'package metadata is promoted to stable 1.0.0');
 assert.ok(manifest.includes('./assets/icon.svg') && icon.includes('viewBox="0 0 512 512"'), 'stable app manifest points to the custom square launcher icon');
 assert.ok(html.includes('class="top-brand-mark"') && html.includes('application-name'), 'home screen carries the stable Royal Chess brand identity');
