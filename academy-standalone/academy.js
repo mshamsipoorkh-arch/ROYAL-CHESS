@@ -37,7 +37,7 @@ function setMentor(id,kind='start'){
  if(homeIcon)homeIcon.textContent=m.icon;if(homeName)homeName.textContent=m.name+' · '+m.role;if(homeLine)homeLine.textContent=m.home;
 }
 function speakMentor(){
- const text=$('mentorSpeech')?.textContent||$('homeMentorLine')?.textContent||'';if(!text)return;
+ const inLesson=!$('lessonView')?.hidden;const text=inLesson?($('mentorSpeech')?.textContent||''):($('homeMentorLine')?.textContent||'');if(!text)return;
  if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){feedback('خواندن صوتی در این دستگاه در دسترس نیست؛ گفت‌وگوی نوشتاری فعال است.','');return;}
  window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='fa-IR';utterance.rate=.92;utterance.pitch=1;window.speechSynthesis.speak(utterance);
 }
