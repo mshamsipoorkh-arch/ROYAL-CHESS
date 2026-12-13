@@ -2,8 +2,8 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html, app, build, sw, enhancements, manifest, icon, pkg] = await Promise.all([
-  read('index.html'), read('app.js'), read('scripts/build-web.mjs'), read('sw.js'), read('royal-enhancements.js'), read('manifest.json'), read('assets/icon.svg'), read('package.json'), read('assets/royal-chess/piece-families.js')
+const [html, app, build, sw, enhancements, manifest, icon, pkg, css] = await Promise.all([
+  read('index.html'), read('app.js'), read('scripts/build-web.mjs'), read('sw.js'), read('royal-enhancements.js'), read('manifest.json'), read('assets/icon.svg'), read('package.json'), read('assets/royal-chess/piece-families.js'), read('royal-customization-gallery.css')
 ]);
 const pieceRegistry={ChessmenPieceSets:{'classic-staunton':{marker:'preserved'}}};
 runInNewContext(await read('assets/royal-chess/piece-families.js'),{window:pieceRegistry});
