@@ -87,7 +87,7 @@ if (!cssVersion || !bundledSw.includes('royal-emerald-reference.css?v=' + cssVer
   throw new Error('HTML and service-worker stylesheet versions do not match');
 }
 const academyHtml = await readFile(join(out, 'academy-standalone/index.html'), 'utf8');
-for (const asset of ['academy.css','vendor/chess.js','puzzles.js','academy.js']) {
+for (const asset of ['academy.css','vendor/chess.js','puzzles.js','legend-puzzles.js','academy.js']) {
   if (!academyHtml.includes(asset) || !existsSync(join(out, 'academy-standalone', asset))) throw new Error('Academy offline asset missing: ' + asset);
 }
 if (!bundledHtml.includes('id="openAcademy"') || !bundledHtml.includes('id="academyScreen"') || !bundledHtml.includes('academy-standalone/index.html')) throw new Error('Integrated academy navigation is missing from the built bundle');
