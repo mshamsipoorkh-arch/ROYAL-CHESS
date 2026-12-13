@@ -1,4 +1,4 @@
-# Stockfish.js 19.0.2 — Lite Single
+# Stockfish.js 18.0.8 — Lite Single
 
 These two unmodified browser-engine files are distributed under GNU GPL-3.0:
 - stockfish-19-lite-single.js
