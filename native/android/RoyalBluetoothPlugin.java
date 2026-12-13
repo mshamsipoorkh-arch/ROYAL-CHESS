@@ -94,7 +94,8 @@ public final class RoyalBluetoothPlugin extends Plugin {
         BluetoothAdapter a = adapter();
         JSObject result = new JSObject();
         result.put("supported", a != null);
-        result.put("enabled", a != null && a.isEnabled());
+        result.put("enabled", a != null && hasConnectPermission() && a.isEnabled());
+        result.put("permissionRequired", a != null && !hasConnectPermission());
         result.put("connected", socket != null && socket.isConnected() && !closed.get());
         result.put("role", role);
         call.resolve(result);
