@@ -28,7 +28,7 @@
   function levelTitle(n){const band=Math.min(20,Math.ceil(n/5));return difficultyName[band]||'پیشرفته';}
   function status(text,ok=false){engineStatus.textContent=text;engineStatus.dataset.ready=ok?'true':'false';}
   function initEngine(){
-    if(!('Worker'in window)){status('مرورگر از موتور پشتیبانی نمی‌کند');return;}
+    if(!('Worker'in window)){status('این دستگاه امکان اجرای هوش مصنوعی شطرنج را ندارد');return;}
     try{
       if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}
       const initializingEngine=engine=new Worker(new URL('./engine/runtime/stockfish.js',document.baseURI),{type:'classic'});
@@ -72,10 +72,10 @@
           playEngineMove(uci);
         }
       };
-      engine.onerror=e=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('خطا در اجرای Stockfish');message.textContent='آماده‌سازی هوش مصنوعی ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
-      engine.onmessageerror=()=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با هوش مصنوعی شطرنج قطع شد.';};
+      engine.onerror=e=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('در اجرای هوش مصنوعی خطایی رخ داد');message.textContent='آماده‌سازی هوش مصنوعی ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
+      engine.onmessageerror=()=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('پاسخ هوش مصنوعی قابل خواندن نیست');message.textContent='ارتباط با هوش مصنوعی شطرنج قطع شد.';};
       engine.postMessage('uci');status('در حال آماده‌سازی هوش مصنوعی…');
-      engineInitTimer=window.setTimeout(()=>{if(engine===initializingEngine&&!engineReady){status('هوش مصنوعی پاسخ نمی‌دهد');message.textContent='Stockfish آماده نشد. خطای بارگذاری Worker یا فایل WASM رخ داده است؛ موتور را دوباره راه‌اندازی کنید.';}},45000);
+      engineInitTimer=window.setTimeout(()=>{if(engine===initializingEngine&&!engineReady){status('هوش مصنوعی پاسخ نمی‌دهد');message.textContent='هوش مصنوعی آماده نشد؛ لطفاً بازی را ببند و دوباره باز کن.';}},45000);
     }catch(e){status('هوش مصنوعی در دسترس نیست');}
   }
   function buildReviewMoves(pgn){
@@ -224,14 +224,14 @@
         enginePending=false;engineJobKind='idle';
         const unresponsiveEngine=engine;engine=null;engineReady=false;
         try{unresponsiveEngine&&unresponsiveEngine.terminate();}catch(_){}
-        status('موتور پاسخ نداد؛ بازی متوقف شد');
-        message.textContent='ربات خشمگین پس از تلاش دوباره هم پاسخ نداد. برای جلوگیری از قفل‌شدن بازی، موتور متوقف شد.';
+        status('ربات خشمگین پاسخ نداد؛ بازی متوقف شد');
+        message.textContent='ربات خشمگین پس از تلاش دوباره هم پاسخ نداد. برای جلوگیری از قفل‌شدن بازی، فعلاً متوقفش کردم.';
         return;
       }
       engineRecoveryAttempts++;enginePending=true;engineJobKind='idle';
       const failedEngine=engine;engine=null;engineReady=false;
       try{failedEngine&&failedEngine.terminate();}catch(_){}
-      status('پاسخ موتور دیر شد؛ راه‌اندازی دوباره…');
+      status('پاسخ ربات خشمگین کمی طول کشید؛ دوباره آماده‌اش می‌کنم…');
       initEngine();
     },12000);
   }
@@ -244,17 +244,17 @@
   }
   function requestEngineMove(){
     if(!game||game.turn()!=='b'||game.game_over())return;
-    if(engineJobKind!=='idle'){enginePending=true;status('در انتظار پایان درخواست قبلی موتور…');return;}
+    if(engineJobKind!=='idle'){enginePending=true;status('در انتظار پایان فکر قبلی هوش مصنوعی…');return;}
     searchEpoch=gameEpoch;
     const chance=weakMoveChance();
     if(chance>0&&Math.random()<chance){
       const candidates=game.moves({verbose:true});
       if(candidates.length){const chosen=candidates[Math.floor(Math.random()*candidates.length)];playEngineMove(chosen.from+chosen.to+(chosen.promotion||''));status('حریف آموزشی · سطح '+skill+' از ۱۰۰',true);return;}
     }
-    if(!engine||!engineReady){enginePending=true;status('در انتظار آماده‌شدن موتور…');return;}
+    if(!engine||!engineReady){enginePending=true;status('در انتظار آماده‌شدن هوش مصنوعی…');return;}
     applyEngineDifficulty();
     engineThinking=true;engineJobKind='move';queuedEngineFen=game.fen();engineAwaitingSearchReady=true;
-    status('Stockfish 19 Full · در حال فکرکردن',true);
+    status('ربات خشمگین در حال فکرکردن',true);
     // Synchronize after option changes before each search. This prevents a new
     // search from racing a pending UCI option/readiness command on mobile WebView.
     engine.postMessage('isready');
