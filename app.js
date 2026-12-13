@@ -244,7 +244,7 @@
     armEngineSearchWatchdog(searchEpoch);
   }
   function requestEngineMove(){
-    if(!game||game.turn()!=='b'||game.game_over())return;
+    if(duelActive||!game||game.turn()!=='b'||game.game_over())return;
     if(engineJobKind!=='idle'){enginePending=true;status('در انتظار پایان فکر قبلی هوش مصنوعی…');return;}
     searchEpoch=gameEpoch;
     const chance=weakMoveChance();
@@ -332,14 +332,17 @@
     });
   }
   async function onSquare(sq){
-    if(game.game_over())return;if(engineThinking&&game.turn()==='b'){message.textContent='حریف در حال محاسبه حرکت است.';return;}
+    if(game.game_over())return;if(engineThinking&&game.turn()==='b'&&!duelActive){message.textContent='حریف در حال محاسبه حرکت است.';return;}
+    if(duelActive&&game.turn()!==duelColor){message.textContent='در انتظار حرکت بازیکن مقابل هستیم.';return;}
     if(selected&&legal.some(m=>m.to===sq)){
       const piece=game.get(selected);let promotion='q';
       if(piece&&piece.type==='p'&&(sq.endsWith('8')||sq.endsWith('1'))){const choice=await choosePromotionPiece();if(!choice)return;promotion=choice;}
-      const result=game.move({from:selected,to:sq,promotion});if(result){lastMove={from:result.from,to:result.to,color:result.color,san:result.san};bestLine.textContent='در انتظار ارزیابی موقعیت…';engineDepth.textContent='در حال تحلیل';persistGame();saveFinishedGame();selected=null;legal=[];render();if(!game.game_over())requestEngineMove();return;}
+      const before=game.fen();const result=game.move({from:selected,to:sq,promotion});if(result){
+        if(duelActive){try{const seq=duelSeq+1;await duelSend({type:'move',session:duelSession,seq,uci:result.from+result.to+(result.promotion||''),before,after:game.fen()});duelSeq=seq;}catch(e){game.undo();message.textContent='حرکت ارسال نشد؛ آن را برگرداندم تا دو صفحه ناهماهنگ نشوند. '+e.message;selected=null;legal=[];render();return;}}
+        lastMove={from:result.from,to:result.to,color:result.color,san:result.san};bestLine.textContent=duelActive?'بازی دونفرهٔ آفلاین':'در انتظار ارزیابی موقعیت…';engineDepth.textContent=duelActive?'بلوتوث متصل':'در حال تحلیل';persistGame();saveFinishedGame();selected=null;legal=[];render();if(!duelActive&&!game.game_over())requestEngineMove();return;}
     }
-    const p=game.get(sq);if(p&&p.color===game.turn()&&game.turn()==='w'){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
-    else{selected=null;legal=[];message.textContent=game.turn()==='b'?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.';}render();
+    const p=game.get(sq);if(p&&p.color===game.turn()&&(!duelActive||p.color===duelColor)){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
+    else{selected=null;legal=[];message.textContent=duelActive?'در انتظار نوبت شماست.':(game.turn()==='b'?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.');}render();
   }
   function fresh(){const wasAwaitingSearchReady=engineAwaitingSearchReady;clearEngineSearchTimer();engineAwaitingSearchReady=false;queuedEngineFen=null;engineDepth.textContent='آماده‌به‌کار';evaluationText.textContent='۰٫۰';evaluationFill.style.width='50%';bestLine.textContent='پس از آغاز بازی نمایش داده می‌شود';gameEpoch++;enginePending=false;engineThinking=false;analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engine&&engineJobKind!=='idle'){if(wasAwaitingSearchReady){engineJobKind='idle';}else{engineJobKind='cancelled';engine.postMessage('stop');}}else engineJobKind='idle';if(engine){engine.postMessage('ucinewgame');applyEngineDifficulty();}game.reset();selected=null;legal=[];lastMove=null;$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);persistGame();render();message.textContent='بازی تازه آغاز شد؛ قدرت حریف روی سطح '+skill+' از ۱۰۰ تنظیم است.';}
   $('newGame').addEventListener('click',fresh);
@@ -401,6 +404,7 @@
   }
   async function leaveArena(fromPop=false){
     if(gameScreen.hidden)return;
+    if(duelActive)await duelDisconnect(false);
     gameScreen.hidden=true;gameScreen.style.display='none';gameScreen.setAttribute('aria-hidden','true');
     landingScreen.hidden=false;landingScreen.style.display='flex';landingScreen.setAttribute('aria-hidden','false');document.body.classList.remove('arena-active');
     if(document.fullscreenElement&&document.exitFullscreen){try{await document.exitFullscreen();}catch(_){}}
@@ -468,6 +472,41 @@
     if(closeUnfinishedMatch){fresh();leaveArena();message.textContent='سطح جدید ذخیره شد؛ بازی نیمه‌تمام بسته شد. برای شروع، بازی با هوش مصنوعی را انتخاب کنید.';}
     else message.textContent='تنظیمات ذخیره شد؛ سطح '+skill+' از ۱۰۰ برای بازی بعدی اعمال می‌شود.';
   },true);
+
+
+  // Bluetooth Classic duel: all moves are validated locally before being applied.
+  let duelActive=false,duelRole='none',duelColor='w',duelSession='',duelSeq=0,duelPlugin=null,duelListeners=[];
+  const duelSend=async payload=>{if(!duelPlugin)throw new Error('بلوتوث اندروید در دسترس نیست');await duelPlugin.send({data:JSON.stringify(payload)});};
+  function duelStatus(text){const n=$('bluetoothStatus');if(n)n.textContent=text;}
+  function duelOpen(){ $('bluetoothModal').hidden=false;duelStatus('دو گوشی را از تنظیمات اندروید با بلوتوث جفت کنید؛ سپس یکی میزبان شود.'); }
+  async function duelDisconnect(close=true){try{if(duelPlugin)await duelPlugin.disconnect();}catch(_){}duelActive=false;duelRole='none';duelSession='';duelSeq=0;duelColor='w';if(close)$('bluetoothModal').hidden=true;}
+  function duelStart(color,fen){game=new Chess(fen||undefined);duelActive=true;duelColor=color;duelSeq=0;gameEpoch++;selected=null;legal=[];lastMove=null;engineThinking=false;enginePending=false;engineDepth.textContent='بازی دونفره';bestLine.textContent='بازی آفلاین با بلوتوث کلاسیک';$('openAnalysis').disabled=true;flipped=color==='b';persistGame();render();$('bluetoothModal').hidden=true;status('دوئل بلوتوث · '+(color==='w'?'مهره سفید':'مهره سیاه'),true);message.textContent='اتصال امن برقرار شد؛ نوبت شما با رنگ '+(color==='w'?'سفید':'سیاه')+' است.';enterArena();}
+  async function duelOnData(raw){let m;try{m=JSON.parse(raw);}catch(_){return;}if(!m||typeof m.type!=='string')return;
+    if(m.type==='hello'&&duelRole==='guest'&&m.v===1&&typeof m.session==='string'){duelSession=m.session;await duelSend({type:'welcome',v:1,session:duelSession});return;}
+    if(m.type==='welcome'&&duelRole==='host'&&m.v===1&&m.session===duelSession){await duelSend({type:'start',v:1,session:duelSession,fen:new Chess().fen()});duelStart('w');return;}
+    if(m.type==='start'&&duelRole==='guest'&&m.v===1&&m.session===duelSession&&typeof m.fen==='string'){const probe=new Chess();if(!probe.load(m.fen)||probe.history().length!==0)return;duelStart('b',m.fen);return;}
+    if(m.session!==duelSession||!duelActive)return;
+    if(m.type==='move'){
+      if(!Number.isInteger(m.seq)||m.seq!==duelSeq+1||typeof m.uci!=='string'||m.uci.length<4||m.uci.length>5||m.before!==game.fen())return;
+      const color=game.turn();if(color===duelColor)return;
+      const move=game.move({from:m.uci.slice(0,2),to:m.uci.slice(2,4),promotion:m.uci[4]||'q'});if(!move){duelStatus('حرکت نامعتبر از دستگاه مقابل دریافت شد؛ بازی متوقف شد.');return;}
+      if(game.fen()!==m.after){game.undo();duelStatus('وضعیت دو صفحه یکسان نیست؛ برای جلوگیری از اختلاف، حرکت رد شد.');return;}
+      duelSeq=m.seq;lastMove={from:move.from,to:move.to,color:move.color,san:move.san};selected=null;legal=[];persistGame();saveFinishedGame();render();message.textContent='حرکت حریف: '+move.san;return;
+    }
+    if(m.type==='resign'){message.textContent='بازیکن مقابل تسلیم شد.';duelActive=false;return;}
+  }
+  async function duelInit(){
+    duelPlugin=window.Capacitor?.Plugins?.RoyalBluetooth||window.Capacitor?.registerPlugin?.('RoyalBluetooth');
+    if(!duelPlugin){duelStatus('این نسخهٔ برنامه روی اندروید با پشتیبانی بلوتوث نصب شود.');return false;}
+    try{if(!duelListeners.length){duelListeners.push(await duelPlugin.addListener('connection',async e=>{if(e.state==='connected'){duelStatus('اتصال برقرار شد؛ در حال هماهنگ‌سازی بازی…');if(duelRole==='host'){duelSession=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));await duelSend({type:'hello',v:1,session:duelSession});}}else if(e.state==='disconnected'||e.state==='error'){duelActive=false;duelStatus('ارتباط بلوتوث قطع شد. بازی متوقف ماند؛ صفحه‌ها را دوباره هماهنگ کنید.');message.textContent='ارتباط بلوتوث قطع شد؛ برای جلوگیری از اختلاف صفحه، بازی ادامه پیدا نمی‌کند.';}}));duelListeners.push(await duelPlugin.addListener('data',e=>{duelOnData(e.data).catch(err=>duelStatus('خطا در پیام بلوتوث: '+err.message));}));}return true;}catch(e){duelStatus('راه‌اندازی بلوتوث ناموفق بود: '+e.message);return false;}
+  }
+  $('openBluetoothDuel')?.addEventListener('click',async()=>{duelOpen();await duelInit();});
+  $('bluetoothClose')?.addEventListener('click',()=>{$('bluetoothModal').hidden=true;});
+  $('bluetoothCancel')?.addEventListener('click',()=>duelDisconnect(true));
+  $('bluetoothModal')?.addEventListener('click',e=>{if(e.target===$('bluetoothModal'))$('bluetoothModal').hidden=true;});
+  $('bluetoothRefresh')?.addEventListener('click',async()=>{if(!await duelInit())return;try{const r=await duelPlugin.listPairedDevices();const select=$('bluetoothDevices');select.replaceChildren();(r.devices||[]).forEach(d=>{const o=document.createElement('option');o.value=d.address;o.textContent=d.name+' · '+d.address;select.appendChild(o);});if(!select.options.length){const o=document.createElement('option');o.value='';o.textContent='هیچ گوشی جفت‌شده‌ای پیدا نشد';select.appendChild(o);}duelStatus('فهرست دستگاه‌های جفت‌شده به‌روز شد.');}catch(e){duelStatus('دریافت فهرست دستگاه‌ها ناموفق بود: '+e.message);}});
+  $('bluetoothHost')?.addEventListener('click',async()=>{if(!await duelInit())return;duelRole='host';duelStatus('درخواست قابل‌مشاهده‌شدن گوشی را تأیید کنید؛ منتظر اتصال بازیکن دوم هستیم…');try{await duelPlugin.startServer();}catch(e){duelRole='none';duelStatus('میزبانی شروع نشد: '+e.message);}});
+  $('bluetoothJoin')?.addEventListener('click',async()=>{if(!await duelInit())return;const address=$('bluetoothDevices').value;if(!address){duelStatus('ابتدا دو گوشی را در تنظیمات اندروید جفت و فهرست را تازه‌سازی کنید.');return;}duelRole='guest';duelStatus('در حال اتصال به گوشی انتخاب‌شده…');try{await duelPlugin.connect({address});}catch(e){duelRole='none';duelStatus('اتصال برقرار نشد: '+e.message);}});
 
   $('enterArena').addEventListener('click',enterArena);
   $('backToHome').addEventListener('click',leaveArena);
