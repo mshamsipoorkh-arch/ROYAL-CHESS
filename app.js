@@ -203,7 +203,7 @@
     const solved=new Set(Array.isArray(progress.solved)?progress.solved:[]);
     const cleanSolved=new Set(Array.isArray(progress.cleanSolved)?progress.cleanSolved:[]);
     let events=[];try{const stored=JSON.parse(localStorage.getItem('royal.academy.attempts.v1')||'[]');if(Array.isArray(stored))events=stored;}catch(_){}
-    const skillNames={fork:'چنگال',pin:'آچمزی',skewer:'سیخ‌کشی',deflection:'منحرف‌سازی',attraction:'کشاندن مهره',clearance:'تخلیه خانه یا مسیر',discoveredCheck:'کیش کشف‌شده',doubleCheck:'کیش دوگانه',sacrifice:'فداکاری',hangingPiece:'مهرهٔ بدون دفاع',backRankMate:'مات عرض آخر',mate:'الگوهای مات'};
+    const skillNames={fork:'چنگال',pin:'آچمزی',skewer:'سیخ‌کشی',deflection:'منحرف‌سازی',attraction:'کشاندن مهره',clearance:'تخلیه خانه یا مسیر',discoveredAttack:'حملهٔ کشف‌شده',discoveredCheck:'کیش کشف‌شده',doubleCheck:'کیش دوگانه',sacrifice:'فداکاری',interference:'اخلال در ارتباط مهره‌ها',hangingPiece:'مهرهٔ بدون دفاع',trappedPiece:'مهرهٔ محبوس',overloadedPiece:'مهرهٔ بیش‌بار',xRayAttack:'حملهٔ اشعه ایکس',underPromotion:'ترفیع ویژه',capturingDefender:'حذف مدافع',intermezzo:'حرکت بینابینی',backRankMate:'مات عرض آخر',mate:'الگوهای مات'};
     const skills=Object.keys(skillNames).map(tag=>{
       const related=events.filter(e=>Array.isArray(e.themes)&&e.themes.includes(tag));
       const attempts=new Set(related.filter(e=>e.event==='started').map(e=>e.attemptId).filter(Boolean));
@@ -224,6 +224,10 @@
       const cleanCount=[...cleanSolved].filter(id=>ids.has(id)).length;
       return{id:pack.id,title:pack.title,total:items.length,solved:solvedCount,clean:cleanCount,required:Math.ceil(items.length*.8)};
     });
+    if(Array.isArray(data.legendPuzzles)&&data.legendPuzzles.length){
+      const ids=new Set(data.legendPuzzles.map(p=>p.id));
+      packs.push({id:'legend',title:'آکادمی لجند',total:ids.size,solved:[...solved].filter(id=>ids.has(id)).length,clean:[...cleanSolved].filter(id=>ids.has(id)).length,required:Math.ceil(ids.size*.8)});
+    }
     return{available:true,solved:packs.reduce((n,p)=>n+p.solved,0),clean:packs.reduce((n,p)=>n+p.clean,0),packs,skills,events:events.length};
   }
   function showProfile(){
