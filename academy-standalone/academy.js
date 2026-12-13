@@ -24,13 +24,14 @@ function legendGate(){
 function renderLegendGate(){
  const gate=legendGate(),host=$('legendProgress'),button=$('enterLegend');
  host.innerHTML=gate.rows.map(r=>{const title=data.packs.find(p=>p.id===r.id)?.title||r.id;const pct=r.total?Math.min(100,Math.round(r.clean/r.required*100)):0;return '<div class="legend-skill"><div><span>'+esc(title)+'</span><b>'+r.clean+' / '+r.required+'</b></div><div class="legend-meter"><i style="width:'+pct+'%"></i></div></div>'}).join('');
- $('legendStatus').textContent=gate.unlocked?'شایستگی ورود تأیید شد؛ آمادهٔ چالش نهایی هستی.':'برای ورود، دست‌کم ۸۰٪ هر فصل تاکتیکی را در تلاش اول و بدون راهنما حل کن.';
- button.disabled=!gate.unlocked;button.innerHTML=gate.unlocked?'ورود به آکادمی لجند <span>♜</span>':'دروازه هنوز بسته است <span>♜</span>';
+ const contentReady=Array.isArray(data.legendPuzzles)&&data.legendPuzzles.length>=30;
+ $('legendStatus').textContent=!contentReady?'بستهٔ چالش‌های لجند در نسخهٔ توسعه بارگذاری نشده است؛ نسخهٔ کامل هنگام ساخت برنامه دریافت و به‌صورت آفلاین بسته‌بندی می‌شود.':gate.unlocked?'شایستگی ورود تأیید شد؛ '+data.legendPuzzles.length+' چالش چندایده‌ای آماده است.':'برای ورود، دست‌کم ۸۰٪ هر فصل تاکتیکی را در تلاش اول و بدون راهنما حل کن.';
+ button.disabled=!gate.unlocked||!contentReady;button.innerHTML=!contentReady?'بستهٔ لجند آماده نیست <span>♜</span>':gate.unlocked?'ورود به آکادمی لجند <span>♜</span>':'دروازه هنوز بسته است <span>♜</span>';
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderHome(){
  $('homeView').hidden=false;$('lessonView').hidden=true;
- $('totalCount').textContent=data.puzzles.length+' معمای معتبر';
+ $('totalCount').textContent=data.puzzles.length+' معمای پایه · '+(Array.isArray(data.legendPuzzles)?data.legendPuzzles.length:0)+' چالش لجند';
  $('packGrid').innerHTML=data.packs.map(p=>{const list=data.puzzles.filter(x=>x.pack===p.id),done=list.filter(x=>solved.has(x.id)).length,ratio=list.length?done/list.length*100:0;
  return '<button class="pack-card" data-pack="'+p.id+'"><span class="pack-icon">'+p.icon+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.subtitle)+'</p><div class="pack-foot"><span>'+list.length+' معما در نمونه</span><b>'+done+' حل‌شده</b></div><div class="pack-progress"><i style="width:'+ratio+'%"></i></div></button>'}).join('');
  document.querySelectorAll('[data-pack]').forEach(b=>b.addEventListener('click',()=>openPack(b.dataset.pack)));
@@ -38,8 +39,8 @@ function renderHome(){
 }
 function openPack(id){pack=data.packs.find(p=>p.id===id);puzzles=data.puzzles.filter(p=>p.pack===id);index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مسیر یادگیری · '+pack.tone;$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle()}
 function openLegend(){
- const candidates=data.puzzles.filter(p=>p.rating>=1900&&p.solution.length>=5).sort((a,b)=>a.rating-b.rating);
- if(!legendGate().unlocked||!candidates.length)return;
+ const candidates=Array.isArray(data.legendPuzzles)?data.legendPuzzles:[];
+ if(!legendGate().unlocked||candidates.length<30)return;
  pack={id:'legend',title:'آکادمی لجند',tone:'محاسبهٔ چندمرحله‌ای',description:'در این چالش‌ها باید خط اصلی را چند حرکت جلوتر ببینی. پس از هر حرکت، پاسخ اجباری حریف را روی صفحه دنبال کن و ایدهٔ ترکیب را تا پایان محاسبه کن.'};
  puzzles=candidates;index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مرحلهٔ نخبگان · LEGEND TRIAL';$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle();
 }
@@ -102,7 +103,7 @@ function finish(){
  solved.add(puzzles[index].id);if(clean)cleanSolved.add(puzzles[index].id);save();$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
  $('streakLabel').textContent='پیشرفت این فصل: '+Math.round(puzzles.filter(x=>solved.has(x.id)).length/puzzles.length*100)+'٪';
  feedback('آفرین! خط اصلی را درست پیدا کردی. حالا دلیل تاکتیکی حرکت را به خاطر بسپار.','good');
- $('explainBox').hidden=false;$('explainBox').textContent=pack.id==='legend'?'این خط چندمرحله‌ای را یک‌بار دیگر مرور کن: کدام حرکت حریف را مجبور کرد و کدام پاسخ، هدف ترکیب را کامل کرد؟ امتیاز معما: '+puzzles[index].rating+'.':'این الگوی تاکتیکی را در موقعیت‌های تازه هم جست‌وجو کن: '+pack.description;
+ $('explainBox').hidden=false;$('explainBox').textContent=pack.id==='legend'?'این خط چندمرحله‌ای را دوباره مرور کن. برچسب‌های ثبت‌شده برای این موقعیت: '+(Array.isArray(puzzles[index].motifsFa)?puzzles[index].motifsFa.join('، '):'ترکیب چندایده‌ای')+'. درجهٔ منبع: '+puzzles[index].rating+'.':'این الگوی تاکتیکی را در موقعیت‌های تازه هم جست‌وجو کن: '+pack.description;
  $('nextBtn').disabled=false;draw();
 }
 function hint(){
