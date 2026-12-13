@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),data=window.ROYAL_ACADEMY_DATA;
 const STORE='royal.academy.standalone.v1';
 const GLYPH={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
-let pack=null,puzzles=[],index=0,game=null,selected=null,expectedIndex=0,hintStage=0,solved=new Set(),attempts=0,showingSolution=false;
+let pack=null,puzzles=[],index=0,game=null,selected=null,expectedIndex=0,hintStage=0,solved=new Set(),attempts=0,showingSolution=false,solverColor='w';
 function read(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch{return{}}}
 function save(){try{localStorage.setItem(STORE,JSON.stringify({solved:[...solved]}))}catch{}}
 function loadProgress(){solved=new Set(read().solved||[])}
@@ -18,7 +18,7 @@ function openPack(id){pack=data.packs.find(p=>p.id===id);puzzles=data.puzzles.fi
 function openPuzzle(){
  if(!puzzles.length)return;
  const p=puzzles[index];game=new Chess(p.fen);selected=null;expectedIndex=0;hintStage=0;showingSolution=false;attempts=0;
- const setup=applyUci(p.setupMove);if(!setup)throw new Error('Invalid forced setup move: '+p.id);
+ const setup=applyUci(p.setupMove);if(!setup)throw new Error('Invalid forced setup move: '+p.id);solverColor=game.turn();
  $('puzzleNumber').textContent='معمای '+(index+1)+' از '+puzzles.length;
  $('difficulty').textContent=p.difficulty;$('ratingLabel').textContent='درجهٔ معما '+p.rating;
  $('turnLabel').textContent=game.turn()==='w'?'نوبت سفید':'نوبت سیاه';
@@ -34,7 +34,7 @@ function applyUci(uci){const m={from:uci.slice(0,2),to:uci.slice(2,4)};if(uci.le
 function san(m){return m?m.san:''}
 function coords(square){return{file:square.charCodeAt(0)-97,rank:Number(square[1])-1}}
 function draw(highlight=[]){
- const board=$('chessBoard');board.innerHTML='';const matrix=game.board(),black=game.turn()==='b';
+ const board=$('chessBoard');board.innerHTML='';const matrix=game.board(),black=solverColor==='b';
  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
   const row=black?7-r:r,col=black?7-c:c,sq=String.fromCharCode(97+col)+(8-row),piece=matrix[row][col],btn=document.createElement('button');
   btn.type='button';btn.className='square '+((row+col)%2?'dark':'light');btn.dataset.square=sq;
