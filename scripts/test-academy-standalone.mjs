@@ -32,10 +32,10 @@ const academyCss=await readFile(new URL('../academy-standalone/academy.css',impo
 const academyController=await readFile(new URL('../academy-standalone/academy.js',import.meta.url),'utf8');
 for(const mentor of ['strategist','tactician','endgame'])assert.ok(academyHtml.includes('data-mentor="'+mentor+'"'),'missing selectable mentor '+mentor);
 for(const name of ['آرمان','آذر','رادمان'])assert.ok(academyHtml.includes(name),'missing mentor identity '+name);
-assert.ok(academyHtml.includes('id="mentorSpeech"')&&academyHtml.includes('id="lessonMentorSpeak"'),'lesson must provide a live coach dialogue and optional speech control');
+assert.ok(academyHtml.includes('id="mentorSpeech"')&&!academyHtml.includes('lessonMentorSpeak'),'lesson must provide live text dialogue without voice controls');
 assert.ok(academyCss.includes('.mentor-roster')&&academyCss.includes('.mentor-speech'),'three mentors must have dedicated responsive presentation');
-assert.ok(academyController.includes('function setMentor(')&&academyController.includes('function speakMentor()'),'mentor switching and optional device speech must be wired');
-assert.ok(academyController.includes("speechSynthesis")&&academyController.includes("utterance.lang='fa-IR'"),'speech must request Persian device voice without a remote service');
+assert.ok(academyController.includes('function setMentor(')&&academyController.includes('function mentorLine('),'mentor switching and contextual text dialogue must be wired');
+assert.ok(!academyController.includes('speechSynthesis'),'Academy mentor experience must remain text-first');
 assert.ok(academyController.includes("const ATTEMPT_STORE='royal.academy.attempts.v1'"),'Academy must use a versioned append-only attempt evidence store');
 for(const event of ['started','illegal_move','wrong_move','correct_move','hint_used','solution_revealed','completed','reset'])assert.ok(academyController.includes("'"+event+"'"),'missing attempt evidence event '+event);
 assert.ok(academyController.includes("events.slice(-5000)"),'attempt history must be bounded for local storage safety');
@@ -70,3 +70,12 @@ assert.ok(academyController.includes('function mentorPortrait('), 'Mentor portra
 assert.ok(academyController.includes('function paintMentorMood('), 'Mentor portraits react to lesson outcomes');
 assert.ok(academyController.includes('function feedback(msg,type)')&&academyController.includes('mentorLine(mentorKind)'), 'Feedback updates the selected mentor dialogue');
 assert.ok(academyController.includes('mentorPortrait(id,'), 'Selected mentor avatar updates with mentor identity');
+
+
+const academyEntrance=academyHtml;
+assert.ok(academyEntrance.includes('آکادمی سلطنتی')&&academyEntrance.includes('THE GRAND ACADEMY'),'premium Academy entrance must be present');
+assert.ok(academyEntrance.includes('id="legendView"')&&academyEntrance.includes('تالار افسانه‌ها'),'Legend must have a distinct dedicated hall');
+assert.ok(academyEntrance.includes('id="startLegendTrial"'),'Legend hall must have an explicit trial entry');
+assert.ok(!academyEntrance.includes('homeMentorSpeak')&&!academyEntrance.includes('lessonMentorSpeak'),'mentor experience is text-first without voice controls');
+assert.ok(academyCss.includes('.academy-masthead')&&academyCss.includes('.legend-hall'),'velvet Academy and separate Legend hall styles must ship');
+assert.ok(academyController.includes('function showLegendHall()')&&academyController.includes("addEventListener('click',showLegendHall)"),'Legend gate must open its dedicated hall before entering trial');

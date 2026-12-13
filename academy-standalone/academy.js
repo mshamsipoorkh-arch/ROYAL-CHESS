@@ -61,12 +61,6 @@ function setMentor(id,kind='start'){
  const homeIcon=$('homeMentorIcon'),homeName=$('homeMentorName'),homeLine=$('homeMentorLine');
  if(homeIcon)homeIcon.innerHTML=mentorPortrait(id,MENTOR_MOODS[kind]||'calm');if(homeName)homeName.textContent=m.name+' · '+m.role;if(homeLine)homeLine.textContent=m.home;
 }
-function speakMentor(){
- const inLesson=!$('lessonView')?.hidden;const text=inLesson?($('mentorSpeech')?.textContent||''):($('homeMentorLine')?.textContent||'');if(!text)return;
- if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){feedback('خواندن صوتی در این دستگاه در دسترس نیست؛ گفت‌وگوی نوشتاری فعال است.','');return;}
- window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='fa-IR';utterance.rate=.92;utterance.pitch=1;window.speechSynthesis.speak(utterance);
-}
-
 function read(){try{return JSON.parse(localStorage.getItem(STORE)||localStorage.getItem(LEGACY_STORE)||'{}')}catch{return{}}}
 function save(){try{localStorage.setItem(STORE,JSON.stringify({schemaVersion:2,solved:[...solved],cleanSolved:[...cleanSolved]}))}catch{}}
 function loadProgress(){const p=read();solved=new Set(Array.isArray(p.solved)?p.solved:[]);cleanSolved=new Set(Array.isArray(p.cleanSolved)?p.cleanSolved:[])}
@@ -83,7 +77,7 @@ function renderLegendGate(){
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderHome(){
- $('homeView').hidden=false;$('lessonView').hidden=true;
+ $('homeView').hidden=false;$('lessonView').hidden=true;$('legendView').hidden=true;
  $('totalCount').textContent=data.puzzles.length+' معمای پایه · '+(Array.isArray(data.legendPuzzles)?data.legendPuzzles.length:0)+' چالش لجند';
  $('packGrid').innerHTML=data.packs.map(p=>{const list=data.puzzles.filter(x=>x.pack===p.id),done=list.filter(x=>solved.has(x.id)).length,ratio=list.length?done/list.length*100:0;
  return '<button class="pack-card" data-pack="'+p.id+'"><span class="pack-icon">'+p.icon+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.subtitle)+'</p><div class="pack-foot"><span>'+list.length+' معما در نمونه</span><b>'+done+' حل‌شده</b></div><div class="pack-progress"><i style="width:'+ratio+'%"></i></div></button>'}).join('');
@@ -92,11 +86,18 @@ function renderHome(){
  renderLegendGate();
 }
 function openPack(id){pack=data.packs.find(p=>p.id===id);puzzles=data.puzzles.filter(p=>p.pack===id);index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مسیر یادگیری · '+pack.tone;$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle();setMentor(activeMentor,'start')}
-function openLegend(){
+function showLegendHall(){
+ const candidates=Array.isArray(data.legendPuzzles)?data.legendPuzzles:[];
+ if(!legendGate().unlocked||candidates.length<30)return;
+ $('homeView').hidden=true;$('lessonView').hidden=true;$('legendView').hidden=false;
+ $('legendHallCount').textContent=candidates.length+' موقعیت ترکیبی در بستهٔ فعلی';
+ const guide=MENTORS.endgame;$('legendGuideName').textContent=guide.name+' · راهنمای تالار';$('legendGuideLine').textContent='اینجا هر حرکت باید دلیل داشته باشد. چند ایده را هم‌زمان ببین، پاسخ حریف را محاسبه کن و تا پایان خط پیش برو.';$('legendGuideAvatar').innerHTML=mentorPortrait('endgame','focused');
+ }
+ function openLegend(){
  const candidates=Array.isArray(data.legendPuzzles)?data.legendPuzzles:[];
  if(!legendGate().unlocked||candidates.length<30)return;
  pack={id:'legend',title:'آکادمی لجند',tone:'محاسبهٔ چندمرحله‌ای',description:'در این چالش‌ها باید خط اصلی را چند حرکت جلوتر ببینی. پس از هر حرکت، پاسخ اجباری حریف را روی صفحه دنبال کن و ایدهٔ ترکیب را تا پایان محاسبه کن.'};
- puzzles=candidates;index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مرحلهٔ نخبگان · LEGEND TRIAL';$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle();setMentor(activeMentor,'start');
+ puzzles=candidates;index=0;$('homeView').hidden=true;$('legendView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مرحلهٔ نخبگان · LEGEND TRIAL';$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle();setMentor(activeMentor,'start');
 }
 function openPuzzle(preserveEvidence=false){
  if(!puzzles.length)return;
@@ -173,6 +174,6 @@ function solution(){
 }
 function reset(){openPuzzle(true)}
 function next(){if(index>=puzzles.length-1){renderHome();return}index++;openPuzzle();setMentor(activeMentor,'start')}
-document.querySelectorAll('[data-mentor]').forEach(b=>b.addEventListener('click',()=>setMentor(b.dataset.mentor,'start')));$('homeMentorSpeak')?.addEventListener('click',speakMentor);$('lessonMentorSpeak')?.addEventListener('click',speakMentor);$('enterLegend').addEventListener('click',openLegend);$('backHome').addEventListener('click',renderHome);$('resetBtn').addEventListener('click',reset);$('hintBtn').addEventListener('click',hint);$('solutionBtn').addEventListener('click',solution);$('nextBtn').addEventListener('click',next);
+document.querySelectorAll('[data-mentor]').forEach(b=>b.addEventListener('click',()=>setMentor(b.dataset.mentor,'start')));$('enterLegend').addEventListener('click',showLegendHall);$('startLegendTrial').addEventListener('click',openLegend);$('legendBack').addEventListener('click',renderHome);$('backHome').addEventListener('click',renderHome);$('resetBtn').addEventListener('click',reset);$('hintBtn').addEventListener('click',hint);$('solutionBtn').addEventListener('click',solution);$('nextBtn').addEventListener('click',next);
 loadProgress();renderHome();setMentor(activeMentor,'start');
 })();
