@@ -51,7 +51,7 @@ const notices = `ROYAL CHESS third-party notices
 Stockfish.js 19.0.2 Full Single
 Copyright (C) Stockfish developers and Stockfish.js contributors.
 License: GNU General Public License v3.0 (GPL-3.0).
-The distributed WebAssembly worker is the unmodified lite single-threaded build.
+The distributed WebAssembly worker is the unmodified full single-threaded build.
 Corresponding source: https://github.com/nmrugg/stockfish.js/tree/v19.0.2
 Upstream Stockfish source: https://github.com/official-stockfish/Stockfish
 The full GPL-3.0 text is included as THIRD_PARTY_STOCKFISH_GPL-3.0.txt.
