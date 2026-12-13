@@ -13,6 +13,7 @@ for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', '
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 await cp(join(root, 'puzzles'), join(out, 'puzzles'), { recursive: true });
 await cp(join(root, 'academy'), join(out, 'academy'), { recursive: true });
+await cp(join(root, 'academy-standalone'), join(out, 'academy-standalone'), { recursive: true });
 // Bundle the balanced CC0 puzzle selection when the public source is reachable.
 // The local 300-position starter remains available if this optional download is unavailable.
 const balancedPuzzlePath = join(out, 'puzzles/lichess-balanced-1000.csv');
@@ -91,6 +92,11 @@ const cssVersion = bundledHtml.match(/royal-emerald-reference\.css\?v=([^"'&]+)/
 if (!cssVersion || !bundledSw.includes('royal-emerald-reference.css?v=' + cssVersion)) {
   throw new Error('HTML and service-worker stylesheet versions do not match');
 }
+const academyHtml = await readFile(join(out, 'academy-standalone/index.html'), 'utf8');
+for (const asset of ['academy.css','vendor/chess.js','puzzles.js','academy.js']) {
+  if (!academyHtml.includes(asset) || !existsSync(join(out, 'academy-standalone', asset))) throw new Error('Academy offline asset missing: ' + asset);
+}
+if (!bundledHtml.includes('id="openAcademy"') || !bundledHtml.includes('id="academyScreen"') || !bundledHtml.includes('academy-standalone/index.html')) throw new Error('Integrated academy navigation is missing from the built bundle');
 if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"')) {
   throw new Error('Required home navigation controls are missing from the built bundle');
 }
