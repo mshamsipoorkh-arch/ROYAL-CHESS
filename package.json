@@ -14,7 +14,7 @@
     "@capacitor/android": "7.4.3",
     "@capacitor/core": "7.4.3",
     "chess.js": "0.10.3",
-    "stockfish": "18.0.8"
+    "stockfish": "19.0.2"
   },
   "devDependencies": {
     "@capacitor/cli": "7.4.3"
