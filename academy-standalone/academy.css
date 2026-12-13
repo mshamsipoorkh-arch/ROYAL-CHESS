@@ -12,3 +12,30 @@
 /* Explicit player-side indicator */
 .player-color{color:var(--gold2);font-weight:800}
 @media(max-width:760px){.board-bottom{flex-wrap:wrap;gap:6px}.player-color{width:100%;text-align:center}}
+
+/* Three-mentor council: distinct identities, accessible selection and dialogue */
+.mentor-lounge{margin:4px 0 38px;padding:22px;border:1px solid rgba(215,182,106,.27);border-radius:22px;background:radial-gradient(circle at 85% 0,rgba(49,133,99,.18),transparent 38%),linear-gradient(140deg,#102f28dd,#081d19f2);box-shadow:0 18px 45px #0003}
+.mentor-lounge-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}.mentor-lounge-head small{color:var(--gold);font-size:9px;letter-spacing:2px}.mentor-lounge-head h2{font-size:22px;margin:4px 0}.mentor-lounge-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.9}.mentor-live{color:#9fc9ae;font-size:10px;white-space:nowrap}
+.mentor-roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.mentor-card{display:flex;align-items:center;gap:10px;min-width:0;text-align:right;padding:12px;border:1px solid #ffffff14;border-radius:15px;background:#ffffff07;color:var(--text);font:inherit;cursor:pointer;transition:.18s}.mentor-card:hover,.mentor-card.is-active{border-color:#d7b66a99;background:linear-gradient(130deg,#d7b66a18,#ffffff08);transform:translateY(-2px)}.mentor-portrait{width:48px;height:48px;flex:0 0 48px;border-radius:15px;display:grid;place-items:center;font-size:28px;border:1px solid #ffffff24;box-shadow:inset 0 0 18px #ffffff0b}.portrait-strategist{color:#c9d9ce;background:linear-gradient(145deg,#31594a,#142a24)}.portrait-tactician{color:#f1c77b;background:linear-gradient(145deg,#633e31,#281d1a)}.portrait-endgame{color:#e8d9a9;background:linear-gradient(145deg,#495b64,#1a2c34)}.mentor-card-copy{display:grid;gap:3px;min-width:0}.mentor-card-copy b{font-size:13px}.mentor-card-copy small{font-size:9px;color:#b5c6bb}.mentor-card-copy em{font-size:9px;color:var(--gold2);font-style:normal;white-space:normal}.mentor-check{display:none;margin-right:auto;color:#e5c77e;font-size:14px}.mentor-card.is-active .mentor-check{display:block}
+.mentor-welcome{display:flex;align-items:center;gap:12px;margin-top:13px;padding:12px 14px;border-radius:13px;background:#020d0b66;border:1px solid #ffffff12}.mentor-welcome-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#d7b66a19;color:var(--gold2);font-size:23px;flex:0 0 35px}.mentor-welcome b{font-size:11px;color:var(--gold2)}.mentor-welcome p{margin:3px 0 0;color:#c5d2c8;font-size:11px;line-height:1.9}.mentor-speak{border:1px solid #d7b66a55;border-radius:9px;background:#d7b66a12;color:var(--gold2);min-width:36px;min-height:34px;cursor:pointer}
+.lesson-mentor-tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:12px 0 0}.lesson-mentor-tabs button:not(.mentor-speak){padding:7px 10px;border:1px solid #ffffff17;border-radius:9px;background:#ffffff08;color:#bdcbbf;font:inherit;font-size:10px;cursor:pointer}.lesson-mentor-tabs button.is-active:not(.mentor-speak){border-color:#d7b66a99;background:#d7b66a19;color:var(--gold2)}.lesson-mentor-tabs .mentor-speak{margin-right:auto}.mentor-speech{margin:10px 0 17px;padding:12px 14px;border-right:3px solid var(--gold);border-radius:0 11px 11px 0;background:linear-gradient(100deg,#d7b66a0b,#ffffff08);min-height:62px}.mentor-speech p{margin:0;color:#e3d8b9;font-size:12px;line-height:2.1}
+@media(max-width:760px){.mentor-lounge{padding:16px;margin-bottom:28px}.mentor-lounge-head{align-items:start;flex-direction:column}.mentor-roster{grid-template-columns:1fr;gap:8px}.mentor-card{padding:10px}.mentor-portrait{width:43px;height:43px;flex-basis:43px}.mentor-card-copy em{font-size:10px}.mentor-welcome{align-items:flex-start}.mentor-welcome p{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.mentor-card{transition:none}.mentor-card:hover,.mentor-card.is-active{transform:none}}
+
+/* Living mentor portraits: compact, responsive in-game character art */
+.mentor-portrait,.coach-avatar,.mentor-welcome-icon{overflow:hidden;position:relative;padding:0!important}
+.mentor-portrait svg,.coach-avatar svg,.mentor-welcome-icon svg{display:block;width:100%;height:100%;object-fit:cover;animation:mentor-breathe 5s ease-in-out infinite;transform-origin:50% 90%}
+.mentor-card .mentor-portrait{width:58px;height:58px;flex-basis:58px;border-radius:15px}
+.coach-avatar{width:52px;height:52px;flex:0 0 52px;border-radius:15px}
+.mentor-welcome-icon{width:58px;height:58px;flex:0 0 58px;border-radius:17px}
+.mentor-face .mouth{transition:all .22s ease;transform-origin:80px 116px}
+.mentor-face.mood-happy .mouth{d:path("M66 113q14 16 28 0")}
+.mentor-face.mood-proud .mouth{d:path("M67 115q13 12 26 0")}
+.mentor-face.mood-concerned .mouth{d:path("M68 121q12-9 24 0")}
+.mentor-face.mood-focused .eyes{transform:translateY(2px) scaleY(.82);transform-origin:center}
+.mentor-face.mood-concerned .eyes{transform:translateY(1px) scaleY(1.12);transform-origin:center}
+.mentor-face.mood-happy .eyes{transform:scaleY(.82);transform-origin:center}
+@keyframes mentor-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+.mentor-card.is-active .mentor-portrait{box-shadow:0 0 0 2px #d7b66a,0 0 20px #d7b66a55}
+.mentor-welcome{align-items:center}
+@media(prefers-reduced-motion:reduce){.mentor-portrait svg,.coach-avatar svg,.mentor-welcome-icon svg{animation:none}}

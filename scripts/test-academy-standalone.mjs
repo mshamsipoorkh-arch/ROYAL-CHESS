@@ -27,7 +27,15 @@ for(const p of data.legendPuzzles){
  for(const uci of p.solution)assert.ok(apply(uci),'illegal Legend solution move '+p.id+' '+uci);
 }
 
+const academyHtml=await readFile(new URL('../academy-standalone/index.html',import.meta.url),'utf8');
+const academyCss=await readFile(new URL('../academy-standalone/academy.css',import.meta.url),'utf8');
 const academyController=await readFile(new URL('../academy-standalone/academy.js',import.meta.url),'utf8');
+for(const mentor of ['strategist','tactician','endgame'])assert.ok(academyHtml.includes('data-mentor="'+mentor+'"'),'missing selectable mentor '+mentor);
+for(const name of ['آرمان','آذر','رادمان'])assert.ok(academyHtml.includes(name),'missing mentor identity '+name);
+assert.ok(academyHtml.includes('id="mentorSpeech"')&&academyHtml.includes('id="lessonMentorSpeak"'),'lesson must provide a live coach dialogue and optional speech control');
+assert.ok(academyCss.includes('.mentor-roster')&&academyCss.includes('.mentor-speech'),'three mentors must have dedicated responsive presentation');
+assert.ok(academyController.includes('function setMentor(')&&academyController.includes('function speakMentor()'),'mentor switching and optional device speech must be wired');
+assert.ok(academyController.includes("speechSynthesis")&&academyController.includes("utterance.lang='fa-IR'"),'speech must request Persian device voice without a remote service');
 assert.ok(academyController.includes("const ATTEMPT_STORE='royal.academy.attempts.v1'"),'Academy must use a versioned append-only attempt evidence store');
 for(const event of ['started','illegal_move','wrong_move','correct_move','hint_used','solution_revealed','completed','reset'])assert.ok(academyController.includes("'"+event+"'"),'missing attempt evidence event '+event);
 assert.ok(academyController.includes("events.slice(-5000)"),'attempt history must be bounded for local storage safety');
@@ -57,3 +65,8 @@ for(const pack of data.packs){
  }
 }
 console.log('PASS standalone academy: '+data.packs.length+' foundation packs, '+data.puzzles.length+' foundation puzzles, '+data.legendPuzzles.length+' offline Legend positions; every FEN, setup move and full solution line is legal.');
+
+assert.ok(academyController.includes('function mentorPortrait('), 'Mentor portraits are rendered as in-app SVG artwork');
+assert.ok(academyController.includes('function paintMentorMood('), 'Mentor portraits react to lesson outcomes');
+assert.ok(academyController.includes('function feedback(msg,type)')&&academyController.includes('mentorLine(mentorKind)'), 'Feedback updates the selected mentor dialogue');
+assert.ok(academyController.includes('mentorPortrait(id,'), 'Selected mentor avatar updates with mentor identity');

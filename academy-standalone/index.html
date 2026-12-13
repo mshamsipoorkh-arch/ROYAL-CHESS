@@ -11,6 +11,15 @@
 <main class="shell">
 <section id="homeView" class="view">
  <div class="hero"><div class="eyebrow"><span></span> مدرسهٔ هوشمند شطرنج</div><h1>قدرت دیدنِ حرکت بعدی</h1><p>تاکتیک را فقط حفظ نکن؛ آن را روی صفحه پیدا کن، محاسبه کن و به مهارت تبدیلش کن.</p><div class="hero-meta"><span>♟ آموزش تعاملی</span><span>✦ راهنمای فارسی</span><span>⌁ بدون اینترنت</span></div></div>
+ <section class="mentor-lounge" aria-labelledby="mentorLoungeTitle">
+  <div class="mentor-lounge-head"><div><small>ROYAL CHESS · MASTER COUNCIL</small><h2 id="mentorLoungeTitle">شورای سه استاد</h2><p>هر استاد نگاه و شیوهٔ آموزش خودش را دارد؛ انتخاب کن تا گفت‌وگو را آغاز کند.</p></div><span class="mentor-live">سه صدای متفاوت · یک مسیر پیشرفت</span></div>
+  <div class="mentor-roster">
+   <button class="mentor-card is-active" data-mentor="strategist" aria-pressed="true"><span class="mentor-portrait portrait-strategist">♜</span><span class="mentor-card-copy"><b>آرمان</b><small>استاد استراتژی و طرح‌ریزی</small><em>«قبل از حرکت، نقشه را ببین.»</em></span><span class="mentor-check">✓</span></button>
+   <button class="mentor-card" data-mentor="tactician" aria-pressed="false"><span class="mentor-portrait portrait-tactician">⚔</span><span class="mentor-card-copy"><b>آذر</b><small>استاد تاکتیک و محاسبه</small><em>«هر تهدید، یک پاسخ دقیق دارد.»</em></span><span class="mentor-check">✓</span></button>
+   <button class="mentor-card" data-mentor="endgame" aria-pressed="false"><span class="mentor-portrait portrait-endgame">♔</span><span class="mentor-card-copy"><b>رادمان</b><small>استاد آخر‌بازی و تکنیک</small><em>«برتری را به پیروزی تبدیل کن.»</em></span><span class="mentor-check">✓</span></button>
+  </div>
+  <div class="mentor-welcome" aria-live="polite"><span id="homeMentorIcon" class="mentor-welcome-icon">♜</span><div><b id="homeMentorName">آرمان · استاد استراتژی</b><p id="homeMentorLine">خوش آمدی. از امروز فقط حرکت خوب پیدا نمی‌کنیم؛ یاد می‌گیریم چرا آن حرکت درست است.</p></div><button id="homeMentorSpeak" class="mentor-speak" type="button" aria-label="پخش صدای استاد">🔊</button></div>
+ </section>
  <div class="section-head"><div><small>مسیرهای یادگیری</small><h2>فصل‌های تاکتیکی</h2></div><span id="totalCount" class="count-pill">— معما</span></div>
  <div id="packGrid" class="pack-grid"></div>
  <section class="legend-gate" aria-labelledby="legendTitle">
@@ -37,8 +46,9 @@
    <div class="board-actions"><button id="resetBtn" class="soft-btn">↻ شروع دوباره</button><button id="hintBtn" class="soft-btn">✦ راهنمایی</button><button id="solutionBtn" class="soft-btn">نمایش راه‌حل</button></div>
   </section>
   <section class="coach-panel">
-   <div class="coach-label"><span class="coach-avatar">♔</span><div><b>مربی آکادمی</b><small>همراه تمرین تو</small></div><span class="live-dot"></span></div>
-   <div class="coach-content"><div class="coach-tag">مسئلهٔ پیش رو</div><h2 id="questionTitle">حرکت برنده را پیدا کن</h2><p id="questionText">به آرایش مهره‌ها دقت کن و بهترین ادامه را پیدا کن.</p>
+   <div class="coach-label"><span id="lessonCoachAvatar" class="coach-avatar">♜</span><div><b id="lessonCoachName">آرمان</b><small id="lessonCoachRole">استاد استراتژی و طرح‌ریزی</small></div><span class="live-dot"></span></div>
+   <div class="lesson-mentor-tabs" role="group" aria-label="انتخاب استاد"><button type="button" data-mentor="strategist" class="is-active" aria-pressed="true">♜ آرمان</button><button type="button" data-mentor="tactician" aria-pressed="false">⚔ آذر</button><button type="button" data-mentor="endgame" aria-pressed="false">♔ رادمان</button><button id="lessonMentorSpeak" type="button" class="mentor-speak" aria-label="پخش صدای استاد">🔊</button></div>
+   <div class="coach-content"><div id="mentorTag" class="coach-tag">گفت‌وگوی استاد · تحلیل موقعیت</div><div class="mentor-speech" aria-live="polite"><p id="mentorSpeech">قبل از انتخاب حرکت، تهدیدهای حریف را بشمار و بعد نقشه‌ات را بساز.</p></div><div class="coach-tag">مسئلهٔ پیش رو</div><h2 id="questionTitle">حرکت برنده را پیدا کن</h2><p id="questionText">به آرایش مهره‌ها دقت کن و بهترین ادامه را پیدا کن.</p>
     <div id="feedback" class="feedback" aria-live="polite">مهره را انتخاب کن و خانهٔ مقصد را لمس کن.</div>
     <div id="hintBox" class="hint-box" hidden></div>
     <div id="explainBox" class="explain-box" hidden></div>
