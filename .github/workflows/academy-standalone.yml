@@ -5,7 +5,12 @@ on:
     paths:
       - 'academy-standalone/**'
       - '.github/workflows/academy-standalone.yml'
-      - 'package-lock.json'
+      - 'index.html'
+      - 'app.js'
+      - 'royal-enhancements.js'
+      - 'scripts/**'
+      - 'sw.js'
+      - 'package.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,8 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - run: npm install --no-package-lock --ignore-scripts
       - run: node --check academy-standalone/academy.js
       - run: node scripts/test-academy-standalone.mjs
       - run: npm run test:home
