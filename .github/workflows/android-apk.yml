@@ -2,7 +2,7 @@ name: Build ROYAL CHESS Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'fix/**', 'feature/**']
+    branches: [main, 'fix/**', 'feature/**', 'release/**']
     paths:
       - 'app.js'
       - 'engine-updater.js'
@@ -55,6 +55,12 @@ jobs:
         run: npm run build:web
       - name: Generate Android project
         run: npx cap add android
+      - name: Set Android application version
+        run: |
+          sed -i 's/versionCode 1/versionCode 100/' android/app/build.gradle
+          sed -i 's/versionName "1.0"/versionName "1.0.0"/' android/app/build.gradle
+          grep -q 'versionCode 100' android/app/build.gradle
+          grep -q 'versionName "1.0.0"' android/app/build.gradle
       - name: Install custom Royal Chess launcher icon
         run: |
           sudo apt-get update
