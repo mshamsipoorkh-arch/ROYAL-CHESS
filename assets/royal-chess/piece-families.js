@@ -41,7 +41,7 @@
   return {viewBox:"0 0 64 68",body:'<g stroke="'+p.stroke+'" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="'+p.fill+'">'+d+ornament+'</g><g fill="'+p.accent+'"><circle cx="32" cy="5" r="1.8"/></g>'};
  }
  const types={K:"king",Q:"queen",R:"rook",B:"bishop",N:"knight",P:"pawn"};
- for(const [id,family] of [["classic-staunton","classic"],["neo-classic","neo"],["royal-ornate","ornate"]]){
+ for(const [id,family] of [["neo-classic","neo"],["royal-ornate","ornate"]]){
   const pieces={};for(const color of ["w","b"])for(const [letter,type] of Object.entries(types))pieces[color+letter]=makeArt(type,color,family);
   root[id]={name:id,pieces};
  }
