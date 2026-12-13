@@ -21,14 +21,14 @@
   // Keep localization aligned with the three real home cards in index.html.
   const homeFa = [
     ['بازی با هوش مصنوعی','حریف هوشمند · قدرت ۱ تا ۱۰۰'],
-    ['سوابق بازی‌ها و تحلیل','مرور بازی‌های ذخیره‌شده و تحلیل حرکت‌ها'],
     ['دوئل بلوتوث','بازی دونفرهٔ آفلاین با دو گوشی'],
+    ['سوابق بازی‌ها و تحلیل','مرور بازی‌های ذخیره‌شده و تحلیل حرکت‌ها'],
     ['تنظیمات','قدرت حریف، صفحه، مهره‌ها، صدا و زبان']
   ];
   const homeEn = [
     ['Play against AI','Smart opponent · strength 1–100'],
-    ['Game history & analysis','Review saved games and move analysis'],
     ['Bluetooth duel','Offline two-player match between phones'],
+    ['Game history & analysis','Review saved games and move analysis'],
     ['Settings','Opponent strength, board, pieces, sound and language']
   ];
   function applyLanguage(lang) {
