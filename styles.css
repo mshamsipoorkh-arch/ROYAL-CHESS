@@ -1140,3 +1140,5 @@ body.royal-emerald .home-card:focus-visible,body.royal-emerald .landing-header .
 /* Royal AI warrior portrait */
 .ai-emblem{overflow:hidden;padding:0;background:radial-gradient(circle at 50% 35%,#244b3c,#07130f 72%);border-color:#b99a4d;box-shadow:0 0 0 2px #173b2b,0 0 16px #087c4d55}
 .ai-emblem img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+
+.bluetooth-dialog{max-width:480px}.bluetooth-device-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:16px 0}.bluetooth-device-row label{grid-column:1/-1;color:#d9c99c;font-size:13px}.bluetooth-device-row select{min-width:0;width:100%;padding:12px;border-radius:10px;border:1px solid #9a895c;background:#10251b;color:#f5ecd4;font:inherit}.bluetooth-actions{display:grid;gap:9px;margin:12px 0}.bluetooth-dialog button{min-height:44px}.bluetooth-note{display:block;margin-top:12px;color:#b8c5b7;line-height:1.8}.bluetooth-dialog #bluetoothCancel{width:100%;margin-top:5px}
