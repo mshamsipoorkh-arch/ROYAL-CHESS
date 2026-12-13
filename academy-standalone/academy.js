@@ -14,6 +14,34 @@ function recordAttemptEvent(type,extra={}){
 const CORE_PACKS=['fork','pin','skewer'];
 const GLYPH={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
 let pack=null,puzzles=[],index=0,game=null,selected=null,expectedIndex=0,hintStage=0,solved=new Set(),cleanSolved=new Set(),attempts=0,showingSolution=false,mistakes=0,solverColor='w';
+const MENTORS={
+ strategist:{name:'آرمان',role:'استاد استراتژی و طرح‌ریزی',icon:'♜',tag:'نگاه راهبردی',home:'خوش آمدی. قبل از هر حرکت، اول نقشهٔ صفحه را بخوان: تهدیدها، خانه‌های ضعیف و بدترین مهره‌ات کدام‌اند؟',start:'من آرمانم. عجله نکن؛ اول ببین حریف چه تهدیدی ساخته و کدام مهره‌ات کم‌کار است. بعد نامزدهای حرکت را مقایسه می‌کنیم.',correct:'خوب بود. حالا فقط به خود حرکت نگاه نکن؛ ببین بعد از آن کدام مهره فعال‌تر شد و چه خانه‌ای را کنترل کردی.',wrong:'این حرکت قانونی بود، اما نقشه‌ات را جلو نمی‌برد. یک لحظه مکث کن: تهدید فوری حریف چیست و کدام مهره‌ات هنوز بازی نمی‌کند؟',finish:'آفرین. یک تصمیم خوب وقتی ارزشمند است که دلیلش را هم بفهمی. همین ایده را در بازی بعدی آگاهانه جست‌وجو کن.',hint:'برای پیدا کردن نامزدها، از تهدیدهای حریف شروع کن؛ بعد حرکت‌هایی را بررسی کن که چند مهره را هم‌زمان فعال می‌کنند.'},
+ tactician:{name:'آذر',role:'استاد تاکتیک و محاسبه',icon:'⚔',tag:'میز محاسبه',home:'من آذرم؛ اینجا حدس نمی‌زنیم. کیش‌ها، گرفتن‌ها و تهدیدها را به ترتیب بررسی می‌کنیم و خط را تا انتها می‌بینیم.',start:'صفحه را مثل یک معما بخوان: اول کیش‌ها، بعد گرفتن‌ها، بعد تهدیدهای مستقیم. هر شاخه‌ای که انتخاب می‌کنی باید پاسخ حریف را هم داشته باشد.',correct:'دقیق! حالا پاسخ اجباری حریف را هم حساب کن. یک حرکت خوب بدون دیدن جواب طرف مقابل، هنوز محاسبهٔ کامل نیست.',wrong:'این شاخه به جواب اصلی نمی‌رسد. از خودت بپرس: آیا کیش یا گرفتن قوی‌تری وجود دارد؟ پاسخ حریف به حرکتت چیست؟',finish:'ترکیب را کامل دیدی! نکتهٔ مهم این است که حرکت اول را تنها نبینی؛ ارزش تاکتیک در کل خط اجباری آن است.',hint:'از بررسی اجباری‌ها شروع کن: کیش، گرفتن، تهدید. سپس پاسخ‌های حریف را یکی‌یکی حذف کن.'},
+ endgame:{name:'رادمان',role:'استاد آخر‌بازی و تکنیک',icon:'♔',tag:'تکنیک و دقت',home:'من رادمانم. می‌خواهم یاد بگیری برتری کوچک را حفظ کنی، شاه را فعال کنی و آخر‌بازی را با صبر ببری.',start:'حتی در یک ترکیب تاکتیکی، پایان خط مهم است. بعد از هر تبادل، ارزش مهره‌ها، امنیت شاه و پیادهٔ آزاد را دوباره بسنج.',correct:'حرکت خوبی بود. حالا نتیجهٔ نهایی را ارزیابی کن: چه چیزی باقی می‌ماند و آیا برتری‌ات قابل تبدیل به پیروزی است؟',wrong:'به نتیجهٔ نهایی خط فکر کن. شاید حرکت فعلی جذاب باشد، اما آیا پس از تبادل‌ها وضعیت بهتری خواهی داشت؟',finish:'تبریک. شطرنج فقط پیدا کردن ضربه نیست؛ تبدیل برتری به نتیجه هم هنر می‌خواهد. این صبر را حفظ کن.',hint:'یک قدم جلوتر از حرکتت را ببین: بعد از پاسخ حریف چه مهره‌هایی می‌مانند و شاه کجا باید فعال شود؟'}
+};
+let activeMentor='strategist';
+function mentorLine(kind){
+ const m=MENTORS[activeMentor]||MENTORS.strategist,p=puzzles[index];
+ const motif=p&&Array.isArray(p.motifsFa)&&p.motifsFa.length?p.motifsFa.slice(0,2).join(' و '):'الگوی تاکتیکی';
+ if(kind==='start'&&pack?.id==='legend')return m.start+' در این موقعیت، ایده‌های '+motif+' را هم زیر نظر بگیر.';
+ if(kind==='correct'&&pack?.id==='legend')return m.correct+' ترکیب چندایده‌ای '+motif+' را تا پایان دنبال کن.';
+ return m[kind]||m.start;
+}
+function setMentor(id,kind='start'){
+ if(!MENTORS[id])return;activeMentor=id;const m=MENTORS[id];
+ document.querySelectorAll('[data-mentor]').forEach(b=>{const on=b.dataset.mentor===id;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});
+ const avatar=$('lessonCoachAvatar'),name=$('lessonCoachName'),role=$('lessonCoachRole'),speech=$('mentorSpeech'),tag=$('mentorTag');
+ if(avatar)avatar.textContent=m.icon;if(name)name.textContent=m.name;if(role)role.textContent=m.role;if(tag)tag.textContent='گفت‌وگوی '+m.name+' · '+m.tag;
+ if(speech)speech.textContent=mentorLine(kind);
+ const homeIcon=$('homeMentorIcon'),homeName=$('homeMentorName'),homeLine=$('homeMentorLine');
+ if(homeIcon)homeIcon.textContent=m.icon;if(homeName)homeName.textContent=m.name+' · '+m.role;if(homeLine)homeLine.textContent=m.home;
+}
+function speakMentor(){
+ const text=$('mentorSpeech')?.textContent||$('homeMentorLine')?.textContent||'';if(!text)return;
+ if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){feedback('خواندن صوتی در این دستگاه در دسترس نیست؛ گفت‌وگوی نوشتاری فعال است.','');return;}
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='fa-IR';utterance.rate=.92;utterance.pitch=1;window.speechSynthesis.speak(utterance);
+}
+
 function read(){try{return JSON.parse(localStorage.getItem(STORE)||localStorage.getItem(LEGACY_STORE)||'{}')}catch{return{}}}
 function save(){try{localStorage.setItem(STORE,JSON.stringify({schemaVersion:2,solved:[...solved],cleanSolved:[...cleanSolved]}))}catch{}}
 function loadProgress(){const p=read();solved=new Set(Array.isArray(p.solved)?p.solved:[]);cleanSolved=new Set(Array.isArray(p.cleanSolved)?p.cleanSolved:[])}
@@ -37,12 +65,12 @@ function renderHome(){
  document.querySelectorAll('[data-pack]').forEach(b=>b.addEventListener('click',()=>openPack(b.dataset.pack)));
  renderLegendGate();
 }
-function openPack(id){pack=data.packs.find(p=>p.id===id);puzzles=data.puzzles.filter(p=>p.pack===id);index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مسیر یادگیری · '+pack.tone;$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle()}
+function openPack(id){pack=data.packs.find(p=>p.id===id);puzzles=data.puzzles.filter(p=>p.pack===id);index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مسیر یادگیری · '+pack.tone;$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle();setMentor(activeMentor,'start')}
 function openLegend(){
  const candidates=Array.isArray(data.legendPuzzles)?data.legendPuzzles:[];
  if(!legendGate().unlocked||candidates.length<30)return;
  pack={id:'legend',title:'آکادمی لجند',tone:'محاسبهٔ چندمرحله‌ای',description:'در این چالش‌ها باید خط اصلی را چند حرکت جلوتر ببینی. پس از هر حرکت، پاسخ اجباری حریف را روی صفحه دنبال کن و ایدهٔ ترکیب را تا پایان محاسبه کن.'};
- puzzles=candidates;index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مرحلهٔ نخبگان · LEGEND TRIAL';$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle();
+ puzzles=candidates;index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مرحلهٔ نخبگان · LEGEND TRIAL';$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle();setMentor(activeMentor,'start');
 }
 function openPuzzle(preserveEvidence=false){
  if(!puzzles.length)return;
@@ -95,20 +123,20 @@ function tap(sq){
  if(!replyMove){feedback('خط پاسخ این معما نیاز به بازبینی دارد. این مورد را گزارش کن.','bad');return}
  expectedIndex++;draw();
  if(expectedIndex>=puzzles[index].solution.length){finish();return}
- feedback('خوب دیدی. حریف پاسخ داد: '+replyMove.san+'؛ حالا ادامه را محاسبه کن.','');
+ feedback('خوب دیدی. حریف پاسخ داد: '+replyMove.san+'؛ حالا ادامه را محاسبه کن.','');$('mentorSpeech').textContent=mentorLine('correct');
 }
-function feedback(msg,type){$('feedback').className='feedback '+(type||'');$('feedback').textContent=msg}
+function feedback(msg,type){$('feedback').className='feedback '+(type||'');$('feedback').textContent=msg};const mentorKind=type==='good'?'correct':type==='bad'?'wrong':'correct';$('mentorSpeech').textContent=mentorLine(mentorKind)
 function finish(){
  const clean=mistakes===0&&hintStage===0&&!showingSolution;recordAttemptEvent('completed',{clean,solutionPlies:puzzles[index].solution.length});
  solved.add(puzzles[index].id);if(clean)cleanSolved.add(puzzles[index].id);save();$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
  $('streakLabel').textContent='پیشرفت این فصل: '+Math.round(puzzles.filter(x=>solved.has(x.id)).length/puzzles.length*100)+'٪';
- feedback('آفرین! خط اصلی را درست پیدا کردی. حالا دلیل تاکتیکی حرکت را به خاطر بسپار.','good');
+ feedback('آفرین! خط اصلی را درست پیدا کردی. حالا دلیل تاکتیکی حرکت را به خاطر بسپار.','good');$('mentorSpeech').textContent=mentorLine('finish');
  $('explainBox').hidden=false;$('explainBox').textContent=pack.id==='legend'?'این خط چندمرحله‌ای را دوباره مرور کن. برچسب‌های ثبت‌شده برای این موقعیت: '+(Array.isArray(puzzles[index].motifsFa)?puzzles[index].motifsFa.join('، '):'ترکیب چندایده‌ای')+'. درجهٔ منبع: '+puzzles[index].rating+'.':'این الگوی تاکتیکی را در موقعیت‌های تازه هم جست‌وجو کن: '+pack.description;
  $('nextBtn').disabled=false;draw();
 }
 function hint(){
  const line=puzzles[index].solution;if(expectedIndex>=line.length)return;
- hintStage=Math.min(2,hintStage+1);recordAttemptEvent('hint_used',{stage:hintStage});const current=line[expectedIndex],from=current.slice(0,2),to=current.slice(2,4);
+ hintStage=Math.min(2,hintStage+1);recordAttemptEvent('hint_used',{stage:hintStage});$('mentorSpeech').textContent=mentorLine('hint');const current=line[expectedIndex],from=current.slice(0,2),to=current.slice(2,4);
  $('hintBox').hidden=false;$('hintBox').textContent=hintStage===1?'راهنمایی اول: مهرهٔ درست را پیدا کن؛ از خانهٔ '+from+' شروع می‌شود.':'راهنمایی دوم: مهره را از '+from+' به '+to+' ببر.';
  draw(hintStage===1?[from]:[from,to]);
 }
@@ -119,6 +147,6 @@ function solution(){
 }
 function reset(){openPuzzle(true)}
 function next(){if(index>=puzzles.length-1){renderHome();return}index++;openPuzzle();}
-$('enterLegend').addEventListener('click',openLegend);$('backHome').addEventListener('click',renderHome);$('resetBtn').addEventListener('click',reset);$('hintBtn').addEventListener('click',hint);$('solutionBtn').addEventListener('click',solution);$('nextBtn').addEventListener('click',next);
+document.querySelectorAll('[data-mentor]').forEach(b=>b.addEventListener('click',()=>setMentor(b.dataset.mentor,'start')));$('homeMentorSpeak')?.addEventListener('click',speakMentor);$('lessonMentorSpeak')?.addEventListener('click',speakMentor);$('enterLegend').addEventListener('click',openLegend);$('backHome').addEventListener('click',renderHome);$('resetBtn').addEventListener('click',reset);$('hintBtn').addEventListener('click',hint);$('solutionBtn').addEventListener('click',solution);$('nextBtn').addEventListener('click',next);
 loadProgress();renderHome();
 })();
