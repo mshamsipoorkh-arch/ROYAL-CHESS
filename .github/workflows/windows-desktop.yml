@@ -1,0 +1,58 @@
+name: Build ROYAL CHESS Windows Desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'fix/**', 'feature/**']
+    paths:
+      - 'app.js'
+      - 'royal-enhancements.js'
+      - 'index.html'
+      - 'styles.css'
+      - 'royal-emerald-reference.css'
+      - 'royal-premium-board.css'
+      - 'manifest.json'
+      - 'assets/**'
+      - 'engine/**'
+      - 'puzzles/**'
+      - 'academy/**'
+      - 'scripts/build-web.mjs'
+      - 'scripts/test-desktop.mjs'
+      - 'desktop/**'
+      - 'package.json'
+      - '.github/workflows/windows-desktop.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run desktop, navigation, engine and Bluetooth regression tests
+        run: npm run test:desktop && npm run test:home && npm run test:engine && npm run test:bluetooth
+      - name: Build offline web payload
+        run: npm run build:web
+      - name: Verify local Stockfish runtime is packaged
+        shell: pwsh
+        run: |
+          if (!(Test-Path "www/engine/runtime/stockfish.js")) { throw "Stockfish worker missing" }
+          if (!(Test-Path "www/engine/runtime/stockfish.wasm")) { throw "Stockfish WASM missing" }
+          if (!(Test-Path "www/vendor/chess.js")) { throw "Chess rules library missing" }
+      - name: Build Windows x64 installer and portable app
+        run: npx electron-builder --win nsis portable --x64
+      - name: Upload Windows desktop packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: royal-chess-windows-x64
+          path: |
+            dist-desktop/*.exe
+            dist-desktop/*.blockmap
+          if-no-files-found: error
+          retention-days: 30
