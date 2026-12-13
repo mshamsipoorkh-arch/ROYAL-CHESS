@@ -132,9 +132,19 @@
     $('analysisStatus').textContent=analysisRunning?'هوش مصنوعی در حال بررسی حرکت‌هاست؛ نتیجه‌ها به‌تدریج کامل می‌شوند.':'بررسی این بازی کامل شد. برای دیدن هر حرکت از دکمه‌های قبلی و بعدی استفاده کن.';
     analysisSummary();
   }
+  function readAnalysisReports(){try{const reports=JSON.parse(localStorage.getItem('royal.analysis.reports')||'[]');return Array.isArray(reports)?reports:[];}catch(_){return[];}}
+  function saveAnalysisReport(){
+    if(!game||!analysisResults.length||analysisResults.length!==reviewMoves.length)return;
+    const pgn=game.pgn(),results=analysisResults.map(r=>({index:r.index,san:r.san,uci:r.uci,best:r.best||'',grade:r.grade||'بررسی‌شده',loss:Number.isFinite(r.loss)?r.loss:null}));
+    const report={pgn,updatedAt:new Date().toISOString(),moveCount:reviewMoves.length,results};
+    const reports=readAnalysisReports().filter(item=>item.pgn!==pgn);
+    reports.unshift(report);
+    try{localStorage.setItem('royal.analysis.reports',JSON.stringify(reports.slice(0,100)));}catch(error){console.warn('Analysis report could not be saved',error);}
+  }
   function runNextAnalysisPosition(){
     if(!analysisRunning)return;
     if(!analysisQueue.length){
+      saveAnalysisReport();
       analysisRunning=false;analysisCurrent=null;showReviewPosition();
       $('analysisStatus').textContent='بررسی بازی کامل شد؛ همه حرکت‌ها ارزیابی شدند.';
       if(enginePending&&engineReady){enginePending=false;requestEngineMove();}
@@ -200,8 +210,10 @@
   }
   function showProfile(){
     const records=readGameRecords(),wins=records.filter(x=>x.outcome==='win').length,losses=records.filter(x=>x.outcome==='loss').length,draws=records.filter(x=>x.outcome==='draw').length,total=records.length;
-    const academy=readAcademyProgress();
-    $('profileStats').innerHTML=[[''+total,'کل بازی‌ها'],[''+wins,'پیروزی'],[''+losses,'شکست'],[''+draws,'مساوی'],[(total?Math.round(wins/total*100):0)+'٪','درصد پیروزی'],[''+academy.solved,'معمای حل‌شده'],[''+academy.clean,'حل مستقل بدون راهنما'],[''+(records.reduce((m,x)=>Math.max(m,x.moves||0),0)),'بیشترین تعداد حرکت']].map(x=>'<div class="profile-stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
+    const academy=readAcademyProgress(),reports=readAnalysisReports();
+    const reviewedMoves=reports.reduce((sum,report)=>sum+(Array.isArray(report.results)?report.results.length:0),0);
+    const reviewFlags=reports.reduce((sum,report)=>sum+(Array.isArray(report.results)?report.results.filter(item=>['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0),0);
+    $('profileStats').innerHTML=[[''+total,'کل بازی‌ها'],[''+wins,'پیروزی'],[''+losses,'شکست'],[''+draws,'مساوی'],[(total?Math.round(wins/total*100):0)+'٪','درصد پیروزی'],[''+academy.solved,'معمای حل‌شده'],[''+academy.clean,'حل مستقل بدون راهنما'],[''+reports.length,'گزارش تحلیل ذخیره‌شده'],[''+reviewFlags,'حرکت نیازمند بازبینی'],[''+(records.reduce((m,x)=>Math.max(m,x.moves||0),0)),'بیشترین تعداد حرکت']].map(x=>'<div class="profile-stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
     const core=academy.packs.filter(p=>['fork','pin','skewer'].includes(p.id));
     const badgeRows=[
       ['♛','اولین پیروزی',wins>=1],
@@ -231,6 +243,8 @@
       const focus=core.filter(p=>p.total>0).sort((a,b)=>(a.clean/a.required)-(b.clean/b.required))[0];
       $('profileAcademyNote').textContent=focus?'پیشنهاد تمرین بر اساس پیشرفت ثبت‌شده: مرور فصل «'+focus.title+'». این شاخص، پیشرفت معماهاست و رتبه قدرت بازی محسوب نمی‌شود.':'پیشرفت آموزشی ثبت شده است؛ فصل‌های پایه پس از بارگذاری داده‌ها نمایش داده می‌شوند.';
     }
+    const latest=reports[0],latestFlags=latest&&Array.isArray(latest.results)?latest.results.filter(item=>['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0;
+    $('profileCoachNote').textContent=latest?'آخرین گزارش مربی: '+latest.moveCount+' حرکت بررسی شده و '+latestFlags+' حرکت برای بازبینی آموزشی علامت‌گذاری شده است. این گزارش از تحلیل محلی ذخیره‌شده می‌آید؛ برای دیدن شاخه‌ها و توضیح هر حرکت، تحلیل همان بازی را باز کن.':'هنوز گزارش تحلیل کاملی ذخیره نشده است. پس از پایان یک بازی، از بخش «تحلیل بازی» بررسی همه حرکت‌ها را تا پایان اجرا کن تا گزارش مربی در اینجا ثبت شود.';
     $('profileRecent').innerHTML=records.slice(0,8).map(x=>'<div class="recent-game"><span>'+({win:'پیروزی',loss:'شکست',draw:'مساوی'}[x.outcome])+' · سطح '+x.level+'</span><span>'+new Date(x.date).toLocaleDateString('fa-IR')+'</span></div>').join('')||'<p class="muted">هنوز بازی پایان‌یافته‌ای ثبت نشده است.</p>';
     $('profileModal').hidden=false;
   }
