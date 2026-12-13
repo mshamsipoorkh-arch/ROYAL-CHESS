@@ -1,7 +1,7 @@
 # Stockfish integration — ROYAL CHESS
 
 ## Engine selection
-- Engine: Stockfish.js 19.0.2, Full, full single-threaded WASM build.
+- Engine: Stockfish.js 19.0.2, Full single-threaded WASM build (approximately 95 MB).
 - Worker entry used by the game: `engine/vendor/stockfish-19-single.js`.
 - Matching WASM binary: `engine/vendor/stockfish-19-single.wasm`.
 - Protocol: UCI.
@@ -15,7 +15,7 @@
 - The random beginner move selection uses the legal-move list supplied by chess.js; it cannot make an illegal move, but it can make strategically poor moves by design.
 
 ## Runtime loading and packaging
-The game creates a Web Worker from the local Stockfish 19 Full single-threaded JavaScript/WASM pair. The Capacitor build script copies the pinned npm package files into `www/engine/vendor` and packages the matching license notice. The exact deployment path must include both files at `engine/vendor/` relative to the app page.
+The game creates a Web Worker from the local Stockfish 19 Full single-threaded JavaScript/WASM pair. This variant does not require cross-origin isolation, but its larger WASM payload increases APK size and startup time. The Capacitor build script copies the pinned npm package files into `www/engine/vendor` and packages the matching license notice. The exact deployment path must include both files at `engine/vendor/` relative to the app page.
 
 ## Network and offline note
 The bundled Capacitor output contains the matching Stockfish 19 JS/WASM assets locally. Offline behavior still requires an actual device test with the network disabled; do not infer successful offline operation from a successful build alone.
