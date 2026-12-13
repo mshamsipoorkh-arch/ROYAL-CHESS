@@ -39,3 +39,67 @@
 .mentor-card.is-active .mentor-portrait{box-shadow:0 0 0 2px #d7b66a,0 0 20px #d7b66a55}
 .mentor-welcome{align-items:center}
 @media(prefers-reduced-motion:reduce){.mentor-portrait svg,.coach-avatar svg,.mentor-welcome-icon svg{animation:none}}
+
+
+/* ROYAL ACADEMY — velvet, marble and restrained gold identity */
+:root{--academy-velvet:#4b101d;--academy-wine:#6a1729;--academy-gold:#d8b66d;--academy-marble:#e8dfd0;--academy-ink:#1b1517}
+body{background:radial-gradient(ellipse at 50% -15%,#713044 0,transparent 47%),radial-gradient(ellipse at 100% 45%,#32111d 0,transparent 44%),linear-gradient(145deg,#170d12,#260e17 52%,#100b10);color:#f4ecdf}
+.ambient-a{background:#9c304c;opacity:.16}.ambient-b{background:#c39b57;opacity:.11}
+.topbar{border-bottom:1px solid #d8b66d38;background:linear-gradient(90deg,#210d15dd,#481522cc,#210d15dd);backdrop-filter:blur(14px)}
+.brand-mark{border-color:#cba65e;background:linear-gradient(145deg,#6c1c30,#260e18);box-shadow:0 0 26px #d8b66d22}
+.offline{color:#e3d3b4}.offline i{background:#d6bc7d;box-shadow:0 0 10px #d6bc7d}
+.shell{max-width:1160px;padding-top:30px}
+.academy-masthead{min-height:270px;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:32px 42px;margin:0 0 35px;border:1px solid #d8b66d66;border-radius:28px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 12%,#a14b5a45,transparent 34%),linear-gradient(115deg,#260d17f5,#59182bf5 48%,#2a1019f5);box-shadow:0 25px 65px #0007,inset 0 1px #f6dfae18}
+.academy-masthead:before,.academy-masthead:after{content:"";position:absolute;pointer-events:none;inset:12px;border:1px solid #d8b66d27;border-radius:20px}
+.academy-masthead:after{inset:0;border:0;border-radius:0;background:repeating-linear-gradient(122deg,transparent 0 42px,#fff 43px,transparent 44px 100px);opacity:.018}
+.academy-masthead-copy{position:relative;z-index:1}
+.academy-overline{display:flex;align-items:center;gap:10px;color:#e5c982;font:10px Georgia,serif;letter-spacing:2.3px}
+.academy-overline span{width:27px;height:1px;background:#d8b66d}
+.academy-title-lockup{display:flex;align-items:center;gap:18px;margin:20px 0 12px}
+.academy-title-mark{width:72px;height:72px;display:grid;place-items:center;border:1px solid #e4c77d;border-radius:20px;background:linear-gradient(145deg,#7c273b,#35111d);color:#f1d997;font-size:48px;box-shadow:0 12px 30px #0005,inset 0 0 20px #f1d99713}
+.academy-title-lockup h1{font-size:clamp(31px,5vw,49px);margin:0;color:#fff5e8;letter-spacing:0}
+.academy-title-lockup p{font-size:14px;color:#e3cbb6;margin:4px 0 0}
+.academy-intro-meta{display:flex;gap:19px;flex-wrap:wrap;color:#e8d6bd;font-size:11px;margin-top:23px}
+.academy-seal{width:190px;height:190px;flex:0 0 190px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;color:#f0d58f;text-align:center}
+.seal-orbit{position:absolute;inset:8px;border:1px solid #d8b66d8a;border-radius:50%;box-shadow:0 0 35px #d8b66d20,inset 0 0 35px #d8b66d14}
+.seal-orbit:before,.seal-orbit:after{content:"";position:absolute;inset:11px;border:1px dashed #d8b66d66;border-radius:50%}.seal-orbit:after{inset:-8px;border-style:solid;opacity:.45}
+.seal-crown{font-size:83px;line-height:1;text-shadow:0 5px 0 #704b28,0 12px 24px #0009}.academy-seal small{font:9px/1.5 Georgia,serif;letter-spacing:3px;margin-top:8px;color:#e6ca8c}
+.academy-section-heading{margin:0 0 17px;padding:0 4px}.academy-section-heading>span{font:9px Georgia,serif;letter-spacing:2px;color:#d9b96f}.academy-section-heading h2{font-size:25px;margin:5px 0;color:#f3e8d6}.academy-section-heading p{font-size:12px;color:#c5b3a9;margin:0}
+.mentor-lounge{background:radial-gradient(circle at 90% 0,#a64c6038,transparent 37%),linear-gradient(140deg,#4b1424f5,#210e17f7 70%);border:1px solid #d7b66a66;box-shadow:0 20px 50px #0006,inset 0 1px #fff1;margin:0 0 35px}
+.mentor-lounge:before{content:"";position:absolute;inset:8px;border:1px solid #e1c37b22;border-radius:16px;pointer-events:none}
+.mentor-lounge-head small{color:#e6c879}.mentor-lounge-head h2{color:#fff0dd}.mentor-lounge-head p{color:#d4c0b2}.mentor-live{color:#e6cf9e}
+.mentor-card{background:linear-gradient(145deg,#ffffff0d,#16090f44);border-color:#f1dfc01d}.mentor-card:hover,.mentor-card.is-active{border-color:#e4c77b;background:linear-gradient(130deg,#d7b66a22,#ffffff09);box-shadow:0 8px 25px #0003}
+.mentor-card-copy small{color:#d6c3b5}.mentor-card-copy em{color:#edcf8d}.mentor-welcome{background:linear-gradient(100deg,#180a11a8,#fff1);border-color:#e2c17c33}.mentor-welcome b{color:#f0d28d}.mentor-welcome p{color:#e1d0c2}
+.pack-card{background:linear-gradient(145deg,#f2e8d7,#cfc2af);border:1px solid #f1d58a;box-shadow:0 12px 28px #0004,inset 0 1px #fff}.pack-card:hover{border-color:#fff0b5;box-shadow:0 18px 34px #0006}
+.pack-card h3{color:#35131d}.pack-card p{color:#66535a}.pack-foot{color:#59434a}.pack-foot b{color:#80501d}.pack-progress{background:#8a777433}.pack-progress i{background:linear-gradient(90deg,#98702e,#d6b66e)}
+.pack-icon{background:linear-gradient(145deg,#f8f0e2,#d8c8ad);border-color:#b28d4e;color:#6d1d30}
+.section-head h2{color:#f5e8d5}.section-head small{color:#e4c77d}.count-pill{border-color:#d8b66d77;color:#f1d99a;background:#3d1522}
+.footnote{background:#eee3d21a;border-right-color:#d8b66d}.footnote b{color:#f0d28d}.footnote p{color:#d3c2b5}
+.legend-gate{background:radial-gradient(circle at 15% 45%,#b15a6138,transparent 38%),linear-gradient(125deg,#160b10,#310d1b 55%,#100b10);border:1px solid #e2bd6b;box-shadow:0 24px 65px #0008,inset 0 0 0 7px #d8b66d0c;min-height:245px}
+.legend-gate:after{content:"";position:absolute;inset:9px;border:1px solid #d8b66d38;border-radius:17px;pointer-events:none}
+.legend-crown{color:#f0d58c;text-shadow:0 4px 0 #68421f,0 0 35px #e7c46a55,0 12px 28px #0009}
+.legend-kicker{color:#e8c97e}.legend-copy h2{color:#fff0db;font-size:30px}.legend-copy>p{color:#d7c3b5}.legend-pill-row span{background:#e4c77b0c;color:#eedba9;border-color:#d8b66d44}
+.legend-skill{background:#ffffff09;border-color:#e4c77b2a}.legend-footer{border-top-color:#d8b66d35}.legend-footer>span{color:#e2cda6}.legend-enter{background:linear-gradient(120deg,#e7d39c,#ae8744);color:#29151a}
+.lesson-head h1{color:#fff0df}.lesson-head p{color:#d5c3b5}.lesson-stat{border-color:#d8b66d66;background:#351421}.lesson-stat b{color:#f1d99a}
+.board-panel,.coach-panel{background:linear-gradient(145deg,#f1e7d7,#d8c9b6);border-color:#d8b66d;box-shadow:0 18px 42px #0005;color:#2b1720}
+.board-top b,.coach-label b,.coach-content h2{color:#35131d}.board-top small,.coach-label small{color:#765d5b}.board-bottom{color:#705b5a}.coach-label{border-bottom-color:#6b4b4b22}
+.coach-content p{color:#624e50}.coach-tag{color:#865d25}.mentor-speech{background:linear-gradient(100deg,#6b1a2b0c,#fff8);border-right-color:#a77c37}.mentor-speech p{color:#4c2830}
+.feedback{background:#fff9;border-color:#75534b33;color:#462b31}.feedback.good{background:#e1f0df;border-color:#6b9b6b;color:#285337}.feedback.bad{background:#f6e1d8;border-color:#b87a63;color:#733b2e}
+.hint-box{background:#f6edcf;border-color:#c7a65b;color:#654b1c}.explain-box{background:#fff8;color:#604d4b}
+.soft-btn{color:#56363d;border-color:#79534c55;background:#ffffff80}.soft-btn:hover{color:#6c1a2d;border-color:#9c7039}
+.primary-btn{background:linear-gradient(135deg,#e5c77e,#b18a43);color:#2b151b}
+.back-btn{color:#f0d99c}.lesson-bottom{color:#d5c2b2}
+footer{color:#b89c8e;border-top-color:#e8d4b51a}
+.legend-view{padding-top:5px}
+.legend-hall{min-height:calc(100dvh - 210px);padding:clamp(24px,5vw,55px);border:1px solid #e3c477;border-radius:28px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#8a2d43 0,#4b1224 32%,#170b12 78%);box-shadow:0 28px 80px #0009,inset 0 0 0 8px #d8b66d0c}
+.legend-hall:before,.legend-hall:after{content:"";position:absolute;pointer-events:none;inset:12px;border:1px solid #e2c4774a;border-radius:20px}.legend-hall:after{inset:21px;border-color:#e2c47720}
+.legend-hall-atmosphere{position:absolute;width:430px;height:430px;left:50%;top:-230px;transform:translateX(-50%);border-radius:50%;background:#d8b66d24;filter:blur(75px)}
+.legend-hall-topline{display:flex;justify-content:space-between;gap:12px;position:relative;z-index:1;color:#e4c77d;font:9px Georgia,serif;letter-spacing:2px}.legend-hall-status{font:10px Tahoma,sans-serif;letter-spacing:0;border:1px solid #d8b66d66;padding:6px 10px;border-radius:30px}
+.legend-hall-emblem{width:148px;height:148px;margin:27px auto 14px;display:grid;place-items:center;position:relative;color:#f3d991;font-size:86px;text-shadow:0 5px 0 #674522,0 0 35px #d8b66d66}.legend-hall-ring{position:absolute;inset:5px;border:1px solid #e1c47788;border-radius:50%;box-shadow:0 0 40px #d8b66d25,inset 0 0 35px #d8b66d17}.legend-hall-ring:before,.legend-hall-ring:after{content:"";position:absolute;inset:10px;border:1px dashed #d8b66d66;border-radius:50%}.legend-hall-ring:after{inset:-8px;border-style:solid;opacity:.4}
+.legend-hall-copy{text-align:center;max-width:690px;margin:0 auto;position:relative;z-index:1}.legend-hall-kicker{font:10px Georgia,serif;letter-spacing:3px;color:#e8c97e}.legend-hall-copy h1{font-size:clamp(33px,5vw,48px);color:#fff0dc;margin:7px 0}.legend-hall-copy p{color:#e1cfc1;line-height:2.2;font-size:13px;margin:0}
+.legend-hall-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:800px;margin:35px auto 0;position:relative;z-index:1}.legend-hall-pillars>div{padding:17px 12px;text-align:center;border:1px solid #d8b66d4a;border-radius:15px;background:linear-gradient(145deg,#fff1,#0002);backdrop-filter:blur(8px)}.legend-hall-pillars span{display:block;color:#e8c97e;font:18px Georgia,serif}.legend-hall-pillars b{display:block;color:#f4e3c7;font-size:12px;margin:8px 0 4px}.legend-hall-pillars small{color:#cdb7a8;font-size:10px}
+.legend-hall-guide{max-width:650px;margin:25px auto 0;display:flex;align-items:center;gap:13px;padding:13px 16px;border:1px solid #d8b66d40;border-radius:14px;background:#10070c88;position:relative;z-index:1}.legend-guide-avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#d8b66d1c;color:#e8c97e;font-size:29px}.legend-hall-guide b{color:#f0d18a;font-size:12px}.legend-hall-guide p{color:#ddc9b9;font-size:11px;line-height:1.9;margin:3px 0 0}
+.legend-hall-actions{display:flex;justify-content:space-between;align-items:center;gap:15px;max-width:800px;margin:24px auto 0;padding-top:18px;border-top:1px solid #d8b66d40;position:relative;z-index:1}.legend-hall-actions>span{color:#d6c0ae;font-size:11px}.legend-trial-btn{border:1px solid #f0d48b;border-radius:11px;padding:13px 19px;background:linear-gradient(130deg,#f0d995,#a77d39);color:#29131a;font:inherit;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 8px 25px #0005}
+@media(max-width:700px){.shell{padding-top:18px}.academy-masthead{min-height:220px;padding:25px 20px;border-radius:20px}.academy-title-mark{width:54px;height:54px;font-size:36px;border-radius:15px}.academy-title-lockup{gap:12px}.academy-title-lockup h1{font-size:30px}.academy-title-lockup p{font-size:11px}.academy-seal{width:95px;height:95px;flex-basis:95px}.seal-crown{font-size:49px}.academy-seal small{font-size:6px;letter-spacing:2px}.academy-intro-meta{gap:9px;font-size:9px}.academy-overline{font-size:7px;letter-spacing:1px}.academy-section-heading h2{font-size:21px}.legend-hall{padding:25px 18px;min-height:0}.legend-hall-emblem{width:115px;height:115px;font-size:67px}.legend-hall-pillars{gap:7px;margin-top:24px}.legend-hall-pillars>div{padding:13px 6px}.legend-hall-pillars b{font-size:10px}.legend-hall-pillars small{font-size:8px}.legend-hall-actions{align-items:stretch;flex-direction:column}.legend-hall-actions>span{text-align:center}.legend-trial-btn{width:100%}}
+@media(max-width:390px){.academy-masthead{padding:20px 14px}.academy-seal{width:75px;height:75px;flex-basis:75px}.seal-crown{font-size:39px}.academy-title-lockup h1{font-size:26px}.academy-title-lockup p{font-size:10px}.academy-intro-meta{display:grid;gap:5px}.legend-hall-pillars{grid-template-columns:1fr}.legend-hall-pillars>div{display:flex;align-items:center;gap:10px;text-align:right}.legend-hall-pillars span{margin:0}.legend-hall-pillars b{margin:0}}
+@media(prefers-reduced-motion:reduce){.pack-card,.mentor-card{transition:none}.pack-card:hover,.mentor-card:hover{transform:none}}
