@@ -196,9 +196,21 @@
     try{progress=JSON.parse(localStorage.getItem('royal.academy.standalone.v2')||localStorage.getItem('royal.academy.standalone.v1')||'{}');}catch(_){progress={};}
     const solved=new Set(Array.isArray(progress.solved)?progress.solved:[]);
     const cleanSolved=new Set(Array.isArray(progress.cleanSolved)?progress.cleanSolved:[]);
+    let events=[];try{const stored=JSON.parse(localStorage.getItem('royal.academy.attempts.v1')||'[]');if(Array.isArray(stored))events=stored;}catch(_){}
+    const skillNames={fork:'چنگال',pin:'آچمزی',skewer:'سیخ‌کشی',deflection:'منحرف‌سازی',attraction:'کشاندن مهره',clearance:'تخلیه خانه یا مسیر',discoveredCheck:'کیش کشف‌شده',doubleCheck:'کیش دوگانه',sacrifice:'فداکاری',hangingPiece:'مهرهٔ بدون دفاع',backRankMate:'مات عرض آخر',mate:'الگوهای مات'};
+    const skills=Object.keys(skillNames).map(tag=>{
+      const related=events.filter(e=>Array.isArray(e.themes)&&e.themes.includes(tag));
+      const attempts=new Set(related.filter(e=>e.event==='started').map(e=>e.attemptId).filter(Boolean));
+      const completed=related.filter(e=>e.event==='completed');
+      const clean=completed.filter(e=>e.clean===true).length;
+      const errors=related.filter(e=>e.event==='wrong_move'||e.event==='illegal_move').length;
+      const hints=related.filter(e=>e.event==='hint_used').length;
+      const reveals=related.filter(e=>e.event==='solution_revealed').length;
+      return{id:tag,title:skillNames[tag],attempts:attempts.size,completed:completed.length,clean,errors,hints,reveals,confidence:completed.length>=3?'شواهد اولیه کافی':'شواهد در حال جمع‌آوری',rate:completed.length?clean/completed.length:null};
+    }).filter(s=>s.attempts>0).sort((a,b)=>(a.rate??-1)-(b.rate??-1));
     let data=null;
     try{const frame=$('academyFrame');data=frame&&frame.contentWindow&&frame.contentWindow.ROYAL_ACADEMY_DATA||null;}catch(_){data=null;}
-    if(!data||!Array.isArray(data.packs)||!Array.isArray(data.puzzles))return{available:false,solved:solved.size,clean:cleanSolved.size,packs:[]};
+    if(!data||!Array.isArray(data.packs)||!Array.isArray(data.puzzles))return{available:false,solved:solved.size,clean:cleanSolved.size,packs:[],skills,events:events.length};
     const packs=data.packs.map(pack=>{
       const items=data.puzzles.filter(p=>p.pack===pack.id);
       const ids=new Set(items.map(p=>p.id));
@@ -206,7 +218,7 @@
       const cleanCount=[...cleanSolved].filter(id=>ids.has(id)).length;
       return{id:pack.id,title:pack.title,total:items.length,solved:solvedCount,clean:cleanCount,required:Math.ceil(items.length*.8)};
     });
-    return{available:true,solved:packs.reduce((n,p)=>n+p.solved,0),clean:packs.reduce((n,p)=>n+p.clean,0),packs};
+    return{available:true,solved:packs.reduce((n,p)=>n+p.solved,0),clean:packs.reduce((n,p)=>n+p.clean,0),packs,skills,events:events.length};
   }
   function showProfile(){
     const records=readGameRecords(),wins=records.filter(x=>x.outcome==='win').length,losses=records.filter(x=>x.outcome==='loss').length,draws=records.filter(x=>x.outcome==='draw').length,total=records.length;
@@ -240,8 +252,24 @@
         const foot=document.createElement('small');foot.textContent='برای احراز تسلط مستقل: '+pack.required+' حل بدون راهنما و خطا';
         card.append(top,track,foot);academyHost.appendChild(card);
       });
-      const focus=core.filter(p=>p.total>0).sort((a,b)=>(a.clean/a.required)-(b.clean/b.required))[0];
-      $('profileAcademyNote').textContent=focus?'پیشنهاد تمرین بر اساس پیشرفت ثبت‌شده: مرور فصل «'+focus.title+'». این شاخص، پیشرفت معماهاست و رتبه قدرت بازی محسوب نمی‌شود.':'پیشرفت آموزشی ثبت شده است؛ فصل‌های پایه پس از بارگذاری داده‌ها نمایش داده می‌شوند.';
+      const skillTitle=document.createElement('h4');skillTitle.className='profile-skill-section-title';skillTitle.textContent='مهارت‌های تاکتیکی بر اساس تلاش‌های ثبت‌شده';academyHost.appendChild(skillTitle);
+      if(academy.skills.length){
+        academy.skills.forEach(skill=>{
+          const card=document.createElement('div');card.className='profile-skill profile-skill-evidence';
+          const top=document.createElement('div');top.className='profile-skill-head';
+          const title=document.createElement('b');title.textContent=skill.title;
+          const count=document.createElement('span');count.textContent=skill.completed+' تکمیل · '+skill.clean+' مستقل';
+          top.append(title,count);
+          const track=document.createElement('div');track.className='profile-skill-track';
+          const fill=document.createElement('i');fill.style.width=(skill.rate===null?0:Math.round(skill.rate*100))+'%';track.appendChild(fill);
+          const foot=document.createElement('small');foot.textContent=skill.confidence+' · خطا: '+skill.errors+' · راهنما: '+skill.hints+' · نمایش پاسخ: '+skill.reveals;
+          card.append(top,track,foot);academyHost.appendChild(card);
+        });
+      }else{
+        const empty=document.createElement('p');empty.className='muted';empty.textContent='پس از ثبت چند تلاش در معماها، نقشهٔ مهارت‌ها با شواهد واقعی شکل می‌گیرد.';academyHost.appendChild(empty);
+      }
+      const focus=academy.skills.find(s=>s.completed>=3);
+      $('profileAcademyNote').textContent=focus?'اولویت تمرین پیشنهادی: «'+focus.title+'»؛ نسبت حل مستقل در '+focus.completed+' تلاش تکمیل‌شده، '+Math.round(focus.rate*100)+'٪ است. این شاخص آموزشی است و رتبه قدرت بازی محسوب نمی‌شود.':'هنوز برای پیشنهاد ضعف تاکتیکی، نمونهٔ کافی نداریم. دست‌کم سه تلاش تکمیل‌شده در یک مهارت لازم است؛ راهنما و نمایش پاسخ نیز به‌عنوان شواهد مستقل شمرده نمی‌شوند.';
     }
     const latest=reports[0],latestFlags=latest&&Array.isArray(latest.results)?latest.results.filter(item=>['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0;
     $('profileCoachNote').textContent=latest?'آخرین گزارش مربی: '+latest.moveCount+' حرکت بررسی شده و '+latestFlags+' حرکت برای بازبینی آموزشی علامت‌گذاری شده است. این گزارش از تحلیل محلی ذخیره‌شده می‌آید؛ برای دیدن شاخه‌ها و توضیح هر حرکت، تحلیل همان بازی را باز کن.':'هنوز گزارش تحلیل کاملی ذخیره نشده است. پس از پایان یک بازی، از بخش «تحلیل بازی» بررسی همه حرکت‌ها را تا پایان اجرا کن تا گزارش مربی در اینجا ثبت شود.';
