@@ -31,4 +31,10 @@ assert.equal((en.match(/\['/g) || []).length, 3, 'English home translations matc
 assert.ok(fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels map to history and settings');
 assert.ok(en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels map to history and settings');
 assert.ok(!enhancements.includes('بازی آنلاین') && !enhancements.includes('دوئل بلوتوث') && !enhancements.includes('Online play') && !enhancements.includes('Bluetooth duel'), 'Legacy online and Bluetooth labels are removed from localization');
+
+assert.ok(app.includes("go depth 11"), 'professional review uses a deeper local AI search');
+assert.ok(app.includes("analysisCurrent.phase==='before'") && app.includes("analysisCurrent.after"), 'each move is compared before and after');
+assert.ok(app.includes('اشتباه فاحش') && app.includes('میانگین افت ارزیابی'), 'analysis grades moves and summarizes the game');
+assert.ok(app.includes('پیشنهاد هوش مصنوعی') && !app.includes('پیشنهاد Stockfish'), 'player-facing analysis uses friendly AI language');
+
 console.log('PASS: three home cards, correct Persian/English labels, no legacy online/Bluetooth/tournament labels, unfinished-game close behavior, AI/settings/history handlers and clean update cache.');
