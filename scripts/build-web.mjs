@@ -27,7 +27,6 @@ try {
 } catch (error) {
   console.warn('Balanced puzzle download skipped; the app will use its online fallback and local starter set:', error.message);
 }
-await mkdir(join(out, 'engine/vendor'), { recursive: true });
 await mkdir(join(out, 'engine/runtime'), { recursive: true });
 // Stockfish JS and its matching WASM are colocated and loaded directly as a Web Worker.\nawait mkdir(join(out, 'vendor'), { recursive: true });
 
@@ -39,7 +38,6 @@ const sfDir = join(root, 'node_modules/stockfish/bin');
 for (const file of ['stockfish-19-single.js', 'stockfish-19-single.wasm']) {
   const source = join(sfDir, file);
   if (!existsSync(source)) throw new Error('Missing Stockfish distribution file: ' + file);
-  await cp(source, join(out, 'engine/vendor', file));
 }
 await cp(join(sfDir, 'stockfish-19-single.js'), join(out, 'engine/runtime/stockfish.js'));
 await cp(join(sfDir, 'stockfish-19-single.wasm'), join(out, 'engine/runtime/stockfish.wasm'));
