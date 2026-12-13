@@ -20,14 +20,14 @@
   };
   // Keep localization aligned with the three real home cards in index.html.
   const homeFa = [
-    ['دوئل بلوتوث','بازی دونفرهٔ آفلاین با دو گوشی'],
     ['بازی با هوش مصنوعی','حریف هوشمند · قدرت ۱ تا ۱۰۰'],
+    ['دوئل بلوتوث','بازی دونفرهٔ آفلاین با دو گوشی'],
     ['سوابق بازی‌ها و تحلیل','مرور بازی‌های ذخیره‌شده و تحلیل حرکت‌ها'],
     ['تنظیمات','قدرت حریف، صفحه، مهره‌ها، صدا و زبان']
   ];
   const homeEn = [
-    ['Bluetooth duel','Offline two-player match between phones'],
     ['Play against AI','Smart opponent · strength 1–100'],
+    ['Bluetooth duel','Offline two-player match between phones'],
     ['Game history & analysis','Review saved games and move analysis'],
     ['Settings','Opponent strength, board, pieces, sound and language']
   ];
