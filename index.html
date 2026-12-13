@@ -17,6 +17,16 @@
   <link rel="stylesheet" href="./royal-emerald-design-upgrade.css?v=1">
   <link rel="stylesheet" href="./royal-customization-gallery.css?v=1">
   <title>ROYAL CHESS | شطرنج سلطنتی</title>
+<style>
+.academy-screen{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:#071914;min-height:100dvh}
+.academy-appbar{height:58px;min-height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:linear-gradient(110deg,#123a2d,#0b211a);border-bottom:1px solid #8d744044;color:#ead9ad}
+.academy-back{border:1px solid #8d744066;background:#ffffff08;color:#f0dfb4;border-radius:10px;padding:8px 12px;font:inherit;font-size:12px}
+.academy-appbrand{display:flex;align-items:center;gap:8px;font-size:13px}.academy-appbrand>span{font-size:23px;color:#e5c779}.academy-appbrand small{font:9px Georgia,serif;letter-spacing:1px;color:#c7a85e;direction:ltr}
+.academy-appstatus{font-size:10px;color:#9ed7b2;border:1px solid #4b8e684d;padding:5px 8px;border-radius:20px}
+.academy-screen iframe{width:100%;height:calc(100dvh - 58px);border:0;flex:1;background:#061b18}
+body.academy-active{overflow:hidden}
+.academy-home-card .home-card-icon{color:#c8a75c}
+</style>
 </head>
 <body class="light-classic royal-emerald" data-home-design="emerald-royal-01">
 <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -45,6 +55,7 @@
       <div class="home-menu royal-main-menu">
         <button type="button" class="home-card royal-action" id="enterArena" aria-label="شروع بازی با هوش مصنوعی"><span class="home-card-icon" aria-hidden="true">♟</span><span class="home-card-copy"><b>بازی با هوش مصنوعی</b><small>بازی تک‌نفره · هوش مصنوعی آفلاین</small></span><span class="home-card-arrow" aria-hidden="true">‹</span></button>
         <button type="button" class="home-card royal-action" id="openBluetoothDuel"><span class="home-card-icon">♞</span><span class="home-card-copy"><b>دوئل بلوتوث</b><small>بازی دونفرهٔ آفلاین با دو گوشی</small></span><span class="home-card-arrow">‹</span></button>
+        <button type="button" class="home-card royal-action academy-home-card" id="openAcademy" aria-label="ورود به آکادمی شطرنج"><span class="home-card-icon">♛</span><span class="home-card-copy"><b>آکادمی شطرنج</b><small>آموزش تاکتیک‌ها · معماهای واقعی · پیشرفت شخصی</small></span><span class="home-card-arrow">‹</span></button>
         <button type="button" class="home-card royal-action" id="openHistory"><span class="home-card-icon">♜</span><span class="home-card-copy"><b>سوابق و تحلیل بازی‌ها</b><small>بازی‌های ذخیره‌شده و مرور حرکت‌ها</small></span><span class="home-card-arrow">‹</span></button>
         <button type="button" class="home-card royal-action" id="settingsOpenTile"><span class="home-card-icon">⚙</span><span class="home-card-copy"><b>تنظیمات</b><small>قدرت حریف، صفحه، مهره‌ها و صدا</small></span><span class="home-card-arrow">‹</span></button>
       </div>
@@ -59,6 +70,16 @@
   <footer class="landing-footer"><span>ROYAL CHESS</span><span>ساخته‌شده برای عشق به شطرنج</span><span>بدون تبلیغات · همیشه</span><span class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</span></footer>
 </main>
 
+
+<!-- Integrated full-screen tactical academy -->
+<main id="academyScreen" class="academy-screen" hidden aria-hidden="true">
+  <header class="academy-appbar">
+    <button type="button" id="academyBack" class="academy-back" aria-label="بازگشت به صفحهٔ اصلی">‹ <span>بازگشت</span></button>
+    <div class="academy-appbrand"><span>♛</span><b>آکادمی شطرنج</b><small>ROYAL CHESS</small></div>
+    <span class="academy-appstatus">آفلاین</span>
+  </header>
+  <iframe id="academyFrame" title="آکادمی تاکتیک رویال چس" src="./academy-standalone/index.html" loading="eager" allow="fullscreen"></iframe>
+</main>
 
 <!-- Dedicated full-screen chess arena -->
 <main id="gameScreen" class="game-screen" hidden>
