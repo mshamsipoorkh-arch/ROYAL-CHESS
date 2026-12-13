@@ -11,6 +11,11 @@ const data=puzzleContext.window.ROYAL_ACADEMY_DATA;
 assert.equal(data.schemaVersion,1);
 assert.equal(data.packs.length,4);
 assert.ok(data.puzzles.length>=25);
+const core=['fork','pin','skewer'];
+for(const id of core)assert.ok(data.packs.some(p=>p.id===id),'missing prerequisite course '+id);
+const legendCandidates=data.puzzles.filter(p=>p.rating>=1900&&p.solution.length>=5);
+assert.ok(legendCandidates.length>=5,'Legend must have at least five validated multi-ply challenge positions');
+assert.ok(legendCandidates.every(p=>p.solution.length>=5&&p.rating>=1900),'Legend candidate threshold is inconsistent');
 const ids=new Set();
 for(const pack of data.packs){
  const list=data.puzzles.filter(p=>p.pack===pack.id);
@@ -26,4 +31,4 @@ for(const pack of data.packs){
   for(const uci of p.solution)assert.ok(apply(uci),'illegal solution move '+p.id+' '+uci);
  }
 }
-console.log('PASS standalone academy: '+data.packs.length+' packs, '+data.puzzles.length+' puzzles; every FEN, setup move and full solution line is legal.');
+console.log('PASS standalone academy: '+data.packs.length+' packs, '+data.puzzles.length+' puzzles, '+legendCandidates.length+' Legend candidates; every FEN, setup move and full solution line is legal.');
