@@ -2,6 +2,9 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
+// The full multi-motif Legend curriculum is generated and bundled before any app assets are copied.
+await import('./build-legend-puzzles.mjs');
+
 const root = process.cwd();
 const out = join(root, 'www');
 // Always rebuild from a clean output directory so removed engine versions cannot survive in stale bundles.
@@ -14,20 +17,11 @@ await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 await cp(join(root, 'puzzles'), join(out, 'puzzles'), { recursive: true });
 await cp(join(root, 'academy'), join(out, 'academy'), { recursive: true });
 await cp(join(root, 'academy-standalone'), join(out, 'academy-standalone'), { recursive: true });
-// Bundle the balanced CC0 puzzle selection when the public source is reachable.
-// The local 300-position starter remains available if this optional download is unavailable.
+// The pinned 1,000-position CC0 source and generated Legend curriculum were downloaded and validated above.
 const balancedPuzzlePath = join(out, 'puzzles/lichess-balanced-1000.csv');
-try {
-  const puzzleResponse = await fetch('https://huggingface.co/datasets/manoletre/chess-puzzles-1k/resolve/main/benchmark.csv', { signal: AbortSignal.timeout(30000) });
-  if (!puzzleResponse.ok) throw new Error('HTTP ' + puzzleResponse.status);
-  const puzzleCsv = await puzzleResponse.text();
-  const puzzleLines = puzzleCsv.trim().split(/\r?\n/);
-  if (!puzzleCsv.startsWith('PuzzleId,FEN,Moves,') || puzzleLines.length !== 1001) throw new Error('Unexpected puzzle dataset format or row count');
-  await writeFile(balancedPuzzlePath, puzzleCsv, 'utf8');
-  console.log('Bundled balanced Lichess puzzle selection (' + (puzzleLines.length - 1) + ' puzzles).');
-} catch (error) {
-  console.warn('Balanced puzzle download skipped; the app will use its online fallback and local starter set:', error.message);
-}
+if (!existsSync(join(root, 'puzzles/lichess-balanced-1000.csv'))) throw new Error('Required offline CC0 puzzle bundle is missing.');
+console.log('Bundled 1,000 CC0 Lichess puzzles and the generated multi-motif Legend curriculum.');
+
 await mkdir(join(out, 'engine/runtime'), { recursive: true });
 // Stockfish JS and its matching WASM are colocated and loaded directly as a Web Worker.\nawait mkdir(join(out, 'vendor'), { recursive: true });
 
