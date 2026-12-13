@@ -103,7 +103,7 @@ function showLegendHall(){
  const candidates=Array.isArray(data.legendPuzzles)?data.legendPuzzles:[];
  if(!legendGate().unlocked||candidates.length<30)return;
  pack={id:'legend',title:'آکادمی لجند',tone:'محاسبهٔ چندمرحله‌ای',description:'در این چالش‌ها باید خط اصلی را چند حرکت جلوتر ببینی. پس از هر حرکت، پاسخ اجباری حریف را روی صفحه دنبال کن و ایدهٔ ترکیب را تا پایان محاسبه کن.'};
- puzzles=candidates;index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مرحلهٔ نخبگان · LEGEND TRIAL';$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle();setMentor(activeMentor,'start');
+ puzzles=candidates;index=0;$('homeView').hidden=true;$('legendView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مرحلهٔ نخبگان · LEGEND TRIAL';$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle();setMentor(activeMentor,'start');
 }
 function openPuzzle(preserveEvidence=false){
  if(!puzzles.length)return;
