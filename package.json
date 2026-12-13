@@ -9,7 +9,7 @@
     "test:engine": "node scripts/test-engine.mjs",
     "build:android": "npm run build:web && npx cap sync android",
     "test:academy": "node scripts/test-academy.mjs",
-    "test:academy-standalone": "node scripts/test-academy-standalone.mjs",
+    "test:academy-standalone": "node scripts/build-legend-puzzles.mjs && node scripts/test-academy-standalone.mjs",
     "test:home": "node --check app.js && node scripts/test-home.mjs",
     "test:bluetooth": "node --check scripts/install-android-bluetooth.mjs && node scripts/test-bluetooth-installer.mjs",
     "desktop:dev": "npm run build:web && electron .",
