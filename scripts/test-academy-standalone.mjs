@@ -56,4 +56,4 @@ for(const pack of data.packs){
   for(const uci of p.solution)assert.ok(apply(uci),'illegal solution move '+p.id+' '+uci);
  }
 }
-console.log('PASS standalone academy: '+data.packs.length+' packs, '+data.puzzles.length+' puzzles, '+legendCandidates.length+' Legend candidates; every FEN, setup move and full solution line is legal.');
+console.log('PASS standalone academy: '+data.packs.length+' foundation packs, '+data.puzzles.length+' foundation puzzles, '+data.legendPuzzles.length+' offline Legend positions; every FEN, setup move and full solution line is legal.');
