@@ -13,6 +13,11 @@ assert.ok(pkg.includes('"version": "1.0.0"'), 'package metadata is promoted to s
 assert.ok(manifest.includes('./assets/icon.svg') && icon.includes('viewBox="0 0 512 512"'), 'stable app manifest points to the custom square launcher icon');
 assert.ok(html.includes('class="top-brand-mark"') && html.includes('application-name'), 'home screen carries the stable Royal Chess brand identity');
 const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'), html.indexOf('<div class="home-footer-note">'));
+assert.ok(menu.includes('id="openAcademy"') && menu.indexOf('id="openBluetoothDuel"') < menu.indexOf('id="openAcademy"') && menu.indexOf('id="openAcademy"') < menu.indexOf('id="settingsOpenTile"'), 'Academy card sits after Bluetooth duel and before Settings');
+assert.ok(html.includes('id="academyScreen"') && html.includes('id="academyFrame"') && html.includes('./academy-standalone/index.html'), 'Home opens the integrated full-screen academy');
+assert.ok(app.includes("$('openAcademy')?.addEventListener('click',openAcademy)") && app.includes('function closeAcademy()'), 'Academy entry and back navigation are connected');
+assert.ok(build.includes("cp(join(root, 'academy-standalone'), join(out, 'academy-standalone')"), 'Academy files are included in the Android web build');
+assert.ok(sw.includes('./academy-standalone/index.html') && sw.includes('./academy-standalone/vendor/chess.js'), 'Academy HTML and chess rules library are precached for offline use');
 assert.ok(menu.includes('id="enterArena"'), 'AI play remains on home');
 assert.ok(html.indexOf('id="enterArena"') < html.indexOf('id="openBluetoothDuel"'), 'AI card precedes Bluetooth duel card in the actual home markup');
 assert.ok(!html.includes('\\n'), 'Settings markup must not render literal escaped newline sequences');
@@ -24,7 +29,7 @@ for (const removed of ['openOnline','openTournament','openEngineUpdates','openPr
 assert.ok(!html.includes('engine-updater.js'), 'Updater script must not ship');
 assert.ok(!build.includes('engine-updater.js'), 'Updater must not be copied into Android bundle');
 assert.ok(!sw.includes('royal-chess-engine-updates'), 'Service worker must not retain update cache');
-assert.ok(sw.includes('royal-chess-shell-v56'), 'Shell cache must be versioned');
+assert.ok(sw.includes('royal-chess-shell-v57'), 'Shell cache must be versioned');
 assert.ok(app.includes("new URL('./engine/runtime/stockfish.js',document.baseURI)"), 'Android loads the Stockfish worker directly from its colocated JS/WASM runtime');
 assert.ok(!app.includes("./engine/stockfish-loader.js"), 'No intermediate importScripts worker wrapper is used');
 assert.ok(sw.includes("'./engine/runtime/stockfish.js'") && sw.includes("'./engine/runtime/stockfish.wasm'"), 'Service worker precaches direct Stockfish JS and WASM');
@@ -53,12 +58,12 @@ assert.ok(app.includes("else fresh();});") && app.includes("if(gameScreen.hidden
 assert.ok(app.includes("closeUnfinishedMatch") && app.includes("fresh();leaveArena()"), 'Saving a new level closes an unfinished match and returns home');
 const fa = enhancements.slice(enhancements.indexOf('const homeFa ='), enhancements.indexOf('const homeEn ='));
 const en = enhancements.slice(enhancements.indexOf('const homeEn ='), enhancements.indexOf('function applyLanguage'));
-assert.equal((fa.match(/\['/g) || []).length, 4, 'Persian home translations match four home cards');
-assert.equal((en.match(/\['/g) || []).length, 4, 'English home translations match four home cards');
-assert.ok(fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels map to history and settings');
-assert.ok(fa.indexOf("['بازی با هوش مصنوعی'") < fa.indexOf("['دوئل بلوتوث'"), 'Persian labels follow AI then Bluetooth card order');
-assert.ok(en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels map to history and settings');
-assert.ok(en.indexOf("['Play against AI'") < en.indexOf("['Bluetooth duel'"), 'English labels follow AI then Bluetooth card order');
+assert.equal((fa.match(/\['/g) || []).length, 5, 'Persian home translations match four home cards');
+assert.equal((en.match(/\['/g) || []).length, 5, 'English home translations match four home cards');
+assert.ok(fa.includes('آکادمی شطرنج') && fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels map to history and settings');
+assert.ok(fa.indexOf("['بازی با هوش مصنوعی'") < fa.indexOf("['دوئل بلوتوث'") && fa.indexOf("['دوئل بلوتوث'") < fa.indexOf("['آکادمی شطرنج'"), 'Persian labels follow AI, Bluetooth, then Academy order');
+assert.ok(en.includes('Chess Academy') && en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels map to history and settings');
+assert.ok(en.indexOf("['Play against AI'") < en.indexOf("['Bluetooth duel'") && en.indexOf("['Bluetooth duel'") < en.indexOf("['Chess Academy'"), 'English labels follow AI, Bluetooth, then Academy card order');
 assert.ok(enhancements.includes('دوئل بلوتوث') && enhancements.includes('Bluetooth duel'), 'Bluetooth duel is localized in both languages');
 
 assert.ok(app.includes("go depth 11"), 'professional review uses a deeper local AI search');
