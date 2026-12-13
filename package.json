@@ -15,16 +15,15 @@
     "desktop:dist": "npm run build:web && electron-builder --win nsis portable --x64",
     "test:desktop": "node --check desktop/main.cjs && node --check desktop/static-server.cjs && node scripts/test-desktop.mjs"
   },
-  "dependencies": {
+  "dependencies": {},
+  "devDependencies": {
     "@capacitor/android": "7.4.3",
+    "@capacitor/cli": "7.4.3",
     "@capacitor/core": "7.4.3",
     "chess.js": "0.10.3",
-    "stockfish": "19.0.2"
-  },
-  "devDependencies": {
-    "@capacitor/cli": "7.4.3",
     "electron": "^45.0.0",
-    "electron-builder": "^26.0.0"
+    "electron-builder": "^26.0.0",
+    "stockfish": "19.0.2"
   },
   "build": {
     "appId": "com.royalchess.desktop",
@@ -66,6 +65,7 @@
     },
     "portable": {
       "artifactName": "Royal-Chess-${version}-Portable-${arch}.${ext}"
-    }
+    },
+    "npmRebuild": false
   }
 }
