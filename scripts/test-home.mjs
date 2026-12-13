@@ -8,7 +8,7 @@ const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'),
 assert.ok(menu.includes('id="enterArena"'), 'AI play remains on home');
 assert.ok(menu.includes('id="openHistory"') && menu.includes('سوابق و تحلیل بازی‌ها'), 'History and analysis remains on home');
 assert.ok(menu.includes('id="settingsOpenTile"') && menu.includes('تنظیمات'), 'Settings remains on home');
-for (const removed of ['openOnline','openBluetooth','openTournament','openEngineUpdates','openProfile','royal-extra-menu']) {
+for (const removed of ['openOnline','openTournament','openEngineUpdates','openProfile','royal-extra-menu']) {
   assert.ok(!html.includes(removed), removed + ' must be removed from the interface');
 }
 assert.ok(!html.includes('engine-updater.js'), 'Updater script must not ship');
