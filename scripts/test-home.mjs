@@ -84,6 +84,11 @@ assert.ok(app.includes('cleanSolved') && app.includes('p.clean>=p.required'), 'c
 assert.ok(app.includes("['fork','pin','skewer'].includes(p.id)"), 'profile evaluates the three actual foundation packs');
 assert.ok(html.includes('id="profileAcademy"') && html.includes('id="profileAcademyNote"'), 'profile includes an Academy skill progress area and an explanatory note');
 assert.ok(!app.includes("['🔥','سه برد پیاپی',false]") && !app.includes("['🧠','استاد معماها',false]") && !app.includes("['🏆','قهرمان تورنمنت',false]"), 'profile no longer displays permanently hard-coded placeholder achievements');
+assert.ok(app.includes('function saveAnalysisReport()') && app.includes("royal.analysis.reports"), 'completed engine reviews are persisted locally as coach reports');
+assert.ok(app.includes('analysisResults.length!==reviewMoves.length') && app.includes('saveAnalysisReport();'), 'only complete move-by-move analyses are saved as full reports');
+assert.ok(app.includes('profileCoachNote') && app.includes('reviewFlags'), 'player profile summarizes stored coach findings without inventing tactical labels');
+assert.ok(html.includes('id="profileCoachNote"'), 'player profile contains the saved coach report summary');
+
 console.log('PASS: independent SVG families, offline cache, piece selection, and existing navigation/engine/Bluetooth regressions.');
 
 assert.ok(app.includes("reviewIndex=0"), 'analysis review opens at the first move');
