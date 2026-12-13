@@ -7,10 +7,26 @@ const {Chess}=require('chess.js');
 const puzzleSource=await readFile(new URL('../academy-standalone/puzzles.js',import.meta.url),'utf8');
 const puzzleContext={window:{}};
 runInNewContext(puzzleSource,puzzleContext);
+const legendSource=await readFile(new URL('../academy-standalone/legend-puzzles.js',import.meta.url),'utf8');
+runInNewContext(legendSource,puzzleContext);
 const data=puzzleContext.window.ROYAL_ACADEMY_DATA;
 assert.equal(data.schemaVersion,1);
 assert.equal(data.packs.length,4);
 assert.ok(data.puzzles.length>=25);
+assert.ok(Array.isArray(data.legendPuzzles)&&data.legendPuzzles.length>=30,'release Legend curriculum must contain at least 30 curated multi-motif positions');
+assert.equal(data.legendSource?.license,'CC0','Legend curriculum must retain CC0 source metadata');
+const legendIds=new Set(),legendGames=new Set();
+for(const p of data.legendPuzzles){
+ assert.ok(!legendIds.has(p.id),'duplicate Legend puzzle id '+p.id);legendIds.add(p.id);
+ assert.ok(p.pack==='legend'&&p.motifs.length>=2&&p.motifsFa.length>=2,'Legend position must carry at least two explicit tactical motifs: '+p.id);
+ assert.ok(p.source&&p.sourceGameId&&p.license==='CC0','Legend provenance metadata missing: '+p.id);
+ assert.ok(!legendGames.has(p.sourceGameId),'Legend positions must not repeat source games: '+p.sourceGameId);legendGames.add(p.sourceGameId);
+ const game=new Chess(p.fen);
+ const apply=uci=>{const move={from:uci.slice(0,2),to:uci.slice(2,4)};if(uci.length>4)move.promotion=uci[4];return game.move(move)};
+ assert.ok(apply(p.setupMove),'illegal Legend setup move '+p.id);
+ for(const uci of p.solution)assert.ok(apply(uci),'illegal Legend solution move '+p.id+' '+uci);
+}
+
 const academyController=await readFile(new URL('../academy-standalone/academy.js',import.meta.url),'utf8');
 assert.ok(academyController.includes("const ATTEMPT_STORE='royal.academy.attempts.v1'"),'Academy must use a versioned append-only attempt evidence store');
 for(const event of ['started','illegal_move','wrong_move','correct_move','hint_used','solution_revealed','completed','reset'])assert.ok(academyController.includes("'"+event+"'"),'missing attempt evidence event '+event);
