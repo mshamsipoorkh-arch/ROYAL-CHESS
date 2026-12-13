@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { runInNewContext } from 'node:vm';
 const require=createRequire(import.meta.url);
 const {Chess}=require('chess.js');
-const data=JSON.parse(await readFile(new URL('../puzzles.json',import.meta.url),'utf8'));
+const puzzleSource=await readFile(new URL('../academy-standalone/puzzles.js',import.meta.url),'utf8');
+const puzzleContext={window:{}};
+runInNewContext(puzzleSource,puzzleContext);
+const data=puzzleContext.window.ROYAL_ACADEMY_DATA;
 assert.equal(data.schemaVersion,1);
 assert.equal(data.packs.length,4);
 assert.ok(data.puzzles.length>=25);
