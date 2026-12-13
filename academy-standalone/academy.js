@@ -38,11 +38,16 @@ function openPuzzle(preserveEvidence=false){
  if(!puzzles.length)return;
  const p=puzzles[index];game=new Chess(p.fen);selected=null;expectedIndex=0;if(!preserveEvidence){hintStage=0;showingSolution=false;attempts=0;mistakes=0;}
  const setup=applyUci(p.setupMove);if(!setup)throw new Error('Invalid forced setup move: '+p.id);solverColor=game.turn();
+ const playerColor=solverColor==='w'?'سفید':'سیاه';
+ const playerMoves=Math.ceil(p.solution.length/2);
+ $('playerColorLabel').textContent='مهره‌های شما: '+playerColor;
+ $('turnLabel').textContent='شروع: نوبت '+playerColor;
+ $('questionText').textContent='حریف حرکت '+san(setup)+' را انجام داده است. حالا با مهره‌های '+playerColor+' بازی می‌کنی؛ خط حل این تمرین '+playerMoves+' حرکتِ توست. بهترین ادامه را روی صفحه پیدا کن.';
  $('puzzleNumber').textContent='معمای '+(index+1)+' از '+puzzles.length;
  $('difficulty').textContent=p.difficulty;$('ratingLabel').textContent='درجهٔ معما '+p.rating;
- $('turnLabel').textContent=game.turn()==='w'?'نوبت سفید':'نوبت سیاه';
+ $('turnLabel').textContent='نوبت فعلی: '+(game.turn()==='w'?'سفید':'سیاه');
  $('questionTitle').textContent=pack.id==='legend'?'ترکیب را تا پایان محاسبه کن':pack.title+'؛ حرکت دقیق را پیدا کن';
- $('questionText').textContent=pack.id==='legend'?'این موقعیت در سطح پیشرفته انتخاب شده است. پس از حرکت اجباری حریف، بهترین ادامه را بدون حدس پیدا کن.':'حریف حرکت '+san(setup)+' را انجام داده است. حالا نوبت توست. بهترین ادامه را روی صفحه پیدا کن.';
+ $('questionText').textContent='حریف حرکت '+san(setup)+' را انجام داده است. حالا با مهره‌های '+playerColor+' بازی می‌کنی؛ خط حل این تمرین '+playerMoves+' حرکتِ توست. بهترین ادامه را روی صفحه پیدا کن.';
  $('feedback').className='feedback';$('feedback').textContent='مهره را انتخاب کن و سپس خانهٔ مقصد را لمس کن.';
  $('hintBox').hidden=true;$('explainBox').hidden=true;$('nextBtn').disabled=true;$('nextBtn').textContent=index===puzzles.length-1?'بازگشت به فصل‌ها':'معمای بعدی ←';
  $('sourceLink').href=p.source;$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
