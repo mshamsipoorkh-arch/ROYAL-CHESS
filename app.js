@@ -60,7 +60,7 @@
       engine.onerror=e=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('خطا در اجرای Stockfish');message.textContent='بارگذاری موتور ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
       engine.onmessageerror=()=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با موتور شطرنج قطع شد.';};
       engine.postMessage('uci');status('در حال بارگذاری مستقیم Stockfish 19 Full…');
-      engineInitTimer=window.setTimeout(()=>{if(engine===initializingEngine&&!engineReady){status('موتور پاسخ نمی‌دهد');message.textContent='Stockfish آماده نشد. خطای بارگذاری Worker یا فایل WASM رخ داده است؛ موتور را دوباره راه‌اندازی کنید.';}},20000);
+      engineInitTimer=window.setTimeout(()=>{if(engine===initializingEngine&&!engineReady){status('موتور پاسخ نمی‌دهد');message.textContent='Stockfish آماده نشد. خطای بارگذاری Worker یا فایل WASM رخ داده است؛ موتور را دوباره راه‌اندازی کنید.';}},45000);
     }catch(e){status('موتور در دسترس نیست');}
   }
   function buildReviewMoves(pgn){
