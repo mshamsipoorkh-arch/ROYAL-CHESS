@@ -70,3 +70,12 @@ assert.ok(academyController.includes('function mentorPortrait('), 'Mentor portra
 assert.ok(academyController.includes('function paintMentorMood('), 'Mentor portraits react to lesson outcomes');
 assert.ok(academyController.includes('function feedback(msg,type)')&&academyController.includes('mentorLine(mentorKind)'), 'Feedback updates the selected mentor dialogue');
 assert.ok(academyController.includes('mentorPortrait(id,'), 'Selected mentor avatar updates with mentor identity');
+
+
+const academyEntrance=academyHtml;
+assert.ok(academyEntrance.includes('آکادمی سلطنتی')&&academyEntrance.includes('THE GRAND ACADEMY'),'premium Academy entrance must be present');
+assert.ok(academyEntrance.includes('id="legendView"')&&academyEntrance.includes('تالار افسانه‌ها'),'Legend must have a distinct dedicated hall');
+assert.ok(academyEntrance.includes('id="startLegendTrial"'),'Legend hall must have an explicit trial entry');
+assert.ok(!academyEntrance.includes('homeMentorSpeak')&&!academyEntrance.includes('lessonMentorSpeak'),'mentor experience is text-first without voice controls');
+assert.ok(academyCss.includes('.academy-masthead')&&academyCss.includes('.legend-hall'),'velvet Academy and separate Legend hall styles must ship');
+assert.ok(academyController.includes('function showLegendHall()')&&academyController.includes("addEventListener('click',showLegendHall)"),'Legend gate must open its dedicated hall before entering trial');
