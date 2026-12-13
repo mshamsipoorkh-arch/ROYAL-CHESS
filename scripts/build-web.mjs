@@ -23,7 +23,8 @@ if (!existsSync(join(root, 'puzzles/lichess-balanced-1000.csv'))) throw new Erro
 console.log('Bundled 1,000 CC0 Lichess puzzles and the generated multi-motif Legend curriculum.');
 
 await mkdir(join(out, 'engine/runtime'), { recursive: true });
-// Stockfish JS and its matching WASM are colocated and loaded directly as a Web Worker.\nawait mkdir(join(out, 'vendor'), { recursive: true });
+// Stockfish JS and its matching WASM are colocated and loaded directly as a Web Worker.
+await mkdir(join(out, 'vendor'), { recursive: true });
 
 const chess = join(root, 'node_modules/chess.js/chess.js');
 if (!existsSync(chess)) throw new Error('Pinned chess.js browser bundle not found');
