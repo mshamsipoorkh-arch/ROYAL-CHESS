@@ -20,8 +20,8 @@ if (!activity.includes('RoyalBluetoothPlugin.class')) {
     'import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;'
   );
   activity = activity.replace(
-    /public class MainActivity extends BridgeActivity\\s*\\{\\s*\\}/,
-    'public class MainActivity extends BridgeActivity {\\n  @Override\\n  public void onCreate(Bundle savedInstanceState) {\\n    registerPlugin(RoyalBluetoothPlugin.class);\\n    super.onCreate(savedInstanceState);\\n  }\\n}'
+    /public class MainActivity extends BridgeActivity\s*\{\s*\}/,
+    'public class MainActivity extends BridgeActivity {\n  @Override\n  public void onCreate(Bundle savedInstanceState) {\n    registerPlugin(RoyalBluetoothPlugin.class);\n    super.onCreate(savedInstanceState);\n  }\n}'
   );
   if (!activity.includes('RoyalBluetoothPlugin.class')) {
     throw new Error('Could not safely register RoyalBluetoothPlugin in generated MainActivity.');
@@ -39,11 +39,11 @@ const permissions = [
 for (const permission of permissions) {
   const name = permission.match(/android:name="([^"]+)"/)[1];
   if (!manifest.includes('android:name="' + name + '"')) {
-    manifest = manifest.replace('<application', permission + '\\n  <application');
+    manifest = manifest.replace('<application', permission + '\n  <application');
   }
 }
 if (!manifest.includes('android.hardware.bluetooth')) {
-  manifest = manifest.replace('<application', '  <uses-feature android:name="android.hardware.bluetooth" android:required="false" />\\n  <application');
+  manifest = manifest.replace('<application', '  <uses-feature android:name="android.hardware.bluetooth" android:required="false" />\n  <application');
 }
 await writeFile(manifestPath, manifest);
 console.log('Installed RoyalBluetoothPlugin, registered it with Capacitor, and added Android Bluetooth permissions.');
