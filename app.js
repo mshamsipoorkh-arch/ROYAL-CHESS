@@ -383,10 +383,6 @@
     if(board){boardThemeIds.forEach(theme=>board.classList.remove('theme-'+theme));board.classList.add('theme-'+boardStyle);board.dataset.pieceStyle=pieceStyle;}
     document.body.classList.toggle('royal-dark',$('darkMode').checked);
     document.querySelectorAll('#board .piece').forEach(p=>{pieceThemeIds.forEach(style=>p.classList.remove('style-'+style));p.classList.add('style-'+pieceStyle);});
-    const boardPreview=$('boardThemePreview'),piecePreview=$('pieceThemePreview');
-    if(boardPreview){boardThemeIds.forEach(theme=>boardPreview.classList.remove('theme-'+theme));boardPreview.classList.add('theme-'+boardStyle);}
-    if(piecePreview){piecePreview.dataset.pieceStyle=pieceStyle;pieceThemeIds.forEach(style=>piecePreview.classList.remove('style-'+style));piecePreview.classList.add('style-'+pieceStyle);piecePreview.querySelectorAll('.piece').forEach(p=>{pieceThemeIds.forEach(style=>p.classList.remove('style-'+style));p.classList.add('style-'+pieceStyle);});}
-    const previewLabel=$('customizationPreviewLabel');if(previewLabel)previewLabel.textContent=localStorage.getItem('royal.language')==='en'?'Live preview · your choices apply instantly to the chessboard.':'پیش‌نمایش زنده · انتخاب شما بلافاصله روی صفحهٔ بازی اعمال می‌شود.';
   }
   $('boardStyle').addEventListener('change',()=>{localStorage.setItem('royal.boardStyle',$('boardStyle').value);applyVisualPrefs();});
   $('pieceStyle').addEventListener('change',()=>{localStorage.setItem('royal.pieceStyle',$('pieceStyle').value);applyVisualPrefs();});
