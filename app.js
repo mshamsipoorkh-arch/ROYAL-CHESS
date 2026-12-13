@@ -181,11 +181,56 @@
   }
   function showFeature(title,description){$('featureTitle').textContent=title;$('featureText').textContent=description;$('featureModal').hidden=false;}
   function closeFeature(){$('featureModal').hidden=true;}
+  function readAcademyProgress(){
+    let progress={};
+    try{progress=JSON.parse(localStorage.getItem('royal.academy.standalone.v2')||localStorage.getItem('royal.academy.standalone.v1')||'{}');}catch(_){progress={};}
+    const solved=new Set(Array.isArray(progress.solved)?progress.solved:[]);
+    const cleanSolved=new Set(Array.isArray(progress.cleanSolved)?progress.cleanSolved:[]);
+    let data=null;
+    try{const frame=$('academyFrame');data=frame&&frame.contentWindow&&frame.contentWindow.ROYAL_ACADEMY_DATA||null;}catch(_){data=null;}
+    if(!data||!Array.isArray(data.packs)||!Array.isArray(data.puzzles))return{available:false,solved:solved.size,clean:cleanSolved.size,packs:[]};
+    const packs=data.packs.map(pack=>{
+      const items=data.puzzles.filter(p=>p.pack===pack.id);
+      const ids=new Set(items.map(p=>p.id));
+      const solvedCount=[...solved].filter(id=>ids.has(id)).length;
+      const cleanCount=[...cleanSolved].filter(id=>ids.has(id)).length;
+      return{id:pack.id,title:pack.title,total:items.length,solved:solvedCount,clean:cleanCount,required:Math.ceil(items.length*.8)};
+    });
+    return{available:true,solved:packs.reduce((n,p)=>n+p.solved,0),clean:packs.reduce((n,p)=>n+p.clean,0),packs};
+  }
   function showProfile(){
     const records=readGameRecords(),wins=records.filter(x=>x.outcome==='win').length,losses=records.filter(x=>x.outcome==='loss').length,draws=records.filter(x=>x.outcome==='draw').length,total=records.length;
-    $('profileStats').innerHTML=[[''+total,'کل بازی‌ها'],[''+wins,'پیروزی'],[''+losses,'شکست'],[''+draws,'مساوی'],[(total?Math.round(wins/total*100):0)+'٪','درصد پیروزی'],[''+(records.reduce((m,x)=>Math.max(m,x.moves||0),0)),'بیشترین تعداد حرکت']].map(x=>'<div class="profile-stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
-    const badges=[['♛','اولین پیروزی',wins>=1],['⚔','ده پیروزی',wins>=10],['🔥','سه برد پیاپی',false],['🧠','استاد معماها',false],['🏆','قهرمان تورنمنت',false],['♜','صد بازی',total>=100]];
-    $('achievementGrid').innerHTML=badges.map(x=>'<div class="achievement '+(x[2]?'':'locked')+'"><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
+    const academy=readAcademyProgress();
+    $('profileStats').innerHTML=[[''+total,'کل بازی‌ها'],[''+wins,'پیروزی'],[''+losses,'شکست'],[''+draws,'مساوی'],[(total?Math.round(wins/total*100):0)+'٪','درصد پیروزی'],[''+academy.solved,'معمای حل‌شده'],[''+academy.clean,'حل مستقل بدون راهنما'],[''+(records.reduce((m,x)=>Math.max(m,x.moves||0),0)),'بیشترین تعداد حرکت']].map(x=>'<div class="profile-stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
+    const core=academy.packs.filter(p=>['fork','pin','skewer'].includes(p.id));
+    const badgeRows=[
+      ['♛','اولین پیروزی',wins>=1],
+      ['⚔','ده پیروزی',wins>=10],
+      ['♞','نخستین معمای تاکتیکی',academy.solved>=1],
+      ['♝','آچمزی بی‌راهنما',!!core.find(p=>p.id==='pin'&&p.total>0&&p.clean>=p.required)],
+      ['👑','سه‌گانه تاکتیکی',core.length===3&&core.every(p=>p.total>0&&p.clean>=p.required)],
+      ['♜','صد بازی',total>=100]
+    ];
+    $('achievementGrid').innerHTML=badgeRows.map(x=>'<div class="achievement '+(x[2]?'':'locked')+'"><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
+    const academyHost=$('profileAcademy');academyHost.replaceChildren();
+    if(!academy.available){
+      const unavailable=document.createElement('p');unavailable.className='muted';unavailable.textContent='برای نمایش جزئیات فصل‌ها، یک‌بار آکادمی را باز کن تا داده‌های آموزشی بارگذاری شوند.';academyHost.appendChild(unavailable);
+      $('profileAcademyNote').textContent='پیشرفت ذخیره‌شده حفظ شده است؛ جزئیات فصل‌ها هنوز در دسترس نیست.';
+    }else{
+      academy.packs.forEach(pack=>{
+        const card=document.createElement('div');card.className='profile-skill';
+        const top=document.createElement('div');top.className='profile-skill-head';
+        const title=document.createElement('b');title.textContent=pack.title;
+        const count=document.createElement('span');count.textContent=pack.solved+' از '+pack.total+' · مستقل: '+pack.clean;
+        top.append(title,count);
+        const track=document.createElement('div');track.className='profile-skill-track';
+        const fill=document.createElement('i');fill.style.width=(pack.total?Math.min(100,Math.round(pack.solved/pack.total*100)):0)+'%';track.appendChild(fill);
+        const foot=document.createElement('small');foot.textContent='برای احراز تسلط مستقل: '+pack.required+' حل بدون راهنما و خطا';
+        card.append(top,track,foot);academyHost.appendChild(card);
+      });
+      const focus=core.filter(p=>p.total>0).sort((a,b)=>(a.clean/a.required)-(b.clean/b.required))[0];
+      $('profileAcademyNote').textContent=focus?'پیشنهاد تمرین بر اساس پیشرفت ثبت‌شده: مرور فصل «'+focus.title+'». این شاخص، پیشرفت معماهاست و رتبه قدرت بازی محسوب نمی‌شود.':'پیشرفت آموزشی ثبت شده است؛ فصل‌های پایه پس از بارگذاری داده‌ها نمایش داده می‌شوند.';
+    }
     $('profileRecent').innerHTML=records.slice(0,8).map(x=>'<div class="recent-game"><span>'+({win:'پیروزی',loss:'شکست',draw:'مساوی'}[x.outcome])+' · سطح '+x.level+'</span><span>'+new Date(x.date).toLocaleDateString('fa-IR')+'</span></div>').join('')||'<p class="muted">هنوز بازی پایان‌یافته‌ای ثبت نشده است.</p>';
     $('profileModal').hidden=false;
   }
