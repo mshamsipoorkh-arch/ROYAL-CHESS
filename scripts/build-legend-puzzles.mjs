@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 const require=createRequire(import.meta.url);
 const {Chess}=require('chess.js');
 const root=process.cwd();
-const sourceUrl='https://huggingface.co/datasets/manoletre/chess-puzzles-1k/resolve/c8f425f60c58476cf20121932721b8250e598535/benchmark.csv';
+const sourceUrl='https://huggingface.co/datasets/manoletre/chess-puzzles-1k/resolve/main/benchmark.csv';
 const response=await fetch(sourceUrl,{signal:AbortSignal.timeout(45000)});
 if(!response.ok)throw new Error('Legend Academy source download failed: HTTP '+response.status);
 const csv=await response.text();
