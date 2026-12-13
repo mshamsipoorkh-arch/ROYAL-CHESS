@@ -90,6 +90,8 @@ assert.ok(app.includes('function saveAnalysisReport()') && app.includes("royal.a
 assert.ok(app.includes('analysisResults.length!==reviewMoves.length') && app.includes('saveAnalysisReport();'), 'only complete move-by-move analyses are saved as full reports');
 assert.ok(app.includes('profileCoachNote') && app.includes('reviewFlags'), 'player profile summarizes stored coach findings without inventing tactical labels');
 assert.ok(app.includes('coachNote:note') && app.includes("هوش مصنوعی ادامهٔ دقیق‌تری را پیشنهاد می‌دهد"), 'saved coach notes are grounded in the best move returned by local engine analysis');
+assert.ok(app.includes('analysisCurrent.pv=') && app.includes('خط محاسبه‌شدهٔ هوش مصنوعی'), 'analysis coach displays the validated local-engine principal variation in Persian');
+assert.ok(app.includes('pvSan') && app.includes('pv:Array.isArray(r.pv)'), 'saved coach reports retain a replayable principal variation');
 assert.ok(app.includes('item.color===report.playerColor') && app.includes('playerColor,updatedAt'), "profile weakness counts are restricted to the human player's own moves");
 
 assert.ok(html.includes('id="profileCoachNote"'), 'player profile contains the saved coach report summary');
