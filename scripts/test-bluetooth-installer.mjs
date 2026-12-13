@@ -11,7 +11,7 @@ try {
   const manifest = join(root, 'android/app/src/main/AndroidManifest.xml');
   await mkdir(join(root, 'native/android'), { recursive: true });
   await mkdir(join(root, 'android/app/src/main/java/com/royalchess/app'), { recursive: true });
-  await writeFile(activity, 'package com.royalchess.app;\nimport com.getcapacitor.BridgeActivity;\npublic class MainActivity extends BridgeActivity {}\n');
+  await writeFile(activity, 'package com.royalchess.app;\nimport com.getcapacitor.BridgeActivity;\npublic class MainActivity extends BridgeActivity { @Override public void onCreate(Bundle savedInstanceState) { super.onCreate(savedInstanceState); } }\n');
   await writeFile(manifest, '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:label="Royal Chess"></application></manifest>');
   await cp(join(process.cwd(), 'native/android/RoyalBluetoothPlugin.java'), join(root, 'native/android/RoyalBluetoothPlugin.java'));
   await cp(join(process.cwd(), 'scripts/install-android-bluetooth.mjs'), join(root, 'install-android-bluetooth.mjs'));
