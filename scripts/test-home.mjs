@@ -2,11 +2,11 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html, app, build, sw, enhancements, manifest, icon, pkg, css] = await Promise.all([
+const [html, app, build, sw, enhancements, manifest, icon, pkg, pieceFamilies, css] = await Promise.all([
   read('index.html'), read('app.js'), read('scripts/build-web.mjs'), read('sw.js'), read('royal-enhancements.js'), read('manifest.json'), read('assets/icon.svg'), read('package.json'), read('assets/royal-chess/piece-families.js'), read('royal-customization-gallery.css')
 ]);
 const pieceRegistry={ChessmenPieceSets:{'classic-staunton':{marker:'preserved'}}};
-runInNewContext(await read('assets/royal-chess/piece-families.js'),{window:pieceRegistry});
+runInNewContext(pieceFamilies,{window:pieceRegistry});
 assert.equal(pieceRegistry.ChessmenPieceSets['classic-staunton'].marker,'preserved','original Staunton family remains untouched');
 for(const family of ['neo-classic','royal-ornate'])assert.equal(Object.keys(pieceRegistry.ChessmenPieceSets[family].pieces).length,12,family+' supplies six pieces for both colors');
 assert.ok(pkg.includes('"version": "1.0.0"'), 'package metadata is promoted to stable 1.0.0');
