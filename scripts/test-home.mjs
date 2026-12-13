@@ -81,7 +81,7 @@ assert.ok(app.includes("pieceStyle!=='unicode'&&art"), 'changing the selector im
 assert.ok(['neo-classic','royal-ornate'].every(id=>css.includes('.piece.style-'+id)), 'new piece families have dedicated visual styling');
 assert.ok(app.includes('function readAcademyProgress()') && app.includes("royal.academy.standalone.v2"), 'player profile reads the real standalone Academy progress store');
 assert.ok(app.includes('cleanSolved') && app.includes('p.clean>=p.required'), 'clean mastery is calculated from independent solves and real per-pack thresholds');
-assert.ok(app.includes("id==='pin'") && app.includes("id==='fork'") && app.includes("id==='skewer'"), 'profile evaluates the three actual foundation packs');
+assert.ok(app.includes("['fork','pin','skewer'].includes(p.id)"), 'profile evaluates the three actual foundation packs');
 assert.ok(html.includes('id="profileAcademy"') && html.includes('id="profileAcademyNote"'), 'profile includes an Academy skill progress area and an explanatory note');
 assert.ok(!app.includes("['🔥','سه برد پیاپی',false]") && !app.includes("['🧠','استاد معماها',false]") && !app.includes("['🏆','قهرمان تورنمنت',false]"), 'profile no longer displays permanently hard-coded placeholder achievements');
 console.log('PASS: independent SVG families, offline cache, piece selection, and existing navigation/engine/Bluetooth regressions.');
