@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#082b25"><title>آکادمی تاکتیک | ROYAL CHESS</title>
+<link rel="stylesheet" href="./academy.css">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar"><a class="brand" href="./index.html" aria-label="آکادمی رویال چس"><span class="brand-mark">♔</span><span><b>ROYAL CHESS</b><small>TACTICAL ACADEMY</small></span></a><span class="offline"><i></i> کاملاً آفلاین</span></header>
+<main class="shell">
+<section id="homeView" class="view">
+ <div class="hero"><div class="eyebrow"><span></span> مدرسهٔ هوشمند شطرنج</div><h1>قدرت دیدنِ حرکت بعدی</h1><p>تاکتیک را فقط حفظ نکن؛ آن را روی صفحه پیدا کن، محاسبه کن و به مهارت تبدیلش کن.</p><div class="hero-meta"><span>♟ آموزش تعاملی</span><span>✦ راهنمای فارسی</span><span>⌁ بدون اینترنت</span></div></div>
+ <div class="section-head"><div><small>مسیرهای یادگیری</small><h2>فصل‌های تاکتیکی</h2></div><span id="totalCount" class="count-pill">— معما</span></div>
+ <div id="packGrid" class="pack-grid"></div>
+ <div class="footnote"><b>دربارهٔ مجموعهٔ آموزشی</b><p>این مجموعه از بانک عمومی معماهای Lichess ساخته شده است. تعداد هر فصل بر اساس معماهای موجود و قابل‌استفاده در فایل نمونه نمایش داده می‌شود؛ جای خالی با معمای ساختگی پر نشده است. گامبی وزیر در بخش گشایش‌ها قرار می‌گیرد، چون از نظر آموزشی یک گشایش است نه یک تاکتیک.</p></div>
+</section>
+<section id="lessonView" class="view" hidden>
+ <button id="backHome" class="back-btn">→ بازگشت به فصل‌ها</button>
+ <div class="lesson-head"><div><div id="lessonKicker" class="eyebrow">فصل تاکتیکی</div><h1 id="lessonTitle">—</h1><p id="lessonDesc"></p></div><div class="lesson-stat"><b id="lessonProgress">۰ / ۰</b><small>حل‌شده</small></div></div>
+ <div class="workspace">
+  <section class="board-panel">
+   <div class="board-top"><div><small>موقعیت تمرین</small><b id="puzzleNumber">معمای ۱</b></div><span id="difficulty" class="difficulty">—</span></div>
+   <div class="board-frame"><div id="chessBoard" class="chess-board" aria-label="صفحه شطرنج"></div></div>
+   <div class="board-bottom"><span id="turnLabel">نوبت شما</span><span id="ratingLabel">درجهٔ معما —</span></div>
+   <div class="board-actions"><button id="resetBtn" class="soft-btn">↻ شروع دوباره</button><button id="hintBtn" class="soft-btn">✦ راهنمایی</button><button id="solutionBtn" class="soft-btn">نمایش راه‌حل</button></div>
+  </section>
+  <section class="coach-panel">
+   <div class="coach-label"><span class="coach-avatar">♔</span><div><b>مربی آکادمی</b><small>همراه تمرین تو</small></div><span class="live-dot"></span></div>
+   <div class="coach-content"><div class="coach-tag">مسئلهٔ پیش رو</div><h2 id="questionTitle">حرکت برنده را پیدا کن</h2><p id="questionText">به آرایش مهره‌ها دقت کن و بهترین ادامه را پیدا کن.</p>
+    <div id="feedback" class="feedback" aria-live="polite">مهره را انتخاب کن و خانهٔ مقصد را لمس کن.</div>
+    <div id="hintBox" class="hint-box" hidden></div>
+    <div id="explainBox" class="explain-box" hidden></div>
+   </div>
+   <div class="coach-footer"><button id="nextBtn" class="primary-btn" disabled>معمای بعدی <span>←</span></button><a id="sourceLink" href="#" target="_blank" rel="noopener">دیدن معما در Lichess ↗</a></div>
+  </section>
+ </div>
+ <div class="lesson-bottom"><span>هر پاسخ درست، یک قدم به دید تاکتیکی دقیق‌تر نزدیکت می‌کند.</span><span id="streakLabel">پیشرفت این فصل: ۰٪</span></div>
+</section>
+</main>
+<footer>ROYAL CHESS <span>·</span> سازنده: میثم شمسی پور</footer>
+<script src="./vendor/chess.js"></script><script src="./puzzles.js"></script><script src="./academy.js"></script>
+</body></html>

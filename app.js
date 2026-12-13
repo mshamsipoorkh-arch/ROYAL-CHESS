@@ -396,7 +396,20 @@
   }
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   // Independent welcome screen and dedicated arena navigation.
-  const landingScreen=$('landingScreen'),gameScreen=$('gameScreen');
+  const landingScreen=$('landingScreen'),gameScreen=$('gameScreen'),academyScreen=$('academyScreen');
+  function openAcademy(){
+    if(!academyScreen)return;
+    landingScreen.hidden=true;landingScreen.style.display='none';landingScreen.setAttribute('aria-hidden','true');
+    gameScreen.hidden=true;gameScreen.style.display='none';gameScreen.setAttribute('aria-hidden','true');
+    academyScreen.hidden=false;academyScreen.style.display='flex';academyScreen.setAttribute('aria-hidden','false');
+    document.body.classList.add('academy-active');window.scrollTo({top:0,behavior:'instant'});
+  }
+  function closeAcademy(){
+    if(!academyScreen||academyScreen.hidden)return;
+    academyScreen.hidden=true;academyScreen.style.display='none';academyScreen.setAttribute('aria-hidden','true');
+    landingScreen.hidden=false;landingScreen.style.display='flex';landingScreen.setAttribute('aria-hidden','false');
+    document.body.classList.remove('academy-active');window.scrollTo({top:0,behavior:'instant'});
+  }
   let arenaHistoryActive=false;
   async function enterArena(){
     // Explicitly switch between two independent application screens.
@@ -518,6 +531,8 @@
   $('bluetoothJoin')?.addEventListener('click',async()=>{if(!await duelInit())return;const address=$('bluetoothDevices').value;if(!address){duelStatus('ابتدا دو گوشی را در تنظیمات اندروید جفت و فهرست را تازه‌سازی کنید.');return;}duelRole='guest';duelStatus('در حال اتصال به گوشی انتخاب‌شده…');try{await duelPlugin.connect({address});}catch(e){duelRole='none';duelStatus('اتصال برقرار نشد: '+e.message);}});
 
   $('enterArena').addEventListener('click',enterArena);
+  $('openAcademy')?.addEventListener('click',openAcademy);
+  $('academyBack')?.addEventListener('click',closeAcademy);
   $('backToHome').addEventListener('click',leaveArena);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement){/* Settings and arena remain inside the document fullscreen root. */}});
   // Public read-only hook for the independent review module.
