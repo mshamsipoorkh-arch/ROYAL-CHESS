@@ -13,6 +13,9 @@ on:
       - 'index.html'
       - 'styles.css'
       - 'royal-emerald-reference.css'
+      - 'royal-premium-board.css'
+      - 'royal-emerald-design-upgrade.css'
+      - 'royal-customization-gallery.css'
       - 'manifest.json'
       - 'assets/**'
       - 'engine/**'
@@ -106,6 +109,9 @@ jobs:
           cmp www/royal-enhancements.js android/app/src/main/assets/public/royal-enhancements.js
           cmp www/academy.js android/app/src/main/assets/public/academy.js
           cmp www/royal-emerald-reference.css android/app/src/main/assets/public/royal-emerald-reference.css
+          cmp www/royal-premium-board.css android/app/src/main/assets/public/royal-premium-board.css
+          cmp www/royal-emerald-design-upgrade.css android/app/src/main/assets/public/royal-emerald-design-upgrade.css
+          cmp www/royal-customization-gallery.css android/app/src/main/assets/public/royal-customization-gallery.css
           cmp www/sw.js android/app/src/main/assets/public/sw.js
       - name: Build debug APK
         working-directory: android
