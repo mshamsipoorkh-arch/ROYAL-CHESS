@@ -7,7 +7,6 @@ import android.bluetooth.BluetoothServerSocket;
 import android.bluetooth.BluetoothSocket;
 import android.content.Intent;
 import android.os.Build;
-import android.util.Base64;
 
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -18,7 +17,6 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 
-import org.json.JSONObject;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -103,7 +101,7 @@ public final class RoyalBluetoothPlugin extends Plugin {
     @PluginMethod
     public void listPairedDevices(PluginCall call) {
         call.setKeepAlive(false);
-        call.put("_royalAction", "paired");
+        call.getData().put("_royalAction", "paired");
         requirePermission(call, "paired");
     }
 
@@ -129,7 +127,7 @@ public final class RoyalBluetoothPlugin extends Plugin {
 
     @PluginMethod
     public void startServer(PluginCall call) {
-        call.put("_royalAction", "server");
+        call.getData().put("_royalAction", "server");
         requirePermission(call, "server");
     }
 
@@ -146,7 +144,9 @@ public final class RoyalBluetoothPlugin extends Plugin {
             discoverable.putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, 300);
             getActivity().startActivity(discoverable);
             serverSocket = a.listenUsingRfcommWithServiceRecord(SERVICE_NAME, SERVICE_UUID);
-            call.resolve(new JSObject().put("started", true));
+            JSObject started = new JSObject();
+            started.put("started", true);
+            call.resolve(started);
             io.execute(() -> {
                 try {
                     BluetoothSocket accepted = serverSocket.accept();
@@ -165,7 +165,7 @@ public final class RoyalBluetoothPlugin extends Plugin {
 
     @PluginMethod
     public void connect(PluginCall call) {
-        call.put("_royalAction", "connect");
+        call.getData().put("_royalAction", "connect");
         requirePermission(call, "connect");
     }
 
@@ -185,7 +185,9 @@ public final class RoyalBluetoothPlugin extends Plugin {
                 candidate.connect();
                 if (closed.get()) { candidate.close(); return; }
                 attachSocket(candidate);
-                call.resolve(new JSObject().put("connected", true));
+                JSObject result = new JSObject();
+                result.put("connected", true);
+                call.resolve(result);
             } catch (IOException | SecurityException | IllegalArgumentException e) {
                 stopConnection();
                 call.reject("اتصال بلوتوث برقرار نشد: " + e.getMessage(), "BLUETOOTH_CONNECT_FAILED");
@@ -244,7 +246,9 @@ public final class RoyalBluetoothPlugin extends Plugin {
                 output.write('\n');
                 output.flush();
             }
-            call.resolve(new JSObject().put("sent", true));
+            JSObject result = new JSObject();
+            result.put("sent", true);
+            call.resolve(result);
         } catch (IOException e) {
             call.reject("ارسال حرکت ناموفق بود: " + e.getMessage(), "BLUETOOTH_SEND_FAILED");
             stopConnection();
@@ -254,7 +258,9 @@ public final class RoyalBluetoothPlugin extends Plugin {
     @PluginMethod
     public void disconnect(PluginCall call) {
         stopConnection();
-        call.resolve(new JSObject().put("disconnected", true));
+        JSObject result = new JSObject();
+        result.put("disconnected", true);
+        call.resolve(result);
     }
 
     private void emitConnection(String state, String detail) {
