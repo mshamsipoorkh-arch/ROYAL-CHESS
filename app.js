@@ -396,11 +396,11 @@
     landingScreen.hidden=true;landingScreen.style.display='none';landingScreen.setAttribute('aria-hidden','true');
     gameScreen.hidden=false;gameScreen.style.display='flex';gameScreen.setAttribute('aria-hidden','false');
     if(savePrefs){const storedSkill=readSavedSkill();if(storedSkill!==null)skill=storedSkill;}
-    $('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);
+    $('difficulty').value=String(skill);$('playerColor').value=playerColor;$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);
     if(engine&&engineReady)applyEngineDifficulty();
     document.body.classList.add('arena-active');
     window.scrollTo({top:0,behavior:'instant'});
-    message.textContent='میدان آماده است؛ شما با مهره‌های سفید بازی می‌کنید.';
+    fresh();
     if(!history.state?.royalChessArena){history.pushState({royalChessArena:true},'',location.pathname+location.search+'#arena');arenaHistoryActive=true;}
     try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});}catch(_){/* Fullscreen is optional; all overlays remain inside the document root. */}
   }
