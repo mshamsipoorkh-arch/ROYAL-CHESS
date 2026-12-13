@@ -43,7 +43,7 @@
           if(cp||mate){const scoreSign=game.turn()==='w'?1:-1;const numeric=cp?Number(cp[1])/100*scoreSign:(Number(mate[1])>0?10*scoreSign:-10*scoreSign);evaluationText.textContent=mate?'#'+mate[1]:(numeric>0?'+':'')+numeric.toFixed(2);evaluationFill.style.width=(Math.max(3,Math.min(97,50+numeric*5)))+'%';}
           if(analysisRunning&&analysisCurrent&&(cp||mate)){analysisCurrent.phaseScore=cp?Number(cp[1])/100:(Number(mate[1])>0?20:-20);}
           const pvMatch=line.match(/\bpv (.*)$/);
-          if(pvMatch){const pvFen=analysisCurrent&&analysisRunning?analysisCurrent.before:game.fen();const probe=new Chess(pvFen),moves=[];for(const u of pvMatch[1].split(/\s+/).slice(0,5)){const m=probe.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;moves.push(m.san);}if(moves.length)bestLine.textContent=moves.join(' · ');}
+          if(pvMatch){if(analysisRunning&&analysisCurrent&&analysisCurrent.phase==='before')analysisCurrent.pv=pvMatch[1].split(/\s+/).slice(0,8);const pvFen=analysisCurrent&&analysisRunning?analysisCurrent.before:game.fen();const probe=new Chess(pvFen),moves=[];for(const u of pvMatch[1].split(/\s+/).slice(0,5)){const m=probe.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;moves.push(m.san);}if(moves.length)bestLine.textContent=moves.join(' · ');}
           return;
         }
         if(line.startsWith('bestmove ')){
@@ -138,9 +138,12 @@
     const pgn=game.pgn(),results=analysisResults.map(r=>{
       const best=r.best||'',same=!!best&&best===r.uci,grade=r.grade||'بررسی‌شده';
       const bestSquares=best?best.slice(0,2)+' به '+best.slice(2,4):'';
-      const note=same?'حرکت انتخابی با بهترین حرکت بررسی‌شدهٔ هوش مصنوعی یکسان است.':
-        (best?'هوش مصنوعی ادامهٔ دقیق‌تری را پیشنهاد می‌دهد: '+bestSquares+'. این پیشنهاد بر پایهٔ تحلیل محلی همین موقعیت است.':'برای این حرکت هنوز پیشنهاد قطعی ثبت نشده است.');
-      return{index:r.index,san:r.san,uci:r.uci,color:r.color,best,grade,loss:Number.isFinite(r.loss)?r.loss:null,beforeScore:Number.isFinite(r.beforeScore)?r.beforeScore:null,afterScore:Number.isFinite(r.afterScore)?r.afterScore:null,coachNote:note};
+      const probe=new Chess(r.before),pvSan=[];
+      for(const uci of (Array.isArray(r.pv)?r.pv:[]).slice(0,6)){const move=probe.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(!move)break;pvSan.push(move.san);}
+      const lineNote=pvSan.length?' خط محاسبه‌شده: '+pvSan.join('، ')+'.':'';
+      const note=same?'حرکت انتخابی با بهترین حرکت بررسی‌شدهٔ هوش مصنوعی یکسان است.'+lineNote:
+        (best?'هوش مصنوعی ادامهٔ دقیق‌تری را پیشنهاد می‌دهد: '+bestSquares+'. این پیشنهاد بر پایهٔ تحلیل محلی همین موقعیت است.'+lineNote:'برای این حرکت هنوز پیشنهاد قطعی ثبت نشده است.');
+      return{index:r.index,san:r.san,uci:r.uci,color:r.color,best,pv:Array.isArray(r.pv)?r.pv.slice(0,8):[],pvSan,grade,loss:Number.isFinite(r.loss)?r.loss:null,beforeScore:Number.isFinite(r.beforeScore)?r.beforeScore:null,afterScore:Number.isFinite(r.afterScore)?r.afterScore:null,coachNote:note};
     });
     const report={pgn,playerColor,updatedAt:new Date().toISOString(),moveCount:reviewMoves.length,results};
     const reports=readAnalysisReports().filter(item=>item.pgn!==pgn);
