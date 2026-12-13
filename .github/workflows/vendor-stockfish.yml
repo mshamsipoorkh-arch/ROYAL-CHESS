@@ -54,6 +54,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f engine/vendor/stockfish-19-lite-single.js engine/vendor/stockfish-19-lite-single.wasm engine/vendor/stockfish-18-lite-single.js engine/vendor/stockfish-18-lite-single.wasm
           git add engine/vendor
           if git diff --cached --quiet; then
             echo "Vendored engine is already up to date."
