@@ -81,3 +81,11 @@
  #board .piece.style-royal-gold svg{filter:sepia(1) saturate(3.4) brightness(1.12) drop-shadow(0 0 3px #e8c66c)}
  #board .piece.style-obsidian svg{filter:brightness(.22) contrast(1.8) sepia(.5) drop-shadow(0 0 3px #e2c16d)}
 }
+
+/* Independent SVG families: keep the original silhouette and give each new set its own visual finish. */
+#board .piece svg{display:block;width:88%;height:90%;overflow:visible}
+#board .piece.style-classic-staunton svg{filter:drop-shadow(0 2px 2px #0007)}
+#board .piece.style-neo-classic svg{filter:drop-shadow(0 2px 1px #0008) contrast(1.06)}
+#board .piece.style-royal-ornate svg{filter:drop-shadow(0 0 2px #c59a4370) drop-shadow(0 2px 2px #0008)}
+#board .piece.style-neo-classic.white svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 2px #0008)}
+#board .piece.style-royal-ornate.white svg{filter:drop-shadow(0 0 2px #e6c46e) drop-shadow(0 2px 2px #0008)}
