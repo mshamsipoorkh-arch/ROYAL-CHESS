@@ -17,7 +17,9 @@ assert.ok(menu.includes('id="openAcademy"') && menu.indexOf('id="openBluetoothDu
 assert.ok(html.includes('id="academyScreen"') && html.includes('id="academyFrame"') && html.includes('./academy-standalone/index.html'), 'Home opens the integrated full-screen academy');
 assert.ok(app.includes("$('openAcademy')?.addEventListener('click',openAcademy)") && app.includes('function closeAcademy()'), 'Academy entry and back navigation are connected');
 assert.ok(build.includes("cp(join(root, 'academy-standalone'), join(out, 'academy-standalone')"), 'Academy files are included in the Android web build');
-assert.ok(sw.includes('./academy-standalone/index.html') && sw.includes('./academy-standalone/vendor/chess.js'), 'Academy HTML and chess rules library are precached for offline use');\nassert.ok(sw.includes('./academy-standalone/legend-puzzles.js'), 'generated Legend curriculum is precached for offline use');\nassert.ok(build.includes('build-legend-puzzles.mjs') && build.includes('legend-puzzles.js'), 'Android/web build generates and bundles the CC0 multi-motif Legend curriculum');
+assert.ok(sw.includes('./academy-standalone/index.html') && sw.includes('./academy-standalone/vendor/chess.js'), 'Academy HTML and chess rules library are precached for offline use');
+assert.ok(sw.includes('./academy-standalone/legend-puzzles.js'), 'generated Legend curriculum is precached for offline use');
+assert.ok(build.includes('build-legend-puzzles.mjs') && build.includes('legend-puzzles.js'), 'Android/web build generates and bundles the CC0 multi-motif Legend curriculum');
 assert.ok(menu.includes('id="enterArena"'), 'AI play remains on home');
 assert.ok(html.indexOf('id="enterArena"') < html.indexOf('id="openBluetoothDuel"'), 'AI card precedes Bluetooth duel card in the actual home markup');
 assert.ok(!html.includes('\\n'), 'Settings markup must not render literal escaped newline sequences');
