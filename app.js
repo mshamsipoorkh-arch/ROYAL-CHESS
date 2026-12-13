@@ -382,7 +382,7 @@
     const board=$('board'),boardStyle=$('boardStyle').value,pieceStyle=$('pieceStyle').value;
     if(board){boardThemeIds.forEach(theme=>board.classList.remove('theme-'+theme));board.classList.add('theme-'+boardStyle);board.dataset.pieceStyle=pieceStyle;}
     document.body.classList.toggle('royal-dark',$('darkMode').checked);
-    document.querySelectorAll('#board .piece').forEach(p=>{pieceThemeIds.forEach(style=>p.classList.remove('style-'+style));p.classList.add('style-'+pieceStyle);});
+    document.querySelectorAll('#board .piece').forEach(p=>{pieceThemeIds.forEach(style=>p.classList.remove('style-'+style));p.classList.add('style-'+pieceStyle);const square=p.parentElement?.dataset.square,piece=square&&game?.get(square),set=window.ChessmenPieceSets&&(window.ChessmenPieceSets[pieceStyle]||window.ChessmenPieceSets['classic-staunton']),art=piece&&set&&set.pieces[(piece.color==='w'?'w':'b')+piece.type.toUpperCase()];if(pieceStyle!=='unicode'&&art){p.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+art.viewBox+'" role="presentation" focusable="false">'+art.body+'</svg>';}else if(piece){p.textContent=glyph[piece.color+piece.type];}});
   }
   $('boardStyle').addEventListener('change',()=>{localStorage.setItem('royal.boardStyle',$('boardStyle').value);applyVisualPrefs();});
   $('pieceStyle').addEventListener('change',()=>{localStorage.setItem('royal.pieceStyle',$('pieceStyle').value);applyVisualPrefs();});
