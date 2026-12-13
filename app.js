@@ -118,13 +118,16 @@
     const chosen=result&&result.best===item.uci;
     const grade=result&&result.grade?result.grade:'در صف بررسی';
     $('analysisTitle').textContent='حرکت '+item.number+' · '+who;
-    $('analysisComment').textContent=!ready?'دارم این حرکت را بررسی می‌کنم؛ کمی صبر کن تا نتیجه دقیق‌تر آماده شود.':
+    const baseComment=!ready?'دارم این حرکت را بررسی می‌کنم؛ کمی صبر کن تا نتیجه دقیق‌تر آماده شود.':
       (chosen?'آفرین! این حرکت بهترین انتخابِ بررسی‌شده‌ی هوش مصنوعی بوده است. ':
       (grade==='اشتباه فاحش'?'این حرکت برتری مهمی را از دست داده یا خطر جدی ایجاد کرده است.':
       grade==='اشتباه'?'اینجا انتخاب بهتری وجود داشته؛ با هم آن را مرور کنیم.':
       grade==='نادقیق'?'حرکت قابل‌بازی بود، اما گزینه دقیق‌تری هم وجود داشت.':
       grade==='عالی'?'حرکت بسیار دقیقی بود؛ موقعیت را خوب خواندی.':
       grade==='خوب'?'حرکت خوبی بود و وضعیت را تا حد زیادی حفظ کرد.':'حرکت قابل‌قبولی بود.'));
+    const pvProbe=new Chess(item.before),pvSan=[];
+    for(const uci of (result&&Array.isArray(result.pv)?result.pv:[]).slice(0,6)){const move=pvProbe.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(!move)break;pvSan.push(move.san);}
+    $('analysisComment').textContent=baseComment+(pvSan.length?' خط محاسبه‌شدهٔ هوش مصنوعی: '+pvSan.join('، ')+'.':'');
     $('analysisMoveMeta').textContent='حرکت '+item.san+' · '+grade+' · '+(reviewIndex+1)+' از '+reviewMoves.length;
     $('analysisBest').textContent=ready?'پیشنهاد هوش مصنوعی: '+result.best.slice(0,2)+' به '+result.best.slice(2,4)+
       (result.loss!=null?' · تغییر ارزیابی: '+result.loss.toFixed(2)+' پیاده':'')+
