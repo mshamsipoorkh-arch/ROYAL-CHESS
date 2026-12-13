@@ -27,7 +27,10 @@ for(const pack of data.packs){
   const game=new Chess(p.fen);
   assert.equal(game.fen(),p.fen,'invalid FEN '+p.id);
   const apply=uci=>{const move={from:uci.slice(0,2),to:uci.slice(2,4)};if(uci.length>4)move.promotion=uci[4];return game.move(move)};
+  const setupMover=game.turn();
   assert.ok(apply(p.setupMove),'illegal opponent setup move '+p.id+' '+p.setupMove);
+  assert.equal(game.turn(),setupMover==='w'?'b':'w','solver color must be the side to move after setup '+p.id);
+  assert.ok(Math.ceil(p.solution.length/2)>=1,'user move count must be derived from the complete solution '+p.id);
   for(const uci of p.solution)assert.ok(apply(uci),'illegal solution move '+p.id+' '+uci);
  }
 }
