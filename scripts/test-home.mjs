@@ -45,7 +45,7 @@ assert.ok(app.includes('پیشنهاد هوش مصنوعی') && !app.includes('�
 
 assert.ok(menu.includes('id="openBluetoothDuel"') && html.includes('id="bluetoothModal"'), 'Bluetooth duel entry and setup dialog are present');
 assert.ok(app.includes('Bluetooth Classic duel:') && app.includes("type:'move'") && app.includes('m.before!==game.fen()'), 'Bluetooth protocol validates and synchronizes legal moves against the expected position');
-assert.ok(app.includes("if(duelActive||!game||game.turn()!==playerColor"), 'AI never takes a turn during Bluetooth duel or outside the selected player color');
+assert.ok(app.includes("if(duelActive||!game||game.turn()===playerColor||game.game_over())"), 'AI waits while it is the selected player color turn and never moves during Bluetooth duel');
 assert.ok(app.includes("if(duelActive){message.textContent='برای شروع بازی تازه"), 'new game cannot desynchronize a live duel');
 console.log('PASS: four home cards, Persian/English localization, offline Bluetooth duel UI and move synchronization guards, AI/settings/history handlers and clean update cache.');
 
