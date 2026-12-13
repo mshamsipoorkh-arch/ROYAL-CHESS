@@ -32,10 +32,10 @@ const academyCss=await readFile(new URL('../academy-standalone/academy.css',impo
 const academyController=await readFile(new URL('../academy-standalone/academy.js',import.meta.url),'utf8');
 for(const mentor of ['strategist','tactician','endgame'])assert.ok(academyHtml.includes('data-mentor="'+mentor+'"'),'missing selectable mentor '+mentor);
 for(const name of ['آرمان','آذر','رادمان'])assert.ok(academyHtml.includes(name),'missing mentor identity '+name);
-assert.ok(academyHtml.includes('id="mentorSpeech"')&&academyHtml.includes('id="lessonMentorSpeak"'),'lesson must provide a live coach dialogue and optional speech control');
+assert.ok(academyHtml.includes('id="mentorSpeech"')&&!academyHtml.includes('lessonMentorSpeak'),'lesson must provide live text dialogue without voice controls');
 assert.ok(academyCss.includes('.mentor-roster')&&academyCss.includes('.mentor-speech'),'three mentors must have dedicated responsive presentation');
-assert.ok(academyController.includes('function setMentor(')&&academyController.includes('function speakMentor()'),'mentor switching and optional device speech must be wired');
-assert.ok(academyController.includes("speechSynthesis")&&academyController.includes("utterance.lang='fa-IR'"),'speech must request Persian device voice without a remote service');
+assert.ok(academyController.includes('function setMentor(')&&academyController.includes('function mentorLine('),'mentor switching and contextual text dialogue must be wired');
+assert.ok(!academyController.includes('speechSynthesis'),'Academy mentor experience must remain text-first');
 assert.ok(academyController.includes("const ATTEMPT_STORE='royal.academy.attempts.v1'"),'Academy must use a versioned append-only attempt evidence store');
 for(const event of ['started','illegal_move','wrong_move','correct_move','hint_used','solution_revealed','completed','reset'])assert.ok(academyController.includes("'"+event+"'"),'missing attempt evidence event '+event);
 assert.ok(academyController.includes("events.slice(-5000)"),'attempt history must be bounded for local storage safety');
