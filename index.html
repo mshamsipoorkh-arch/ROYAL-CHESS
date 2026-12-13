@@ -129,15 +129,9 @@
     <div class="setting-extra"><label for="boardStyle">طرح صفحه</label><select id="boardStyle">
       <option value="classic">کلاسیک · عاج و چوب تیره</option><option value="emerald">زمردی سلطنتی</option><option value="midnight">شبِ سلطنتی</option><option value="walnut">گردویی کلاسیک</option><option value="marble">مرمر سفید و خاکستری</option><option value="sapphire">یاقوت کبود</option><option value="ruby">یاقوت سرخ</option><option value="amethyst">آمتیست بنفش</option><option value="obsidian">ابسیدین و طلایی</option>
     </select>
-    <label for="pieceStyle">نمای مهره‌ها</label><select id="pieceStyle">
+    <label for="pieceStyle">نمای مهره‌ها</label><select id="pieceStyle" aria-label="انتخاب سبک مهره‌ها">
       <option value="classic-staunton">استاونتون کلاسیک</option><option value="royal-gold">طلایی سلطنتی</option><option value="ivory-marble">مرمر و عاج</option><option value="obsidian">ابسیدین تیره</option><option value="neon">نئون آینده‌گرا</option><option value="glass">کریستال شیشه‌ای</option><option value="unicode">نمادهای مینیمال</option>
     </select>
-    <div class="customization-preview" aria-live="polite">
-      <div class="customization-preview-heading">پیش‌نمایش زندهٔ انتخاب‌ها</div>
-      <div class="customization-preview-row"><div id="boardThemePreview" class="board-theme-preview theme-classic" aria-label="پیش‌نمایش طرح صفحه"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div id="pieceThemePreview" class="piece-theme-preview" data-piece-style="classic-staunton" aria-label="پیش‌نمایش مهره‌ها"><span class="piece white">♔</span><span class="piece black">♚</span><span class="piece white">♕</span><span class="piece black">♛</span><span class="piece white">♘</span><span class="piece black">♞</span></div></div>
-      <small id="customizationPreviewLabel">تغییرات را همین‌جا ببینید؛ انتخاب شما بلافاصله روی صفحهٔ بازی اعمال می‌شود.</small>
-    </div>
     <label class="switch-row"><span><b>حالت تاریک</b><small>پوستهٔ تیره برای محیط بازی</small></span><input id="darkMode" type="checkbox"></label>
     <label class="switch-row"><span><b>موسیقی کلاسیک</b><small>بازآفرینی دیجیتال آثار مشهور برای فضای بازی</small></span><input id="musicEnabled" type="checkbox"></label>
     <div class="music-player">
