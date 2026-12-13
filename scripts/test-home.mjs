@@ -38,3 +38,8 @@ assert.ok(app.includes('اشتباه فاحش') && app.includes('میانگین 
 assert.ok(app.includes('پیشنهاد هوش مصنوعی') && !app.includes('پیشنهاد Stockfish'), 'player-facing analysis uses friendly AI language');
 
 console.log('PASS: three home cards, correct Persian/English labels, no legacy online/Bluetooth/tournament labels, unfinished-game close behavior, AI/settings/history handlers and clean update cache.');
+
+assert.ok(app.includes("reviewIndex=0"), 'analysis review opens at the first move');
+assert.ok(app.includes("if(reviewIndex>=reviewMoves.length-1){reviewIndex=0;showReviewPosition();}"), 'autoplay restarts from the first move when already at the end');
+assert.ok(html.includes('ai-warrior.svg') && html.includes('ROYAL AI') && html.includes('<b>19</b>'), 'game opponent shows the current Royal AI identity and version');
+assert.ok(!html.includes('STOCKFISH <b>18</b>') && !html.includes('موتور Stockfish'), 'outdated Stockfish 18 branding is removed from player-facing UI');
