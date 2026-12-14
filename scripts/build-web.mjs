@@ -1,3 +1,6 @@
+// Generate the validated 1,000-position CC0 puzzle source used by the core game.
+await import('./build-legend-puzzles.mjs');
+
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
