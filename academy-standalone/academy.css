@@ -267,3 +267,8 @@ footer{color:#b89c8e;border-top-color:#e8d4b51a}
  .living-atlas{min-height:720px;padding:24px 8px}.atlas-arman{top:5%;left:4%;width:46%}.atlas-azar{top:33%;left:27%;width:46%}.atlas-radman{top:60%;right:3%;width:46%}.atlas-island{min-height:230px}.atlas-route{top:49%;left:10%;right:10%;transform:rotate(63deg)}
  .life-route{grid-template-columns:1fr;gap:18px;padding-right:4px;padding-left:4px}.life-route-line{left:28px;transform:none}.route-stop:nth-of-type(even){transform:none}.route-stop{grid-template-columns:46px minmax(0,1fr);gap:8px}.route-stop-node{width:42px;height:42px}.route-stop-copy{padding:9px}
 }
+
+/* Do not show a broken-image silhouette when a portrait file is absent. */
+.mentor-portrait.portrait-fallback{display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#d7bd85 0 2%,transparent 3%),linear-gradient(145deg,#345c4b,#142b25)}
+.mentor-portrait.portrait-fallback:before{content:attr(data-initials);display:grid;place-items:center;width:34px;height:34px;border:1px solid #e8cf8e;border-radius:50%;background:#102b24;color:#f4dfaa;font-size:13px;font-weight:900;box-shadow:0 0 0 5px #d7b66a22}
+.mentor-portrait.portrait-fallback:after{display:none}
