@@ -67,7 +67,8 @@ function showScene(phase,result=''){
  if(phase==='outro'){const activeMatch=$('storyMatchView');if(activeMatch)activeMatch.hidden=true}
  let layer=$('islandStoryDialog');if(!layer){layer=document.createElement('div');layer.id='islandStoryDialog';layer.className='island-dialog';document.body.appendChild(layer)}
  const person=current.name;
- layer.innerHTML='<div class="island-dialog-card"><small>ROYAL CHESS · '+(phase==='intro'?'پیش‌درآمد داستان':'پایان مسابقه')+'</small><h2>'+person+' · '+stage.title+'</h2><p>'+stage.story+'</p><blockquote>'+stage.line+'</blockquote>'+(result?'<p class="match-result">'+result+'</p>':'')+'<button id="islandDialogContinue">'+(phase==='intro'?'ورود به مسابقهٔ کامل':'بازگشت به جزیره')+' ←</button></div>';
+ const face=window.royalMentorFace?window.royalMentorFace(current.id,phase==='intro'?'calm':'smiling','island-dialog-face',person):'';
+ layer.innerHTML='<div class="island-dialog-card"><small>ROYAL CHESS · '+(phase==='intro'?'پیش‌درآمد داستان':'پایان مسابقه')+'</small><div class="island-dialog-mentor">'+face+'<div><h2>'+person+' · '+stage.title+'</h2><p>'+stage.story+'</p></div></div><blockquote>'+stage.line+'</blockquote>'+(result?'<p class="match-result">'+result+'</p>':'')+'<button id="islandDialogContinue">'+(phase==='intro'?'ورود به مسابقهٔ کامل':'بازگشت به جزیره')+' ←</button></div>';
  layer.hidden=false;$('islandDialogContinue').onclick=()=>{layer.hidden=true;if(phase==='intro')startMatch();else renderIsland(current)};
 }
 function matchView(){let v=$('storyMatchView');if(!v){v=document.createElement('section');v.id='storyMatchView';v.className='view story-match-view';$('homeView').parentNode.insertBefore(v,$('homeView').nextSibling)}return v}
@@ -99,7 +100,7 @@ function humanSquare(sq){
  if(piece&&piece.color==='w'){selected=sq;drawBoard()}
 }
 function launchEngine(){
- try{worker=new Worker('../engine/runtime/stockfish.js')}catch(e){$('storyMatchStatus').textContent='آماده‌سازی حریف ناموفق بود: '+e.message;return}
+ try{worker=new Worker('./engine/academy-stockfish18-worker.js')}catch(e){$('storyMatchStatus').textContent='آماده‌سازی حریف ناموفق بود: '+e.message;return}
  worker.onmessage=e=>{const raw=typeof e.data==='string'?e.data:e.data?.toString?.()||'';onEngineLine(raw)};
  worker.onerror=e=>{$('storyMatchStatus').textContent='خطا در آماده‌سازی حریف: '+(e.message||'بارگذاری ناموفق')};
  worker.postMessage('uci');
@@ -108,7 +109,7 @@ function onEngineLine(raw){
  uciBuffer+=raw+'\n';const lines=uciBuffer.split(/\r?\n/);uciBuffer=lines.pop()||'';
  for(const line of lines){
   if(line==='uciok'){
-   worker.postMessage('setoption name Threads value 1');worker.postMessage('setoption name Hash value 64');
+   worker.postMessage('setoption name Threads value 1');worker.postMessage('setoption name Hash value 16');
    if(stage.level<100){const elo=Math.round(1320+(stage.level-1)*(3190-1320)/99);worker.postMessage('setoption name UCI_LimitStrength value true');worker.postMessage('setoption name UCI_Elo value '+elo)}
    else worker.postMessage('setoption name UCI_LimitStrength value false');
    worker.postMessage('isready');
