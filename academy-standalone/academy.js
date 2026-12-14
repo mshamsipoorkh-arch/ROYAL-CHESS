@@ -21,11 +21,12 @@ const MENTORS={
 };
 let activeMentor='strategist',activeStoryStage=null;
 
-const MENTOR_MOODS={start:'calm',correct:'proud',wrong:'concerned',hint:'focused',finish:'happy'};
+const MENTOR_MOODS={start:'calm',correct:'smiling',wrong:'reflective',hint:'focused',finish:'smiling'};
 function mentorPortrait(id,mood='calm'){
  const names={strategist:'آرمان',tactician:'آذر',endgame:'رادمان'};
  const key=names[id]?id:'strategist';
- return '<img class="mentor-face mood-'+mood+'" src="./assets/mentors/'+key+'.jpg" alt="پرترهٔ '+names[key]+'" loading="lazy">';
+ const assetKey={strategist:'arman',tactician:'azar',endgame:'radman'}[key]||'arman';
+ return window.royalMentorFace?window.royalMentorFace(assetKey,mood,'mentor-face mood-'+mood,'پرترهٔ '+names[key]):'<span class="mentor-face mood-'+mood+'" role="img" aria-label="پرترهٔ '+names[key]+'"></span>';
 }
 function paintMentorMood(kind){
  const mood=MENTOR_MOODS[kind]||'calm';
