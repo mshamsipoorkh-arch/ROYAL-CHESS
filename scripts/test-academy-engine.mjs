@@ -24,7 +24,7 @@ assert.ok(html.includes('<script src="./academy/engine/academy-engine.js"></scri
 assert.ok(build.includes("join(root, 'academy')"), 'Android/web build must copy Academy worker and controller files');
 assert.ok(sw.includes("'./academy/engine/academy-engine.js'"), 'Service worker must precache Academy engine controller');
 assert.ok(sw.includes("'./academy/engine/academy-stockfish-loader.js'"), 'Service worker must precache Academy worker entry');
-assert.ok(sw.includes('royal-chess-shell-v48'), 'Service worker cache must advance for the new engine module');
+assert.ok(sw.includes('royal-chess-shell-v49'), 'Service worker cache must advance for the new engine module');
 
 class MockWorker {
   static latest = null;
