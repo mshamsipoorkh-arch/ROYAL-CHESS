@@ -112,3 +112,22 @@ footer{color:#b89c8e;border-top-color:#e8d4b51a}
 .board-panel,.coach-panel{position:relative;overflow:hidden}
 .board-panel:before,.coach-panel:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;background:repeating-linear-gradient(125deg,transparent 0 72px,#806f692e 73px,transparent 75px 130px);mask-image:linear-gradient(110deg,transparent,#000 30%,transparent 85%)}
 .board-panel>* ,.coach-panel>*{position:relative;z-index:1}
+
+/* Refined mentor portraits: cinematic framed busts, not emoji-like avatars */
+.mentor-portrait,.mentor-welcome-icon,.coach-avatar,.legend-guide-avatar{overflow:hidden;background:#101b1c;border:1px solid #c5a45d;box-shadow:0 8px 24px #0005,inset 0 0 0 3px #d8b66d18}
+.mentor-portrait{width:112px;height:118px;border-radius:17px}
+.mentor-portrait svg,.mentor-welcome-icon svg,.coach-avatar svg,.legend-guide-avatar svg{display:block;width:100%;height:100%;object-fit:cover}
+.mentor-portrait svg{filter:saturate(.88) contrast(1.04)}
+.mentor-card{gap:17px;min-height:145px;padding:17px 19px}
+.mentor-card-copy b{font-family:Georgia,serif;letter-spacing:.02em}
+.mentor-card-copy em{font-style:normal;line-height:1.9}
+.mentor-card.is-active .mentor-portrait{border-color:#f0d48b;box-shadow:0 0 0 2px #d8b66d55,0 12px 30px #0006}
+.mentor-welcome{min-height:118px;gap:17px;padding:16px 19px}
+.mentor-welcome-icon{width:82px;height:92px;flex:0 0 82px;border-radius:14px}
+.coach-avatar{width:72px;height:82px;border-radius:13px}
+.mentor-face .eyes{transform-origin:center}
+.mentor-face.mood-focused{filter:contrast(1.08) saturate(.9)}
+.mentor-face.mood-proud{filter:brightness(1.06) saturate(1.08)}
+.mentor-face.mood-concerned{filter:saturate(.78)}
+@media(max-width:700px){.mentor-card{min-height:125px;padding:12px 13px;gap:12px}.mentor-portrait{width:91px;height:100px;border-radius:14px}.mentor-welcome{padding:13px;gap:12px}.mentor-welcome-icon{width:70px;height:80px;flex-basis:70px}.coach-avatar{width:62px;height:72px}}
+@media(max-width:390px){.mentor-card{gap:9px}.mentor-portrait{width:78px;height:88px}.mentor-card-copy b{font-size:15px}.mentor-card-copy small{font-size:10px}.mentor-card-copy em{font-size:10px}}
