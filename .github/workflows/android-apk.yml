@@ -1,8 +1,10 @@
 name: Build ROYAL CHESS Android APK
 on:
   workflow_dispatch:
-  push:
+  pull_request:
     branches: [main]
+  push:
+    branches: [main, 'feature/**']
     paths:
       - 'app.js'
       - 'royal-enhancements.js'
@@ -44,6 +46,8 @@ jobs:
         run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Run navigation and engine regression tests
+        run: npm run test:home && npm run test:engine && npm run test:academy-engine
       - name: Build local-first web bundle
         run: npm run build:web
       - name: Generate Android project
