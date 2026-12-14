@@ -47,7 +47,7 @@
         const pending = this.pending;
         this.pending = null;
         clearTimeout(pending.timer);
-        const parts = line.split(/\\s+/);
+        const parts = line.split(/\s+/);
         pending.resolve({
           bestmove: parts[1] && parts[1] !== '(none)' ? parts[1] : null,
           ponder: parts[3] || null,
@@ -58,15 +58,15 @@
     }
 
     parseInfo(line) {
-      const depth = line.match(/\\bdepth (\\d+)/);
-      const cp = line.match(/\\bscore cp (-?\\d+)/);
-      const mate = line.match(/\\bscore mate (-?\\d+)/);
-      const pv = line.match(/\\bpv (.*)$/);
+      const depth = line.match(/\bdepth (\d+)/);
+      const cp = line.match(/\bscore cp (-?\d+)/);
+      const mate = line.match(/\bscore mate (-?\d+)/);
+      const pv = line.match(/\bpv (.*)$/);
       const info = {};
       if (depth) info.depth = Number(depth[1]);
       if (cp) info.scoreCp = Number(cp[1]);
       if (mate) info.scoreMate = Number(mate[1]);
-      if (pv) info.pv = pv[1].trim().split(/\\s+/);
+      if (pv) info.pv = pv[1].trim().split(/\s+/);
       if (this.pending) this.pending.lastInfo = info;
       return info;
     }
@@ -101,7 +101,7 @@
     }
 
     async search(fen, options = {}) {
-      if (typeof fen !== 'string' || fen.trim().split(/\\s+/).length !== 6) {
+      if (typeof fen !== 'string' || fen.trim().split(/\s+/).length !== 6) {
         throw new TypeError('موقعیت شطرنج باید FEN معتبر شش‌بخشی باشد.');
       }
       await this.ready();
