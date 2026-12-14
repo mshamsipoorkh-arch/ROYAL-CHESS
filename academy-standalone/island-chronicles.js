@@ -58,13 +58,14 @@ function renderHub(){
 }
 function renderIsland(island){
  current=island;const p=progress(),done=p[island.id]||[];
- const host=$('legendaryIslandsView');
+ const host=$('legendaryIslandsView');host.hidden=false;const activeMatch=$('storyMatchView');if(activeMatch)activeMatch.hidden=true;
  host.innerHTML='<button class="back-btn" id="islandBack">→ بازگشت به جزیره‌ها</button><header class="island-detail island-'+island.tone+'"><div class="island-symbol">'+island.symbol+'</div><div><small>'+island.role+'</small><h1>'+island.title+'</h1><p>'+island.summary+'</p><b>'+done.length+' از '+island.stages.length+' مسابقه تکمیل شده</b></div></header><div class="island-stage-map">'+island.stages.map((s,n)=>{const level=levelFor(island,n+1),open=n===0||done.includes(n)||done.includes(n-1);return '<article class="island-stage '+(done.includes(n+1)?'is-complete':'')+'"><span class="stage-node">'+String(n+1).padStart(2,'0')+'</span><div><small>مرحله '+(n+1)+' · قدرت موتور '+level+'/100</small><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div><button data-stage="'+(n+1)+'" '+(!open?'disabled':'')+'>'+(done.includes(n+1)?'بازی دوباره':open?'شروع مسابقه':'قفل‌شده')+'</button></article>'}).join('')+'</div>';
  $('islandBack').onclick=renderHub;
  host.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>beginStory(island,Number(b.dataset.stage)));
 }
 function beginStory(island,n){current=island;stage={number:n,title:island.stages[n-1][0],story:island.stages[n-1][1],line:island.stages[n-1][2],level:levelFor(island,n)};showScene('intro')}
 function showScene(phase,result=''){
+ if(phase==='outro'){const activeMatch=$('storyMatchView');if(activeMatch)activeMatch.hidden=true}
  let layer=$('islandStoryDialog');if(!layer){layer=document.createElement('div');layer.id='islandStoryDialog';layer.className='island-dialog';document.body.appendChild(layer)}
  const person=current.name;
  layer.innerHTML='<div class="island-dialog-card"><small>ROYAL CHESS · '+(phase==='intro'?'پیش‌درآمد داستان':'پایان مسابقه')+'</small><h2>'+person+' · '+stage.title+'</h2><p>'+stage.story+'</p><blockquote>'+stage.line+'</blockquote>'+(result?'<p class="match-result">'+result+'</p>':'')+'<button id="islandDialogContinue">'+(phase==='intro'?'ورود به مسابقهٔ کامل':'بازگشت به جزیره')+' ←</button></div>';
