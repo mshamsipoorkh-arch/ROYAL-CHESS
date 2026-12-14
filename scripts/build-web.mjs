@@ -2,9 +2,6 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-// The full multi-motif Legend curriculum is generated and bundled before any app assets are copied.
-await import('./build-legend-puzzles.mjs');
-
 const root = process.cwd();
 const out = join(root, 'www');
 // Always rebuild from a clean output directory so removed engine versions cannot survive in stale bundles.
