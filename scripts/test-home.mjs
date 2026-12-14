@@ -15,7 +15,7 @@ assert.ok(html.includes('class="top-brand-mark"') && html.includes('application-
 const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'), html.indexOf('<div class="home-footer-note">'));
 assert.ok(!html.includes('academy-standalone') && !html.includes('id="openAcademy"') && !app.includes('openAcademy'), 'Academy is completely removed from the shipped app interface');
 assert.ok(!build.includes("join(root, 'academy-standalone')") && !sw.includes('academy-standalone') && !sw.includes("'./academy.js'"), 'Academy assets are excluded from build and offline cache');
-assert.ok(!build.includes('build-legend-puzzles.mjs') && !build.includes('legend-puzzles.js'), 'core build does not generate or bundle the removed Academy curriculum');
+assert.ok(build.includes('build-legend-puzzles.mjs') && !build.includes("join(root, 'academy-standalone')"), 'core puzzle source is prepared but Academy is not copied into the app bundle');
 assert.ok(menu.includes('id="enterArena"'), 'AI play remains on home');
 assert.ok(html.indexOf('id="enterArena"') < html.indexOf('id="openBluetoothDuel"'), 'AI card precedes Bluetooth duel card in the actual home markup');
 assert.ok(!html.includes('\\n'), 'Settings markup must not render literal escaped newline sequences');
