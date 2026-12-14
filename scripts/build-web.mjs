@@ -50,6 +50,8 @@ for (const file of ['stockfish-18-lite-single.js', 'stockfish-18-lite-single.was
 
 const license = join(root, 'node_modules/stockfish/Copying.txt');
 if (existsSync(license)) await cp(license, join(out, 'THIRD_PARTY_STOCKFISH_GPL-3.0.txt'));
+const academyLicense = join(root, 'node_modules/stockfish18/Copying.txt');
+if (existsSync(academyLicense)) await cp(academyLicense, join(out, 'THIRD_PARTY_STOCKFISH18_GPL-3.0.txt'));
 const chessLicense = join(root, 'node_modules/chess.js/LICENSE');
 if (existsSync(chessLicense)) await cp(chessLicense, join(out, 'THIRD_PARTY_CHESSJS_LICENSE.txt'));
 
@@ -62,6 +64,13 @@ The distributed WebAssembly worker is the unmodified full single-threaded build.
 Corresponding source: https://github.com/nmrugg/stockfish.js/tree/v19.0.2
 Upstream Stockfish source: https://github.com/official-stockfish/Stockfish
 The full GPL-3.0 text is included as THIRD_PARTY_STOCKFISH_GPL-3.0.txt.
+
+Academy-only Stockfish.js 18.0.8 Lite Single
+Copyright (C) Stockfish developers and Stockfish.js contributors.
+License: GNU General Public License v3.0 (GPL-3.0).
+This separate single-threaded Lite worker is used only inside Academy story matches; it does not replace or share the main game's Stockfish 19 worker.
+Corresponding source: https://github.com/nmrugg/stockfish.js/tree/v18.0.8
+The full GPL-3.0 text is included as THIRD_PARTY_STOCKFISH18_GPL-3.0.txt.
 
 chess.js 0.10.3
 License: BSD-2-Clause. The upstream license is included as THIRD_PARTY_CHESSJS_LICENSE.txt when provided by the npm package.
