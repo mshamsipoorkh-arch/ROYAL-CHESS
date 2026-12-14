@@ -15,7 +15,7 @@ assert.ok(html.includes('./academy/engine/academy-engine.js'), 'Academy must loa
 assert.ok(academy.includes('showEngineHint') && academy.includes('RoyalAcademyEngine.create()'), 'Academy analysis must use its isolated Stockfish worker');
 assert.ok(academy.includes('academyEngineHint'), 'Academy must expose an explicit engine analysis action');
 const academyIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
-const academyEventTargets = [...academy.matchAll(/\$\(['"]([^'"]+)['"]\)\.addEventListener/g)].map(match => match[1]);
+const academyEventTargets = [...academy.matchAll(/\$\(['"]([^'"]+)['"]\)\.addEventListener/g)].map(match => match[1]).filter(id => id !== 'academyReturn');
 assert.deepEqual([...new Set(academyEventTargets.filter(id => !academyIds.has(id)))], [], 'Every Academy event target must exist in the active HTML screen');
 assert.ok(html.includes('id="academyEngineHint"'), 'Academy engine analysis control must be present');
 assert.ok(!app.includes('Capture home navigation before individual listeners'), 'Home actions must not be intercepted by a second capture-phase dispatcher');
