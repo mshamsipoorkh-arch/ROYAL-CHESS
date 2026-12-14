@@ -79,3 +79,16 @@ assert.ok(academyEntrance.includes('id="startLegendTrial"'),'Legend hall must ha
 assert.ok(!academyEntrance.includes('homeMentorSpeak')&&!academyEntrance.includes('lessonMentorSpeak'),'mentor experience is text-first without voice controls');
 assert.ok(academyCss.includes('.academy-masthead')&&academyCss.includes('.legend-hall'),'velvet Academy and separate Legend hall styles must ship');
 assert.ok(academyController.includes('function showLegendHall()')&&academyController.includes("addEventListener('click',showLegendHall)"),'Legend gate must open its dedicated hall before entering trial');
+
+
+// Legendary island release gate: three complete character paths and true full-game mode.
+const islandController=await readFile(new URL('../academy-standalone/island-chronicles.js',import.meta.url),'utf8');
+assert.ok(academyHtml.includes('island-chronicles.js'),'three-island story controller must be loaded by standalone academy');
+for(const id of ['arman','azar','radman'])assert.ok(islandController.includes("id:'"+id+"'"),'missing legendary life island '+id);
+assert.ok(islandController.includes("new Chess()"),'story matches must begin from the standard initial position');
+assert.ok(islandController.includes("new Worker('../engine/runtime/stockfish.js')"),'story matches must use the bundled local Stockfish worker');
+assert.ok(islandController.includes("setoption name UCI_LimitStrength value true")&&islandController.includes("setoption name UCI_LimitStrength value false"),'engine difficulty must use actual UCI strength limiting');
+assert.ok(islandController.includes("game.pgn()")&&islandController.includes("saveComplete()"),'completed story matches must save the real PGN and island progress');
+assert.ok(!islandController.includes('puzzleId'),'story islands must not depend on single-position puzzle IDs');
+assert.equal((islandController.match(/^\['/gm)||[]).length,33,'island curriculum must contain 20 Arman, 5 Azar and 8 Radman stages');
+console.log('PASS legendary islands: 20 Arman, 5 Azar and 8 Radman stages; full standard chess games wired to local Stockfish UCI.');
