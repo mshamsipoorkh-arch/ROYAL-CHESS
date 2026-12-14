@@ -139,6 +139,7 @@ let edgeTouch=null;
 document.addEventListener('touchstart',e=>{if(!e.touches||e.touches.length!==1)return;const t=e.touches[0];edgeTouch={x:t.clientX,y:t.clientY,at:Date.now(),w:window.innerWidth}}, {passive:true});
 document.addEventListener('touchend',e=>{if(!edgeTouch||!e.changedTouches||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-edgeTouch.x,dy=t.clientY-edgeTouch.y,edge=edgeTouch.x<34||edgeTouch.x>edgeTouch.w-34;edgeTouch=null;if(!edge||Math.abs(dx)<76||Math.abs(dy)>65)return;const dialog=$('islandStoryDialog');if(dialog&&!dialog.hidden){dialog.hidden=true;renderIsland(current);return}const match=$('storyMatchView');if(match&&!match.hidden){const back=$('matchExit')||$('matchResultBack');if(back)back.click();return}const island=$('legendaryIslandsView');if(island&&!island.hidden){if(current)renderHub();else $('islandHubBack')?.click();return}}, {passive:true});
 window.addEventListener('popstate',()=>{const dialog=$('islandStoryDialog');if(dialog&&!dialog.hidden){dialog.hidden=true;renderIsland(current);return}const match=$('storyMatchView');if(match&&!match.hidden){$('matchExit')?.click();return}if(current)renderHub();else $('islandHubBack')?.click()});
-\nwindow.ROYAL_LEGENDARY_ISLANDS=islands;
+
+window.ROYAL_LEGENDARY_ISLANDS=islands;
 window.ROYAL_ACADEMY_STORY_API={startStage(stage){beginStory(islands[0],stage.id)}};
 })();
