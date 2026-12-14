@@ -37,6 +37,17 @@ for (const file of ['stockfish-19-single.js', 'stockfish-19-single.wasm']) {
 }
 await cp(join(sfDir, 'stockfish-19-single.js'), join(out, 'engine/runtime/stockfish.js'));
 await cp(join(sfDir, 'stockfish-19-single.wasm'), join(out, 'engine/runtime/stockfish.wasm'));
+
+// Academy-only Stockfish 18 Lite: separate package, files, worker and UCI process.
+const academySfDir = join(root, 'node_modules/stockfish18/bin');
+const academyEngineDir = join(out, 'academy-standalone/engine');
+await mkdir(academyEngineDir, { recursive: true });
+for (const file of ['stockfish-18-lite-single.js', 'stockfish-18-lite-single.wasm']) {
+  const source = join(academySfDir, file);
+  if (!existsSync(source)) throw new Error('Missing Academy Stockfish 18 Lite file: ' + file);
+  await cp(source, join(academyEngineDir, file));
+}
+
 const license = join(root, 'node_modules/stockfish/Copying.txt');
 if (existsSync(license)) await cp(license, join(out, 'THIRD_PARTY_STOCKFISH_GPL-3.0.txt'));
 const chessLicense = join(root, 'node_modules/chess.js/LICENSE');
@@ -88,7 +99,7 @@ if (!cssVersion || !bundledSw.includes('royal-emerald-reference.css?v=' + cssVer
   throw new Error('HTML and service-worker stylesheet versions do not match');
 }
 const academyHtml = await readFile(join(out, 'academy-standalone/index.html'), 'utf8');
-for (const asset of ['academy.css','vendor/chess.js','puzzles.js','legend-puzzles.js','academy.js','story-mode.js','island-chronicles.js']) {
+for (const asset of ['academy.css','vendor/chess.js','puzzles.js','legend-puzzles.js','academy.js','story-mode.js','island-chronicles.js','mentor-assets.js','engine/academy-stockfish18-worker.js','engine/stockfish-18-lite-single.js','engine/stockfish-18-lite-single.wasm']) {
   if (!academyHtml.includes(asset) || !existsSync(join(out, 'academy-standalone', asset))) throw new Error('Academy offline asset missing: ' + asset);
 }
 if (!bundledHtml.includes('id="openAcademy"') || !bundledHtml.includes('id="academyScreen"') || !bundledHtml.includes('academy-standalone/index.html')) throw new Error('Integrated academy navigation is missing from the built bundle');
