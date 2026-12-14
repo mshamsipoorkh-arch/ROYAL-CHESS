@@ -21,8 +21,6 @@ jobs:
         run: |
           node --check app.js
           node --check royal-enhancements.js
-          node --check academy.js
-          node --check scripts/test-academy.mjs
           node --check scripts/build-web.mjs
           node --check scripts/test-home.mjs
       - name: Validate required app files
@@ -33,8 +31,6 @@ jobs:
           test -s app.js
           test -s royal-enhancements.js
           test -s puzzles/lichess-starter-300.csv
-          test -s academy.js
-          test -s academy/lessons.json
           test -s manifest.json
           test -s sw.js
           test -s engine/stockfish-loader.js
@@ -45,16 +41,17 @@ jobs:
         run: |
           test -s www/royal-enhancements.js
           test -s www/royal-emerald-reference.css
-          test -s www/academy/lessons.json
           test -s www/PUZZLE_DATA_NOTICE.md
           test -s www/puzzles/lichess-starter-300.csv
           test -s www/vendor/chess.js
           test -s www/engine/runtime/stockfish.js
           test -s www/engine/runtime/stockfish.wasm
           test -s www/THIRD_PARTY_NOTICES.txt
-          grep -q "full single-threaded build" www/THIRD_PARTY_NOTICES.txt
-          ! grep -qi "lite single-threaded build" www/THIRD_PARTY_NOTICES.txt
-          ! grep -R -E "Stockfish[.]js 18|stockfish-18|18[.]0[.]8" www package.json scripts engine app.js sw.js index.html
+          test ! -e www/academy
+          test ! -e www/academy-standalone
+          ! grep -qi "academy" www/index.html www/app.js www/sw.js
+          grep -q "Stockfish.js 19.0.2 Full Single" www/THIRD_PARTY_NOTICES.txt
+          grep -q "stockfish-19-single.js" scripts/build-web.mjs
       - name: Validate expanded 1,000-puzzle selection when bundled
         run: |
           if [ -s www/puzzles/lichess-balanced-1000.csv ]; then
@@ -83,9 +80,7 @@ jobs:
           test -s node_modules/stockfish/bin/stockfish-19-single.wasm
       - name: Exercise chess rules and Stockfish UCI engine
         run: npm run test:engine
-      - name: Validate interactive academy curriculum
-        run: npm run test:academy
-      - name: Validate navigation, distinct Academy positions and tablet layout
+      - name: Validate core game navigation and tablet layout
         run: npm run test:home
       - name: Validate all 300 offline puzzle solutions
         run: |
