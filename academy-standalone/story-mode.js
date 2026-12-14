@@ -26,6 +26,7 @@ const chapters=[
 ['بازی پایانی','مسابقهٔ نهایی آغاز می‌شود؛ او به یاد همکارانی است که تشویقش کرده‌اند.','آخرین محاسبه','خط اصلی را بدون حدس تا پایان دنبال کن.','آرمان: «این صفحه را با همان آرامشی بخوان که روز اول خواندی.»','001kG'],
 ['قهرمانی برای همه','آرمان قهرمان می‌شود و جام را به شرکتش می‌برد؛ جایی که همه، از مدیر تا کارمند، در شادی شریک‌اند.','حرکت قهرمان','آخرین چالش این فصل را با دقت حل کن.','آرمان: «این قهرمانی فقط مال من نیست؛ مال همهٔ کسانی است که به یک فرصت برابر باور داشتند.»','047t6'] ]}
 ];
+let activeStageId=null;
 const all=[];chapters.forEach((c,ci)=>c.stages.forEach((s,si)=>all.push({id:ci*5+si+1,chapter:ci+1,chapterTitle:c.title,title:s[0],story:s[1],missionTitle:s[2],mission:s[3],coachLine:s[4],puzzleId:s[5]})));
 function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return{completed:Array.isArray(v.completed)?v.completed:[]}}catch{return{completed:[]}}}
 function write(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}}
@@ -34,9 +35,10 @@ function renderArmanStoryMap(){
  document.getElementById('homeView').hidden=true;document.getElementById('lessonView').hidden=true;document.getElementById('legendView').hidden=true;document.getElementById('armanStoryView').hidden=false;
  const state=read(),done=state.completed.length;document.getElementById('armanStoryProgress').textContent=done+' از ۲۰ مرحله';
  document.getElementById('armanChapterList').innerHTML=chapters.map((c,ci)=>{const items=all.filter(x=>x.chapter===ci+1),chapterDone=items.filter(x=>state.completed.includes(x.id)).length;return '<section class="arman-chapter"><header class="arman-chapter-head"><div><small>CHAPTER 0'+(ci+1)+'</small><h3>'+c.title+'</h3></div><b>'+chapterDone+' / ۵</b></header><p class="arman-chapter-story">'+c.subtitle+'</p><div class="arman-stages">'+items.map(s=>{const isDone=state.completed.includes(s.id),open=unlocked(s.id,state);return '<article class="arman-stage '+(isDone?'is-done':open?'':'is-locked')+'"><b>مرحلهٔ '+s.id.toLocaleString('fa-IR')+'</b><strong>'+s.title+'</strong><small>'+(isDone?'چالش تکمیل شد':open?'آمادهٔ شروع':'پس از مرحلهٔ قبل')+'</small><button type="button" data-arman-stage="'+s.id+'" '+(!open?'disabled':'')+'>'+(isDone?'تمرین دوباره':open?'شروع مرحله':'قفل‌شده')+'</button></article>'}).join('')+'</div></section>'}).join('');
- document.querySelectorAll('[data-arman-stage]').forEach(b=>b.addEventListener('click',()=>{const stage=all.find(x=>x.id===Number(b.dataset.armanStage));if(stage&&window.ROYAL_ACADEMY_STORY_API)window.ROYAL_ACADEMY_STORY_API.startStage(stage)}));
+ document.querySelectorAll('[data-arman-stage]').forEach(b=>b.addEventListener('click',()=>{const stage=all.find(x=>x.id===Number(b.dataset.armanStage));if(stage&&window.ROYAL_ACADEMY_STORY_API){activeStageId=stage.id;window.ROYAL_ACADEMY_STORY_API.startStage(stage)}}));
 }
 document.getElementById('openArmanStory').addEventListener('click',renderArmanStoryMap);
 document.getElementById('storyBackHome').addEventListener('click',()=>{document.getElementById('armanStoryView').hidden=true;document.getElementById('homeView').hidden=false});
 window.renderArmanStoryMap=renderArmanStoryMap;
+window.ROYAL_ACADEMY_STORY_COMPLETE=()=>{if(activeStageId===null)return;const state=read();if(!state.completed.includes(activeStageId)){state.completed.push(activeStageId);state.completed.sort((a,b)=>a-b);write(state)}activeStageId=null};
 })();
