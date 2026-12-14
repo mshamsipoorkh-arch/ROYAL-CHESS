@@ -40,6 +40,7 @@
       <div class="royal-chess-king" aria-hidden="true">♚</div>
       <div class="home-menu royal-main-menu">
         <button type="button" class="home-card royal-action" id="enterArena" aria-label="شروع بازی با هوش مصنوعی"><span class="home-card-icon" aria-hidden="true">♟</span><span class="home-card-copy"><b>بازی با هوش مصنوعی</b><small>بازی تک‌نفره · موتور Stockfish</small></span><span class="home-card-arrow" aria-hidden="true">‹</span></button>
+        <button type="button" class="home-card royal-action academy-primary-action" id="openAcademy"><span class="home-card-icon" aria-hidden="true">♞</span><span class="home-card-copy"><b>آکادمی شطرنج</b><small>آموزش تاکتیک، تمرین و آزمون هوشمند</small></span><span class="home-card-arrow" aria-hidden="true">‹</span></button>
         <button class="home-card royal-action" id="openProfile"><span class="home-card-icon">♜</span><span class="home-card-copy"><b>تالار افتخارات</b></span><span class="home-card-arrow">‹</span></button>
         <button class="home-card royal-action" id="settingsOpenTile"><span class="home-card-icon">✿</span><span class="home-card-copy"><b>استودیوی تم</b></span><span class="home-card-arrow">‹</span></button>
       </div>
@@ -61,6 +62,54 @@
   <footer class="landing-footer"><span>ROYAL CHESS</span><span>ساخته‌شده برای عشق به شطرنج</span><span>بدون تبلیغات · همیشه</span><span class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</span></footer>
 </main>
 
+
+<!-- Dedicated offline-first Tactical Academy -->
+<main id="academyScreen" class="academy-screen" hidden>
+  <header class="academy-header">
+    <button type="button" class="academy-back" id="academyHome">‹ بازگشت به تالار</button>
+    <div><b>ROYAL CHESS · ACADEMY</b><small>آموزش، تمرین و تسلط</small></div>
+    <span class="academy-crown" aria-hidden="true">♛</span>
+  </header>
+  <section id="academyMap" class="academy-map">
+    <span class="academy-kicker">THE ROYAL SCHOOL OF STRATEGY</span>
+    <h1>آکادمی شطرنج</h1>
+    <p class="academy-intro">هر مهارت را ابتدا بفهم، سپس روی صفحه اجرا کن و در موقعیتی تازه به کار ببر.</p>
+    <div id="academyProgress" class="academy-progress" aria-live="polite">در حال آماده‌سازی محتوای آموزشی…</div>
+    <div class="academy-path-heading"><b>مسیر یادگیری</b><span>پیشرفت درس‌ها روی همین دستگاه ذخیره می‌شود.</span></div>
+    <div id="academyGrid" class="academy-grid"></div>
+    <div class="academy-method-note"><b>روش آکادمی</b><span>پاسخ معماها با قوانین شطرنج و معیار مستقل درس سنجیده می‌شود. موتور تحلیلی فقط نقش راهنما دارد و جای پاسخ‌سنج را نمی‌گیرد.</span></div>
+  </section>
+  <section id="academyLesson" class="academy-lesson" hidden>
+    <div class="academy-lesson-top"><button type="button" class="academy-back" id="academyLessonBack">‹ بازگشت به مسیر</button><span id="academyChapter" class="academy-kicker"></span></div>
+    <div class="academy-lesson-heading"><h2 id="academyStageTitle"></h2><p id="academyLessonSubtitle"></p></div>
+    <div id="academyStepTrack" class="academy-step-track"></div>
+    <div class="academy-learning-layout">
+      <article class="academy-teaching-card">
+        <span id="academyPhaseLabel" class="academy-phase-label"></span>
+        <h3 id="academyQuestion"></h3>
+        <p id="academyExplanation"></p>
+        <div id="academyFeedback" class="academy-feedback" aria-live="polite"></div>
+        <div id="academyHintArea" class="academy-hint-area" hidden></div>
+        <div id="academyComprehension" class="academy-comprehension" hidden>
+          <b>آماده‌ای مفهوم را روی صفحه امتحان کنی؟</b>
+          <div><button type="button" id="academyUnderstood" class="academy-understood">بله، شروع تمرین</button><button type="button" id="academyNotYet" class="academy-not-yet">هنوز نه؛ دوباره توضیح بده</button></div>
+        </div>
+        <div class="academy-action-row">
+          <button type="button" id="academyHint" class="academy-secondary" hidden>راهنمایی</button>
+          <button type="button" id="academyEngineHint" class="academy-secondary" hidden>تحلیل با موتور آکادمی</button>
+          <button type="button" id="academyNext" class="primary-btn" hidden>ادامه</button>
+        </div>
+        <div id="academyResult" class="academy-result" hidden></div>
+      </article>
+      <aside class="academy-board-card">
+        <div class="academy-board-caption"><b id="academyBoardTitle">صفحهٔ آموزشی</b><span id="academyBoardTurn"></span></div>
+        <div id="academyBoard" class="academy-board" role="group" aria-label="صفحهٔ تمرین شطرنج"></div>
+        <div id="academyBoardLegend" class="academy-board-legend"></div>
+      </aside>
+    </div>
+  </section>
+  <footer class="academy-footer">پیشرفت فقط روی همین دستگاه ذخیره می‌شود · بدون تبلیغات · <b class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</b></footer>
+</main>
 
 <!-- Dedicated full-screen chess arena -->
 <main id="gameScreen" class="game-screen" hidden>
@@ -158,5 +207,6 @@
 <script src="./app.js"></script>
 <script src="./royal-enhancements.js"></script>
 <script src="./academy/engine/academy-engine.js"></script>
+<script src="./academy.js"></script>
 </body>
 </html>
