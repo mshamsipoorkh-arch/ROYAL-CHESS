@@ -58,8 +58,9 @@ jobs:
           test -s www/academy-standalone/engine/stockfish-18-lite-single.js
           test -s www/academy-standalone/engine/stockfish-18-lite-single.wasm
           test -s www/THIRD_PARTY_NOTICES.txt
-          grep -q "full single-threaded build" www/THIRD_PARTY_NOTICES.txt
-          ! grep -qi "lite single-threaded build" www/THIRD_PARTY_NOTICES.txt
+          test -s www/THIRD_PARTY_STOCKFISH18_GPL-3.0.txt
+          grep -q "Stockfish.js 19.0.2 Full Single" www/THIRD_PARTY_NOTICES.txt
+          grep -q "Academy-only Stockfish.js 18.0.8 Lite Single" www/THIRD_PARTY_NOTICES.txt
           grep -q "stockfish-19-single.js" scripts/build-web.mjs
           grep -q "stockfish-18-lite-single.js" www/academy-standalone/engine/academy-stockfish18-worker.js
           ! grep -R -E "stockfish-18|18[.]0[.]8" www/engine engine app.js
