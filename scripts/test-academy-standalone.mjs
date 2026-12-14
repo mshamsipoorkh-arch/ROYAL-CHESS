@@ -66,7 +66,10 @@ for(const pack of data.packs){
 }
 console.log('PASS standalone academy: '+data.packs.length+' foundation packs, '+data.puzzles.length+' foundation puzzles, '+data.legendPuzzles.length+' offline Legend positions; every FEN, setup move and full solution line is legal.');
 
-assert.ok(academyController.includes('function mentorPortrait('), 'Mentor portraits are rendered as in-app SVG artwork');
+assert.ok(academyController.includes('function mentorPortrait('), 'Mentor portraits are rendered through the original mentor asset helper');
+const mentorAssets=await readFile(new URL('../academy-standalone/mentor-assets.js',import.meta.url),'utf8');
+assert.ok(mentorAssets.includes('1000051160')&&mentorAssets.includes('royalMentorFace'),'original master-sheet portrait atlas must be bundled');
+assert.ok(academyHtml.includes('mentor-assets.js'),'original mentor asset helper must load before Academy UI');
 assert.ok(academyController.includes('function paintMentorMood('), 'Mentor portraits react to lesson outcomes');
 assert.ok(academyController.includes('function feedback(msg,type)')&&academyController.includes('mentorLine(mentorKind)'), 'Feedback updates the selected mentor dialogue');
 assert.ok(academyController.includes('mentorPortrait(id,'), 'Selected mentor avatar updates with mentor identity');
@@ -87,14 +90,20 @@ new Script(islandController,{filename:'island-chronicles.js'});
 assert.ok(academyHtml.includes('island-chronicles.js'),'three-island story controller must be loaded by standalone academy');
 for(const id of ['arman','azar','radman'])assert.ok(islandController.includes("id:'"+id+"'"),'missing legendary life island '+id);
 assert.ok(islandController.includes("new Chess()"),'story matches must begin from the standard initial position');
-assert.ok(islandController.includes("new Worker('../engine/runtime/stockfish.js')"),'story matches must use the bundled local Stockfish worker');
+assert.ok(islandController.includes("new Worker('./engine/academy-stockfish18-worker.js')"),'Academy story matches must use the separate Stockfish 18 worker');
+const mainLoader=await readFile(new URL('../engine/stockfish-loader.js',import.meta.url),'utf8');
+const academyWorker=await readFile(new URL('../academy-standalone/engine/academy-stockfish18-worker.js',import.meta.url),'utf8');
+assert.ok(mainLoader.includes('stockfish-19')||mainLoader.includes('runtime/stockfish.js'),'main arena must remain on the Stockfish 19 runtime');
+assert.ok(academyWorker.includes('stockfish-18-lite-single.js')&&academyWorker.includes('stockfish-18-lite-single.wasm'),'Academy must load only its local Stockfish 18 Lite pair');
+assert.ok(!academyWorker.includes('engine/runtime/stockfish.js'),'Academy worker must not share the main engine');
 assert.ok(islandController.includes("setoption name UCI_LimitStrength value true")&&islandController.includes("setoption name UCI_LimitStrength value false"),'engine difficulty must use actual UCI strength limiting');
 assert.ok(islandController.includes("game.pgn()")&&islandController.includes("saveComplete()"),'completed story matches must save the real PGN and island progress');
 assert.ok(!islandController.includes('puzzleId'),'story islands must not depend on single-position puzzle IDs');
 assert.equal((islandController.match(/^\['/gm)||[]).length,33,'island curriculum must contain 20 Arman, 5 Azar and 8 Radman stages');
 assert.ok(islandController.includes("20+30*(n-1)/(island.stages.length-1)"),'ordinary island difficulty must scale from level 20 to a maximum of 50');
 assert.ok(islandController.includes("n===1||n===5?100"),'only Azar first and second finals may use level 100');
-assert.ok(islandController.includes("if(playerWon)saveComplete()"),'next story stage must unlock only after the player wins');
+assert.ok(islandController.includes('saveComplete(resultKey)'),'story progress must preserve the real result and continue without forcing a scripted loss');
+assert.ok(islandController.includes("prior==='win'"),'Azar story must branch if the player wins her first final');
 assert.ok(islandController.includes("class=\"atlas-island atlas-'+i.id+' atlas-'+i.tone+'\""),'island hub must render as an illustrated world atlas, not generic cards');
 assert.ok(islandController.includes("class=\"life-route\"")&&islandController.includes("class=\"route-stop"),'each character life must render as a connected journey map');
 assert.ok(islandController.includes("حریف مقابل در حال فکر کردن است")&&!islandController.includes("موتور در حال محاسبه است"),'story match UI must use narrative opponent language');
