@@ -7,9 +7,17 @@ const [html, app, academy, css, build, sw, workflow] = await Promise.all([
   read('scripts/build-web.mjs'), read('sw.js'), read('.github/workflows/android-apk.yml')
 ]);
 
-assert.equal((html.match(/id="openAcademy"/g) || []).length, 0, 'Tactical Academy must be removed from the current app');
-assert.ok(!html.includes('id="academyScreen"'), 'Tactical Academy screen must not ship in this build');
-assert.ok(!html.includes('./academy.js'), 'Tactical Academy script must not initialize in this build');
+assert.equal((html.match(/id="openAcademy"/g) || []).length, 1, 'Tactical Academy must have one home entry');
+assert.ok(html.includes('id="academyScreen"'), 'Tactical Academy screen must ship in this build');
+assert.ok(html.includes('id="academyMap"') && html.includes('id="academyLesson"'), 'Academy map and lesson views must both ship');
+assert.ok(html.includes('./academy.js'), 'Tactical Academy script must initialize in this build');
+assert.ok(html.includes('./academy/engine/academy-engine.js'), 'Academy must load its independent analysis controller');
+assert.ok(academy.includes('showEngineHint') && academy.includes('RoyalAcademyEngine.create()'), 'Academy analysis must use its isolated Stockfish worker');
+assert.ok(academy.includes('academyEngineHint'), 'Academy must expose an explicit engine analysis action');
+const academyIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
+const academyEventTargets = [...academy.matchAll(/\$\(['"]([^'"]+)['"]\)\.addEventListener/g)].map(match => match[1]).filter(id => id !== 'academyReturn');
+assert.deepEqual([...new Set(academyEventTargets.filter(id => !academyIds.has(id)))], [], 'Every Academy event target must exist in the active HTML screen');
+assert.ok(html.includes('id="academyEngineHint"'), 'Academy engine analysis control must be present');
 assert.ok(!app.includes('Capture home navigation before individual listeners'), 'Home actions must not be intercepted by a second capture-phase dispatcher');
 assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI arena entry must use its single direct click handler');
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry must open its own history view, not the profile');
@@ -23,7 +31,7 @@ assert.ok(app.includes("$('openBluetooth').addEventListener('click',()=>showFeat
 assert.ok(css.includes('.academy-primary-action') && css.includes('border:2px solid'), 'Academy must have distinct visual priority');
 assert.ok(css.includes('overflow-y:auto'), 'Mobile home must remain scrollable on short screens');
 assert.ok(build.includes("'royal-emerald-reference.css'"), 'Web and Android build must copy the home stylesheet');
-assert.ok(sw.includes("royal-chess-shell-v47"), 'Service worker cache must be versioned');
+assert.ok(sw.includes("royal-chess-shell-v49"), 'Service worker cache must be versioned');
 assert.ok(sw.includes("royal-emerald-reference.css?v=emerald-layout-08"), 'Precache URL must match index stylesheet version');
 assert.equal((sw.match(/'\.\/academy\.js'/g) || []).length, 1, 'Service worker must not duplicate Academy script');
 assert.ok(workflow.includes("royal-emerald-reference.css"), 'Android build must run when home stylesheet changes');
