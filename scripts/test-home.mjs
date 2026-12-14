@@ -15,7 +15,7 @@ assert.ok(html.includes('class="top-brand-mark"') && html.includes('application-
 const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'), html.indexOf('<div class="home-footer-note">'));
 assert.ok(!html.includes('academy-standalone') && !html.includes('id="openAcademy"') && !app.includes('openAcademy'), 'Academy is completely removed from the shipped app interface');
 assert.ok(!build.includes("join(root, 'academy-standalone')") && !sw.includes('academy-standalone') && !sw.includes("'./academy.js'"), 'Academy assets are excluded from build and offline cache');
-assert.ok(build.includes('build-legend-puzzles.mjs') && build.includes('legend-puzzles.js'), 'Android/web build generates and bundles the CC0 multi-motif Legend curriculum');
+assert.ok(!build.includes('build-legend-puzzles.mjs') && !build.includes('legend-puzzles.js'), 'core build does not generate or bundle the removed Academy curriculum');
 assert.ok(menu.includes('id="enterArena"'), 'AI play remains on home');
 assert.ok(html.indexOf('id="enterArena"') < html.indexOf('id="openBluetoothDuel"'), 'AI card precedes Bluetooth duel card in the actual home markup');
 assert.ok(!html.includes('\\n'), 'Settings markup must not render literal escaped newline sequences');
@@ -56,7 +56,7 @@ assert.ok(app.includes("else fresh();});") && app.includes("if(gameScreen.hidden
 assert.ok(app.includes("closeUnfinishedMatch") && app.includes("fresh();leaveArena()"), 'Saving a new level closes an unfinished match and returns home');
 const fa = enhancements.slice(enhancements.indexOf('const homeFa ='), enhancements.indexOf('const homeEn ='));
 const en = enhancements.slice(enhancements.indexOf('const homeEn ='), enhancements.indexOf('function applyLanguage'));
-assert.equal((fa.match(/\['/g) || []).length, 4, 'Persian home translations match five home cards');
+assert.equal((fa.match(/\['/g) || []).length, 4, 'Persian home translations match four home cards');
 assert.equal((en.match(/\['/g) || []).length, 4, 'English home translations match four home cards');
 assert.ok(enhancements.includes('دوئل بلوتوث') && enhancements.includes('Bluetooth duel'), 'Bluetooth duel is localized in both languages');
 
@@ -73,8 +73,6 @@ assert.ok(html.includes('piece-families.js') && sw.includes('./assets/royal-ches
 assert.ok(app.includes('window.ChessmenPieceSets[activePieceStyle]'), 'selected family chooses its own SVG art instead of reusing the Staunton set');
 assert.ok(app.includes("pieceStyle!=='unicode'&&art"), 'changing the selector immediately swaps the live SVG artwork');
 assert.ok(['neo-classic','royal-ornate'].every(id=>css.includes('.piece.style-'+id)), 'new piece families have dedicated visual styling');
-assert.ok(app.includes('cleanSolved') && app.includes('p.clean>=p.required'), 'clean mastery is calculated from independent solves and real per-pack thresholds');
-assert.ok(app.includes("['fork','pin','skewer'].includes(p.id)"), 'profile evaluates the three actual foundation packs');
 assert.ok(!app.includes("['🔥','سه برد پیاپی',false]") && !app.includes("['🧠','استاد معماها',false]") && !app.includes("['🏆','قهرمان تورنمنت',false]"), 'profile no longer displays permanently hard-coded placeholder achievements');
 assert.ok(app.includes('function saveAnalysisReport()') && app.includes("royal.analysis.reports"), 'completed engine reviews are persisted locally as coach reports');
 assert.ok(app.includes('analysisResults.length!==reviewMoves.length') && app.includes('saveAnalysisReport();'), 'only complete move-by-move analyses are saved as full reports');
@@ -85,8 +83,6 @@ assert.ok(app.includes('pvSan') && app.includes('pv:Array.isArray(r.pv)'), 'save
 assert.ok(app.includes('item.color===report.playerColor') && app.includes('playerColor,updatedAt'), "profile weakness counts are restricted to the human player's own moves");
 
 assert.ok(html.includes('id="profileCoachNote"'), 'player profile contains the saved coach report summary');
-assert.ok(app.includes("skillNames={fork:'چنگال'") && app.includes("completed.length>=3"), 'tactical skill map uses a defined taxonomy and minimum evidence threshold');
-assert.ok(app.includes("event==='wrong_move'||e.event==='illegal_move'") && app.includes("e.event==='hint_used'") && app.includes("e.event==='solution_revealed'"), 'skill evidence distinguishes errors, hints, and revealed solutions');
 
 
 console.log('PASS: independent SVG families, offline cache, piece selection, and existing navigation/engine/Bluetooth regressions.');
