@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { runInNewContext } from 'node:vm';
+import { runInNewContext, Script } from 'node:vm';
 const require=createRequire(import.meta.url);
 const {Chess}=require('chess.js');
 const puzzleSource=await readFile(new URL('../academy-standalone/puzzles.js',import.meta.url),'utf8');
@@ -83,6 +83,7 @@ assert.ok(academyController.includes('function showLegendHall()')&&academyContro
 
 // Legendary island release gate: three complete character paths and true full-game mode.
 const islandController=await readFile(new URL('../academy-standalone/island-chronicles.js',import.meta.url),'utf8');
+new Script(islandController,{filename:'island-chronicles.js'});
 assert.ok(academyHtml.includes('island-chronicles.js'),'three-island story controller must be loaded by standalone academy');
 for(const id of ['arman','azar','radman'])assert.ok(islandController.includes("id:'"+id+"'"),'missing legendary life island '+id);
 assert.ok(islandController.includes("new Chess()"),'story matches must begin from the standard initial position');
