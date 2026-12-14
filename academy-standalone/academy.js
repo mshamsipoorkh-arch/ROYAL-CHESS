@@ -19,7 +19,7 @@ const MENTORS={
  tactician:{name:'آذر',role:'استاد تاکتیک و محاسبه',icon:'⚔',tag:'میز محاسبه',home:'من آذرم. در میز من هیچ حرکت درخشانی بدون محاسبه پذیرفته نیست؛ اول گزینه‌ها را پیدا می‌کنیم، بعد پاسخ حریف را تا آخر می‌سنجیم.',start:'خب، بریم سراغ اصل ماجرا. اول کیش‌ها، بعد گرفتن‌ها، بعد تهدیدها. هر خطی که در ذهنت باز می‌کنی، جواب حریف را هم کنارش بنویس؛ من منتظر حدس نیستم!',correct:'آفرین؛ اما هنوز جشن نگیر! حرکت حریف را هم در ذهنت اجرا کن. اگر پاسخ اجباری بعدی را ندیده باشی، ترکیب هنوز کامل نشده.',wrong:'نه، این خط یک جای کار می‌لنگد. برگرد یک حرکت عقب‌تر؛ آیا گزینه‌ای هست که حریف را مجبور به پاسخ کند؟',finish:'این بار خط را تا انتها بستی؛ دقیقاً همین را می‌خواستم. قدرت تاکتیک در حرکت اول نیست، در دیدنِ پاسخ‌هایی است که بعد از آن می‌آیند.',hint:'سه در را به همین ترتیب باز کن: کیش، گرفتن، تهدید. هر شاخه‌ای که پاسخ قانع‌کننده‌ای ندارد، کنار بگذار.'},
  endgame:{name:'رادمان',role:'استاد آخر‌بازی و تکنیک',icon:'♔',tag:'کارگاه تبدیل برتری',home:'من رادمانم. شطرنج را تا آخرین خانه دنبال می‌کنم؛ برتری وقتی ارزش دارد که بتوانی آن را حفظ کنی و به نتیجه برسانی.',start:'آرام‌تر. هنوز پایان این داستان را ندیده‌ایم. بعد از هر تبادل، از خودت بپرس چه چیزی روی صفحه می‌ماند و شاهت در کجای ماجراست.',correct:'حرکت به‌جا بود. حالا پایان خط را تصور کن: بعد از پاسخ حریف، چه مهره‌هایی باقی می‌مانند؟ برتری باید قابل نگهداری باشد، نه فقط زیبا به نظر برسد.',wrong:'این انتخاب شاید وسوسه‌کننده باشد، اما من به نتیجه نگاه می‌کنم. یک بار دیگر پایان خط را بسنج؛ چه چیزی از دست می‌دهی و چه چیزی به دست می‌آوری؟',finish:'خوب تمامش کردی. یادت بماند: پیروزی فقط با ضربهٔ زیبا ساخته نمی‌شود؛ با دقتی ساخته می‌شود که تا آخرین حرکت دوام بیاورد.',hint:'به آخر خط نگاه کن، نه فقط به حرکت بعدی. جای شاه، پیاده‌های آزاد و مهره‌های باقی‌مانده را در نظر بگیر.'}
 };
-let activeMentor='strategist';
+let activeMentor='strategist',activeStoryStage=null;
 
 const MENTOR_MOODS={start:'calm',correct:'proud',wrong:'concerned',hint:'focused',finish:'happy'};
 function mentorPortrait(id,mood='calm'){
@@ -180,8 +180,8 @@ function finish(){
  solved.add(puzzles[index].id);if(clean)cleanSolved.add(puzzles[index].id);save();$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
  $('streakLabel').textContent='پیشرفت این فصل: '+Math.round(puzzles.filter(x=>solved.has(x.id)).length/puzzles.length*100)+'٪';
  feedback('آفرین! خط اصلی را درست پیدا کردی. حالا دلیل تاکتیکی حرکت را به خاطر بسپار.','good');$('mentorSpeech').textContent=mentorLine('finish');paintMentorMood('finish');
- $('explainBox').hidden=false;$('explainBox').textContent=pack.id==='legend'?'این خط چندمرحله‌ای را دوباره مرور کن. برچسب‌های ثبت‌شده برای این موقعیت: '+(Array.isArray(puzzles[index].motifsFa)?puzzles[index].motifsFa.join('، '):'ترکیب چندایده‌ای')+'. درجهٔ منبع: '+puzzles[index].rating+'.':'این الگوی تاکتیکی را در موقعیت‌های تازه هم جست‌وجو کن: '+pack.description;
- $('nextBtn').disabled=false;draw();
+ $('explainBox').hidden=false;$('explainBox').textContent=pack.id==='arman-story'?'پایان مرحلهٔ '+activeStoryStage.id+' · '+activeStoryStage.title+'\n\n'+(activeStoryStage.id===20?'آرمان جام قهرمانی را به محل کارش می‌برد. مدیر و همکارانش در شادی او شریک‌اند؛ انتخابی که روزی عجیب به نظر می‌رسید، حالا به افتخار جمعی تبدیل شده است.':'این گام از مسیر آرمان پشت سر گذاشته شد. از نقشهٔ شطرنجی امروزت برای مرحلهٔ بعد استفاده کن.')+'\n\nموقعیت این تمرین از بانک عمومی Lichess با مجوز CC0 انتخاب شده است.':pack.id==='legend'?'این خط چندمرحله‌ای را دوباره مرور کن. برچسب‌های ثبت‌شده برای این موقعیت: '+(Array.isArray(puzzles[index].motifsFa)?puzzles[index].motifsFa.join('، '):'ترکیب چندایده‌ای')+'. درجهٔ منبع: '+puzzles[index].rating+'.':'این الگوی تاکتیکی را در موقعیت‌های تازه هم جست‌وجو کن: '+pack.description;
+ if(pack.id==='arman-story'){$('feedback').textContent=activeStoryStage.id===20?'قهرمانی مبارک؛ آرمان این جام را با همکارانش تقسیم می‌کند.':'مرحله با موفقیت به پایان رسید؛ مسیر بعدی در نقشه باز می‌شود.';$('nextBtn').textContent='بازگشت به مسیر آرمان ←'}$('nextBtn').disabled=false;draw();
 }
 function hint(){
  const line=puzzles[index].solution;if(expectedIndex>=line.length)return;
@@ -200,7 +200,7 @@ document.querySelectorAll('[data-mentor]').forEach(b=>b.addEventListener('click'
 window.ROYAL_ACADEMY_STORY_API={startStage(stage){
  const puzzle=data.puzzles.find(p=>p.id===stage.puzzleId);
  if(!puzzle){alert('موقعیت شطرنج این مرحله در بستهٔ آفلاین پیدا نشد.');return}
- pack={id:'arman-story',title:'زندگی افسانه‌ای آرمان',tone:'روایت داستانی و شطرنج',description:stage.mission};
+ activeStoryStage=stage;pack={id:'arman-story',title:'زندگی افسانه‌ای آرمان',tone:'روایت داستانی و شطرنج',description:stage.mission};
  puzzles=[puzzle];index=0;
  $('homeView').hidden=true;$('legendView').hidden=true;$('armanStoryView').hidden=true;$('lessonView').hidden=false;
  $('lessonKicker').textContent='زندگی افسانه‌ای آرمان · فصل '+stage.chapter;
