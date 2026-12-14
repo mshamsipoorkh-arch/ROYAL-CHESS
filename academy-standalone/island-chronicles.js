@@ -132,7 +132,7 @@ function finishMatch(extra=''){
  $('matchResultBack').onclick=()=>renderIsland(current);$('matchResultContinue').onclick=()=>{if(playerWon)showScene('outro',result);else renderIsland(current)};
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#openArmanStory');if(!b)return;e.preventDefault();e.stopImmediatePropagation();renderHub()},true);
-document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('mentor-face')){e.target.hidden=true;const p=e.target.parentElement;if(p)p.classList.add('portrait-fallback')}},true);
+document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('mentor-face')){e.target.hidden=true;const p=e.target.parentElement;if(p){p.classList.add('portrait-fallback');const card=p.closest('.mentor-card');p.dataset.initials=card?.querySelector('.mentor-card-copy b')?.textContent?.trim()==='آرمان'?'آر':card?.querySelector('.mentor-card-copy b')?.textContent?.trim()==='آذر'?'آذ':'را'}}},true);
 
 // بازگشت با کشیدن انگشت از لبه‌های صفحه؛ سازگار با WebView اندروید
 let edgeTouch=null;
