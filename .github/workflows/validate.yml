@@ -50,7 +50,6 @@ jobs:
           test ! -e www/academy
           test ! -e www/academy-standalone
           ! grep -qi "academy" www/index.html www/app.js www/sw.js
-          test -s www/THIRD_PARTY_STOCKFISH18_GPL-3.0.txt
           grep -q "Stockfish.js 19.0.2 Full Single" www/THIRD_PARTY_NOTICES.txt
           grep -q "stockfish-19-single.js" scripts/build-web.mjs
       - name: Validate expanded 1,000-puzzle selection when bundled
@@ -81,6 +80,7 @@ jobs:
           test -s node_modules/stockfish/bin/stockfish-19-single.wasm
       - name: Exercise chess rules and Stockfish UCI engine
         run: npm run test:engine
+      - name: Validate core game navigation and tablet layout
         run: npm run test:home
       - name: Validate all 300 offline puzzle solutions
         run: |
