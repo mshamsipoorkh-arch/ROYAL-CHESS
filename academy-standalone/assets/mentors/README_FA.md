@@ -16,3 +16,17 @@
 5. اجرای تست مسیر تصویر و ساخت APK.
 
 تا پیش از انجام این مراحل، این پوشه عمداً فاقد فایل تصویری نهایی است.
+
+
+## اتصال به طرح‌های اصلی تأییدشدهٔ کاربر
+
+منبع قطعی چهره‌ها، هشت پیوست اصلی ایمیل مورخ ۱۴ دسامبر ۲۰۲۶ است؛ به‌ویژه شیت مادر `1000051160.png` که شش حالت چهره و سه قاب سینمایی هر استاد را در خود دارد. هیچ چهره‌ای نباید دوباره تولید یا شبیه‌سازی شود.
+
+پس از کپی‌کردن محتوای بستهٔ `ROYAL_CHESS_original_mentor_assets.zip` در این پوشه، ساختار مورد انتظار چنین است:
+- `arman/{calm,smiling,focused,thinking,surprised,reflective}.jpg`
+- `azar/{calm,smiling,focused,thinking,surprised,reflective}.jpg`
+- `radman/{calm,smiling,focused,thinking,surprised,reflective}.jpg`
+- `scenes/{arman,azar,radman}-dialogue.jpg`
+- `original-sheets/` شامل هشت تصویر اصلی بدون دستکاری
+
+`index.html`، `story-mode.js` و `academy.css` برای استفاده از این مسیرها به‌روزرسانی شده‌اند. فایل‌های باینری هنوز در این commit قرار نگرفته‌اند؛ بستهٔ کامل و آمادهٔ انتقال جداگانه ساخته شده و باید در مسیر `academy-standalone/assets/mentors/` استخراج شود تا تصاویر در نسخهٔ میزبانی‌شده نمایش داده شوند.
