@@ -93,7 +93,7 @@ function drawBoard(){
  const moves=game.history();$('storyMoveList').innerHTML=moves.map((m,i)=>i%2===0?'<li>'+(Math.floor(i/2)+1)+'. '+m+'</li>':null).filter(Boolean).join('');
 }
 function humanSquare(sq){
- if(!game||game.game_over()||engineBusy||game.turn()!=='w')return;
+ if(!game||game.game_over()||!engineReady||engineBusy||game.turn()!=='w')return;
  const piece=game.get(sq);
  if(selected){let move=game.move({from:selected,to:sq,promotion:'q'});if(move){selected=null;drawBoard();if(game.game_over())return finishMatch();engineTurn();return}}
  if(piece&&piece.color==='w'){selected=sq;drawBoard()}
