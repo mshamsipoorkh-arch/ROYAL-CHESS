@@ -281,3 +281,5 @@ footer{color:#b89c8e;border-top-color:#e8d4b51a}
 .island-dialog-mentor{display:flex;align-items:center;gap:14px;margin:12px 0}
 .island-dialog-face{width:84px;height:112px;background-size:300% 600%;border-radius:14px}
 .story-coach-face{width:72px;height:92px;background-size:300% 600%;border-radius:12px;margin:0 auto 10px}
+
+.island-dialog-mentor>div{min-width:0;flex:1}.island-dialog-mentor h2{margin-top:0}.island-dialog-face{display:block;flex:0 0 84px;width:84px;height:112px;background-repeat:no-repeat;border:1px solid var(--gold);border-radius:14px;box-shadow:0 8px 22px #0006}.story-coach-face{display:block;width:72px;height:92px;margin:0 auto 10px;background-repeat:no-repeat;border:1px solid var(--gold);border-radius:12px}
