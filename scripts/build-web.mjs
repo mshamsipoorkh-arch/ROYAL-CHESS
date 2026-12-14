@@ -99,9 +99,15 @@ if (!cssVersion || !bundledSw.includes('royal-emerald-reference.css?v=' + cssVer
   throw new Error('HTML and service-worker stylesheet versions do not match');
 }
 const academyHtml = await readFile(join(out, 'academy-standalone/index.html'), 'utf8');
-for (const asset of ['academy.css','vendor/chess.js','puzzles.js','legend-puzzles.js','academy.js','story-mode.js','island-chronicles.js','mentor-assets.js','engine/academy-stockfish18-worker.js','engine/stockfish-18-lite-single.js','engine/stockfish-18-lite-single.wasm']) {
-  if (!academyHtml.includes(asset) || !existsSync(join(out, 'academy-standalone', asset))) throw new Error('Academy offline asset missing: ' + asset);
+for (const asset of ['academy.css','vendor/chess.js','puzzles.js','legend-puzzles.js','academy.js','story-mode.js','island-chronicles.js','mentor-assets.js','engine/academy-stockfish18-worker.js']) {
+  if (!existsSync(join(out, 'academy-standalone', asset))) throw new Error('Academy offline asset missing: ' + asset);
 }
+for (const asset of ['stockfish-18-lite-single.js','stockfish-18-lite-single.wasm']) {
+  if (!existsSync(join(out, 'academy-standalone/engine', asset))) throw new Error('Academy Stockfish 18 asset missing: ' + asset);
+}
+if (!academyHtml.includes('./mentor-assets.js') || !academyHtml.includes('./island-chronicles.js')) throw new Error('Academy portrait or story scripts are not linked.');
+const academyStory = await readFile(join(out, 'academy-standalone/island-chronicles.js'), 'utf8');
+if (!academyStory.includes("new Worker('./engine/academy-stockfish18-worker.js')")) throw new Error('Academy story must use its isolated Stockfish 18 worker.');
 if (!bundledHtml.includes('id="openAcademy"') || !bundledHtml.includes('id="academyScreen"') || !bundledHtml.includes('academy-standalone/index.html')) throw new Error('Integrated academy navigation is missing from the built bundle');
 if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"')) {
   throw new Error('Required home navigation controls are missing from the built bundle');
