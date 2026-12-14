@@ -97,7 +97,7 @@ assert.ok(mainLoader.includes('stockfish-19')||mainLoader.includes('runtime/stoc
 assert.ok(academyWorker.includes('stockfish-18-lite-single.js')&&academyWorker.includes('stockfish-18-lite-single.wasm'),'Academy must load only its local Stockfish 18 Lite pair');
 assert.ok(!academyWorker.includes('engine/runtime/stockfish.js'),'Academy worker must not share the main engine');
 assert.ok(islandController.includes("setoption name UCI_LimitStrength value true")&&islandController.includes("setoption name UCI_LimitStrength value false"),'engine difficulty must use actual UCI strength limiting');
-assert.ok(islandController.includes("game.pgn()")&&islandController.includes("saveComplete()"),'completed story matches must save the real PGN and island progress');
+assert.ok(islandController.includes("game.pgn()")&&islandController.includes("saveComplete(resultKey)"),'completed story matches must save the real PGN and island progress');
 assert.ok(!islandController.includes('puzzleId'),'story islands must not depend on single-position puzzle IDs');
 assert.equal((islandController.match(/^\['/gm)||[]).length,33,'island curriculum must contain 20 Arman, 5 Azar and 8 Radman stages');
 assert.ok(islandController.includes("20+30*(n-1)/(island.stages.length-1)"),'ordinary island difficulty must scale from level 20 to a maximum of 50');
