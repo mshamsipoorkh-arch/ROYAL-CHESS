@@ -6,7 +6,7 @@
 const $=id=>document.getElementById(id);
 const STORE='royal.academy.v2';
 const GLYPH={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
-let lessons=[],progress=readProgress(),activeLesson=null,phase='teach',exerciseIndex=0,game=null,selected=null,hintUsed=false,firstTry=true,lessonStartedAt=0,exerciseAttempts=0,totalHints=0,totalAttempts=0,remediationShown=false;
+let lessons=[],progress=readProgress(),activeLesson=null,phase='teach',exerciseIndex=0,game=null,selected=null,hintUsed=false,firstTry=true,lessonStartedAt=0,exerciseAttempts=0,totalHints=0,totalAttempts=0,remediationShown=false,academyEngine=null,engineBusy=false;
 function readProgress(){try{const p=JSON.parse(localStorage.getItem(STORE)||'{}');return{completed:p.completed&&typeof p.completed==='object'?p.completed:{},skills:p.skills&&typeof p.skills==='object'?p.skills:{},events:Array.isArray(p.events)?p.events:[]};}catch{return{completed:{},skills:{},events:[]};}}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(progress));}catch(e){console.warn('Academy progress could not be saved',e);}}
 function today(){return new Date().toISOString().slice(0,10);}
@@ -61,7 +61,7 @@ function renderPhase(){
   $('academyBoardTitle').textContent='نمایش مفهوم';
   $('academyBoardTurn').textContent='موقعیت آموزشی';
   $('academyBoardLegend').textContent='به ارتباط مهره‌ها و خانه‌های هدف توجه کن.';
-  $('academyHint').hidden=true;$('academyHintArea').hidden=true;
+  $('academyHint').hidden=true;$('academyEngineHint').hidden=true;$('academyHintArea').hidden=true;
   $('academyComprehension').hidden=false;$('academyUnderstood').hidden=false;$('academyNotYet').hidden=false;$('academyNotYet').textContent='هنوز نه؛ دوباره توضیح بده';
   $('academyNext').hidden=true;$('academyNext').textContent='شروع تمرین';
   $('academyResult').hidden=true;
@@ -76,7 +76,7 @@ function renderPhase(){
   $('academyBoardTitle').textContent=ex.boardTitle;
   $('academyBoardTurn').textContent=ex.kind==='move'?'نوبت سفید · حرکت با لمس':'یک مهره را انتخاب کن';
   $('academyBoardLegend').textContent=ex.kind==='move'?'مهره را لمس کن و سپس خانهٔ مقصد را انتخاب کن.':'مهرهٔ آچم‌شده را لمس کن.';
-  $('academyHint').hidden=false;$('academyHint').textContent='راهنمایی';
+  $('academyHint').hidden=false;$('academyEngineHint').hidden=false;$('academyEngineHint').disabled=false;$('academyEngineHint').textContent='تحلیل با موتور آکادمی';$('academyHint').textContent='راهنمایی';
   $('academyHintArea').hidden=true;$('academyNext').textContent='ادامه';
   $('academyNext').disabled=true;$('academyNext').hidden=true;
   drawBoard(ex.fen,[],true);
@@ -123,6 +123,25 @@ function showHint(){
  const ex=currentExercise();hintUsed=true;totalHints++;firstTry=false;
  $('academyHintArea').hidden=false;$('academyHintArea').textContent=ex.hint;
  $('academyHint').textContent='راهنما نمایش داده شد';
+}
+async function showEngineHint(){
+ if(engineBusy)return;
+ const ex=currentExercise();
+ if(!window.RoyalAcademyEngine){$('academyFeedback').textContent='موتور تحلیلی آکادمی در این نسخه بارگذاری نشده است؛ راهنمای متنی همچنان در دسترس است.';return;}
+ engineBusy=true;$('academyEngineHint').disabled=true;$('academyEngineHint').textContent='در حال تحلیل…';
+ try{
+  if(!academyEngine)academyEngine=window.RoyalAcademyEngine.create();
+  await academyEngine.ready();await academyEngine.setSkill(7);await academyEngine.newGame();
+  const result=await academyEngine.search(ex.fen,{depth:12});
+  if(!result.bestmove)throw new Error('برای این موقعیت حرکت پیشنهادی پیدا نشد.');
+  const uci=result.bestmove,from=uci.slice(0,2),to=uci.slice(2,4);
+  const moveText='حرکت پیشنهادی موتور: '+from+' ← '+to+(uci.length>4?' (ترفیع مهره)':'')+'. ';
+  $('academyHintArea').hidden=false;
+  $('academyHintArea').textContent=moveText+'این تحلیل برای درک بهتر موقعیت است؛ ثبت پاسخ درست همچنان بر اساس معیار آموزشی همین درس انجام می‌شود.';
+  hintUsed=true;firstTry=false;totalHints++;
+  $('academyFeedback').textContent='تحلیل مستقل آکادمی آماده شد؛ حالا حرکت را با هدف تاکتیکی درس مقایسه کن.';
+ }catch(error){$('academyFeedback').textContent='تحلیل موتور انجام نشد: '+(error&&error.message?error.message:'خطای ناشناخته')+'؛ می‌توانی از راهنمای متنی استفاده کنی.';}
+ finally{engineBusy=false;$('academyEngineHint').disabled=false;$('academyEngineHint').textContent='تحلیل با موتور آکادمی';}
 }
 function successExercise(){
  const ex=currentExercise();
@@ -175,6 +194,7 @@ $('academyMapBack').addEventListener('click',home);
 $('academyLessonBack').addEventListener('click',renderMap);
 $('academyNext').addEventListener('click',nextPhase);
 $('academyHint').addEventListener('click',showHint);
+$('academyEngineHint').addEventListener('click',showEngineHint);
 $('academyUnderstood').addEventListener('click',()=>handleComprehension(true));
 $('academyNotYet').addEventListener('click',()=>handleComprehension(false));
 })();
