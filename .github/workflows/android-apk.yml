@@ -7,9 +7,6 @@ on:
       - 'app.js'
       - 'engine-updater.js'
       - 'royal-enhancements.js'
-      - 'academy.js'
-      - 'academy/**'
-      - 'academy-standalone/**'
       - 'sw.js'
       - 'index.html'
       - 'styles.css'
@@ -51,7 +48,7 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Run navigation and engine regression tests
-        run: npm run test:home && npm run test:engine && npm run test:bluetooth && npm run test:academy-standalone
+        run: npm run test:home && npm run test:engine && npm run test:bluetooth
       - name: Build local-first web bundle
         run: npm run build:web
       - name: Generate Android project
@@ -128,7 +125,6 @@ jobs:
           cmp www/index.html android/app/src/main/assets/public/index.html
           cmp www/app.js android/app/src/main/assets/public/app.js
           cmp www/royal-enhancements.js android/app/src/main/assets/public/royal-enhancements.js
-          cmp www/academy.js android/app/src/main/assets/public/academy.js
           cmp www/royal-emerald-reference.css android/app/src/main/assets/public/royal-emerald-reference.css
           cmp www/royal-premium-board.css android/app/src/main/assets/public/royal-premium-board.css
           cmp www/royal-emerald-design-upgrade.css android/app/src/main/assets/public/royal-emerald-design-upgrade.css

@@ -203,91 +203,18 @@
   }
   function showFeature(title,description){$('featureTitle').textContent=title;$('featureText').textContent=description;$('featureModal').hidden=false;}
   function closeFeature(){$('featureModal').hidden=true;}
-  function readAcademyProgress(){
-    let progress={};
-    try{progress=JSON.parse(localStorage.getItem('royal.academy.standalone.v2')||localStorage.getItem('royal.academy.standalone.v1')||'{}');}catch(_){progress={};}
-    const solved=new Set(Array.isArray(progress.solved)?progress.solved:[]);
-    const cleanSolved=new Set(Array.isArray(progress.cleanSolved)?progress.cleanSolved:[]);
-    let events=[];try{const stored=JSON.parse(localStorage.getItem('royal.academy.attempts.v1')||'[]');if(Array.isArray(stored))events=stored;}catch(_){}
-    const skillNames={fork:'چنگال',pin:'آچمزی',skewer:'سیخ‌کشی',deflection:'منحرف‌سازی',attraction:'کشاندن مهره',clearance:'تخلیه خانه یا مسیر',discoveredAttack:'حملهٔ کشف‌شده',discoveredCheck:'کیش کشف‌شده',doubleCheck:'کیش دوگانه',sacrifice:'فداکاری',interference:'اخلال در ارتباط مهره‌ها',hangingPiece:'مهرهٔ بدون دفاع',trappedPiece:'مهرهٔ محبوس',overloadedPiece:'مهرهٔ بیش‌بار',xRayAttack:'حملهٔ اشعه ایکس',underPromotion:'ترفیع ویژه',capturingDefender:'حذف مدافع',intermezzo:'حرکت بینابینی',backRankMate:'مات عرض آخر',mate:'الگوهای مات'};
-    const skills=Object.keys(skillNames).map(tag=>{
-      const related=events.filter(e=>Array.isArray(e.themes)&&e.themes.includes(tag));
-      const attempts=new Set(related.filter(e=>e.event==='started').map(e=>e.attemptId).filter(Boolean));
-      const completedEvents=related.filter(e=>e.event==='completed'&&e.attemptId);
-      const completed=[...new Map(completedEvents.map(e=>[e.attemptId,e])).values()];
-      const clean=completed.filter(e=>e.clean===true).length;
-      const errors=related.filter(e=>e.event==='wrong_move'||e.event==='illegal_move').length;
-      const hints=related.filter(e=>e.event==='hint_used').length;
-      const reveals=related.filter(e=>e.event==='solution_revealed').length;
-      return{id:tag,title:skillNames[tag],attempts:attempts.size,completed:completed.length,clean,errors,hints,reveals,confidence:completed.length>=3?'شواهد اولیه کافی':'شواهد در حال جمع‌آوری',rate:completed.length?clean/completed.length:null};
-    }).filter(s=>s.attempts>0).sort((a,b)=>(a.rate??-1)-(b.rate??-1));
-    let data=null;
-    try{const frame=$('academyFrame');data=frame&&frame.contentWindow&&frame.contentWindow.ROYAL_ACADEMY_DATA||null;}catch(_){data=null;}
-    if(!data||!Array.isArray(data.packs)||!Array.isArray(data.puzzles))return{available:false,solved:solved.size,clean:cleanSolved.size,packs:[],skills,events:events.length};
-    const packs=data.packs.map(pack=>{
-      const items=data.puzzles.filter(p=>p.pack===pack.id);
-      const ids=new Set(items.map(p=>p.id));
-      const solvedCount=[...solved].filter(id=>ids.has(id)).length;
-      const cleanCount=[...cleanSolved].filter(id=>ids.has(id)).length;
-      return{id:pack.id,title:pack.title,total:items.length,solved:solvedCount,clean:cleanCount,required:Math.ceil(items.length*.8)};
-    });
-    if(Array.isArray(data.legendPuzzles)&&data.legendPuzzles.length){
-      const ids=new Set(data.legendPuzzles.map(p=>p.id));
-      packs.push({id:'legend',title:'آکادمی لجند',total:ids.size,solved:[...solved].filter(id=>ids.has(id)).length,clean:[...cleanSolved].filter(id=>ids.has(id)).length,required:Math.ceil(ids.size*.8)});
-    }
-    return{available:true,solved:packs.reduce((n,p)=>n+p.solved,0),clean:packs.reduce((n,p)=>n+p.clean,0),packs,skills,events:events.length};
-  }
   function showProfile(){
     const records=readGameRecords(),wins=records.filter(x=>x.outcome==='win').length,losses=records.filter(x=>x.outcome==='loss').length,draws=records.filter(x=>x.outcome==='draw').length,total=records.length;
-    const academy=readAcademyProgress(),reports=readAnalysisReports();
+    const reports=readAnalysisReports();
     const reviewedMoves=reports.reduce((sum,report)=>sum+(Array.isArray(report.results)?report.results.length:0),0);
     const reviewFlags=reports.reduce((sum,report)=>sum+(Array.isArray(report.results)?report.results.filter(item=>item.color===report.playerColor&&['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0),0);
-    $('profileStats').innerHTML=[[''+total,'کل بازی‌ها'],[''+wins,'پیروزی'],[''+losses,'شکست'],[''+draws,'مساوی'],[(total?Math.round(wins/total*100):0)+'٪','درصد پیروزی'],[''+academy.solved,'معمای حل‌شده'],[''+academy.clean,'حل مستقل بدون راهنما'],[''+reports.length,'گزارش تحلیل ذخیره‌شده'],[''+reviewFlags,'حرکت نیازمند بازبینی'],[''+(records.reduce((m,x)=>Math.max(m,x.moves||0),0)),'بیشترین تعداد حرکت']].map(x=>'<div class="profile-stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
-    const core=academy.packs.filter(p=>['fork','pin','skewer'].includes(p.id));
+    $('profileStats').innerHTML=[[''+total,'کل بازی‌ها'],[''+wins,'پیروزی'],[''+losses,'شکست'],[''+draws,'مساوی'],[(total?Math.round(wins/total*100):0)+'٪','درصد پیروزی'],[''+reports.length,'گزارش تحلیل ذخیره‌شده'],[''+reviewFlags,'حرکت نیازمند بازبینی'],[''+(records.reduce((m,x)=>Math.max(m,x.moves||0),0)),'بیشترین تعداد حرکت']].map(x=>'<div class="profile-stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
     const badgeRows=[
       ['♛','اولین پیروزی',wins>=1],
       ['⚔','ده پیروزی',wins>=10],
-      ['♞','نخستین معمای تاکتیکی',academy.solved>=1],
-      ['♝','آچمزی بی‌راهنما',!!core.find(p=>p.id==='pin'&&p.total>0&&p.clean>=p.required)],
-      ['👑','سه‌گانه تاکتیکی',core.length===3&&core.every(p=>p.total>0&&p.clean>=p.required)],
       ['♜','صد بازی',total>=100]
     ];
     $('achievementGrid').innerHTML=badgeRows.map(x=>'<div class="achievement '+(x[2]?'':'locked')+'"><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
-    const academyHost=$('profileAcademy');academyHost.replaceChildren();
-    if(!academy.available){
-      const unavailable=document.createElement('p');unavailable.className='muted';unavailable.textContent='برای نمایش جزئیات فصل‌ها، یک‌بار آکادمی را باز کن تا داده‌های آموزشی بارگذاری شوند.';academyHost.appendChild(unavailable);
-      $('profileAcademyNote').textContent='پیشرفت ذخیره‌شده حفظ شده است؛ جزئیات فصل‌ها هنوز در دسترس نیست.';
-    }else{
-      academy.packs.forEach(pack=>{
-        const card=document.createElement('div');card.className='profile-skill';
-        const top=document.createElement('div');top.className='profile-skill-head';
-        const title=document.createElement('b');title.textContent=pack.title;
-        const count=document.createElement('span');count.textContent=pack.solved+' از '+pack.total+' · مستقل: '+pack.clean;
-        top.append(title,count);
-        const track=document.createElement('div');track.className='profile-skill-track';
-        const fill=document.createElement('i');fill.style.width=(pack.total?Math.min(100,Math.round(pack.solved/pack.total*100)):0)+'%';track.appendChild(fill);
-        const foot=document.createElement('small');foot.textContent='برای احراز تسلط مستقل: '+pack.required+' حل بدون راهنما و خطا';
-        card.append(top,track,foot);academyHost.appendChild(card);
-      });
-      const skillTitle=document.createElement('h4');skillTitle.className='profile-skill-section-title';skillTitle.textContent='مهارت‌های تاکتیکی بر اساس تلاش‌های ثبت‌شده';academyHost.appendChild(skillTitle);
-      if(academy.skills.length){
-        academy.skills.forEach(skill=>{
-          const card=document.createElement('div');card.className='profile-skill profile-skill-evidence';
-          const top=document.createElement('div');top.className='profile-skill-head';
-          const title=document.createElement('b');title.textContent=skill.title;
-          const count=document.createElement('span');count.textContent=skill.completed+' تکمیل · '+skill.clean+' مستقل';
-          top.append(title,count);
-          const track=document.createElement('div');track.className='profile-skill-track';
-          const fill=document.createElement('i');fill.style.width=(skill.rate===null?0:Math.round(skill.rate*100))+'%';track.appendChild(fill);
-          const foot=document.createElement('small');foot.textContent=skill.confidence+' · خطا: '+skill.errors+' · راهنما: '+skill.hints+' · نمایش پاسخ: '+skill.reveals;
-          card.append(top,track,foot);academyHost.appendChild(card);
-        });
-      }else{
-        const empty=document.createElement('p');empty.className='muted';empty.textContent='پس از ثبت چند تلاش در معماها، نقشهٔ مهارت‌ها با شواهد واقعی شکل می‌گیرد.';academyHost.appendChild(empty);
-      }
-      const focus=academy.skills.find(s=>s.completed>=3);
-      $('profileAcademyNote').textContent=focus?'اولویت تمرین پیشنهادی: «'+focus.title+'»؛ نسبت حل مستقل در '+focus.completed+' تلاش تکمیل‌شده، '+Math.round(focus.rate*100)+'٪ است. این شاخص آموزشی است و رتبه قدرت بازی محسوب نمی‌شود.':'هنوز برای پیشنهاد ضعف تاکتیکی، نمونهٔ کافی نداریم. دست‌کم سه تلاش تکمیل‌شده در یک مهارت لازم است؛ راهنما و نمایش پاسخ نیز به‌عنوان شواهد مستقل شمرده نمی‌شوند.';
-    }
     const latest=reports[0],latestFlags=latest&&Array.isArray(latest.results)?latest.results.filter(item=>item.color===latest.playerColor&&['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0;
     $('profileCoachNote').textContent=latest?'آخرین گزارش مربی: '+latest.moveCount+' حرکت بررسی شده و '+latestFlags+' حرکت برای بازبینی آموزشی علامت‌گذاری شده است. این گزارش از تحلیل محلی ذخیره‌شده می‌آید؛ برای دیدن شاخه‌ها و توضیح هر حرکت، تحلیل همان بازی را باز کن.':'هنوز گزارش تحلیل کاملی ذخیره نشده است. پس از پایان یک بازی، از بخش «تحلیل بازی» بررسی همه حرکت‌ها را تا پایان اجرا کن تا گزارش مربی در اینجا ثبت شود.';
     $('profileRecent').innerHTML=records.slice(0,8).map(x=>'<div class="recent-game"><span>'+({win:'پیروزی',loss:'شکست',draw:'مساوی'}[x.outcome])+' · سطح '+x.level+'</span><span>'+new Date(x.date).toLocaleDateString('fa-IR')+'</span></div>').join('')||'<p class="muted">هنوز بازی پایان‌یافته‌ای ثبت نشده است.</p>';
@@ -500,20 +427,7 @@
   }
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   // Independent welcome screen and dedicated arena navigation.
-  const landingScreen=$('landingScreen'),gameScreen=$('gameScreen'),academyScreen=$('academyScreen');
-  function openAcademy(){
-    if(!academyScreen)return;
-    landingScreen.hidden=true;landingScreen.style.display='none';landingScreen.setAttribute('aria-hidden','true');
-    gameScreen.hidden=true;gameScreen.style.display='none';gameScreen.setAttribute('aria-hidden','true');
-    academyScreen.hidden=false;academyScreen.style.display='flex';academyScreen.setAttribute('aria-hidden','false');
-    document.body.classList.add('academy-active');window.scrollTo({top:0,behavior:'instant'});
-  }
-  function closeAcademy(){
-    if(!academyScreen||academyScreen.hidden)return;
-    academyScreen.hidden=true;academyScreen.style.display='none';academyScreen.setAttribute('aria-hidden','true');
-    landingScreen.hidden=false;landingScreen.style.display='flex';landingScreen.setAttribute('aria-hidden','false');
-    document.body.classList.remove('academy-active');window.scrollTo({top:0,behavior:'instant'});
-  }
+  const landingScreen=$('landingScreen'),gameScreen=$('gameScreen');
   let arenaHistoryActive=false;
   async function enterArena(){
     // Explicitly switch between two independent application screens.
@@ -635,8 +549,6 @@
   $('bluetoothJoin')?.addEventListener('click',async()=>{if(!await duelInit())return;const address=$('bluetoothDevices').value;if(!address){duelStatus('ابتدا دو گوشی را در تنظیمات اندروید جفت و فهرست را تازه‌سازی کنید.');return;}duelRole='guest';duelStatus('در حال اتصال به گوشی انتخاب‌شده…');try{await duelPlugin.connect({address});}catch(e){duelRole='none';duelStatus('اتصال برقرار نشد: '+e.message);}});
 
   $('enterArena').addEventListener('click',enterArena);
-  $('openAcademy')?.addEventListener('click',openAcademy);
-  $('academyBack')?.addEventListener('click',closeAcademy);
   $('backToHome').addEventListener('click',leaveArena);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement){/* Settings and arena remain inside the document fullscreen root. */}});
   // Public read-only hook for the independent review module.

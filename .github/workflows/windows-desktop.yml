@@ -14,7 +14,6 @@ on:
       - 'assets/**'
       - 'engine/**'
       - 'puzzles/**'
-      - 'academy/**'
       - 'scripts/**'
       - 'desktop/**'
       - 'package.json'

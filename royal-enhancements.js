@@ -18,18 +18,16 @@
     const node = document.querySelector(selector);
     if (node) html ? node.innerHTML = value : node.textContent = value;
   };
-  // Keep localization aligned with the five home cards in index.html.
+  // Keep localization aligned with the four home cards in index.html.
   const homeFa = [
     ['بازی با هوش مصنوعی','حریف هوشمند · قدرت ۱ تا ۱۰۰'],
     ['دوئل بلوتوث','بازی دونفرهٔ آفلاین با دو گوشی'],
-    ['آکادمی شطرنج','آموزش تاکتیک‌ها · معماهای واقعی · پیشرفت شخصی'],
     ['سوابق بازی‌ها و تحلیل','مرور بازی‌های ذخیره‌شده و تحلیل حرکت‌ها'],
     ['تنظیمات','قدرت حریف، صفحه، مهره‌ها، صدا و زبان']
   ];
   const homeEn = [
     ['Play against AI','Smart opponent · strength 1–100'],
     ['Bluetooth duel','Offline two-player match between phones'],
-    ['Chess Academy','Tactical lessons · real puzzles · personal progress'],
     ['Game history & analysis','Review saved games and move analysis'],
     ['Settings','Opponent strength, board, pieces, sound and language']
   ];
@@ -48,7 +46,6 @@
       setNodeText('.home-intro h1','Welcome to the <em>Royal Hall</em>',true);setNodeText('.home-intro p','Every move begins a legend.');
       setNodeText('.home-intro .landing-kicker','THE KINGDOM OF STRATEGY');setNodeText('.home-footer-note','♛ No ads · A refined home for chess lovers');
       setNodeText('.landing-footer','ROYAL CHESS　·　Made for the love of chess　·　Always ad-free　·　Game created by Meysam Shamsipoor');
-      setNodeText('.academy-footer','Progress and scores are saved on this device only · No ads · <b class="creator-credit">Game created by Meysam Shamsipoor</b>',true);
       setNodeText('#promotionTitle','Pawn promotion');setNodeText('#promotionDescription','Choose the piece your pawn will become.');setNodeText('#promotionCancel','Cancel move');
       document.querySelectorAll('#promotionModal [data-promotion]').forEach((button)=>{const labels={q:'Queen',r:'Rook',b:'Bishop',n:'Knight'};const label=button.querySelector('b');if(label)label.textContent=labels[button.dataset.promotion];});
       setNodeText('#settingsTitle','Arena settings');setNodeText('label[for="difficulty"]','AI opponent strength');
@@ -77,7 +74,6 @@
       setNodeText('.home-intro h1','به تالار <em>سلطنتی</em> خوش آمدید',true);setNodeText('.home-intro p','هر حرکت، آغاز یک افسانه است.');
       setNodeText('.home-intro .landing-kicker','THE KINGDOM OF STRATEGY');setNodeText('.home-footer-note','♛ بدون تبلیغات · تجربه‌ای برای عاشقان شطرنج');
       setNodeText('.landing-footer','ROYAL CHESS　·　ساخته‌شده برای عشق به شطرنج　·　بدون تبلیغات · همیشه　·　سازنده‌ی بازی: میثم شمسی‌پور');
-      setNodeText('.academy-footer','پیشرفت و امتیازها فقط روی همین دستگاه ذخیره می‌شوند · بدون تبلیغات · <b class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</b>',true);
       setNodeText('#promotionTitle','ترفیع پیاده');setNodeText('#promotionDescription','مهره‌ای را برای تبدیل پیاده انتخاب کنید.');setNodeText('#promotionCancel','لغو حرکت');
       document.querySelectorAll('#promotionModal [data-promotion]').forEach((button)=>{const labels={q:'وزیر',r:'رخ',b:'فیل',n:'اسب'};const label=button.querySelector('b');if(label)label.textContent=labels[button.dataset.promotion];});
       setNodeText('#settingsTitle','تنظیمات میدان');setNodeText('label[for="difficulty"]','قدرت حریف هوشمند');
