@@ -45,7 +45,7 @@ const islands=[
 ];
 let current=null,stage=null,game=null,worker=null,selected=null,engineReady=false,engineBusy=false,uciBuffer='',engineTimer=null;
 function progress(){try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{return{}}}
-function saveComplete(){const p=progress();p[current.id]=Array.isArray(p[current.id])?p[current.id]:[];if(!p[current.id].includes(stage.number))p[current.id].push(stage.number);localStorage.setItem(storeKey,JSON.stringify(p))}
+function saveComplete(resultKey){const p=progress();p[current.id]=Array.isArray(p[current.id])?p[current.id]:[];if(!p[current.id].includes(stage.number))p[current.id].push(stage.number);p.results=p.results||{};p.results[current.id]=p.results[current.id]||{};p.results[current.id][stage.number]=resultKey;localStorage.setItem(storeKey,JSON.stringify(p))}
 function levelFor(island,n){if(island.id==='azar')return n===1||n===5?100:([24,32,42][n-2]||32);return Math.round(20+30*(n-1)/(island.stages.length-1))}
 function renderHub(){
  ['homeView','lessonView','legendView','armanStoryView'].forEach(id=>{const el=$(id);if(el)el.hidden=true});
@@ -62,7 +62,7 @@ function renderIsland(island){
  $('islandBack').onclick=renderHub;
  host.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>beginStory(island,Number(b.dataset.stage)));
 }
-function beginStory(island,n){current=island;stage={number:n,title:island.stages[n-1][0],story:island.stages[n-1][1],line:island.stages[n-1][2],level:levelFor(island,n)};showScene('intro')}
+function beginStory(island,n){current=island;stage={number:n,title:island.stages[n-1][0],story:island.stages[n-1][1],line:island.stages[n-1][2],level:levelFor(island,n)};if(island.id==='azar'&&n===2){const prior=progress().results?.azar?.[1];if(prior==='win'){stage.story='آذر برخلاف انتظار، فینال سال نخست را برد. او چند روز از سالن فاصله می‌گیرد تا بفهمد چگونه توانسته زیر فشار، به بازی خودش وفادار بماند.';stage.line='پیروزی هم ارزش بازبینی دارد؛ ببین چه چیزی تو را در لحظهٔ دشوار آرام نگه داشت.';}else{stage.story='آذر پس از شکست فینال، چند روز از سالن فاصله می‌گیرد. رادمان به دیدنش می‌رود و بدون نصیحت کنارش می‌ماند.';stage.line='بازگشت را نمی‌شود به کسی بدهکار بود؛ تصمیمش با خود آذر است.';}}showScene('intro')}
 function showScene(phase,result=''){
  if(phase==='outro'){const activeMatch=$('storyMatchView');if(activeMatch)activeMatch.hidden=true}
  let layer=$('islandStoryDialog');if(!layer){layer=document.createElement('div');layer.id='islandStoryDialog';layer.className='island-dialog';document.body.appendChild(layer)}
@@ -76,7 +76,7 @@ function startMatch(){
  if(typeof Chess!=='function'){alert('کتابخانهٔ شطرنج بارگذاری نشده است.');return}
  game=new Chess();selected=null;engineReady=false;engineBusy=false;const v=matchView();
  ['homeView','legendaryIslandsView','armanStoryView','lessonView','legendView'].forEach(id=>{if($(id))$(id).hidden=true});
- v.hidden=false;v.innerHTML='<button id="matchExit" class="back-btn">→ خروج از مسابقه</button><header class="story-match-head"><small>'+current.name+' · '+stage.title+'</small><h1>مسابقهٔ کامل داستانی</h1><p>تو در نقش '+current.name+' بازی می‌کنی · سطح حریف مقابل: <b>'+stage.level+'/100</b> · سفید با توست.</p></header><div class="story-match-layout"><div class="story-board-wrap"><div id="storyBoard" class="story-board"></div><div class="story-match-status" id="storyMatchStatus">در حال آماده‌سازی حریف مقابل…</div><div class="story-match-controls"><button id="storyResign">تسلیم</button><button id="storyRestart">شروع دوباره</button></div></div><aside class="story-match-coach"><b>'+current.name+' در این مسابقه</b><p>'+stage.line+'</p><small>بازی از وضعیت استاندارد آغاز می‌شود. همهٔ حرکت‌ها آزاد و نتیجه واقعی است.</small><ol id="storyMoveList"></ol></aside></div>';
+ v.hidden=false;v.innerHTML='<button id="matchExit" class="back-btn">→ خروج از مسابقه</button><header class="story-match-head"><small>'+current.name+' · '+stage.title+'</small><h1>مسابقهٔ کامل داستانی</h1><p>تو در نقش '+current.name+' بازی می‌کنی · سطح حریف مقابل: <b>'+stage.level+'/100</b> · سفید با توست.</p></header><div class="story-match-layout"><div class="story-board-wrap"><div id="storyBoard" class="story-board"></div><div class="story-match-status" id="storyMatchStatus">در حال آماده‌سازی حریف مقابل…</div><div class="story-match-controls"><button id="storyResign">تسلیم</button><button id="storyRestart">شروع دوباره</button></div></div><aside class="story-match-coach">'+(window.royalMentorFace?window.royalMentorFace(current.id,'focused','story-coach-face',current.name):'')+'<b>'+current.name+' در این مسابقه</b><p>'+stage.line+'</p><small>بازی از وضعیت استاندارد آغاز می‌شود. همهٔ حرکت‌ها آزاد و نتیجه واقعی است.</small><ol id="storyMoveList"></ol></aside></div>';
  $('matchExit').onclick=()=>{stopEngine();v.hidden=true;renderIsland(current)};
  $('storyRestart').onclick=()=>{stopEngine();startMatch()};
  $('storyResign').onclick=()=>finishMatch('با تسلیم بازیکن');
@@ -128,9 +128,9 @@ function engineTurn(){
 function stopEngine(){clearTimeout(engineTimer);if(worker){try{worker.postMessage('quit');worker.terminate()}catch{}worker=null}engineReady=false;engineBusy=false}
 function finishMatch(extra=''){
  stopEngine();const result=game.in_checkmate()?(game.turn()==='w'?'باخت شخصیت داستانی':'برد شخصیت داستانی'):game.in_draw()?'مساوی':extra||'بازی پایان یافت';
- const pgn=game.pgn();const playerWon=game.in_checkmate()&&game.turn()==='b';if(playerWon)saveComplete();
+ const pgn=game.pgn();const playerWon=game.in_checkmate()&&game.turn()==='b';const resultKey=playerWon?'win':game.in_checkmate()?'loss':game.in_draw()?'draw':extra==='با تسلیم بازیکن'?'resigned':'finished';saveComplete(resultKey);
  const v=matchView();v.innerHTML='<button id="matchResultBack" class="back-btn">→ بازگشت به جزیره</button><div class="match-end-card"><span>♛</span><small>ROYAL CHESS · نتیجهٔ واقعی</small><h1>'+result+'</h1><p>'+current.name+' · '+stage.title+'</p><p>سطح حریف مقابل: '+stage.level+'/100 · حرکت‌ها: '+game.history().length+'</p><pre>'+pgn+'</pre>'+(playerWon?'<button id="matchResultContinue">ادامهٔ داستان ←</button>':'<p class="story-retry-note">برای باز شدن ایستگاه بعد، باید این مسابقه را با پیروزی به پایان برسانی. نتیجهٔ واقعی حفظ شده؛ می‌توانی دوباره تلاش کنی.</p><button id="matchResultContinue">بازگشت و تلاش دوباره ←</button>')+'</div>';
- $('matchResultBack').onclick=()=>renderIsland(current);$('matchResultContinue').onclick=()=>{if(playerWon)showScene('outro',result);else renderIsland(current)};
+ $('matchResultBack').onclick=()=>renderIsland(current);$('matchResultContinue').onclick=()=>showScene('outro',result);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#openArmanStory');if(!b)return;e.preventDefault();e.stopImmediatePropagation();renderHub()},true);
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('mentor-face')){e.target.hidden=true;const p=e.target.parentElement;if(p){p.classList.add('portrait-fallback');const card=p.closest('.mentor-card');p.dataset.initials=card?.querySelector('.mentor-card-copy b')?.textContent?.trim()==='آرمان'?'آر':card?.querySelector('.mentor-card-copy b')?.textContent?.trim()==='آذر'?'آذ':'را'}}},true);
