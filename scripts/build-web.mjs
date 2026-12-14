@@ -10,13 +10,11 @@ const out = join(root, 'www');
 // Always rebuild from a clean output directory so removed engine versions cannot survive in stale bundles.
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'royal-premium-board.css', 'royal-emerald-design-upgrade.css', 'royal-customization-gallery.css', 'app.js', 'royal-enhancements.js', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md']) {
+for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'royal-premium-board.css', 'royal-emerald-design-upgrade.css', 'royal-customization-gallery.css', 'app.js', 'royal-enhancements.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md']) {
   await cp(join(root, file), join(out, file));
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 await cp(join(root, 'puzzles'), join(out, 'puzzles'), { recursive: true });
-await cp(join(root, 'academy'), join(out, 'academy'), { recursive: true });
-await cp(join(root, 'academy-standalone'), join(out, 'academy-standalone'), { recursive: true });
 // The pinned 1,000-position CC0 source and generated Legend curriculum were downloaded and validated above.
 const balancedPuzzlePath = join(out, 'puzzles/lichess-balanced-1000.csv');
 if (!existsSync(join(root, 'puzzles/lichess-balanced-1000.csv'))) throw new Error('Required offline CC0 puzzle bundle is missing.');
@@ -38,20 +36,6 @@ for (const file of ['stockfish-19-single.js', 'stockfish-19-single.wasm']) {
 await cp(join(sfDir, 'stockfish-19-single.js'), join(out, 'engine/runtime/stockfish.js'));
 await cp(join(sfDir, 'stockfish-19-single.wasm'), join(out, 'engine/runtime/stockfish.wasm'));
 
-// Academy-only Stockfish 18 Lite: separate package, files, worker and UCI process.
-const academySfDir = join(root, 'node_modules/stockfish18/bin');
-const academyEngineDir = join(out, 'academy-standalone/engine');
-await mkdir(academyEngineDir, { recursive: true });
-for (const file of ['stockfish-18-lite-single.js', 'stockfish-18-lite-single.wasm']) {
-  const source = join(academySfDir, file);
-  if (!existsSync(source)) throw new Error('Missing Academy Stockfish 18 Lite file: ' + file);
-  await cp(source, join(academyEngineDir, file));
-}
-
-const license = join(root, 'node_modules/stockfish/Copying.txt');
-if (existsSync(license)) await cp(license, join(out, 'THIRD_PARTY_STOCKFISH_GPL-3.0.txt'));
-const academyLicense = join(root, 'node_modules/stockfish18/Copying.txt');
-if (existsSync(academyLicense)) await cp(academyLicense, join(out, 'THIRD_PARTY_STOCKFISH18_GPL-3.0.txt'));
 const chessLicense = join(root, 'node_modules/chess.js/LICENSE');
 if (existsSync(chessLicense)) await cp(chessLicense, join(out, 'THIRD_PARTY_CHESSJS_LICENSE.txt'));
 
@@ -64,13 +48,6 @@ The distributed WebAssembly worker is the unmodified full single-threaded build.
 Corresponding source: https://github.com/nmrugg/stockfish.js/tree/v19.0.2
 Upstream Stockfish source: https://github.com/official-stockfish/Stockfish
 The full GPL-3.0 text is included as THIRD_PARTY_STOCKFISH_GPL-3.0.txt.
-
-Academy-only Stockfish.js 18.0.8 Lite Single
-Copyright (C) Stockfish developers and Stockfish.js contributors.
-License: GNU General Public License v3.0 (GPL-3.0).
-This separate single-threaded Lite worker is used only inside Academy story matches; it does not replace or share the main game's Stockfish 19 worker.
-Corresponding source: https://github.com/nmrugg/stockfish.js/tree/v18.0.8
-The full GPL-3.0 text is included as THIRD_PARTY_STOCKFISH18_GPL-3.0.txt.
 
 chess.js 0.10.3
 License: BSD-2-Clause. The upstream license is included as THIRD_PARTY_CHESSJS_LICENSE.txt when provided by the npm package.
@@ -92,7 +69,7 @@ if (!localEngineFiles.every(file => sw.includes(file))) {
   throw new Error('Service worker must precache the direct Stockfish worker and matching WASM files');
 }
 // Verify that the exact source files—not stale or previously generated variants—land in www.
-const mirroredFiles = ['index.html','styles.css','royal-emerald-reference.css','royal-premium-board.css','royal-emerald-design-upgrade.css','royal-customization-gallery.css','app.js','royal-enhancements.js','academy.js'];
+const mirroredFiles = ['index.html','styles.css','royal-emerald-reference.css','royal-premium-board.css','royal-emerald-design-upgrade.css','royal-customization-gallery.css','app.js','royal-enhancements.js'];
 for (const file of mirroredFiles) {
   const source = await readFile(join(root, file));
   const bundled = await readFile(join(out, file));
@@ -107,17 +84,7 @@ const cssVersion = bundledHtml.match(/royal-emerald-reference\.css\?v=([^"'&]+)/
 if (!cssVersion || !bundledSw.includes('royal-emerald-reference.css?v=' + cssVersion)) {
   throw new Error('HTML and service-worker stylesheet versions do not match');
 }
-const academyHtml = await readFile(join(out, 'academy-standalone/index.html'), 'utf8');
-for (const asset of ['academy.css','vendor/chess.js','puzzles.js','legend-puzzles.js','academy.js','story-mode.js','island-chronicles.js','mentor-assets.js','engine/academy-stockfish18-worker.js']) {
-  if (!existsSync(join(out, 'academy-standalone', asset))) throw new Error('Academy offline asset missing: ' + asset);
-}
-for (const asset of ['stockfish-18-lite-single.js','stockfish-18-lite-single.wasm']) {
-  if (!existsSync(join(out, 'academy-standalone/engine', asset))) throw new Error('Academy Stockfish 18 asset missing: ' + asset);
-}
-if (!academyHtml.includes('./mentor-assets.js') || !academyHtml.includes('./island-chronicles.js')) throw new Error('Academy portrait or story scripts are not linked.');
-const academyStory = await readFile(join(out, 'academy-standalone/island-chronicles.js'), 'utf8');
-if (!academyStory.includes("new Worker('./engine/academy-stockfish18-worker.js')")) throw new Error('Academy story must use its isolated Stockfish 18 worker.');
-if (!bundledHtml.includes('id="openAcademy"') || !bundledHtml.includes('id="academyScreen"') || !bundledHtml.includes('academy-standalone/index.html')) throw new Error('Integrated academy navigation is missing from the built bundle');
+if (bundledHtml.includes('id="openAcademy"') || bundledHtml.includes('academy-standalone')) throw new Error('Academy must not ship in the core game bundle');
 if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"')) {
   throw new Error('Required home navigation controls are missing from the built bundle');
 }
