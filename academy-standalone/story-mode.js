@@ -1,4 +1,6 @@
 (()=>{'use strict';
+// Release checkpoint: story scenes and mentor dialogue are bundled here; full story-match mode (player as protagonist vs Stockfish at configured top strength) remains a distinct implementation gate and must not be represented by a puzzle-only stage.
+
 const KEY='royal.story.arman.v1';
 const chapters=[
 {title:'ریشه‌های یک انتخاب',subtitle:'خانه‌ای ثروتمند، آکادمی‌ای سخت‌گیر و پسری که به افق‌های دور فکر می‌کند.',stages:[
