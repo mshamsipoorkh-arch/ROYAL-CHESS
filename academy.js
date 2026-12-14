@@ -190,7 +190,6 @@ function finishLesson(){
 window.RoyalChessAcademy=Object.freeze({open,home});
 $('openAcademy').addEventListener('click',open);
 $('academyHome').addEventListener('click',home);
-$('academyMapBack').addEventListener('click',home);
 $('academyLessonBack').addEventListener('click',renderMap);
 $('academyNext').addEventListener('click',nextPhase);
 $('academyHint').addEventListener('click',showHint);
