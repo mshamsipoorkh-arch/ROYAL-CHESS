@@ -195,7 +195,24 @@ function solution(){
  draw();feedback('راه‌حل کامل نمایش داده شد. این معما را به‌عنوان پاسخ مستقل ثبت نمی‌کنیم.','');$('hintBox').hidden=false;$('hintBox').textContent='پس از دیدن راه‌حل، بهتر است این معما را بعداً دوباره از ابتدا حل کنی.';$('nextBtn').disabled=false;
 }
 function reset(){openPuzzle(true)}
-function next(){if(index>=puzzles.length-1){renderHome();return}index++;openPuzzle();setMentor(activeMentor,'start')}
+function next(){if(pack?.id==='arman-story'){if(window.renderArmanStoryMap)window.renderArmanStoryMap();return}if(index>=puzzles.length-1){renderHome();return}index++;openPuzzle();setMentor(activeMentor,'start')}
 document.querySelectorAll('[data-mentor]').forEach(b=>b.addEventListener('click',()=>setMentor(b.dataset.mentor,'start')));$('enterLegend').addEventListener('click',showLegendHall);$('startLegendTrial').addEventListener('click',openLegend);$('legendBack').addEventListener('click',renderHome);$('backHome').addEventListener('click',renderHome);$('resetBtn').addEventListener('click',reset);$('hintBtn').addEventListener('click',hint);$('solutionBtn').addEventListener('click',solution);$('nextBtn').addEventListener('click',next);
+window.ROYAL_ACADEMY_STORY_API={startStage(stage){
+ const puzzle=data.puzzles.find(p=>p.id===stage.puzzleId);
+ if(!puzzle){alert('موقعیت شطرنج این مرحله در بستهٔ آفلاین پیدا نشد.');return}
+ pack={id:'arman-story',title:'زندگی افسانه‌ای آرمان',tone:'روایت داستانی و شطرنج',description:stage.mission};
+ puzzles=[puzzle];index=0;
+ $('homeView').hidden=true;$('legendView').hidden=true;$('armanStoryView').hidden=true;$('lessonView').hidden=false;
+ $('lessonKicker').textContent='زندگی افسانه‌ای آرمان · فصل '+stage.chapter;
+ $('lessonTitle').textContent='مرحلهٔ '+stage.id+' · '+stage.title;
+ $('lessonDesc').textContent=stage.story;
+ openPuzzle();
+ $('puzzleNumber').textContent='مرحلهٔ '+stage.id+' · چالش شطرنج';
+ $('questionTitle').textContent=stage.missionTitle;
+ $('questionText').textContent=stage.mission+' '+stage.coachLine;
+ $('nextBtn').textContent='بازگشت به مسیر آرمان ←';
+ setMentor('strategist','start');
+ $('mentorSpeech').textContent=stage.coachLine;
+}};
 loadProgress();renderHome();setMentor(activeMentor,'start');
 })();
