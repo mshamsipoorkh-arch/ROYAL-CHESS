@@ -106,7 +106,7 @@ const cssVersion = bundledHtml.match(/royal-emerald-reference\.css\?v=([^"'&]+)/
 if (!cssVersion || !bundledSw.includes('royal-emerald-reference.css?v=' + cssVersion)) {
   throw new Error('HTML and service-worker stylesheet versions do not match');
 }
-if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"')) {
+if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"') || !bundledHtml.includes('id="openAcademy"') || !bundledHtml.includes('id="academyScreen"') || !bundledHtml.includes('./academy.js')) {
   throw new Error('Required home navigation controls are missing from the built bundle');
 }
 console.log('Verified Android/web source copies and matching stylesheet cache version.');
