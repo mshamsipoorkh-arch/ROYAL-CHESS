@@ -123,7 +123,17 @@ function showLegendHall(){
 }
 function openPuzzle(preserveEvidence=false){
  if(!puzzles.length)return;
- const p=puzzles[index];game=new Chess(p.fen);selected=null;expectedIndex=0;if(!preserveEvidence){hintStage=0;showingSolution=false;attempts=0;mistakes=0;currentAttemptId='academy-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);recordAttemptEvent('started');}else recordAttemptEvent('reset');
+ const p=puzzles[index];game=new Chess(p.fen);selected=null;expectedIndex=0;
+ if(preserveEvidence){
+  recordAttemptEvent('reset');
+  hintStage=0;showingSolution=false;attempts=0;mistakes=0;
+  currentAttemptId='academy-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+  recordAttemptEvent('started',{restarted:true});
+ }else{
+  hintStage=0;showingSolution=false;attempts=0;mistakes=0;
+  currentAttemptId='academy-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+  recordAttemptEvent('started');
+ }
  const setup=applyUci(p.setupMove);if(!setup)throw new Error('Invalid forced setup move: '+p.id);solverColor=game.turn();
  const playerColor=solverColor==='w'?'سفید':'سیاه';
  const playerMoves=Math.ceil(p.solution.length/2);
@@ -162,9 +172,11 @@ function tap(sq){
  if(!selected){if(piece&&piece.color===game.turn()){selected=sq;draw(game.moves({square:sq,verbose:true}).map(m=>m.to));}return}
  if(piece&&piece.color===game.turn()){selected=sq;draw(game.moves({square:sq,verbose:true}).map(m=>m.to));return}
  const from=selected;selected=null;attempts++;
- let move=null;try{move=game.move({from,to:sq,promotion:'q'})}catch{}
+ const expected=puzzles[index].solution[expectedIndex];
+ const promotion=expected&&expected.slice(0,4)===from+sq?(expected[4]||'q'):'q';
+ let move=null;try{move=game.move({from,to:sq,promotion})}catch{}
  if(!move){mistakes++;recordAttemptEvent('illegal_move',{from,to:sq});draw();feedback('این حرکت قانونی نیست. مسیر مهره را دوباره بررسی کن.','bad');return}
- const uci=move.from+move.to+(move.promotion||'');const expected=puzzles[index].solution[expectedIndex];
+ const uci=move.from+move.to+(move.promotion||'');
  if(uci!==expected){mistakes++;recordAttemptEvent('wrong_move',{uci,expectedIndex});game.undo();draw();feedback('حرکت قانونی است، اما بهترین ادامه نیست. تهدید حریف و خانه‌های حساس را دوباره بررسی کن.','bad');return}
  recordAttemptEvent('correct_move',{uci,ply:expectedIndex+1});expectedIndex++;draw();
  if(expectedIndex>=puzzles[index].solution.length){finish();return}
