@@ -15,27 +15,27 @@ const CORE_PACKS=['fork','pin','skewer'];
 const GLYPH={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
 let pack=null,puzzles=[],index=0,game=null,selected=null,expectedIndex=0,hintStage=0,solved=new Set(),cleanSolved=new Set(),attempts=0,showingSolution=false,mistakes=0,solverColor='w';
 const MENTORS={
- strategist:{name:'آرمان',role:'استاد استراتژی و طرح‌ریزی',icon:'♜',tag:'نگاه راهبردی',home:'خوش آمدی. قبل از هر حرکت، اول نقشهٔ صفحه را بخوان: تهدیدها، خانه‌های ضعیف و بدترین مهره‌ات کدام‌اند؟',start:'من آرمانم. عجله نکن؛ اول ببین حریف چه تهدیدی ساخته و کدام مهره‌ات کم‌کار است. بعد نامزدهای حرکت را مقایسه می‌کنیم.',correct:'خوب بود. حالا فقط به خود حرکت نگاه نکن؛ ببین بعد از آن کدام مهره فعال‌تر شد و چه خانه‌ای را کنترل کردی.',wrong:'این حرکت قانونی بود، اما نقشه‌ات را جلو نمی‌برد. یک لحظه مکث کن: تهدید فوری حریف چیست و کدام مهره‌ات هنوز بازی نمی‌کند؟',finish:'آفرین. یک تصمیم خوب وقتی ارزشمند است که دلیلش را هم بفهمی. همین ایده را در بازی بعدی آگاهانه جست‌وجو کن.',hint:'برای پیدا کردن نامزدها، از تهدیدهای حریف شروع کن؛ بعد حرکت‌هایی را بررسی کن که چند مهره را هم‌زمان فعال می‌کنند.'},
- tactician:{name:'آذر',role:'استاد تاکتیک و محاسبه',icon:'⚔',tag:'میز محاسبه',home:'من آذرم؛ اینجا حدس نمی‌زنیم. کیش‌ها، گرفتن‌ها و تهدیدها را به ترتیب بررسی می‌کنیم و خط را تا انتها می‌بینیم.',start:'صفحه را مثل یک معما بخوان: اول کیش‌ها، بعد گرفتن‌ها، بعد تهدیدهای مستقیم. هر شاخه‌ای که انتخاب می‌کنی باید پاسخ حریف را هم داشته باشد.',correct:'دقیق! حالا پاسخ اجباری حریف را هم حساب کن. یک حرکت خوب بدون دیدن جواب طرف مقابل، هنوز محاسبهٔ کامل نیست.',wrong:'این شاخه به جواب اصلی نمی‌رسد. از خودت بپرس: آیا کیش یا گرفتن قوی‌تری وجود دارد؟ پاسخ حریف به حرکتت چیست؟',finish:'ترکیب را کامل دیدی! نکتهٔ مهم این است که حرکت اول را تنها نبینی؛ ارزش تاکتیک در کل خط اجباری آن است.',hint:'از بررسی اجباری‌ها شروع کن: کیش، گرفتن، تهدید. سپس پاسخ‌های حریف را یکی‌یکی حذف کن.'},
- endgame:{name:'رادمان',role:'استاد آخر‌بازی و تکنیک',icon:'♔',tag:'تکنیک و دقت',home:'من رادمانم. می‌خواهم یاد بگیری برتری کوچک را حفظ کنی، شاه را فعال کنی و آخر‌بازی را با صبر ببری.',start:'حتی در یک ترکیب تاکتیکی، پایان خط مهم است. بعد از هر تبادل، ارزش مهره‌ها، امنیت شاه و پیادهٔ آزاد را دوباره بسنج.',correct:'حرکت خوبی بود. حالا نتیجهٔ نهایی را ارزیابی کن: چه چیزی باقی می‌ماند و آیا برتری‌ات قابل تبدیل به پیروزی است؟',wrong:'به نتیجهٔ نهایی خط فکر کن. شاید حرکت فعلی جذاب باشد، اما آیا پس از تبادل‌ها وضعیت بهتری خواهی داشت؟',finish:'تبریک. شطرنج فقط پیدا کردن ضربه نیست؛ تبدیل برتری به نتیجه هم هنر می‌خواهد. این صبر را حفظ کن.',hint:'یک قدم جلوتر از حرکتت را ببین: بعد از پاسخ حریف چه مهره‌هایی می‌مانند و شاه کجا باید فعال شود؟'}
+ strategist:{name:'آرمان',role:'استاد استراتژی و طرح‌ریزی',icon:'♜',tag:'اتاق طرح‌ریزی',home:'من آرمانم. اینجا قرار نیست فقط حرکت خوب پیدا کنیم؛ می‌خواهم یاد بگیری پیش از هر تصمیم، تصویر کامل‌تری از صفحه بسازی.',start:'بیا اول شلوغی صفحه را کنار بزنیم. کدام مهره‌ات از همه کم‌کارتر است؟ حریف چه تهدیدی دارد؟ از همین دو پرسش، نقشه‌ات را می‌سازیم.',correct:'خوب دیدی. حالا یک لحظه از صفحه فاصله بگیر: این حرکت چه خانه‌ای را در اختیار تو گذاشت و کدام مهره‌ات حالا نفس می‌کشد؟',wrong:'این بار نقشه به مقصد نرسید؛ اشکالی ندارد. به‌جای عوض‌کردن فوری حرکت، ببین حریف بعد از انتخاب تو چه امکانی پیدا می‌کند.',finish:'این یکی را با فکر خودت به پایان رساندی. چیزی که می‌خواهم با خودت ببری، فقط جواب معما نیست؛ عادتِ دیدنِ نقشه پیش از حرکت است.',hint:'از مهره‌ای شروع کن که کمترین نقش را دارد. گاهی بهترین نقشه، فعال‌کردن یک مهرهٔ خاموش است.'},
+ tactician:{name:'آذر',role:'استاد تاکتیک و محاسبه',icon:'⚔',tag:'میز محاسبه',home:'من آذرم. در میز من هیچ حرکت درخشانی بدون محاسبه پذیرفته نیست؛ اول گزینه‌ها را پیدا می‌کنیم، بعد پاسخ حریف را تا آخر می‌سنجیم.',start:'خب، بریم سراغ اصل ماجرا. اول کیش‌ها، بعد گرفتن‌ها، بعد تهدیدها. هر خطی که در ذهنت باز می‌کنی، جواب حریف را هم کنارش بنویس؛ من منتظر حدس نیستم!',correct:'آفرین؛ اما هنوز جشن نگیر! حرکت حریف را هم در ذهنت اجرا کن. اگر پاسخ اجباری بعدی را ندیده باشی، ترکیب هنوز کامل نشده.',wrong:'نه، این خط یک جای کار می‌لنگد. برگرد یک حرکت عقب‌تر؛ آیا گزینه‌ای هست که حریف را مجبور به پاسخ کند؟',finish:'این بار خط را تا انتها بستی؛ دقیقاً همین را می‌خواستم. قدرت تاکتیک در حرکت اول نیست، در دیدنِ پاسخ‌هایی است که بعد از آن می‌آیند.',hint:'سه در را به همین ترتیب باز کن: کیش، گرفتن، تهدید. هر شاخه‌ای که پاسخ قانع‌کننده‌ای ندارد، کنار بگذار.'},
+ endgame:{name:'رادمان',role:'استاد آخر‌بازی و تکنیک',icon:'♔',tag:'کارگاه تبدیل برتری',home:'من رادمانم. شطرنج را تا آخرین خانه دنبال می‌کنم؛ برتری وقتی ارزش دارد که بتوانی آن را حفظ کنی و به نتیجه برسانی.',start:'آرام‌تر. هنوز پایان این داستان را ندیده‌ایم. بعد از هر تبادل، از خودت بپرس چه چیزی روی صفحه می‌ماند و شاهت در کجای ماجراست.',correct:'حرکت به‌جا بود. حالا پایان خط را تصور کن: بعد از پاسخ حریف، چه مهره‌هایی باقی می‌مانند؟ برتری باید قابل نگهداری باشد، نه فقط زیبا به نظر برسد.',wrong:'این انتخاب شاید وسوسه‌کننده باشد، اما من به نتیجه نگاه می‌کنم. یک بار دیگر پایان خط را بسنج؛ چه چیزی از دست می‌دهی و چه چیزی به دست می‌آوری؟',finish:'خوب تمامش کردی. یادت بماند: پیروزی فقط با ضربهٔ زیبا ساخته نمی‌شود؛ با دقتی ساخته می‌شود که تا آخرین حرکت دوام بیاورد.',hint:'به آخر خط نگاه کن، نه فقط به حرکت بعدی. جای شاه، پیاده‌های آزاد و مهره‌های باقی‌مانده را در نظر بگیر.'}
 };
 let activeMentor='strategist';
 
 const MENTOR_MOODS={start:'calm',correct:'proud',wrong:'concerned',hint:'focused',finish:'happy'};
 function mentorPortrait(id,mood='calm'){
  const palettes={
-  strategist:{coat:'#142b46',trim:'#d9b66d',skin:'#d69b78',hair:'#252a31',eyes:'#6b513b',beard:true},
-  tactician:{coat:'#5a202c',trim:'#e2b96c',skin:'#e7b18f',hair:'#241a1b',eyes:'#70452d',beard:false},
-  endgame:{coat:'#e6ddc8',trim:'#b58d4b',skin:'#dca985',hair:'#e5e0d3',eyes:'#668078',beard:true}
+  strategist:{coat:'#172c3c',trim:'#c6a45e',skin:'#bd866b',hair:'#22252a',eyes:'#7893a2',beard:true,back:'#172b35'},
+  tactician:{coat:'#3c1b29',trim:'#d8b66d',skin:'#d8a184',hair:'#21191b',eyes:'#79513e',beard:false,back:'#3d1828'},
+  endgame:{coat:'#d7d0bd',trim:'#a98243',skin:'#c58f75',hair:'#c9c4b8',eyes:'#6e827a',beard:true,back:'#29312e'}
  };
- const p=palettes[id]||palettes.strategist;
- const hair=id==='tactician'
-  ? '<path d="M28 72C25 28 52 8 83 13c35 5 47 31 40 68l-9 66-17-15-2-76-17-13-25 12-10 80-17 17z" fill="'+p.hair+'"/><path d="M40 61c-8 33-6 76-1 100l-12-8c-9-38-10-82 13-112m72 2c18 30 14 81 6 110l-11 8c8-47 3-84-2-107z" fill="'+p.hair+'"/>'
-  : '<path d="M29 74C27 30 50 12 82 13c34 0 51 24 48 62l-8 28-12-28-4-30-24-13-31 12-8 31-12 24z" fill="'+p.hair+'"/>';
- const beard=p.beard?'<path d="M47 103q-2 25 13 38 22 19 44 0 15-14 12-39-8 13-18 13-17 0-31-1-12 0-20-11z" fill="'+p.hair+'" opacity=".96"/><path d="M65 128q17 10 34 0" stroke="#c9c1b4" stroke-width="2" fill="none" opacity=".4"/>':'';
- const brows=id==='tactician'?'M52 72l17-4m18 0 17 4':'M51 73l18-5m18 0 18 5';
- const mouth=mood==='happy'?'M66 113q14 16 28 0':mood==='proud'?'M67 115q13 12 26 0':mood==='concerned'?'M68 121q12-9 24 0':mood==='focused'?'M70 117h20':'M68 116q12 7 24 0';
- return '<svg class="mentor-face mood-'+mood+'" viewBox="0 0 160 190" role="img" aria-label="چهرهٔ '+(id==='strategist'?'آرمان':id==='tactician'?'آذر':'رادمان')+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg-'+id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.trim+'" stop-opacity=".34"/><stop offset="1" stop-color="'+p.coat+'"/></linearGradient><linearGradient id="coat-'+id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.coat+'"/><stop offset="1" stop-color="#081a1b"/></linearGradient></defs><rect width="160" height="190" rx="20" fill="url(#bg-'+id+')"/><circle cx="80" cy="72" r="59" fill="#ffffff" opacity=".04"/><path d="M12 190q7-47 42-55h52q35 8 42 55" fill="url(#coat-'+id+')"/><path d="M65 132l15 22 15-22-9-12H74z" fill="'+p.trim+'"/><path d="M47 57q0-35 33-36 34 1 36 38l-3 44q-5 30-33 35-28-4-33-35z" fill="'+p.skin+'"/>'+hair+'<path d="'+brows+'" stroke="'+p.hair+'" stroke-width="4" stroke-linecap="round" fill="none"/><g class="eyes"><ellipse cx="62" cy="83" rx="7" ry="4.2" fill="#fff"/><ellipse cx="98" cy="83" rx="7" ry="4.2" fill="#fff"/><circle cx="62" cy="83" r="3" fill="'+p.eyes+'"/><circle cx="98" cy="83" r="3" fill="'+p.eyes+'"/><circle cx="63" cy="82" r="1.2" fill="#171717"/><circle cx="99" cy="82" r="1.2" fill="#171717"/></g><path d="M80 85l-5 17 8 2" stroke="#a86f5a" stroke-width="2" fill="none" stroke-linecap="round"/>'+beard+'<path class="mouth" d="'+mouth+'" stroke="#8e4e4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M53 153l27 16 27-16" stroke="'+p.trim+'" stroke-width="2" fill="none" opacity=".85"/><circle cx="80" cy="176" r="4" fill="'+p.trim+'"/></svg>';
+ const p=palettes[id]||palettes.strategist, female=id==='tactician';
+ const hair=female
+  ? '<path d="M47 103C28 73 37 25 83 16c43-9 73 20 68 70l-8 119-22-8 5-91-12-53-31-16-29 19-9 52 4 91-20 8z" fill="url(#hair)"/><path d="M48 92q-15 48-5 105l-13-10q-13-68 5-112m111 5q16 51 3 108l-13 9q12-68-2-111" fill="#171317" opacity=".8"/>'
+  : '<path d="M44 102Q31 38 78 19q49-19 76 25 13 22 2 62l-16-31-8-27-36-14-35 17-9 47z" fill="url(#hair)"/>';
+ const beard=p.beard?'<path d="M51 132q1 48 30 59 30 1 54-34l-7-39q-12 17-31 16-29 2-46-12z" fill="url(#hair)"/><path d="M67 168q15 9 31 0" stroke="#d8cfc0" stroke-width="2" opacity=".42" fill="none"/>':'';
+ const mouth=mood==='happy'?'M103 151q15 13 30 0':mood==='proud'?'M104 152q13 9 27 0':mood==='concerned'?'M105 159q12-8 25 0':mood==='focused'?'M108 153h18':'M105 153q12 5 25 0';
+ const label=id==='strategist'?'آرمان':female?'آذر':'رادمان';
+ return '<svg class="mentor-face mood-'+mood+'" viewBox="0 0 220 250" role="img" aria-label="پرترهٔ '+label+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="portrait-bg-'+id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.back+'"/><stop offset="1" stop-color="#090e12"/></linearGradient><linearGradient id="coat-'+id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.coat+'"/><stop offset="1" stop-color="#080f13"/></linearGradient><linearGradient id="skin-'+id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c4a4"/><stop offset=".55" stop-color="'+p.skin+'"/><stop offset="1" stop-color="#855c50"/></linearGradient><linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.hair+'"/><stop offset="1" stop-color="#090b0e"/></linearGradient><radialGradient id="light-'+id+'"><stop stop-color="'+p.trim+'" stop-opacity=".38"/><stop offset="1" stop-color="'+p.trim+'" stop-opacity="0"/></radialGradient></defs><rect width="220" height="250" rx="22" fill="url(#portrait-bg-'+id+')"/><circle cx="112" cy="82" r="112" fill="url(#light-'+id+')"/><path d="M12 250q8-77 61-89h74q52 13 61 89z" fill="url(#coat-'+id+')"/><path d="M79 164l31 39 31-39-15-17H94z" fill="'+p.trim+'" opacity=".9"/><path d="M91 174l19 26 19-26-8-10h-22z" fill="#e9e2d4"/><path d="M70 72q4-43 43-43 47 0 51 47l-6 69q-8 40-46 43-39-6-45-43z" fill="url(#skin-'+id+')"/>'+hair+'<path d="M78 104q12-7 25-2m24 0q14-6 26 2" stroke="'+p.hair+'" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M82 119q12-8 22 0m26 0q11-8 22 0" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9" fill="none"/><ellipse cx="94" cy="120" rx="4" ry="5" fill="'+p.eyes+'"/><ellipse cx="142" cy="120" rx="4" ry="5" fill="'+p.eyes+'"/><circle cx="95" cy="119" r="1.5" fill="#111"/><circle cx="143" cy="119" r="1.5" fill="#111"/><path d="M117 124l-7 25 10 3" stroke="#956a59" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+beard+'<path d="'+mouth+'" stroke="#75443e" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M72 210l38 20 38-20" stroke="'+p.trim+'" stroke-width="2" fill="none" opacity=".9"/><path d="M18 224h184" stroke="'+p.trim+'" opacity=".25"/><circle cx="110" cy="237" r="3" fill="'+p.trim+'"/><rect x="5" y="5" width="210" height="240" rx="19" fill="none" stroke="'+p.trim+'" stroke-opacity=".46"/></svg>';
 }
 function paintMentorMood(kind){
  const mood=MENTOR_MOODS[kind]||'calm';
@@ -44,13 +44,35 @@ function paintMentorMood(kind){
 
 function mentorLine(kind){
  const m=MENTORS[activeMentor]||MENTORS.strategist,p=puzzles[index];
- const motif=p&&Array.isArray(p.motifsFa)&&p.motifsFa.length?p.motifsFa.slice(0,2).join(' و '):'الگوی تاکتیکی';
- if(kind==='start'&&solved.size>0)return m.start+' تا اینجا '+solved.size+' معما را پشت سر گذاشته‌ای؛ من مسیر پیشرفتت را دنبال می‌کنم.';
- if(kind==='start'&&pack?.id==='legend')return m.start+' در این موقعیت، ایده‌های '+motif+' را هم زیر نظر بگیر.';
- if(kind==='correct'&&pack?.id==='legend')return m.correct+' ترکیب چندایده‌ای '+motif+' را تا پایان دنبال کن.';
- if(kind==='wrong'&&mistakes>1)return activeMentor==='tactician'?'هنوز عجله داری؛ یک بار دیگر کیش‌ها و گرفتن‌ها را با دقت بررسی کن.':activeMentor==='endgame'?'مکث کن و وضعیت نهایی را تصور کن؛ یک اشتباه فرصت یادگیری است.':'این دومین لغزش تو در این معماست؛ نقشه را از نو بچین و تهدید حریف را اولویت بده.';
- if(kind==='finish'&&mistakes===0&&hintStage===0)return m.finish+' این بار بدون کمک و بدون خطا حلش کردی؛ این مهارت را نگه دار.';
- return m[kind]||m.start;
+ const motifs=p&&Array.isArray(p.motifsFa)&&p.motifsFa.length?p.motifsFa.slice(0,2).join(' و '):'ایدهٔ اصلی این موقعیت';
+ const moveCount=game&&Array.isArray(game.history())?game.history().length:0;
+ const remaining=game?game.board().flat().filter(Boolean).length:0;
+ const progress=solved.size;
+ if(kind==='start'){
+  const opening=m.start;
+  if(pack?.id==='legend')return opening+' در این جایگاه، '+motifs+' را هم زیر نظر بگیر؛ تا پایان خط عجله نکن.';
+  if(progress>0)return opening+' تا امروز '+progress+' معما را حل کرده‌ای؛ از همین تجربه برای دیدن جزئیات تازه استفاده کن.';
+  return opening;
+ }
+ if(kind==='correct'){
+  if(activeMentor==='strategist')return m.correct+' اکنون '+remaining+' مهره روی صفحه مانده؛ ببین کدام‌یک از آن‌ها در ادامه نقش تعیین‌کننده دارد.';
+  if(activeMentor==='tactician')return m.correct+' تا اینجا '+moveCount+' نیم‌حرکت در خط ثبت شده؛ پاسخ بعدی را هم با همان دقت دنبال کن.';
+  return m.correct+' حالا با '+remaining+' مهرهٔ باقی‌مانده، ارزش موقعیت نهایی را دوباره بسنج.';
+ }
+ if(kind==='wrong'){
+  if(mistakes>1)return activeMentor==='tactician'?'دو بار به بن‌بست خوردیم؛ این بار فقط حرکت‌های اجباری را فهرست کن و شاخه‌های بی‌پاسخ را کنار بگذار.':activeMentor==='endgame'?'اشتباه تکرار شد، اما هنوز فرصت داری. این بار نتیجهٔ نهایی را پیش از انتخاب حرکت تصور کن.':'دو بار نقشه را امتحان کردیم؛ حالا از دید حریف نگاه کن و ببین کدام تهدید را نادیده گرفته‌ای.';
+  return m.wrong;
+ }
+ if(kind==='hint'){
+  if(activeMentor==='strategist')return m.hint+' در این موقعیت به '+motifs+' هم توجه کن.';
+  if(activeMentor==='tactician')return m.hint+' نشانهٔ این تمرین: '+motifs+'.';
+  return m.hint+' بعد از تبادل‌ها، تعداد مهره‌های باقی‌مانده را دوباره ارزیابی کن.';
+ }
+ if(kind==='finish'){
+  if(mistakes===0&&hintStage===0)return m.finish+' این بار بدون راهنما و بدون خطا پیش رفتی؛ این یک نشانهٔ ارزشمند از درک مستقل توست.';
+  return m.finish+' این تمرین را با کمک و اصلاح مسیر به پایان رساندی؛ مهم این است که حالا دلیل راه‌حل را می‌شناسی.';
+ }
+ return m.start;
 }
 function setMentor(id,kind='start'){
  if(!MENTORS[id])return;activeMentor=id;const m=MENTORS[id];
