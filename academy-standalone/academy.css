@@ -272,3 +272,12 @@ footer{color:#b89c8e;border-top-color:#e8d4b51a}
 .mentor-portrait.portrait-fallback{display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#d7bd85 0 2%,transparent 3%),linear-gradient(145deg,#345c4b,#142b25)}
 .mentor-portrait.portrait-fallback:before{content:attr(data-initials);display:grid;place-items:center;width:34px;height:34px;border:1px solid #e8cf8e;border-radius:50%;background:#102b24;color:#f4dfaa;font-size:13px;font-weight:900;box-shadow:0 0 0 5px #d7b66a22}
 .mentor-portrait.portrait-fallback:after{display:none}
+
+/* Original mentor atlas crops: real expressions, not emoji or generated stand-ins. */
+.mentor-face,.mentor-scene-face,.arman-stage-face,.island-dialog-face,.story-coach-face{display:block;flex:0 0 auto;background-repeat:no-repeat;border:1px solid rgba(215,182,106,.62);box-shadow:0 8px 22px #0006}
+.mentor-face{width:100%;height:100%;background-size:300% 600%;border-radius:inherit}
+.mentor-scene-face{width:clamp(112px,30vw,190px);height:190px;background-size:300% 600%;border-radius:14px}
+.arman-stage-face{width:64px;height:76px;background-size:300% 600%;border-radius:12px}
+.island-dialog-mentor{display:flex;align-items:center;gap:14px;margin:12px 0}
+.island-dialog-face{width:84px;height:112px;background-size:300% 600%;border-radius:14px}
+.story-coach-face{width:72px;height:92px;background-size:300% 600%;border-radius:12px;margin:0 auto 10px}
