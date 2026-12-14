@@ -21,12 +21,8 @@ jobs:
         run: |
           node --check app.js
           node --check royal-enhancements.js
-          node --check academy.js
-          node --check scripts/test-academy.mjs
           node --check scripts/build-web.mjs
           node --check scripts/test-home.mjs
-          node --check academy-standalone/mentor-assets.js
-          node --check academy-standalone/island-chronicles.js
       - name: Validate required app files
         run: |
           test -s index.html
@@ -35,7 +31,6 @@ jobs:
           test -s app.js
           test -s royal-enhancements.js
           test -s puzzles/lichess-starter-300.csv
-          test -s academy.js
           test -s academy/lessons.json
           test -s manifest.json
           test -s sw.js
@@ -47,23 +42,18 @@ jobs:
         run: |
           test -s www/royal-enhancements.js
           test -s www/royal-emerald-reference.css
-          test -s www/academy/lessons.json
           test -s www/PUZZLE_DATA_NOTICE.md
           test -s www/puzzles/lichess-starter-300.csv
           test -s www/vendor/chess.js
           test -s www/engine/runtime/stockfish.js
           test -s www/engine/runtime/stockfish.wasm
-          test -s www/academy-standalone/mentor-assets.js
-          test -s www/academy-standalone/engine/academy-stockfish18-worker.js
-          test -s www/academy-standalone/engine/stockfish-18-lite-single.js
-          test -s www/academy-standalone/engine/stockfish-18-lite-single.wasm
           test -s www/THIRD_PARTY_NOTICES.txt
+          test ! -e www/academy
+          test ! -e www/academy-standalone
+          ! grep -qi "academy" www/index.html www/app.js www/sw.js
           test -s www/THIRD_PARTY_STOCKFISH18_GPL-3.0.txt
           grep -q "Stockfish.js 19.0.2 Full Single" www/THIRD_PARTY_NOTICES.txt
-          grep -q "Academy-only Stockfish.js 18.0.8 Lite Single" www/THIRD_PARTY_NOTICES.txt
           grep -q "stockfish-19-single.js" scripts/build-web.mjs
-          grep -q "stockfish-18-lite-single.js" www/academy-standalone/engine/academy-stockfish18-worker.js
-          ! grep -R -E "stockfish-18|18[.]0[.]8" www/engine engine app.js
       - name: Validate expanded 1,000-puzzle selection when bundled
         run: |
           if [ -s www/puzzles/lichess-balanced-1000.csv ]; then
@@ -92,10 +82,7 @@ jobs:
           test -s node_modules/stockfish/bin/stockfish-19-single.wasm
       - name: Exercise chess rules and Stockfish UCI engine
         run: npm run test:engine
-      - name: Validate interactive academy curriculum
         run: npm run test:academy
-      - name: Validate Academy engine separation, story and mentor portraits
-        run: npm run test:academy-standalone
       - name: Validate navigation, distinct Academy positions and tablet layout
         run: npm run test:home
       - name: Validate all 300 offline puzzle solutions
