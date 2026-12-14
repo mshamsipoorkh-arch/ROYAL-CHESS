@@ -14,6 +14,10 @@ assert.ok(html.includes('./academy.js'), 'Tactical Academy script must initializ
 assert.ok(html.includes('./academy/engine/academy-engine.js'), 'Academy must load its independent analysis controller');
 assert.ok(academy.includes('showEngineHint') && academy.includes('RoyalAcademyEngine.create()'), 'Academy analysis must use its isolated Stockfish worker');
 assert.ok(academy.includes('academyEngineHint'), 'Academy must expose an explicit engine analysis action');
+const academyIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
+const academyEventTargets = [...academy.matchAll(/\$\(['"]([^'"]+)['"]\)\.addEventListener/g)].map(match => match[1]);
+assert.deepEqual([...new Set(academyEventTargets.filter(id => !academyIds.has(id)))], [], 'Every Academy event target must exist in the active HTML screen');
+assert.ok(html.includes('id="academyEngineHint"'), 'Academy engine analysis control must be present');
 assert.ok(!app.includes('Capture home navigation before individual listeners'), 'Home actions must not be intercepted by a second capture-phase dispatcher');
 assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI arena entry must use its single direct click handler');
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry must open its own history view, not the profile');
