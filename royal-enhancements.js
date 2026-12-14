@@ -18,18 +18,16 @@
     const node = document.querySelector(selector);
     if (node) html ? node.innerHTML = value : node.textContent = value;
   };
-  // Keep localization aligned with the five home cards in index.html.
+  // Keep localization aligned with the four home cards in index.html.
   const homeFa = [
     ['بازی با هوش مصنوعی','حریف هوشمند · قدرت ۱ تا ۱۰۰'],
     ['دوئل بلوتوث','بازی دونفرهٔ آفلاین با دو گوشی'],
-    ['آکادمی شطرنج','آموزش تاکتیک‌ها · معماهای واقعی · پیشرفت شخصی'],
     ['سوابق بازی‌ها و تحلیل','مرور بازی‌های ذخیره‌شده و تحلیل حرکت‌ها'],
     ['تنظیمات','قدرت حریف، صفحه، مهره‌ها، صدا و زبان']
   ];
   const homeEn = [
     ['Play against AI','Smart opponent · strength 1–100'],
     ['Bluetooth duel','Offline two-player match between phones'],
-    ['Chess Academy','Tactical lessons · real puzzles · personal progress'],
     ['Game history & analysis','Review saved games and move analysis'],
     ['Settings','Opponent strength, board, pieces, sound and language']
   ];
