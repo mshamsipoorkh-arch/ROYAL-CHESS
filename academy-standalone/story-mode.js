@@ -35,10 +35,38 @@ function renderArmanStoryMap(){
  document.getElementById('homeView').hidden=true;document.getElementById('lessonView').hidden=true;document.getElementById('legendView').hidden=true;document.getElementById('armanStoryView').hidden=false;
  const state=read(),done=state.completed.length;document.getElementById('armanStoryProgress').textContent=done+' از ۲۰ مرحله';
  document.getElementById('armanChapterList').innerHTML=chapters.map((c,ci)=>{const items=all.filter(x=>x.chapter===ci+1),chapterDone=items.filter(x=>state.completed.includes(x.id)).length;return '<section class="arman-chapter"><header class="arman-chapter-head"><div><small>CHAPTER 0'+(ci+1)+'</small><h3>'+c.title+'</h3></div><b>'+chapterDone+' / ۵</b></header><p class="arman-chapter-story">'+c.subtitle+'</p><div class="arman-stages">'+items.map(s=>{const isDone=state.completed.includes(s.id),open=unlocked(s.id,state);return '<article class="arman-stage '+(isDone?'is-done':open?'':'is-locked')+'"><b>مرحلهٔ '+s.id.toLocaleString('fa-IR')+'</b><strong>'+s.title+'</strong><small>'+(isDone?'چالش تکمیل شد':open?'آمادهٔ شروع':'پس از مرحلهٔ قبل')+'</small><button type="button" data-arman-stage="'+s.id+'" '+(!open?'disabled':'')+'>'+(isDone?'تمرین دوباره':open?'شروع مرحله':'قفل‌شده')+'</button></article>'}).join('')+'</div></section>'}).join('');
- document.querySelectorAll('[data-arman-stage]').forEach(b=>b.addEventListener('click',()=>{const stage=all.find(x=>x.id===Number(b.dataset.armanStage));if(stage&&window.ROYAL_ACADEMY_STORY_API){activeStageId=stage.id;window.ROYAL_ACADEMY_STORY_API.startStage(stage)}}));
+ document.querySelectorAll('[data-arman-stage]').forEach(b=>b.addEventListener('click',()=>{const stage=all.find(x=>x.id===Number(b.dataset.armanStage));if(stage&&window.ROYAL_ACADEMY_STORY_API){activeStageId=stage.id;showMentorScene(stage,'intro')}}));
 }
 document.getElementById('openArmanStory').addEventListener('click',renderArmanStoryMap);
 document.getElementById('storyBackHome').addEventListener('click',()=>{document.getElementById('armanStoryView').hidden=true;document.getElementById('homeView').hidden=false});
 window.renderArmanStoryMap=renderArmanStoryMap;
-window.ROYAL_ACADEMY_STORY_COMPLETE=()=>{if(activeStageId===null)return;const state=read();if(!state.completed.includes(activeStageId)){state.completed.push(activeStageId);state.completed.sort((a,b)=>a-b);write(state)}activeStageId=null};
+const mentorScenes={
+ 1:{mentor:'strategist',name:'آرمان',intro:'به آکادمی خوش آمدی. این نخستین آزمون جدی من است؛ اما می‌خواهم از همین ابتدا یک چیز را بدانی: قرار نیست فقط حرکت درست را پیدا کنیم، قرار است دلیلش را بفهمیم.',outro:'اولین قدم را برداشتی. هر مسیر بزرگی از یک تصمیم کوچک شروع می‌شود.'},
+ 5:{mentor:'endgame',name:'رادمان',intro:'آرمان همیشه پیش از انتخاب مسیر، به پیامدهای آن فکر می‌کند. در شطرنج هم همین است: فقط حرکت بعدی را نبین؛ به پایانی فکر کن که می‌سازی.',outro:'انتخاب، زمانی معنا پیدا می‌کند که مسئولیت پیامدش را هم بپذیری.'},
+ 7:{mentor:'tactician',name:'آذر',intro:'من آذرم. آرمان از تصمیم‌های بزرگ حرف می‌زند؛ من می‌خواهم مطمئن شوم پشت هر تصمیم، محاسبه‌ای دقیق ایستاده. این بار هیچ شاخه‌ای را نیمه‌کاره رها نکن.',outro:'جسارت خوب است؛ جسارتی که محاسبه پشت آن نباشد، فقط شتاب است.'},
+ 10:{mentor:'endgame',name:'رادمان',intro:'زندگی تازه همیشه باشکوه آغاز نمی‌شود. گاهی از یک میز ساده و یک روز کاری معمولی شروع می‌شود. ببین با همین امکانات چه می‌توان ساخت.',outro:'ارزش آدم‌ها را عنوان و دارایی تعیین نمی‌کند؛ کیفیت انتخاب‌هایشان تعیین می‌کند.'},
+ 15:{mentor:'tactician',name:'آذر',intro:'این تورنمنت فقط یک سرگرمی نیست. آرمان می‌خواهد آدم‌هایی را کنار هم بنشاند که شاید بیرون از این صفحه هیچ‌وقت هم‌صحبت نمی‌شدند. حالا ببین چطور باید بازی را پیش ببری.',outro:'رقابت وقتی زیباست که احترام به حریف، حتی بعد از آخرین حرکت باقی بماند.'},
+ 20:{mentor:'strategist',name:'آرمان',intro:'به آخرین مرحله رسیده‌ایم. من این مسیر را برای جام شروع نکردم؛ برای این شروع کردم که انتخاب کنم چه کسی باشم. حالا آخرین بازی را با همین باور انجام بده.',outro:'جام را به محل کارم می‌برم؛ به جایی که همکارانم به من فرصت دادند. این پیروزی، فقط نام یک نفر را روی جام نمی‌نویسد.'}
+};
+function showMentorScene(stage,phase){
+ const scene=mentorScenes[stage.id]||{mentor:'strategist',name:'آرمان',intro:stage.coachLine,outro:'این گام را هم پشت سر گذاشتی. مسیر با انتخاب بعدی ادامه پیدا می‌کند.'};
+ const text=phase==='intro'?scene.intro:scene.outro;
+ let layer=document.getElementById('mentorStoryScene');
+ if(!layer){layer=document.createElement('div');layer.id='mentorStoryScene';layer.className='mentor-story-scene';layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');document.body.appendChild(layer)}
+ const file={strategist:'arman',tactician:'azar',endgame:'radman'}[scene.mentor]||'arman';
+ layer.innerHTML='<div class="mentor-scene-card"><div class="mentor-scene-kicker">ROYAL CHESS · گفت‌وگوی داستانی</div><div class="mentor-scene-body"><img class="mentor-scene-face" src="./assets/mentors/'+file+'.jpg" alt="چهرهٔ '+scene.name+'"><div class="mentor-scene-copy"><small>'+scene.name+' · '+(phase==='intro'?'پیش از آغاز مرحله':'پس از پایان مرحله')+'</small><p>'+text+'</p></div></div><button type="button" class="mentor-scene-continue">'+(phase==='intro'?'ورود به صحنه و شروع بازی':'بازگشت به مسیر داستان')+' ←</button></div>';
+ layer.hidden=false;
+ layer.querySelector('button').addEventListener('click',()=>{
+  layer.hidden=true;
+  if(phase==='intro')window.ROYAL_ACADEMY_STORY_API.startStage(stage);
+  else renderArmanStoryMap();
+ });
+}
+window.ROYAL_ACADEMY_STORY_COMPLETE=()=>{
+ if(activeStageId===null)return;
+ const stage=all.find(x=>x.id===activeStageId),state=read();
+ if(!state.completed.includes(activeStageId)){state.completed.push(activeStageId);state.completed.sort((a,b)=>a-b);write(state)}
+ activeStageId=null;
+ if(stage)showMentorScene(stage,'outro');
+};
 })();
