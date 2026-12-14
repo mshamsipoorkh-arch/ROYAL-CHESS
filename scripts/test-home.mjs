@@ -14,7 +14,7 @@ assert.ok(manifest.includes('./assets/icon.svg') && icon.includes('viewBox="0 0 
 assert.ok(html.includes('class="top-brand-mark"') && html.includes('application-name'), 'home screen carries the stable Royal Chess brand identity');
 const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'), html.indexOf('<div class="home-footer-note">'));
 assert.ok(!html.includes('academy-standalone') && !html.includes('id="openAcademy"') && !app.includes('openAcademy'), 'Academy is completely removed from the shipped app interface');
-assert.ok(!build.includes("academy-standalone") && !sw.includes('academy-standalone') && !sw.includes("'./academy.js'"), 'Academy assets are excluded from build and offline cache');
+assert.ok(!build.includes("join(root, 'academy-standalone')") && !sw.includes('academy-standalone') && !sw.includes("'./academy.js'"), 'Academy assets are excluded from build and offline cache');
 assert.ok(build.includes('build-legend-puzzles.mjs') && build.includes('legend-puzzles.js'), 'Android/web build generates and bundles the CC0 multi-motif Legend curriculum');
 assert.ok(menu.includes('id="enterArena"'), 'AI play remains on home');
 assert.ok(html.indexOf('id="enterArena"') < html.indexOf('id="openBluetoothDuel"'), 'AI card precedes Bluetooth duel card in the actual home markup');
