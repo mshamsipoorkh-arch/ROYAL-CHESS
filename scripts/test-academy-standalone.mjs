@@ -92,4 +92,12 @@ assert.ok(islandController.includes("setoption name UCI_LimitStrength value true
 assert.ok(islandController.includes("game.pgn()")&&islandController.includes("saveComplete()"),'completed story matches must save the real PGN and island progress');
 assert.ok(!islandController.includes('puzzleId'),'story islands must not depend on single-position puzzle IDs');
 assert.equal((islandController.match(/^\['/gm)||[]).length,33,'island curriculum must contain 20 Arman, 5 Azar and 8 Radman stages');
+assert.ok(islandController.includes("20+30*(n-1)/(island.stages.length-1)"),'ordinary island difficulty must scale from level 20 to a maximum of 50');
+assert.ok(islandController.includes("n===1||n===5?100"),'only Azar first and second finals may use level 100');
+assert.ok(islandController.includes("if(playerWon)saveComplete()"),'next story stage must unlock only after the player wins');
+assert.ok(islandController.includes("class=\"atlas-island atlas-'+i.id+' atlas-'+i.tone+'\""),'island hub must render as an illustrated world atlas, not generic cards');
+assert.ok(islandController.includes("class=\"life-route\"")&&islandController.includes("class=\"route-stop"),'each character life must render as a connected journey map');
+assert.ok(islandController.includes("حریف مقابل در حال فکر کردن است")&&!islandController.includes("موتور در حال محاسبه است"),'story match UI must use narrative opponent language');
+assert.ok(islandController.includes("document.addEventListener('touchend'")&&islandController.includes("edgeTouch.x<34"),'edge-swipe back navigation must be supported');
+
 console.log('PASS legendary islands: 20 Arman, 5 Azar and 8 Radman stages; full standard chess games wired to local Stockfish UCI.');
