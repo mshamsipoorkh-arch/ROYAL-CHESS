@@ -114,5 +114,11 @@ assert.ok(islandController.includes("class=\"atlas-island atlas-'+i.id+' atlas-'
 assert.ok(islandController.includes("class=\"life-route\"")&&islandController.includes("class=\"route-stop"),'each character life must render as a connected journey map');
 assert.ok(islandController.includes("حریف مقابل در حال فکر کردن است")&&!islandController.includes("موتور در حال محاسبه است"),'story match UI must use narrative opponent language');
 assert.ok(islandController.includes("document.addEventListener('touchend'")&&islandController.includes("edgeTouch.x<34"),'edge-swipe back navigation must be supported');
+assert.ok(islandController.includes("function showMentorPopup(")&&islandController.includes("showMentorPopup(mood,line)"),'story matches must show portrait-led contextual mentor dialogue');
+assert.ok(islandController.includes("setTimeout(()=>{if(!engineReady&&worker)")&&islandController.includes("worker.onmessageerror"),'Academy engine startup must fail visibly instead of waiting forever');
+assert.ok(islandController.includes("story&&!story.hidden")&&islandController.includes("lesson&&!lesson.hidden")&&islandController.includes("legend&&!legend.hidden"),'edge-swipe back must cover story, lesson and Legend pages');
+assert.ok(!islandController.includes('قدرت حریف ')&&!islandController.includes('سطح حریف مقابل:')&&!islandController.includes("stage.level+'/100"),'internal opponent strength must not be exposed in player-facing story UI');
+assert.ok(academyCss.includes('.story-mentor-popup-card')&&academyCss.includes('.story-mentor-popup-bubble'),'in-match mentor portrait dialogue must have dedicated responsive presentation');
+
 
 console.log('PASS legendary islands: 20 Arman, 5 Azar and 8 Radman stages; full standard chess games wired to local Stockfish UCI.');
