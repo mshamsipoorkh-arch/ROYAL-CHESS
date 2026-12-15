@@ -92,7 +92,7 @@
 <footer>ROYAL CHESS <span>·</span> سازنده: میثم شمسی پور</footer>
 <script src="./mentor-assets.js"></script><script>
 document.querySelectorAll('img.mentor-face[src*="assets/mentors/"]').forEach(img=>{
- const m=img.getAttribute('src').match(/mentors\/(arman|azar|radman)\//);
+ const m=img.getAttribute('src').match(/mentors\\/(?:approved-pack\\/)?(arman|azar|radman)\\//);
  if(m&&window.royalMentorFace)img.outerHTML=window.royalMentorFace(m[1],'calm','mentor-face',img.alt);
 });
 </script>
