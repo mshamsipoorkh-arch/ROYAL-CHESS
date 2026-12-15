@@ -118,6 +118,9 @@ assert.equal((islandController.match(/^\['/gm)||[]).length,48,'island curriculum
 assert.ok(islandController.includes("function levelFor(island,n){return 20}"),'every full story match must use exactly level 20');
 assert.ok(islandController.includes('function storyMood(')&&islandController.includes('function splitStoryBeats('),'story chapters must render as short staged dialogue beats with contextual emotion mapping');
 assert.ok(islandController.includes('function firstPersonStory(')&&islandController.includes('splitStoryBeats(firstPersonStory(storyText),3)'),'each mentor must narrate their own chapter in first person');
+assert.ok(islandController.includes('آن روزها دلم عروسک می‌خواست')&&islandController.includes('نخستین مسابقه‌ام را بردم')&&islandController.includes('یک سال بعد دوباره به فینال رسیدم'),'Azar’s 20-stage story must be authored in natural first person, not mechanically conjugated');
+assert.ok(islandController.includes('بعد از شکست فینال، چند روز از سالن فاصله گرفتم')&&islandController.includes('فینال سال نخست را باختم'),'Azar’s branching match outcomes must preserve first-person narration');
+assert.ok(islandController.includes("if(id==='azar'&&n>=17&&n<=18)return 'academy'")&&islandController.includes("if(id==='azar'&&n>=11)return 'tournament'"),'Azar’s scenes must progress through home, school, competition, academy review and final');
 assert.ok(islandController.includes("const item=pages[page],side='left';"),'only the current story narrator must remain visible in the cutscene');
 assert.ok(islandController.includes('story-expression-transition'),'the narrator changes expression without introducing another character');
 assert.ok(islandController.includes('function storyLocation(')&&islandController.includes("return 'tournament'")&&islandController.includes("'scene-'+location"),'story cutscenes must select a contextual location backdrop');
