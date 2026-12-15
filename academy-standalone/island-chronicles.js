@@ -76,13 +76,16 @@ function showScene(phase,result=''){
 function matchView(){let v=$('storyMatchView');if(!v){v=document.createElement('section');v.id='storyMatchView';v.className='view story-match-view';$('homeView').parentNode.insertBefore(v,$('homeView').nextSibling)}return v}
 function startMatch(){
  if(typeof Chess!=='function'){alert('کتابخانهٔ شطرنج بارگذاری نشده است.');return}
- game=new Chess();selected=null;engineReady=false;engineBusy=false;const v=matchView();
+ game=new Chess();selected=null;engineReady=false;engineBusy=false;uciBuffer='';const v=matchView();
  ['homeView','legendaryIslandsView','armanStoryView','lessonView','legendView'].forEach(id=>{if($(id))$(id).hidden=true});
  v.hidden=false;v.innerHTML='<button id="matchExit" class="back-btn">→ خروج از مسابقه</button><header class="story-match-head"><small>'+current.name+' · '+stage.title+'</small><h1>مسابقهٔ کامل داستانی</h1><p>تو در نقش '+current.name+' بازی می‌کنی · سفید با توست.</p></header><div class="story-match-layout"><div class="story-board-wrap"><div id="storyBoard" class="story-board"></div><div class="story-match-status" id="storyMatchStatus">در حال آماده‌سازی حریف مقابل…</div><div class="story-match-controls"><button id="storyResign">تسلیم</button><button id="storyRestart">شروع دوباره</button></div></div><aside class="story-match-coach"><div id="storyCoachPortrait">'+(window.royalMentorFace?window.royalMentorFace(current.id,'calm','story-coach-face',current.name):'')+'</div><b>'+current.name+' در این مسابقه</b><p id="storyCoachLine">'+stage.line+'</p><small>بازی از وضعیت استاندارد آغاز می‌شود. همهٔ حرکت‌ها آزاد و نتیجه واقعی است.</small><ol id="storyMoveList"></ol></aside></div>';
  $('matchExit').onclick=()=>{stopEngine();v.hidden=true;renderIsland(current)};
  $('storyRestart').onclick=()=>{stopEngine();startMatch()};
  $('storyResign').onclick=()=>finishMatch('با تسلیم بازیکن');
- drawBoard();launchEngine();
+ drawBoard();
+ const opening={arman:'صفحه آماده است. قبل از هر حرکت، نقشه را ببین؛ من کنارتم.',azar:'این مسابقه جای حدس نیست. تهدیدها را بشمار و بعد تصمیم بگیر.',radman:'عجله نکن. با هم هر موقعیت را می‌خوانیم؛ حرکت اول با توست.'};
+ showMentorPopup('calm',opening[current.id]||stage.line);
+ launchEngine();
 }
 function drawBoard(){
  const host=$('storyBoard');if(!host||!game)return;host.innerHTML='';
@@ -98,7 +101,7 @@ function drawBoard(){
 function humanSquare(sq){
  if(!game||game.game_over()||!engineReady||engineBusy||game.turn()!=='w')return;
  const piece=game.get(sq);
- if(selected){let move=game.move({from:selected,to:sq,promotion:'q'});if(move){selected=null;storyCoachReact('thinking','حرکتت ثبت شد؛ حالا پاسخ حریف را با دقت ببین.');drawBoard();if(game.game_over())return finishMatch();engineTurn();return}}
+ if(selected){let move=game.move({from:selected,to:sq,promotion:'q'});if(move){selected=null;storyCoachReact('thinking');drawBoard();if(game.game_over())return finishMatch();engineTurn();return}}
  if(piece&&piece.color==='w'){selected=sq;drawBoard()}
 }
 function showMentorPopup(mood,line){
@@ -108,14 +111,39 @@ function showMentorPopup(mood,line){
  popup.querySelector('p').textContent=line;popup.hidden=false;popup.classList.remove('is-leaving');popup.querySelector('button').onclick=()=>{popup.hidden=true;clearTimeout(mentorPopupTimer)};
  clearTimeout(mentorPopupTimer);mentorPopupTimer=setTimeout(()=>{popup.classList.add('is-leaving');setTimeout(()=>{if(popup.classList.contains('is-leaving'))popup.hidden=true},350)},6500);
 }
-function storyCoachReact(mood,line){const host=$('storyCoachPortrait');if(host&&window.royalMentorFace)host.innerHTML=window.royalMentorFace(current.id,mood,'story-coach-face',current.name);const copy=$('storyCoachLine');if(copy)copy.textContent=line;showMentorPopup(mood,line);}
+const mentorDialogue={
+ arman:{thinking:['حرکتت ثبت شد؛ حالا ببین حریف چه چیزی را هدف گرفته.','خوب، حالا نوبت خواندن نقشهٔ طرف مقابل است.'],focused:['به تهدیدهای پنهان هم نگاه کن؛ همه‌چیز روی خانهٔ مقصد نیست.','این پاسخ را با نقشهٔ چند حرکت بعدت مقایسه کن.'],surprised:['این حرکت، شکل موقعیت را عوض کرد؛ اول شاهت را امن نگه دار.','یک تغییر مهم روی صفحه افتاد؛ عجله نکن و دوباره بشمار.']},
+ azar:{thinking:['صبر کن؛ قبل از پاسخ، تمام کیش‌ها و تهدیدها را بررسی کن.','حرکت انجام شد. حالا دقیق ببین حریف چه اجباری برایت ساخته.'],focused:['تمرکزت را نگه دار؛ یک تمپو می‌تواند کل حمله را تغییر دهد.','به خانه‌های ضعیف نگاه کن؛ جواب تاکتیکی گاهی همان‌جاست.'],surprised:['اوه! موقعیت تیز شد. اول تهدید مستقیم را خنثی کن.','این یکی غیرمنتظره بود؛ اما هنوز راه دقیق وجود دارد.']},
+ radman:{thinking:['بازی را قدم‌به‌قدم بخوان؛ لازم نیست جواب را حدس بزنی.','خوب است. حالا ببین کدام مهره کمترین کار را انجام می‌دهد.'],focused:['به آخر بازی هم فکر کن؛ هر تعویضی به سود تو نیست.','آرام بمان؛ برتری فقط وقتی ارزش دارد که حفظش کنی.'],surprised:['موقعیت عوض شد؛ اول امنیت شاه و بعد فعالیت مهره‌ها.','این حرکت سؤال تازه‌ای ساخت؛ با حوصله جوابش را پیدا کن.']}
+};
+function mentorReactionLine(mood,fallback){const choices=mentorDialogue[current?.id]?.[mood]||[];return choices.length?choices[(game?.history().length||0)%choices.length]:fallback;}
+function storyCoachReact(mood,line){const speech=mentorReactionLine(mood,line);const host=$('storyCoachPortrait');if(host&&window.royalMentorFace)host.innerHTML=window.royalMentorFace(current.id,mood,'story-coach-face',current.name);const copy=$('storyCoachLine');if(copy)copy.textContent=speech;showMentorPopup(mood,speech);}
 function launchEngine(){
- try{worker=new Worker('./engine/academy-stockfish18-worker.js')}catch(e){$('storyMatchStatus').textContent='آماده‌سازی حریف ناموفق بود: '+e.message;return}
+ try{
+  worker=new Worker(new URL('./engine/stockfish-18-lite-single.js',document.baseURI),{type:'classic'});
+ }catch(e){
+  $('storyMatchStatus').textContent='راه‌اندازی ربات ناموفق بود: '+(e.message||'ساخت Web Worker ممکن نشد.');
+  return;
+ }
  worker.onmessage=e=>{const raw=typeof e.data==='string'?e.data:e.data?.toString?.()||'';onEngineLine(raw)};
- worker.onerror=e=>{clearTimeout(engineTimer);engineReady=false;engineBusy=false;$('storyMatchStatus').textContent='بارگذاری حریف ناموفق بود. فایل‌های آفلاین موتور یا اجرای Web Worker را بررسی کن و مسابقه را دوباره آغاز کن.';stopEngine()};
- worker.onmessageerror=()=>{$('storyMatchStatus').textContent='پاسخ موتور قابل خواندن نبود؛ مسابقه را دوباره آغاز کن.';stopEngine()};
+ worker.onerror=e=>{
+  clearTimeout(engineTimer);engineReady=false;engineBusy=false;
+  const detail=e.message||('خطای بارگذاری در '+(e.filename||'فایل موتور')+(e.lineno?':'+e.lineno:''));
+  $('storyMatchStatus').textContent='فایل مستقل موتور آکادمی اجرا نشد: '+detail;
+  stopEngine();
+ };
+ worker.onmessageerror=()=>{
+  $('storyMatchStatus').textContent='پاسخ موتور در مرورگر قابل خواندن نبود.';
+  stopEngine();
+ };
+ clearTimeout(engineTimer);
+ engineTimer=setTimeout(()=>{
+  if(!engineReady&&worker){
+   $('storyMatchStatus').textContent='ربات آکادمی در آزمون آغاز UCI پاسخ نداد؛ بارگذاری فایل مستقل Stockfish 18 بررسی شود.';
+   stopEngine();
+  }
+ },30000);
  worker.postMessage('uci');
- clearTimeout(engineTimer);engineTimer=setTimeout(()=>{if(!engineReady&&worker){$('storyMatchStatus').textContent='موتور در زمان مجاز آماده نشد. فایل‌های موتور یا اجرای Web Worker در این نسخه مشکل دارد؛ مسابقه را دوباره آغاز کن.';stopEngine()}},15000);
 }
 function onEngineLine(raw){
  uciBuffer+=raw+'\n';const lines=uciBuffer.split(/\r?\n/);uciBuffer=lines.pop()||'';
@@ -126,7 +154,7 @@ function onEngineLine(raw){
    else worker.postMessage('setoption name UCI_LimitStrength value false');
    worker.postMessage('isready');
   }else if(line==='readyok'){clearTimeout(engineTimer);engineReady=true;$('storyMatchStatus').textContent='حریف مقابل آماده است؛ حرکت نخست با توست.'}
-  else if(line.startsWith('bestmove ')){engineBusy=false;clearTimeout(engineTimer);const u=line.split(/\s+/)[1];if(!u||u==='(none)'){finishMatch();continue}const move=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!move){$('storyMatchStatus').textContent='پاسخ حریف مقابل معتبر نبود؛ مسابقه متوقف شد.';stopEngine();continue}drawBoard();if(game.game_over())finishMatch();else{$('storyMatchStatus').textContent='نوبت توست.';storyCoachReact(game.in_check()?'surprised':'focused',game.in_check()?'حریف مقابل کیش داده؛ اول امنیت شاه را بررسی کن.':'این پاسخ حریف است؛ ببین چه خانه‌هایی را تحت فشار گذاشته است.');}}
+  else if(line.startsWith('bestmove ')){engineBusy=false;clearTimeout(engineTimer);const u=line.split(/\s+/)[1];if(!u||u==='(none)'){finishMatch();continue}const move=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!move){$('storyMatchStatus').textContent='پاسخ حریف مقابل معتبر نبود؛ مسابقه متوقف شد.';stopEngine();continue}drawBoard();if(game.game_over())finishMatch();else{$('storyMatchStatus').textContent='نوبت توست.';storyCoachReact(game.in_check()?'surprised':'focused',game.in_check()?'حریف کیش داده؛ اول امنیت شاه را بررسی کن.':undefined);}}
  }
 }
 function engineTurn(){
