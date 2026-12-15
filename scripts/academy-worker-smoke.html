@@ -12,10 +12,6 @@ window.__academyWorkerSmoke = new Promise((resolve) => {
   };
   const send = (command) => worker.postMessage(command);
   const search = () => {
-    const choices = game.moves({ verbose: true });
-    if (!choices.length) return finish(false, 'No legal player reply available.');
-    const move = choices[0];
-    game.move({ from: move.from, to: move.to, promotion: move.promotion || 'q' });
     send('position fen ' + game.fen());
     send('go movetime 250');
   };
@@ -53,6 +49,10 @@ window.__academyWorkerSmoke = new Promise((resolve) => {
         if (!move) return finish(false, 'Illegal engine move: ' + uci);
         replies += 1;
         if (replies >= 4) return finish(true, 'uciok, readyok and four legal browser-worker moves.');
+        const choices = game.moves({ verbose: true });
+        if (!choices.length) return finish(false, 'No legal player reply available.');
+        const next = choices[0];
+        game.move({ from: next.from, to: next.to, promotion: next.promotion || 'q' });
         search();
       }
     }
