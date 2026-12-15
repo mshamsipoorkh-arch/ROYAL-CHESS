@@ -543,28 +543,46 @@
     for(const id of Object.keys(actions)){const node=document.getElementById(id);if(node&&!node.hidden){actions[id]();return true;}}
     return false;
   }
-  window.RoyalChessHandleBack=()=>{if(closeArenaOverlay())return true;if(!gameScreen.hidden){leaveArena();return true;}return false;};
-  window.addEventListener('popstate',()=>{
-    if(gameScreen.hidden)return;
-    if(closeArenaOverlay()){history.pushState({royalChessArena:true},'',location.pathname+location.search+'#arena');arenaHistoryActive=true;return;}
-    leaveArena(true);
-  });
-  let edgeTouch=null;
-  document.addEventListener('touchstart',e=>{
-    if(gameScreen.hidden||!e.touches?.length)return;
-    const t=e.touches[0],x=t.clientX;
-    if(x<=26||x>=window.innerWidth-26)edgeTouch={x,y:t.clientY,side:x<=26?'left':'right'};
-  },{passive:true});
-  document.addEventListener('touchend',e=>{
-    if(!edgeTouch||gameScreen.hidden||!e.changedTouches?.length){edgeTouch=null;return;}
-    const t=e.changedTouches[0],dx=t.clientX-edgeTouch.x,dy=t.clientY-edgeTouch.y,side=edgeTouch.side;
-    edgeTouch=null;
-    if(Math.abs(dx)>95&&Math.abs(dy)<Math.abs(dx)*.75&&((side==='left'&&dx>0)||(side==='right'&&dx<0))){
-      if(!closeArenaOverlay())leaveArena();
+  window.RoyalChessHandleBack=()=>{
+    if(closeArenaOverlay())return true;
+    if(!gameScreen.hidden){leaveArena();return true;}
+    if(academyScreen&&!academyScreen.hidden){
+      try{if($('academyFrame')?.contentWindow?.RoyalAcademyHandleBack?.()===true)return true;}catch(_){}
+      closeAcademy();return true;
     }
+    const homeActions=[
+      ['bluetoothModal',()=>$('bluetoothCancel')?.click()],
+      ['settingsModal',closeSettings],
+      ['historyModal',closeHistory],
+      ['featureModal',closeFeature],
+      ['profileModal',()=> $('profileClose')?.click()]
+    ];
+    for(const [id,action] of homeActions){const node=$(id);if(node&&!node.hidden){action();return true;}}
+    return false;
+  };
+  window.addEventListener('popstate',()=>{
+    if(!gameScreen.hidden){
+      if(closeArenaOverlay()){history.pushState({royalChessArena:true},'',location.pathname+location.search+'#arena');arenaHistoryActive=true;return;}
+      leaveArena(true);
+    }
+  });
+  // Native Android edge-back gestures and browser touch gestures share one router.
+  let appEdgeTouch=null;
+  document.addEventListener('touchstart',e=>{
+    if(!e.touches||e.touches.length!==1)return;
+    const t=e.touches[0],x=t.clientX,w=window.innerWidth;
+    if(x<=44||x>=w-44)appEdgeTouch={x,y:t.clientY,width:w};
+  },{passive:true,capture:true});
+  document.addEventListener('touchend',e=>{
+    if(!appEdgeTouch||!e.changedTouches?.length){appEdgeTouch=null;return;}
+    const t=e.changedTouches[0],dx=t.clientX-appEdgeTouch.x,dy=t.clientY-appEdgeTouch.y;
+    const fromLeft=appEdgeTouch.x<=44&&dx>=76,fromRight=appEdgeTouch.x>=appEdgeTouch.width-44&&dx<=-76;
+    appEdgeTouch=null;
+    if((fromLeft||fromRight)&&Math.abs(dy)<=Math.max(58,Math.abs(dx)*.65))window.RoyalChessHandleBack();
   },{passive:true});
+  document.addEventListener('touchcancel',()=>{appEdgeTouch=null},{passive:true});
   const capacitorApp=window.Capacitor?.Plugins?.App;
-  capacitorApp?.addListener?.('backButton',()=>{if(!closeArenaOverlay())leaveArena();});
+  capacitorApp?.addListener?.('backButton',()=>window.RoyalChessHandleBack());
 
   // Navigation is intentionally limited to AI play, settings and game history.
 

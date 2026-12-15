@@ -16,6 +16,8 @@ const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'),
 assert.ok(menu.includes('id="openAcademy"') && menu.indexOf('id="openBluetoothDuel"') < menu.indexOf('id="openAcademy"') && menu.indexOf('id="openAcademy"') < menu.indexOf('id="settingsOpenTile"'), 'Academy card sits after Bluetooth duel and before Settings');
 assert.ok(html.includes('id="academyScreen"') && html.includes('id="academyFrame"') && html.includes('./academy-standalone/index.html'), 'Home opens the integrated full-screen academy');
 assert.ok(app.includes("$('openAcademy')?.addEventListener('click',openAcademy)") && app.includes('function closeAcademy()'), 'Academy entry and back navigation are connected');
+assert.ok(app.includes('window.RoyalChessHandleBack=()=>') && app.includes('RoyalAcademyHandleBack?.()===true'), 'Android system back gesture routes through every app screen and into Academy navigation');
+assert.ok(app.includes('appEdgeTouch') && app.includes('fromLeft') && app.includes('fromRight'), 'edge-swipe back is enabled globally on both sides, not only inside the chess arena');
 assert.ok(build.includes("cp(join(root, 'academy-standalone'), join(out, 'academy-standalone')"), 'Academy files are included in the Android web build');
 assert.ok(sw.includes('./academy-standalone/index.html') && sw.includes('./academy-standalone/vendor/chess.js'), 'Academy HTML and chess rules library are precached for offline use');
 assert.ok(sw.includes('./academy-standalone/legend-puzzles.js'), 'generated Legend curriculum is precached for offline use');

@@ -178,14 +178,17 @@ document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e
 // بازگشت یکپارچه با کشیدن انگشت از هر دو لبه؛ برای تمام صفحات آکادمی
 let edgeTouch=null;
 function academyEdgeBack(){
- const popup=$('storyMentorPopup');if(popup&&!popup.hidden){popup.hidden=true;clearTimeout(mentorPopupTimer);return}
- const dialog=$('islandStoryDialog');if(dialog&&!dialog.hidden){dialog.hidden=true;renderIsland(current);return}
- const match=$('storyMatchView');if(match&&!match.hidden){const back=$('matchExit')||$('matchResultBack');if(back)back.click();return}
- const island=$('legendaryIslandsView');if(island&&!island.hidden){if(current)renderHub();else $('islandHubBack')?.click();return}
- const story=$('armanStoryView');if(story&&!story.hidden){$('storyBackHome')?.click();return}
- const lesson=$('lessonView');if(lesson&&!lesson.hidden){$('backHome')?.click();return}
- const legend=$('legendView');if(legend&&!legend.hidden){$('legendBack')?.click();return}
+ const popup=$('storyMentorPopup');if(popup&&!popup.hidden){popup.hidden=true;clearTimeout(mentorPopupTimer);return true}
+ const dialog=$('islandStoryDialog');if(dialog&&!dialog.hidden){dialog.hidden=true;renderIsland(current);return true}
+ const match=$('storyMatchView');if(match&&!match.hidden){const back=$('matchExit')||$('matchResultBack');if(back){back.click();return true}}
+ const island=$('legendaryIslandsView');if(island&&!island.hidden){if(current)renderHub();else $('islandHubBack')?.click();return true}
+ const story=$('armanStoryView');if(story&&!story.hidden){$('storyBackHome')?.click();return true}
+ const lesson=$('lessonView');if(lesson&&!lesson.hidden){$('backHome')?.click();return true}
+ const legend=$('legendView');if(legend&&!legend.hidden){$('legendBack')?.click();return true}
+ const home=$('homeView');if(home&&!home.hidden)return false;
+ return false;
 }
+window.RoyalAcademyHandleBack=academyEdgeBack;
 document.addEventListener('touchstart',e=>{if(!e.touches||e.touches.length!==1)return;const t=e.touches[0];edgeTouch={x:t.clientX,y:t.clientY,w:window.innerWidth}}, {passive:true});
 document.addEventListener('touchend',e=>{
  if(!edgeTouch||!e.changedTouches||!e.changedTouches.length)return;
