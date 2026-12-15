@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate ROYAL CHESS launcher icons from the approved Arman mentor portrait."""
 from pathlib import Path
+import shutil
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageOps
 
@@ -12,6 +13,9 @@ if not SOURCE.exists():
 portrait = Image.open(SOURCE).convert("RGBA")
 square = ImageOps.fit(portrait, (512, 512), method=Image.Resampling.LANCZOS, centering=(0.5, 0.38))
 square.save(SOURCE, format="PNG", optimize=True)
+android_web_icon = ROOT / "android" / "app" / "src" / "main" / "assets" / "public" / "assets" / "app-icon.png"
+if android_web_icon.parent.exists():
+    shutil.copy2(SOURCE, android_web_icon)
 
 # Windows executable icon: retain the actual approved painted face at multiple sizes.
 desktop_icon = ROOT / "desktop" / "app-icon.ico"
