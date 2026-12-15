@@ -33,7 +33,7 @@ for (let index = 0; index < entryCount; index++) {
   const extraLength = archive.readUInt16LE(cursor + 30);
   const commentLength = archive.readUInt16LE(cursor + 32);
   const localHeaderOffset = archive.readUInt32LE(cursor + 42);
-  const archiveName = archive.toString('utf8', cursor + 46, cursor + 46 + nameLength).replace(/\\\\/g, '/');
+  const archiveName = archive.toString('utf8', cursor + 46, cursor + 46 + nameLength).split(String.fromCharCode(92)).join('/');
   cursor += 46 + nameLength + extraLength + commentLength;
 
   if (!archiveName || archiveName.endsWith('/') || archiveName.startsWith('/') || archiveName.split('/').includes('..') || archiveName.startsWith('__MACOSX/')) continue;
@@ -56,7 +56,7 @@ for (let index = 0; index < entryCount; index++) {
   await writeFile(target, contents);
   extracted.push({
     archive_path: archiveName,
-    path: target.slice(root.length + 1).replaceAll('\\\\', '/'),
+    path: target.slice(root.length + 1).split(sep).join('/'),
     bytes: contents.length,
     sha256: createHash('sha256').update(contents).digest('hex')
   });
@@ -83,5 +83,5 @@ const manifest = {
   assets: extracted.sort((a, b) => a.archive_path.localeCompare(b.archive_path))
 };
 await mkdir(dirname(manifestPath), { recursive: true });
-await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\\n', 'utf8');
+await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + String.fromCharCode(10), 'utf8');
 console.log('Extracted and verified ' + required.length + ' mentor portraits/expressions (' + extracted.length + ' image assets total).');
