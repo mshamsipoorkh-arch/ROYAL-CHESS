@@ -62,14 +62,6 @@ jobs:
           sed -i 's/versionName "1.0"/versionName "1.0.0"/' android/app/build.gradle
           grep -q 'versionCode 100' android/app/build.gradle
           grep -q 'versionName "1.0.0"' android/app/build.gradle
-      - name: Set up Python for approved mentor launcher icon
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install image tooling
-        run: python -m pip install --upgrade Pillow
-      - name: Install approved Arman mentor portrait as Android launcher icon
-        run: python scripts/build-mentor-app-icons.py
       - name: Install native Android back gesture bridge
         run: |
           cat > android/app/src/main/java/com/royalchess/app/MainActivity.java <<'JAVA'
@@ -116,6 +108,15 @@ jobs:
         run: node scripts/install-android-bluetooth.mjs
       - name: Sync Android assets
         run: npx cap sync android
+
+      - name: Set up Python for approved mentor launcher icon
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image tooling
+        run: python -m pip install --upgrade Pillow
+      - name: Install approved Arman mentor portrait as Android launcher icon
+        run: python scripts/build-mentor-app-icons.py
       - name: Verify Android WebView payload matches the tested web bundle
         run: |
           test -s android/app/src/main/assets/public/index.html
