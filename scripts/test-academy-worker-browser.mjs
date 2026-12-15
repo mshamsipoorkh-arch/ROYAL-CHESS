@@ -34,7 +34,7 @@ try {
   const url = 'http://127.0.0.1:' + server.address().port + '/academy-standalone/worker-smoke.html';
   const env = { ...process.env, ROYAL_CHESS_SMOKE_URL: url, ELECTRON_DISABLE_SANDBOX: '1' };
   const command = process.env.CI ? 'xvfb-run' : 'xvfb-run';
-  child = spawn(command, ['-a', electronBinary, tempApp, '--no-sandbox'], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+  child = spawn(command, ['-a', electronBinary, '--no-sandbox', tempApp], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   let stdout = '', stderr = '';
   child.stdout.setEncoding('utf8');
   child.stderr.setEncoding('utf8');
