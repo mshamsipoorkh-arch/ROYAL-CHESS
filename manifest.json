@@ -13,6 +13,6 @@
   "description":"نسخهٔ پایدار شطرنج سلطنتی؛ فارسی، آفلاین و بدون تبلیغات",
   "categories":["games","entertainment"],
   "icons":[
-    {"src":"./assets/app-icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {"src":"./assets/app-icon.png","sizes":"512x512","type":"image/png","purpose":"any"}
   ]
 }
