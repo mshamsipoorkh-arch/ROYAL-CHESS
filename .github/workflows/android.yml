@@ -4,9 +4,12 @@ on:
   push:
     branches:
       - fix/stockfish18-local-worker
+      - 'fix/**'
+      - 'feature/**'
   pull_request:
     branches:
       - main
+      - 'feature/**'
   workflow_dispatch:
 
 permissions:
