@@ -68,8 +68,14 @@ console.log('PASS standalone academy: '+data.packs.length+' foundation packs, '+
 
 assert.ok(academyController.includes('function mentorPortrait('), 'Mentor portraits are rendered through the original mentor asset helper');
 const mentorAssets=await readFile(new URL('../academy-standalone/mentor-assets.js',import.meta.url),'utf8');
-assert.ok(mentorAssets.includes('1000051160')&&mentorAssets.includes('royalMentorFace'),'original master-sheet portrait atlas must be bundled');
-assert.ok(academyHtml.includes('mentor-assets.js'),'original mentor asset helper must load before Academy UI');
+assert.ok(mentorAssets.includes('approved-pack')&&mentorAssets.includes('royalMentorFace'),'approved individual mentor portrait pack must be wired');
+assert.ok(mentorAssets.includes('controlled_anger')&&mentorAssets.includes('victory_joy'),'distinctive mentor reactions must be mapped to their real expression assets');
+const requiredMentorFiles=['arman/portrait.png','arman/expressions/doubt_sadness.png','arman/expressions/friendly_smile.png','arman/expressions/surprise.png','arman/expressions/deep_focus.png','arman/expressions/concern.png','arman/expressions/victory_joy.png','radman/portrait.png','radman/expressions/thoughtful.png','radman/expressions/calm_smile.png','radman/expressions/empathy.png','radman/expressions/serious_warning.png','radman/expressions/student_pride.png','radman/expressions/encouragement.png','azar/portrait.png','azar/expressions/disappointment.png','azar/expressions/champion_joy.png','azar/expressions/focus_determination.png','azar/expressions/playful_challenge.png','azar/expressions/controlled_anger.png','azar/expressions/confidence.png'];
+for(const asset of requiredMentorFiles)await readFile(new URL('../academy-standalone/assets/mentors/approved-pack/'+asset,import.meta.url));
+assert.equal(requiredMentorFiles.length,21,'the three portraits and eighteen expressions must all be present');
+assert.ok(academyHtml.includes('mentor-assets.js'),'approved mentor asset helper must load before Academy UI');
+assert.ok(academyHtml.includes('mentor-reactions.js'),'in-game mentor reaction layer must be loaded');
+assert.ok(academyController.includes('ROYAL_MENTOR_REACTION'),'lesson feedback must trigger in-game mentor reactions');
 assert.ok(academyController.includes('function paintMentorMood('), 'Mentor portraits react to lesson outcomes');
 assert.ok(academyController.includes('function feedback(msg,type)')&&academyController.includes('mentorLine(mentorKind)'), 'Feedback updates the selected mentor dialogue');
 assert.ok(academyController.includes('mentorPortrait(id,'), 'Selected mentor avatar updates with mentor identity');
