@@ -28,8 +28,8 @@ function mentorPortrait(id,mood='calm'){
  const assetKey={strategist:'arman',tactician:'azar',endgame:'radman'}[key]||'arman';
  return window.royalMentorFace?window.royalMentorFace(assetKey,mood,'mentor-face mood-'+mood,'پرترهٔ '+names[key]):'<span class="mentor-face mood-'+mood+'" role="img" aria-label="پرترهٔ '+names[key]+'"></span>';
 }
-function paintMentorMood(kind){
- const mood=MENTOR_MOODS[kind]||'calm';
+function paintMentorMood(kind,moodOverride){
+ const mood=moodOverride||MENTOR_MOODS[kind]||'calm';
  document.querySelectorAll('.mentor-portrait,.mentor-welcome-icon,.coach-avatar').forEach(el=>{el.dataset.mood=mood;const card=el.closest('.mentor-card');const id=card?.dataset.mentor||activeMentor;el.innerHTML=mentorPortrait(id,mood)});
 }
 
@@ -180,12 +180,12 @@ function tap(sq){
  if(expectedIndex>=puzzles[index].solution.length){finish();return}
  feedback('خوب دیدی. حریف پاسخ داد: '+replyMove.san+'؛ حالا ادامه را محاسبه کن.','');$('mentorSpeech').textContent=mentorLine('correct');paintMentorMood('correct');
 }
-function feedback(msg,type){$('feedback').className='feedback '+(type||'');$('feedback').textContent=msg;const mentorKind=type==='good'?'correct':type==='bad'?'wrong':'correct';$('mentorSpeech').textContent=mentorLine(mentorKind);paintMentorMood(mentorKind);if(type==='bad'&&window.ROYAL_MENTOR_REACTION)window.ROYAL_MENTOR_REACTION(activeMentor,mentorKind,$('mentorSpeech').textContent)}
+function feedback(msg,type){$('feedback').className='feedback '+(type||'');$('feedback').textContent=msg;const mentorKind=type==='good'?'correct':type==='bad'?'wrong':'correct';$('mentorSpeech').textContent=mentorLine(mentorKind);const mood=type==='bad'?(mistakes>1?'reflective':'surprised'):MENTOR_MOODS[mentorKind];paintMentorMood(mentorKind,mood);if(type==='bad'&&window.ROYAL_MENTOR_REACTION)window.ROYAL_MENTOR_REACTION(activeMentor,'wrong',$('mentorSpeech').textContent,mood)}
 function finish(){
  const clean=mistakes===0&&hintStage===0&&!showingSolution;recordAttemptEvent('completed',{clean,solutionPlies:puzzles[index].solution.length});if(pack?.id==='arman-story'&&window.ROYAL_ACADEMY_STORY_COMPLETE)window.ROYAL_ACADEMY_STORY_COMPLETE();
  solved.add(puzzles[index].id);if(clean)cleanSolved.add(puzzles[index].id);save();$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
  $('streakLabel').textContent='پیشرفت این فصل: '+Math.round(puzzles.filter(x=>solved.has(x.id)).length/puzzles.length*100)+'٪';
- feedback('آفرین! خط اصلی را درست پیدا کردی. حالا دلیل تاکتیکی حرکت را به خاطر بسپار.','good');$('mentorSpeech').textContent=mentorLine('finish');paintMentorMood('finish');
+ feedback('آفرین! خط اصلی را درست پیدا کردی. حالا دلیل تاکتیکی حرکت را به خاطر بسپار.','good');$('mentorSpeech').textContent=mentorLine('finish');paintMentorMood('finish');if(window.ROYAL_MENTOR_REACTION)window.ROYAL_MENTOR_REACTION(activeMentor,'finish',$('mentorSpeech').textContent,'smiling');
  $('explainBox').hidden=false;$('explainBox').textContent=pack.id==='arman-story'?'پایان مرحلهٔ '+activeStoryStage.id+' · '+activeStoryStage.title+'\n\n'+(activeStoryStage.id===20?'آرمان جام قهرمانی را به محل کارش می‌برد. مدیر و همکارانش در شادی او شریک‌اند؛ انتخابی که روزی عجیب به نظر می‌رسید، حالا به افتخار جمعی تبدیل شده است.':'این گام از مسیر آرمان پشت سر گذاشته شد. از نقشهٔ شطرنجی امروزت برای مرحلهٔ بعد استفاده کن.')+'\n\nموقعیت این تمرین از بانک عمومی Lichess با مجوز CC0 انتخاب شده است.':pack.id==='legend'?'این خط چندمرحله‌ای را دوباره مرور کن. برچسب‌های ثبت‌شده برای این موقعیت: '+(Array.isArray(puzzles[index].motifsFa)?puzzles[index].motifsFa.join('، '):'ترکیب چندایده‌ای')+'. درجهٔ منبع: '+puzzles[index].rating+'.':'این الگوی تاکتیکی را در موقعیت‌های تازه هم جست‌وجو کن: '+pack.description;
  if(pack.id==='arman-story'){$('feedback').textContent=activeStoryStage.id===20?'قهرمانی مبارک؛ آرمان این جام را با همکارانش تقسیم می‌کند.':'مرحله با موفقیت به پایان رسید؛ مسیر بعدی در نقشه باز می‌شود.';$('nextBtn').textContent='بازگشت به مسیر آرمان ←'}$('nextBtn').disabled=false;draw();
 }
