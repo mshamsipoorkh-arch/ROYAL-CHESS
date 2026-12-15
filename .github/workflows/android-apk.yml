@@ -58,9 +58,9 @@ jobs:
         run: npx cap add android
       - name: Set Android application version
         run: |
-          sed -i 's/versionCode 1/versionCode 100/' android/app/build.gradle
+          sed -i 's/versionCode 1/versionCode 101/' android/app/build.gradle
           sed -i 's/versionName "1.0"/versionName "1.0.0"/' android/app/build.gradle
-          grep -q 'versionCode 100' android/app/build.gradle
+          grep -q 'versionCode 101' android/app/build.gradle
           grep -q 'versionName "1.0.0"' android/app/build.gradle
       - name: Install native Android back gesture bridge
         run: |
@@ -117,6 +117,15 @@ jobs:
         run: python -m pip install --upgrade Pillow
       - name: Install approved Arman mentor portrait as Android launcher icon
         run: python scripts/build-mentor-app-icons.py
+      - name: Verify Android launcher icon resources and manifest
+        run: |
+          test -s android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          grep -q 'android:icon="@mipmap/ic_launcher"' android/app/src/main/AndroidManifest.xml
+          grep -q 'android:roundIcon="@mipmap/ic_launcher_round"' android/app/src/main/AndroidManifest.xml
       - name: Verify Android WebView payload matches the tested web bundle
         run: |
           test -s android/app/src/main/assets/public/index.html
@@ -132,6 +141,11 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
+      - name: Verify packaged APK launcher icon metadata
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging android/app/build/outputs/apk/debug/app-debug.apk | tee /tmp/royal-chess-apk-badging.txt
+          grep -q '^application:' /tmp/royal-chess-apk-badging.txt
+          grep -q 'application-icon' /tmp/royal-chess-apk-badging.txt
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:

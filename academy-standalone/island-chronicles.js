@@ -46,7 +46,7 @@ const islands=[
 let current=null,stage=null,game=null,worker=null,selected=null,engineReady=false,engineBusy=false,uciBuffer='',engineTimer=null,mentorPopupTimer=null;
 function progress(){try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{return{}}}
 function saveComplete(resultKey){const p=progress();p[current.id]=Array.isArray(p[current.id])?p[current.id]:[];if(!p[current.id].includes(stage.number))p[current.id].push(stage.number);p.results=p.results||{};p.results[current.id]=p.results[current.id]||{};p.results[current.id][stage.number]=resultKey;localStorage.setItem(storeKey,JSON.stringify(p))}
-function levelFor(island,n){if(island.id==='azar')return n===1||n===5?100:([24,32,42][n-2]||32);return Math.round(20+30*(n-1)/(island.stages.length-1))}
+function levelFor(island,n){return 20}
 function renderHub(){
  ['homeView','lessonView','legendView','armanStoryView'].forEach(id=>{const el=$(id);if(el)el.hidden=true});
  let host=$('legendaryIslandsView');if(!host){host=document.createElement('section');host.id='legendaryIslandsView';host.className='view legendary-islands-view';$('homeView').parentNode.insertBefore(host,$('homeView').nextSibling)}
@@ -150,8 +150,8 @@ function onEngineLine(raw){
  for(const line of lines){
   if(line==='uciok'){
    worker.postMessage('setoption name Threads value 1');worker.postMessage('setoption name Hash value 16');
-   if(stage.level<100){const elo=Math.round(1320+(stage.level-1)*(3190-1320)/99);worker.postMessage('setoption name UCI_LimitStrength value true');worker.postMessage('setoption name UCI_Elo value '+elo)}
-   else worker.postMessage('setoption name UCI_LimitStrength value false');
+   worker.postMessage('setoption name UCI_LimitStrength value true');
+   worker.postMessage('setoption name UCI_Elo value 1320');
    worker.postMessage('isready');
   }else if(line==='readyok'){clearTimeout(engineTimer);engineReady=true;$('storyMatchStatus').textContent='حریف مقابل آماده است؛ حرکت نخست با توست.'}
   else if(line.startsWith('bestmove ')){engineBusy=false;clearTimeout(engineTimer);const u=line.split(/\s+/)[1];if(!u||u==='(none)'){finishMatch();continue}const move=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!move){$('storyMatchStatus').textContent='پاسخ حریف مقابل معتبر نبود؛ مسابقه متوقف شد.';stopEngine();continue}drawBoard();if(game.game_over())finishMatch();else{$('storyMatchStatus').textContent='نوبت توست.';storyCoachReact(game.in_check()?'surprised':'focused',game.in_check()?'حریف کیش داده؛ اول امنیت شاه را بررسی کن.':undefined);}}

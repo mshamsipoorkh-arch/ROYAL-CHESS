@@ -12,6 +12,10 @@ if not SOURCE.exists():
 
 portrait = Image.open(SOURCE).convert("RGBA")
 square = ImageOps.fit(portrait, (512, 512), method=Image.Resampling.LANCZOS, centering=(0.5, 0.38))
+# Flatten transparency so Android launchers never fall back to a generic system icon.
+opaque = Image.new("RGBA", (512, 512), (8, 43, 37, 255))
+opaque.alpha_composite(square)
+square = opaque
 square.save(SOURCE, format="PNG", optimize=True)
 android_web_icon = ROOT / "android" / "app" / "src" / "main" / "assets" / "public" / "assets" / "app-icon.png"
 if android_web_icon.parent.exists():
@@ -70,6 +74,8 @@ if android_res.exists():
     (adaptive_dir / "ic_launcher_round.xml").write_text(adaptive_xml, encoding="utf-8")
 
     manifest = ROOT / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
+    if not manifest.exists():
+        raise SystemExit(f"Android manifest not found after Capacitor sync: {manifest}")
     if manifest.exists():
         android_ns = "http://schemas.android.com/apk/res/android"
         ET.register_namespace("android", android_ns)
@@ -79,7 +85,24 @@ if android_res.exists():
             raise SystemExit("AndroidManifest.xml has no application element")
         application.set(f"{{{android_ns}}}icon", "@mipmap/ic_launcher")
         application.set(f"{{{android_ns}}}roundIcon", "@mipmap/ic_launcher_round")
+        # Explicitly set the launcher activity too; some Android launchers prefer its icon.
+        for activity in application.findall("activity"):
+            is_launcher = any(
+                any(action.get(f"{{{android_ns}}}name") == "android.intent.action.MAIN" for action in intent.findall("action"))
+                and any(category.get(f"{{{android_ns}}}name") == "android.intent.category.LAUNCHER" for category in intent.findall("category"))
+                for intent in activity.findall("intent-filter")
+            )
+            if is_launcher:
+                activity.set(f"{{{android_ns}}}icon", "@mipmap/ic_launcher")
         tree.write(manifest, encoding="utf-8", xml_declaration=True)
+        verified = ET.parse(manifest).getroot().find("application")
+        if verified is None or verified.get(f"{{{android_ns}}}icon") != "@mipmap/ic_launcher":
+            raise SystemExit("Android application launcher icon was not applied to the manifest")
+        for folder in density_sizes:
+            if not (android_res / folder / "ic_launcher.png").is_file():
+                raise SystemExit(f"Missing generated Android launcher icon: {folder}/ic_launcher.png")
+        if not (adaptive_dir / "ic_launcher.xml").is_file() or not (foreground_dir / "ic_launcher_foreground.png").is_file():
+            raise SystemExit("Android adaptive launcher icon resources were not generated")
 
 print(f"Generated Windows ICO from approved Arman portrait: {desktop_icon}")
 if android_res.exists():
