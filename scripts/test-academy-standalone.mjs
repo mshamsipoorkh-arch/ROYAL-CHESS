@@ -123,7 +123,7 @@ assert.ok(islandController.includes('بعد از شکست فینال، چند ر
 assert.ok(islandController.includes("if(id==='azar'&&n>=17&&n<=18)return 'academy'")&&islandController.includes("if(id==='azar'&&n>=11)return 'tournament'"),'Azar’s scenes must progress through home, school, competition, academy review and final');
 assert.ok(islandController.includes("const item=pages[page],side='left';"),'only the current story narrator must remain visible in the cutscene');
 assert.ok(islandController.includes('story-expression-transition'),'the narrator changes expression without introducing another character');
-assert.ok(islandController.includes('function storyLocation(')&&islandController.includes("return 'tournament'")&&islandController.includes("'scene-'+location"),'story cutscenes must select a contextual location backdrop');
+assert.ok(islandController.includes('function storyLocation(')&&islandController.includes("return 'tournament'")&&islandController.includes("scene-'+location"),'story cutscenes must select a contextual location backdrop');
 assert.ok(islandController.includes('window.royalMentorFace(current.id,mood'),'each dialogue beat must swap to the approved expression portrait for its emotional state');
 assert.ok(islandController.includes("side='left'")&&islandController.includes('mentor-enters-left'),'the single narrator must enter from one consistent side');
 assert.ok(islandController.includes('story-expression-transition')&&!islandController.includes('story-character-exits-left'),'the same narrator stays visible while only the expression changes');
