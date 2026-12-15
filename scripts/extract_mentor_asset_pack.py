@@ -3,7 +3,7 @@
 from pathlib import Path, PurePosixPath
 import hashlib, json, zipfile
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "academy-standalone/assets/ROYAL_CHESS_Academy_Mentor_Assets_v1.zip"
 DEST = ROOT / "academy-standalone/assets/mentors/approved-pack"
 MANIFEST = ROOT / "academy-standalone/assets/mentors/approved-pack-manifest.json"
