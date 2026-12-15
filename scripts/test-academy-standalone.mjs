@@ -120,10 +120,10 @@ assert.ok(islandController.includes('function storyMood(')&&islandController.inc
 assert.ok(islandController.includes('function firstPersonStory(')&&islandController.includes('splitStoryBeats(firstPersonStory(storyText),3)'),'each mentor must narrate their own chapter in first person');
 assert.ok(islandController.includes("const item=pages[page],side='left';"),'only the current story narrator must remain visible in the cutscene');
 assert.ok(islandController.includes('story-expression-transition'),'the narrator changes expression without introducing another character');
-assert.ok(islandController.includes('function storyLocation(')&&islandController.includes('scene-tournament'),'story cutscenes must select a contextual location backdrop');
+assert.ok(islandController.includes('function storyLocation(')&&islandController.includes("return 'tournament'")&&islandController.includes("'scene-'+location"),'story cutscenes must select a contextual location backdrop');
 assert.ok(islandController.includes('window.royalMentorFace(current.id,mood'),'each dialogue beat must swap to the approved expression portrait for its emotional state');
-assert.ok(islandController.includes('mentor-enters-left')&&islandController.includes('mentor-enters-right'),'dialogue scenes must alternate character entrance sides');
-assert.ok(islandController.includes('story-character-exits-left')&&islandController.includes('story-character-exits-right'),'previous mentor must exit before the next dialogue beat appears');
+assert.ok(islandController.includes("side='left'")&&islandController.includes('mentor-enters-left'),'the single narrator must enter from one consistent side');
+assert.ok(islandController.includes('story-expression-transition')&&!islandController.includes('story-character-exits-left'),'the same narrator stays visible while only the expression changes');
 const cutsceneStyles=await readFile(new URL('../academy-standalone/academy.css',import.meta.url),'utf8');
 assert.ok(cutsceneStyles.includes('.story-pop-stage.scene-home')&&cutsceneStyles.includes('.story-pop-stage.scene-office')&&cutsceneStyles.includes('.story-pop-stage.scene-tournament'),'story cutscenes must provide distinct location backdrops');
 assert.ok(cutsceneStyles.includes('@keyframes storyCharacterEnterLeft')&&cutsceneStyles.includes('@keyframes storyCharacterEnterRight'),'mentor entrances must be animated from both sides');
