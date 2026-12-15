@@ -147,11 +147,27 @@ function finishMatch(extra=''){
 document.addEventListener('click',e=>{const b=e.target.closest('#openArmanStory');if(!b)return;e.preventDefault();e.stopImmediatePropagation();renderHub()},true);
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('mentor-face')){e.target.hidden=true;const p=e.target.parentElement;if(p){p.classList.add('portrait-fallback');const card=p.closest('.mentor-card');p.dataset.initials=card?.querySelector('.mentor-card-copy b')?.textContent?.trim()==='آرمان'?'آر':card?.querySelector('.mentor-card-copy b')?.textContent?.trim()==='آذر'?'آذ':'را'}}},true);
 
-// بازگشت با کشیدن انگشت از لبه‌های صفحه؛ سازگار با WebView اندروید
+// بازگشت یکپارچه با کشیدن انگشت از هر دو لبه؛ برای تمام صفحات آکادمی
 let edgeTouch=null;
-document.addEventListener('touchstart',e=>{if(!e.touches||e.touches.length!==1)return;const t=e.touches[0];edgeTouch={x:t.clientX,y:t.clientY,at:Date.now(),w:window.innerWidth}}, {passive:true});
-document.addEventListener('touchend',e=>{if(!edgeTouch||!e.changedTouches||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-edgeTouch.x,dy=t.clientY-edgeTouch.y,edge=edgeTouch.x<34||edgeTouch.x>edgeTouch.w-34;edgeTouch=null;if(!edge||Math.abs(dx)<76||Math.abs(dy)>65)return;const dialog=$('islandStoryDialog');if(dialog&&!dialog.hidden){dialog.hidden=true;renderIsland(current);return}const match=$('storyMatchView');if(match&&!match.hidden){const back=$('matchExit')||$('matchResultBack');if(back)back.click();return}const island=$('legendaryIslandsView');if(island&&!island.hidden){if(current)renderHub();else $('islandHubBack')?.click();return}}, {passive:true});
-window.addEventListener('popstate',()=>{const dialog=$('islandStoryDialog');if(dialog&&!dialog.hidden){dialog.hidden=true;renderIsland(current);return}const match=$('storyMatchView');if(match&&!match.hidden){$('matchExit')?.click();return}if(current)renderHub();else $('islandHubBack')?.click()});
+function academyEdgeBack(){
+ const popup=$('storyMentorPopup');if(popup&&!popup.hidden){popup.hidden=true;clearTimeout(mentorPopupTimer);return}
+ const dialog=$('islandStoryDialog');if(dialog&&!dialog.hidden){dialog.hidden=true;renderIsland(current);return}
+ const match=$('storyMatchView');if(match&&!match.hidden){const back=$('matchExit')||$('matchResultBack');if(back)back.click();return}
+ const island=$('legendaryIslandsView');if(island&&!island.hidden){if(current)renderHub();else $('islandHubBack')?.click();return}
+ const story=$('armanStoryView');if(story&&!story.hidden){$('storyBackHome')?.click();return}
+ const lesson=$('lessonView');if(lesson&&!lesson.hidden){$('backHome')?.click();return}
+ const legend=$('legendView');if(legend&&!legend.hidden){$('legendBack')?.click();return}
+}
+document.addEventListener('touchstart',e=>{if(!e.touches||e.touches.length!==1)return;const t=e.touches[0];edgeTouch={x:t.clientX,y:t.clientY,w:window.innerWidth}}, {passive:true});
+document.addEventListener('touchend',e=>{
+ if(!edgeTouch||!e.changedTouches||!e.changedTouches.length)return;
+ const t=e.changedTouches[0],dx=t.clientX-edgeTouch.x,dy=t.clientY-edgeTouch.y;
+ const fromLeft=edgeTouch.x<42&&dx>76,fromRight=edgeTouch.x>edgeTouch.w-42&&dx< -76;
+ edgeTouch=null;if((!fromLeft&&!fromRight)||Math.abs(dy)>70)return;
+ academyEdgeBack();
+},{passive:true});
+document.addEventListener('touchcancel',()=>{edgeTouch=null},{passive:true});
+window.addEventListener('popstate',academyEdgeBack);
 
 window.ROYAL_LEGENDARY_ISLANDS=islands;
 window.ROYAL_ACADEMY_STORY_API={startStage(stage){beginStory(islands[0],stage.id)}};
