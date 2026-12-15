@@ -72,6 +72,10 @@ for(const pack of data.packs){
 console.log('PASS standalone academy: '+data.packs.length+' foundation packs, '+data.puzzles.length+' foundation puzzles, '+data.legendPuzzles.length+' offline Legend positions; every FEN, setup move and full solution line is legal.');
 
 assert.ok(academyController.includes('function mentorPortrait('), 'Mentor portraits are rendered through the original mentor asset helper');
+const islandChronicles=await readFile(new URL('../academy-standalone/island-chronicles.js',import.meta.url),'utf8');
+assert.ok(islandChronicles.includes('window.RoyalAcademyHandleBack=academyEdgeBack'), 'Academy exposes a nested back handler to the Android host');
+assert.ok(islandChronicles.includes("if(home&&!home.hidden)return false"), 'Academy home delegates back to the host instead of trapping the user');
+assert.ok(islandChronicles.includes("if(match&&!match.hidden)"), 'Academy back handler supports active story matches and match result screens');
 const mentorAssets=await readFile(new URL('../academy-standalone/mentor-assets.js',import.meta.url),'utf8');
 assert.ok(mentorAssets.includes('approved-pack')&&mentorAssets.includes('royalMentorFace'),'approved individual mentor portrait pack must be wired');
 assert.ok(mentorAssets.includes('controlled_anger')&&mentorAssets.includes('victory_joy'),'distinctive mentor reactions must be mapped to their real expression assets');
