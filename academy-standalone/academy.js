@@ -72,7 +72,7 @@ function tap(sq){
  const expected=puzzles[index].solution[expectedIndex];const promotion=expected&&expected.length>4?expected[4]:'q';
  let move=null;try{move=game.move({from,to:sq,promotion})}catch{}
  if(!move){draw();feedback('این حرکت قانونی نیست. مسیر مهره را دوباره بررسی کن.','bad');return}
- const uci=move.from+move.to+(move.promotion||'');const expected=puzzles[index].solution[expectedIndex];
+ const uci=move.from+move.to+(move.promotion||'');
  if(uci!==expected){game.undo();draw();feedback('حرکت قانونی است، اما بهترین ادامه نیست. تهدید حریف و خانه‌های حساس را دوباره بررسی کن.','bad');return}
  expectedIndex++;draw();
  if(expectedIndex>=puzzles[index].solution.length){finish();return}
