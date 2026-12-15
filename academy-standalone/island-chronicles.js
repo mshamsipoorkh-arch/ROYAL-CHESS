@@ -93,7 +93,7 @@ function showScene(phase,result=''){
   else if(result==='باخت شخصیت داستانی'){storyText='آذر فینال سال نخست را باخت. هیچ‌کس شکستش را کوچک نمی‌کند؛ او فرصت دارد بازی را بازبینی کند و راه بازگشتش را خودش انتخاب کند.';lineText='شکست را پنهان نکن؛ اما اجازه هم نده آخرین کلمهٔ داستانت باشد.'}
   else{storyText='فینال سال نخست بدون برنده پایان یافت. آذر تصمیم می‌گیرد بازی را دوباره بررسی کند و برای سال بعد آماده شود.';lineText='گاهی نتیجه قطعی نیست؛ چیزی که می‌ماند، کیفیت تصمیم‌های توست.'}
  }
- const sentences=storyText.split(/(?<=[.!؟])\\s+/).filter(Boolean),cut=Math.max(1,Math.ceil(sentences.length/2)),firstHalf=sentences.slice(0,cut).join(' '),secondHalf=sentences.slice(cut).join(' ');const pages=phase==='intro'?(stage.number===1?[{text:storyOpenings[current.id]||storyText,line:'بذار قصه‌اش را از اول برایت تعریف کنم.'},{text:storyText,line:stage.line}]:[{text:firstHalf||storyText,line:'این فقط بخشی از ماجراست؛ ادامه‌اش را ببین.'},{text:secondHalf||stage.line,line:stage.line}]):[{text:storyText,line:lineText}];
+ const sentences=(storyText.match(/[^.!؟]+[.!؟]?/g)||[storyText]).map(x=>x.trim()).filter(Boolean),cut=Math.max(1,Math.ceil(sentences.length/2)),firstHalf=sentences.slice(0,cut).join(' '),secondHalf=sentences.slice(cut).join(' ');const pages=phase==='intro'?(stage.number===1?[{text:storyOpenings[current.id]||storyText,line:'بذار قصه‌اش را از اول برایت تعریف کنم.'},{text:storyText,line:stage.line}]:[{text:firstHalf||storyText,line:'این فقط بخشی از ماجراست؛ ادامه‌اش را ببین.'},{text:secondHalf||stage.line,line:stage.line}]):[{text:storyText,line:lineText}];
  let page=0;
  const draw=()=>{
   const item=pages[page],side=page%2===0?'left':'right';
