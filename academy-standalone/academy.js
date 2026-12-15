@@ -21,7 +21,7 @@ const MENTORS={
 };
 let activeMentor='strategist',activeStoryStage=null;
 
-const MENTOR_MOODS={start:'calm',correct:'smiling',wrong:'reflective',hint:'focused',finish:'smiling'};
+const MENTOR_MOODS={start:'calm',correct:'focused',wrong:'reflective',hint:'thinking',finish:'victory'};
 function mentorPortrait(id,mood='calm'){
  const names={strategist:'آرمان',tactician:'آذر',endgame:'رادمان'};
  const key=names[id]?id:'strategist';
@@ -185,7 +185,7 @@ function finish(){
  const clean=mistakes===0&&hintStage===0&&!showingSolution;recordAttemptEvent('completed',{clean,solutionPlies:puzzles[index].solution.length});if(pack?.id==='arman-story'&&window.ROYAL_ACADEMY_STORY_COMPLETE)window.ROYAL_ACADEMY_STORY_COMPLETE();
  solved.add(puzzles[index].id);if(clean)cleanSolved.add(puzzles[index].id);save();$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
  $('streakLabel').textContent='پیشرفت این فصل: '+Math.round(puzzles.filter(x=>solved.has(x.id)).length/puzzles.length*100)+'٪';
- feedback('آفرین! خط اصلی را درست پیدا کردی. حالا دلیل تاکتیکی حرکت را به خاطر بسپار.','good');$('mentorSpeech').textContent=mentorLine('finish');paintMentorMood('finish');if(window.ROYAL_MENTOR_REACTION)window.ROYAL_MENTOR_REACTION(activeMentor,'finish',$('mentorSpeech').textContent,'smiling');
+ feedback('آفرین! خط اصلی را درست پیدا کردی. حالا دلیل تاکتیکی حرکت را به خاطر بسپار.','good');$('mentorSpeech').textContent=mentorLine('finish');paintMentorMood('finish');if(window.ROYAL_MENTOR_REACTION)window.ROYAL_MENTOR_REACTION(activeMentor,'finish',$('mentorSpeech').textContent,'victory');
  $('explainBox').hidden=false;$('explainBox').textContent=pack.id==='arman-story'?'پایان مرحلهٔ '+activeStoryStage.id+' · '+activeStoryStage.title+'\n\n'+(activeStoryStage.id===20?'آرمان جام قهرمانی را به محل کارش می‌برد. مدیر و همکارانش در شادی او شریک‌اند؛ انتخابی که روزی عجیب به نظر می‌رسید، حالا به افتخار جمعی تبدیل شده است.':'این گام از مسیر آرمان پشت سر گذاشته شد. از نقشهٔ شطرنجی امروزت برای مرحلهٔ بعد استفاده کن.')+'\n\nموقعیت این تمرین از بانک عمومی Lichess با مجوز CC0 انتخاب شده است.':pack.id==='legend'?'این خط چندمرحله‌ای را دوباره مرور کن. برچسب‌های ثبت‌شده برای این موقعیت: '+(Array.isArray(puzzles[index].motifsFa)?puzzles[index].motifsFa.join('، '):'ترکیب چندایده‌ای')+'. درجهٔ منبع: '+puzzles[index].rating+'.':'این الگوی تاکتیکی را در موقعیت‌های تازه هم جست‌وجو کن: '+pack.description;
  if(pack.id==='arman-story'){$('feedback').textContent=activeStoryStage.id===20?'قهرمانی مبارک؛ آرمان این جام را با همکارانش تقسیم می‌کند.':'مرحله با موفقیت به پایان رسید؛ مسیر بعدی در نقشه باز می‌شود.';$('nextBtn').textContent='بازگشت به مسیر آرمان ←'}$('nextBtn').disabled=false;draw();
 }
