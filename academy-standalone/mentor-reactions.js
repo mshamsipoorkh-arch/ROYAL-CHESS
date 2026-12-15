@@ -18,7 +18,7 @@ window.ROYAL_MENTOR_REACTION=(mentor,kind,message,mood)=>{
  layer.setAttribute('role','status');
  layer.setAttribute('aria-live','assertive');
  const face=document.createElement('div');face.className='mentor-reaction-face';
- if(window.royalMentorFace)face.innerHTML=window.royalMentorFace(assets[mentor]||'arman',mood||(kind==='wrong'?'reflective':kind==='finish'?'smiling':'calm'),'mentor-face','چهرهٔ '+(names[mentor]||'استاد'));
+ if(window.royalMentorFace)face.innerHTML=window.royalMentorFace(assets[mentor]||'arman',mood||(kind==='wrong'?'reflective':kind==='finish'?'victory':'calm'),'mentor-face','چهرهٔ '+(names[mentor]||'استاد'));
  const copy=document.createElement('div');copy.className='mentor-reaction-copy';
  const kicker=document.createElement('small');kicker.className='mentor-reaction-kicker';kicker.textContent=(names[mentor]||'استاد')+(kind==='finish'?' · پایان موفق مرحله':' · واکنش به حرکت تو');
  const p=document.createElement('p');p.textContent=message;
