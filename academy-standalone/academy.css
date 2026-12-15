@@ -317,3 +317,39 @@ footer{color:#b89c8e;border-top-color:#e8d4b51a}
 @keyframes mentorPortraitArrive{from{opacity:0;transform:translate(-28px,12px) scale(.92)}to{opacity:1;transform:translate(0,-2px) scale(1)}}
 @media(max-width:600px){.story-mentor-popup{inset:auto 7px max(8px,env(safe-area-inset-bottom)) 7px}.story-mentor-popup-card{min-height:142px;padding:8px 34px 8px 8px;border-radius:17px;border-width:1px}.story-mentor-popup-face{width:112px;height:148px;flex-basis:112px;border-radius:12px}.story-mentor-popup-bubble{margin:0 8px;padding:12px 13px;border-radius:13px}.story-mentor-popup-bubble:before{right:-7px;top:25px;width:12px;height:12px}.story-mentor-popup-bubble p{font-size:12px;line-height:1.85}.story-mentor-popup-bubble b{font-size:11px;margin-bottom:4px}.story-mentor-popup-close{width:24px;height:24px;font-size:17px}.story-mentor-popup-fallback{width:112px;height:148px;font-size:46px}}
 }
+
+
+/* Story chapters: compact route cards and Clash-style mentor dialogue */
+.route-stop-teaser{display:block;margin-top:7px;color:#8b7967;font-size:11px;line-height:1.6}
+.route-stop-copy>p,.route-stop-copy>blockquote{display:none}
+.story-pop-card{width:min(900px,100%);padding:clamp(15px,3vw,28px);overflow:hidden}
+.story-pop-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#d7b96f}
+.story-pop-top>span{font-size:11px;color:#e8d9b9}
+.story-pop-scene{display:grid;grid-template-columns:minmax(125px, .72fr) minmax(0,1.7fr);gap:clamp(15px,3vw,30px);align-items:center;min-height:300px;margin-top:12px}
+.story-pop-scene.character-right{grid-template-columns:minmax(0,1.7fr) minmax(125px,.72fr)}
+.story-pop-scene.character-right .story-pop-character{order:2}
+.story-pop-scene.character-right .story-pop-copy{order:1}
+.story-pop-character{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;animation:mentorPopIn .55s cubic-bezier(.2,.8,.2,1) both}
+.story-pop-character b{color:#e9cf91;font-size:15px}
+.story-pop-character .island-dialog-face{display:block;width:min(100%,220px);height:auto;max-height:280px;object-fit:contain;filter:drop-shadow(0 12px 22px #0008)}
+.story-pop-copy{min-width:0}
+.story-pop-copy h2{margin:0 0 12px;color:#f4dfb1;font-size:clamp(19px,3vw,27px)}
+.story-pop-copy p{margin:0;color:#f0e7d7;font-size:clamp(13px,1.8vw,16px);line-height:2.15;white-space:pre-line}
+.story-pop-copy blockquote{margin:14px 0 0;padding:11px 14px;border-right:3px solid #d6b66e;background:#ffffff0a;color:#f0d99d;font-size:13px;line-height:1.9}
+.story-pop-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.story-pop-controls button{width:auto;min-width:130px;margin:0;padding:12px 22px}
+.story-pop-controls .story-pop-prev{border:1px solid #d0b574;background:#ffffff0c;color:#f1dfbd}
+@keyframes mentorPopIn{from{opacity:0;transform:translateX(-42px) translateY(12px) scale(.96)}to{opacity:1;transform:translateX(0) translateY(0) scale(1)}}
+.mentor-enters-right .story-pop-character{animation-name:mentorPopFromRight}
+@keyframes mentorPopFromRight{from{opacity:0;transform:translateX(42px) translateY(12px) scale(.96)}to{opacity:1;transform:translateX(0) translateY(0) scale(1)}}
+@media(max-width:600px){
+ .story-pop-scene,.story-pop-scene.character-right{grid-template-columns:92px minmax(0,1fr);gap:12px;min-height:0}
+ .story-pop-scene.character-right .story-pop-character{order:2}
+ .story-pop-scene.character-right .story-pop-copy{order:1}
+ .story-pop-character .island-dialog-face{width:100%;max-height:175px}
+ .story-pop-character b{font-size:12px}
+ .story-pop-copy p{font-size:12px;line-height:1.95}
+ .story-pop-copy blockquote{font-size:11px}
+ .story-pop-controls button{min-width:0;flex:1}
+ .route-stop{gap:8px}
+}
