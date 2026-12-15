@@ -25,24 +25,56 @@ const islands=[
 ['بازی پایانی','آرمان فرصتی را از دست می‌دهد و باید به‌جای ماندن در گذشته، موقعیت تازه را بازی کند.','فرصت ازدست‌رفته برنمی‌گردد؛ صفحهٔ فعلی هنوز پیش روی توست.'],
 ['قهرمانی برای همه','آرمان جام را به شرکت می‌برد. پدرش می‌آید و برای نخستین بار انتخاب پسرش را بهتر می‌فهمد.','این جام برای جمعی است که فرصت بازی را با هم ساختند.']
 ]},
-{id:'azar',name:'آذر',title:'جزیرهٔ بازگشت',symbol:'⚔',tone:'burgundy',role:'شکست، سکوت، بازبینی و بازگشت',summary:'یک سال میان دو فینال؛ از لحظهٔ شکست تا ساختن رابطه‌ای تازه با بازی و پیروزی.',stages:[
-['فینال سال نخست','آذر به فینال رسیده است. یک تصمیم نادرست نتیجه را تغییر می‌دهد. او بازی را می‌بازد و نمی‌خواهد کسی شکستش را کوچک جلوه دهد.','این مسابقه را در نقش آذر بازی کن. حریف، قوی‌ترین حالت واقعی موتور است. نتیجه از صفحه به دست می‌آید.'],
-['سکوت','آذر چند روز از سالن دور می‌شود. رادمان به دیدنش می‌رود و بدون نصیحت کنارش می‌ماند.','بازگشت را نمی‌شود به کسی بدهکار بود؛ تصمیمش با خود آذر است.'],
-['بازبینی','آذر بازی فینال را از حرکت اول مرور می‌کند و می‌فهمد ترس از نتیجه، پیش از اشتباه آخر آغاز شده بود.','این بار به‌جای یک حرکت، کل بازی و تصمیم‌هایت را ببین.'],
-['تمرین دوباره','او با تمرین‌های کوتاه، استراحت و پذیرش اشتباه به صفحه برمی‌گردد. آرمان حریف تمرینی است، نه تصمیم‌گیرندهٔ او.','هدف، بی‌اشتباه بودن نیست؛ فکر کردن حتی هنگام تردید است.'],
-['فینال سال دوم','یک سال بعد آذر دوباره به فینال رسیده است. این بار از تردید فرار نمی‌کند و نتیجه را خودش می‌سازد.','فینال دوم را در نقش آذر بازی کن؛ این بار موتور با قدرت کامل پاسخ می‌دهد.']
+{id:'azar',name:'آذر',title:'جزیرهٔ بازگشت',symbol:'⚔',tone:'burgundy',role:'از شطرنجِ جای عروسک تا قهرمانی',summary:'دختری که هدیه‌ای ناخواسته را به عشق زندگی‌اش تبدیل کرد؛ شکست خورد، دوباره برخاست و یاد گرفت پیروزی فقط جام نیست.',stages:[
+['هدیه‌ای در جعبهٔ چوبی','آن روزها دلم عروسک می‌خواست. پدرم دست خالی به خانه برگشت؛ پول خرید عروسک را نداشت. چند روز بعد، با شرمندگی جعبه‌ای کوچک آورد: یک صفحهٔ شطرنج و چند مهرهٔ ساده. اول دلخور شدم؛ این هدیه چیزی نبود که آرزویش را داشتم.','بعضی هدیه‌ها معنایشان را همان روز اول نشان نمی‌دهند.'],
+['اولین بازی با پدر','پدرم مهره‌ها را روی صفحه چید و گفت: «بیا فقط یک بازی امتحان کنیم.» هنوز دلم عروسک می‌خواست، اما کنجکاوی‌ام کم‌کم بر دلخوری‌ام غلبه کرد. پدر با حوصله حرکت اسب را نشانم داد و گذاشت خودم شاه را پیدا کنم.','قرار نیست از همان اول همه‌چیز را بلد باشی؛ فقط شروع کن.'],
+['خانه‌ای پر از حرکت','هر روز بعد از مدرسه مهره‌ها را بیرون می‌آوردم. پدر خسته از کار برمی‌گشت، اما تا جایی که می‌توانست با من بازی می‌کرد. کم‌کم صدای مهره‌ها روی صفحه برایم از هر اسباب‌بازی دیگری آشناتر شد.','یک حرکت کوچک و درست، از ده حرکت عجولانه بهتر است.'],
+['وقتی شطرنج همه‌چیز شد','عروسک قدیمی‌ام گوشهٔ اتاق ماند؛ صفحهٔ شطرنج اما همیشه وسط اتاق بود. برای مهره‌ها اسم می‌گذاشتم، بازی‌ها را در ذهنم ادامه می‌دادم و حتی موقع خواب، ترکیب‌های تازه تصور می‌کردم.','فکر می‌کنی یک ذره زیادی به این صفحه وابسته شدی؟ شاید هم تازه داری کشفش می‌کنی!'],
+['اولین شکست','در یک بازی دوستانه با اطمینان حمله کردم و شاه خودم را بی‌دفاع گذاشتم. باختم و تا شب حتی دلم نمی‌خواست به مهره‌ها دست بزنم. پدرم به‌جای دلداریِ بی‌دلیل، بازی را کنارم دوباره چید.','اشتباهت را پیدا کن؛ لازم نیست از آن خجالت بکشی.'],
+['دفترچهٔ حرکت‌ها','شروع کردم بازی‌هایم را در دفترچه‌ای کوچک نوشتن. کنار بعضی حرکت‌ها علامت سؤال می‌گذاشتم و کنار بعضی، برای خودم می‌نوشتم: «دفعهٔ بعد عجله نکن.»','دفترچه‌ات را پر از سؤال کن؛ جواب‌ها کم‌کم پیدا می‌شوند.'],
+['مسابقهٔ مدرسه','برای نخستین بار در مسابقهٔ مدرسه شرکت کردم. دست‌هایم عرق کرده بود و صدای ساعت تمرکزم را به‌هم می‌زد، اما تا آخر پشت صفحه ماندم.','نفس عمیق؛ ساعت حریف تو نیست، فقط زمان را یادآوری می‌کند.'],
+['یک برد کوچک، یک شادی بزرگ','نخستین مسابقه‌ام را بردم و با شوق به خانه برگشتم. پدرم همان جعبهٔ قدیمی را از کمد بیرون آورد. آن لحظه فهمیدم آن هدیهٔ ساده دیگر فقط چند مهره نیست؛ بخشی از زندگی من شده است.','از بردت خوشحال باش؛ فقط یادت بماند هنوز چیزهای زیادی برای یاد گرفتن هست.'],
+['هزینهٔ رؤیا','برای شرکت در کلاسی بهتر، خانواده‌ام باید حساب‌وکتاب می‌کردند. فهمیدم علاقه داشتن کافی نیست؛ گاهی باید با امکانات کم، راهی تازه پیدا کنم.','وقتی راه آسان نیست، راه کوچک‌تر را پیدا کن؛ نه اینکه از مقصد دست بکشی.'],
+['استاد سخت‌گیر','به کلاس مربی‌ای جدی رفتم. او بی‌دلیل از من تعریف نمی‌کرد و هر اشتباهم را دقیق نشان می‌داد. اول ناراحت می‌شدم، اما کم‌کم ارزش نقد درست را فهمیدم.','نقد خوب دشمن تو نیست؛ چراغی است که نقطهٔ کور را نشان می‌دهد.'],
+['حریف تازه','در یک رقابت محلی با بازیکنی روبه‌رو شدم که آرام و دفاعی بازی می‌کرد. بارها حمله کردم، اما هیچ راهی باز نشد.','همه‌چیز را نمی‌شود با حمله حل کرد؛ گاهی باید صبر کنی.'],
+['دور از خانه','برای نخستین بار به مسابقه‌ای بیرون از شهر رفتم. شب قبل دلتنگ پدر و خانه شدم و به همان صفحهٔ ساده فکر کردم؛ همان‌جایی که همه‌چیز برایم شروع شده بود.','خانه را با خودت آورده‌ای؛ حالا نوبت اعتماد به تمرین‌هاست.'],
+['فشارِ نام‌ها','مقابل بازیکنی شناخته‌شده نشستم. اطرافیان مدام دربارهٔ رقیبم حرف می‌زدند و کم‌کم داشتم خودم را کوچک می‌دیدم.','اسم‌ها مهره حرکت نمی‌دهند؛ تو فقط صفحه را بخوان.'],
+['نزدیکِ فینال','با چند برد پیاپی به مراحل پایانی رسیدم. هیجان‌زده شده بودم و گاهی پیش از کامل شدن محاسبه، دستم به مهره می‌رفت.','فکر نمی‌کنی یه ذره سریع حرکت کردی؟ صفحه عجله‌ای نداره!'],
+['فینال سال نخست','به فینال رسیده بودم. یک تصمیم نادرست نتیجه را تغییر داد و بازی را باختم. نمی‌خواستم کسی شکست مرا کوچک جلوه بدهد یا با دلداری‌های بی‌فایده از کنارش بگذرد.','این مسابقه را در نقش آذر بازی کن. نتیجه را صفحه تعیین می‌کند، نه داستان.'],
+['سکوت بعد از شکست','چند روز از سالن دور شدم. جعبهٔ قدیمی را باز کردم و به مهره‌هایی نگاه کردم که پدرم با شرمندگی خریده بود. این بار به‌جای دلخوری، تمام راهی را دیدم که با آن‌ها آمده بودم.','لازم نیست همین امروز برگردی؛ فقط نگذار شکست به‌جای تو تصمیم بگیرد.'],
+['بازبینی با رادمان','رادمان کنارم نشست و بازی فینال را بدون سرزنش مرور کرد. کم‌کم دیدم اشتباه آخر، نتیجهٔ چند تصمیم عجولانه‌تر پیش از آن بوده است.','به‌جای پرسیدن «کجا باختم؟» بپرس «از کجا می‌توانستم بهتر فکر کنم؟»'],
+['تمرین برای بازگشت','تمرینم را از نو ساختم: مسئله‌های کوتاه، بازی‌های آرام، استراحت کافی و ثبت اشتباه‌ها. این بار از خودم انتظار نداشتم بی‌نقص باشم.','پیشرفت همیشه پر سر و صدا نیست؛ گاهی فقط یک تصمیم بهتر است.'],
+['فینال سال دوم','یک سال بعد دوباره به فینال رسیدم. این بار پشت صفحه ننشستم تا خاطرهٔ شکست را پاک کنم؛ آمده بودم با تمام چیزهایی که یاد گرفته بودم، بازی کنم.','به گذشته نگاه نکن؛ همین موقعیت را دقیق بازی کن.'],
+['قهرمانی و جعبهٔ قدیمی','قهرمان شدم. وقتی به خانه برگشتم، جعبهٔ قدیمی را کنار جام گذاشتم. پدرم گفت کاش آن روز می‌توانست برایم عروسک هم بخرد. لبخند زدم و گفتم: «اگر آن شطرنج نبود، شاید هیچ‌کدام از این‌ها نبود.»','بعضی هدیه‌ها از چیزی که در جعبه‌شان است خیلی بزرگ‌ترند.']
 ]},
-{id:'radman',name:'رادمان',title:'جزیرهٔ آخرین خانه',symbol:'♔',tone:'ivory',role:'استادی که زخم خودش را پنهان نمی‌کند',summary:'زندگی مردی که از شکست قدیمی گریخت، دوباره به صفحه برگشت و یاد گرفت تجربه را به پرسش تبدیل کند.',stages:[
-['نخستین صفحه','رادمان جوان در خانواده‌ای معمولی با صفحه‌ای دست‌دوم آشنا می‌شود. شطرنج برایش راهی برای دیدن جهان‌های تازه است.','هر بازی از یک پرسش آغاز می‌شود؛ امروز چه چیزی را می‌خواهی بفهمی؟'],
-['استاد جوان','او با پشتکار به مربی‌گری می‌رسد، اما می‌فهمد دانستن پاسخ با توانایی آموزش دادن یکی نیست.','به‌جای نشان دادن جواب، راه دیدنش را پیدا کن.'],
-['سال‌های مسابقه','رادمان در رقابت‌های جدی تجربه می‌اندوزد و با برد و باخت، معنای صبر را یاد می‌گیرد.','برتری را فقط زمانی باور کن که بتوانی حفظش کنی.'],
-['موقعیت برتر','در یک بازی مهم، رادمان موقعیت برنده‌ای دارد؛ عجله می‌کند و فرصت را از دست می‌دهد.','هیچ موقعیتی پیش از پایان بازی تمام نشده است.'],
-['دوری از صفحه','پس از آن شکست، رادمان مدتی از مسابقه فاصله می‌گیرد و به خودش می‌گوید دیگر اشتباه نخواهد کرد.','فرار از صفحه، اشتباه را درمان نمی‌کند.'],
-['بازگشت آرام','او بازی قدیمی را نگه می‌دارد و روزی تصمیم می‌گیرد آن را دوباره بررسی کند.','بازی‌های دشوار را هم نگه دار؛ آن‌ها بخشی از تو هستند.'],
-['شاگردان تازه','رادمان به‌جای سخنرانی، با پرسش‌های کوتاه به آرمان و آذر کمک می‌کند مسیر خودشان را پیدا کنند.','استاد خوب به‌جای تصمیم گرفتن، دیدن را ممکن می‌کند.'],
-['راز ناگفته','آرمان و آذر بازی قدیمی او را می‌بینند. رادمان از اشتباه خود می‌گوید، بی‌آنکه آن را پنهان کند.','تجربه یعنی بتوانی از زخمت حرف بزنی، نه اینکه وانمود کنی زخمی نبوده.']
+{id:'radman',name:'رادمان',title:'جزیرهٔ آخرین خانه',symbol:'♔',tone:'ivory',role:'کارگری که درهای آکادمی را به روی همه باز کرد',summary:'از کارگاه ساختمانی و یک ساعت تمرین روزانه تا ساختن آکادمی‌ای که هیچ‌کس را به‌خاطر لباس یا درآمدش پشت در نمی‌گذارد.',stages:[
+["نخستین صفحه","من در خانواده‌ای معمولی بزرگ شدم. صفحهٔ شطرنجی کهنه‌ای به خانه‌مان رسید و خیلی زود فهمیدم روی همین صفحه می‌توانم جهان‌های تازه‌ای کشف کنم.","هر بازی با یک پرسش شروع می‌شود؛ امروز چه چیزی را می‌خواهی بفهمی؟"],
+["استاد جوان","سال‌ها تمرین کردم تا به مربی‌گری رسیدم. آن روز فهمیدم دانستن جواب با بلد بودنِ راه آموزش فرق دارد.","به‌جای نشان دادن جواب، راه دیدنش را پیدا کن."],
+["سال‌های مسابقه","در رقابت‌های جدی تجربه جمع کردم؛ بردها مغرورم نکردند و باخت‌ها کم‌کم صبورترم کردند.","برتری را فقط وقتی باور کن که بتوانی حفظش کنی."],
+["موقعیت برتر","در یک بازی مهم موقعیت برنده‌ای داشتم. عجله کردم، محاسبه‌ام را نیمه‌کاره رها کردم و فرصت از دست رفت.","هیچ موقعیتی پیش از پایان بازی تمام نشده است."],
+["دوری از صفحه","بعد از آن شکست از مسابقه فاصله گرفتم. به خودم می‌گفتم اگر بازی نکنم، دیگر اشتباه هم نمی‌کنم؛ اما این فقط ترس بود.","فرار از صفحه، اشتباه را درمان نمی‌کند."],
+["بازگشت آرام","بازی قدیمی‌ام را نگه داشتم. یک شب دوباره صفحه را چیدم و برای نخستین بار به‌جای سرزنش، با دقت بررسی‌اش کردم.","بازی دشوار را دور نینداز؛ شاید مهم‌ترین آموزگارت باشد."],
+["شاگردان تازه","وقتی آرمان و آذر شاگردم شدند، تصمیم گرفتم کمتر سخنرانی کنم و بیشتر سؤال بپرسم. هرکدام باید راه خودشان را پیدا می‌کردند.","استاد خوب به‌جای تصمیم گرفتن، دیدن را ممکن می‌کند."],
+["راز ناگفته","روزی بازی قدیمی‌ام را به آن‌ها نشان دادم. از اشتباهم گفتم؛ دیگر نمی‌خواستم پشت عنوان استاد پنهان شوم.","تجربه یعنی بتوانی از زخمت حرف بزنی."],
+["روزهای کارگاه","برای تأمین زندگی، مدتی در کارگاه ساختمانی کار کردم. دست‌هایم خسته می‌شد، اما فکر شطرنج از سرم بیرون نمی‌رفت.","خستگی را انکار نکن؛ برای رؤیاهایت راهی واقع‌بینانه بساز."],
+["یک ساعت برای خودم","روزهایم فشرده بود. هشت ساعت خواب و استراحت را از برنامه‌ام حذف نمی‌کردم و هر روز فقط یک ساعت، با تمرکز، شطرنج می‌خواندم.","یک ساعت پیوسته بهتر از وعده‌ای است که هیچ‌وقت عملی نمی‌شود."],
+["صفحه روی جعبه","در محل کار، روی جعبه‌ای محکم صفحهٔ کوچکی چیدم. چند همکار در زمان استراحت دورم جمع شدند و سؤال پرسیدند.","برای شروع یک جمع، همیشه سالن و امکانات بزرگ لازم نیست."],
+["دعوت به مسابقه","برای شرکت در یک رقابت محلی ثبت‌نام کردم. وقتی رسیدم، نگاه‌ها پیش از بازی روی لباس کارم ماند.","ارزش بازیکن را از روی لباسش اندازه نمی‌گیرند؛ هرچند همه چنین چیزی را نمی‌فهمند."],
+["پشت در مسابقه","به من گفتند ظرفیت تمام شده و سهمیه‌ها بسته است. می‌دانستم بعضی‌ها را پیش از دیدن بازی‌شان پذیرفته‌اند؛ من اما پشت در ماندم.","بی‌عدالتی را عادی نکن؛ اما نگذار تو را از ادامه بازدارد."],
+["بازگشت به تمرین","آن شب ناراحت بودم، ولی تمرین را کنار نگذاشتم. یک ساعت مطالعه‌ام را نگه داشتم و بازی‌هایم را دقیق‌تر ثبت کردم.","پاسخ به در بسته، ساختن راهی بازتر است."],
+["کلاس کوچک محله","در اتاقی ساده برای چند نوجوان کلاس رایگان گذاشتم. شرطم فقط علاقه و احترام به دیگران بود، نه لباس و درآمد خانواده.","در را برای کسی نبند؛ شاید استعدادش هنوز فرصت دیده‌شدن نداشته."],
+["رقیب باتجربه","در مسابقه‌ای دیگر پذیرفته شدم و برابر حریفی باتجربه نشستم. این بار به‌جای فکر کردن به نگاه دیگران، فقط موقعیت را خواندم.","به صفحه وفادار بمان؛ حاشیه‌ها مهره حرکت نمی‌دهند."],
+["شکست آموزنده","بازی را باختم، اما این بار از سالن فرار نکردم. با حریف دست دادم و همان شب اشتباه‌هایم را مرور کردم.","باختی که از آن چیزی یاد بگیری، پایان راه نیست."],
+["طرح یک آکادمی","به این فکر افتادم جایی بسازم که هیچ‌کس به‌خاطر لباس، درآمد یا سهمیه پشت در نماند. طرحم کوچک بود، اما روشن.","اندیشهٔ بزرگ از یک قدم عملی آغاز می‌شود."],
+["درهای باز","با کمک چند دوست، کلاس‌ها را منظم‌تر کردم. برای تازه‌واردها صفحه و مهره فراهم کردیم و هزینه را تا جای ممکن پایین آوردیم.","عدالت فقط شعار نیست؛ باید در جزئیات اجرا شود."],
+["آخرین خانه","امروز هنوز همان کارگر سابقم که برای شطرنج یک ساعت وقت پیدا می‌کرد. حالا می‌خواهم آن فرصت را برای دیگران هم فراهم کنم؛ آکادمی باید خانهٔ همه باشد.","آخرین خانه، جایی است که برای نفر بعدی هم جا باز می‌کنی."]
 ]}
 ];
+const storyOpenings={
+ arman:'من در خانواده‌ای ثروتمند بزرگ شدم و از کودکی به آکادمی شطرنج رفتم؛ اما برای من احترام به آدم‌ها از جایگاه و دارایی‌شان مهم‌تر بود. ماجراجویی و عشق به شطرنج باعث شد مدیریت اموال خانواده را کنار بگذارم و زندگی مستقلی بسازم. مدتی بعد کارمند سادهٔ یک شرکت شدم، میان همکارانم تورنمنت راه انداختم و نمایندهٔ همان جمع در مسابقات رسمی شدم. این داستان، مسیر انتخاب‌های من است.',
+ azar:'من کودکی بودم که دلم عروسک می‌خواست. پدرم پول خرید عروسک را نداشت و به‌جایش یک صفحهٔ شطرنج به من هدیه داد؛ هدیه‌ای که اول دلخورم کرد، اما خیلی زود به همه‌چیزم تبدیل شد. از بازی‌های ساده با پدرم تا شکست فینال و بازگشتم یک‌سال بعد، این قصه دربارهٔ عشقی است که از دل کمبود شروع شد و با پشتکار شکل گرفت.',
+ radman:'من کارگر ساختمان بودم؛ روزهای سخت و طولانی داشتم و برای استراحت و خوابم هم باید حساب‌شده وقت می‌گذاشتم. با این حال هر روز یک ساعت برای یادگیری شطرنج کنار می‌گذاشتم. بارها به‌خاطر لباس ساده و سهمیه‌های محدود از ورود به بعضی رقابت‌ها کنار گذاشته شدم. بعدها تصمیم گرفتم آکادمی‌ای بسازم که در آن هیچ‌کس به‌خاطر لباس یا درآمدش پشت در نماند. این مسیر من است.'
+};
 let current=null,stage=null,game=null,worker=null,selected=null,engineReady=false,engineBusy=false,uciBuffer='',engineTimer=null,mentorPopupTimer=null;
 function progress(){try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{return{}}}
 function saveComplete(resultKey){const p=progress();p[current.id]=Array.isArray(p[current.id])?p[current.id]:[];if(!p[current.id].includes(stage.number))p[current.id].push(stage.number);p.results=p.results||{};p.results[current.id]=p.results[current.id]||{};p.results[current.id][stage.number]=resultKey;localStorage.setItem(storeKey,JSON.stringify(p))}
@@ -58,25 +90,99 @@ function renderHub(){
 function renderIsland(island){
  current=island;const p=progress(),done=p[island.id]||[];
  const host=$('legendaryIslandsView');host.hidden=false;const activeMatch=$('storyMatchView');if(activeMatch)activeMatch.hidden=true;
- host.innerHTML='<button class="back-btn" id="islandBack">→ بازگشت به اطلس</button><header class="island-detail island-'+island.tone+'"><div class="island-symbol">'+island.symbol+'</div><div><small>'+island.role+'</small><h1>'+island.title+'</h1><p>'+island.summary+'</p><b>'+done.length+' از '+island.stages.length+' ایستگاه داستانی</b></div></header><div class="life-route"><div class="life-route-line"></div>'+island.stages.map((s,n)=>{const level=levelFor(island,n+1),open=n===0||done.includes(n)||done.includes(n-1),loc=n<2?'خانه و آکادمی':(n<5?'مدرسه و سالن تمرین':(n<10?'خانه و مسیر مستقل':(n<15?'محل کار و تورنمنت داخلی':'سالن مسابقات')));return '<section class="route-stop '+(done.includes(n+1)?'is-complete':'')+' '+(!open?'is-locked':'')+'"><span class="route-stop-node">'+String(n+1).padStart(2,'0')+'</span><div class="route-stop-copy"><small>'+loc+' · ایستگاه '+(n+1)+'</small><h3>'+s[0]+'</h3><p>'+s[1]+'</p><blockquote>'+s[2]+'</blockquote></div><button data-stage="'+(n+1)+'" '+(!open?'disabled':'')+'>'+(done.includes(n+1)?'تکرار مسابقه':open?'ورود به صحنه':'هنوز قفل است')+'</button></section>'}).join('')+'</div><p class="swipe-back-hint">برای بازگشت، از هر لبهٔ صفحه به سمت داخل بکش ←</p>';
+ host.innerHTML='<button class="back-btn" id="islandBack">→ بازگشت به اطلس</button><header class="island-detail island-'+island.tone+'"><div class="island-symbol">'+island.symbol+'</div><div><small>'+island.role+'</small><h1>'+island.title+'</h1><p>'+island.summary+'</p><b>'+done.length+' از '+island.stages.length+' ایستگاه داستانی</b></div></header><div class="life-route"><div class="life-route-line"></div>'+island.stages.map((s,n)=>{const level=levelFor(island,n+1),open=n===0||done.includes(n)||done.includes(n-1),loc=n<2?'خانه و آکادمی':(n<5?'مدرسه و سالن تمرین':(n<10?'خانه و مسیر مستقل':(n<15?'محل کار و تورنمنت داخلی':'سالن مسابقات')));return '<section class="route-stop '+(done.includes(n+1)?'is-complete':'')+' '+(!open?'is-locked':'')+'"><span class="route-stop-node">'+String(n+1).padStart(2,'0')+'</span><div class="route-stop-copy"><small>'+loc+' · ایستگاه '+(n+1)+'</small><h3>'+s[0]+'</h3><span class="route-stop-teaser">روایت این بخش را با استاد دنبال کن.</span></div><button data-stage="'+(n+1)+'" '+(!open?'disabled':'')+'>'+(done.includes(n+1)?'تکرار مسابقه':open?'ورود به صحنه':'هنوز قفل است')+'</button></section>'}).join('')+'</div><p class="swipe-back-hint">برای بازگشت، از هر لبهٔ صفحه به سمت داخل بکش ←</p>';
  $('islandBack').onclick=renderHub;
  host.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>beginStory(island,Number(b.dataset.stage)));
 }
-function beginStory(island,n){current=island;stage={number:n,title:island.stages[n-1][0],story:island.stages[n-1][1],line:island.stages[n-1][2],level:levelFor(island,n)};if(island.id==='azar'&&n===2){const prior=progress().results?.azar?.[1];if(prior==='win'){stage.story='آذر برخلاف انتظار، فینال سال نخست را برد. او چند روز از سالن فاصله می‌گیرد تا بفهمد چگونه توانسته زیر فشار، به بازی خودش وفادار بماند.';stage.line='پیروزی هم ارزش بازبینی دارد؛ ببین چه چیزی تو را در لحظهٔ دشوار آرام نگه داشت.';}else{stage.story='آذر پس از شکست فینال، چند روز از سالن فاصله می‌گیرد. رادمان به دیدنش می‌رود و بدون نصیحت کنارش می‌ماند.';stage.line='بازگشت را نمی‌شود به کسی بدهکار بود؛ تصمیمش با خود آذر است.';}}showScene('intro')}
+function beginStory(island,n){current=island;stage={number:n,title:island.stages[n-1][0],story:island.stages[n-1][1],line:island.stages[n-1][2],level:levelFor(island,n)};if(island.id==='azar'&&n===16){const prior=progress().results?.azar?.[15];if(prior==='win'){stage.story='برخلاف انتظار، فینال سال نخست را بردم. چند روز از سالن فاصله گرفتم تا بفهمم چطور زیر فشار توانستم به بازی خودم وفادار بمانم.';stage.line='پیروزی هم ارزش بازبینی دارد؛ ببین چه چیزی تو را در لحظهٔ دشوار آرام نگه داشت.';}else{stage.story='بعد از شکست فینال، چند روز از سالن فاصله گرفتم. رادمان به دیدنم آمد و بی‌آنکه نصیحتم کند، کنارم ماند.';stage.line='بازگشت را نمی‌شود به کسی بدهکار بود؛ تصمیمش با خود آذر است.';}}showScene('intro')}
+function firstPersonStory(text){
+ let t=String(text||'');
+ if(current?.id==='azar'||current?.id==='radman')return t;
+ const name=current?.name||'';
+ const word=(value)=>new RegExp('(?<![\\u0600-\\u06FF])'+value+'(?![\\u0600-\\u06FF])','g');
+ const names=[
+  [new RegExp(name+'(?![\\u0600-\\u06FF])','g'),'من'],
+  [word('پدرش'),'پدرم'],[word('مادرش'),'مادرم'],[word('خانواده‌اش'),'خانواده‌ام'],
+  [word('خانه‌اش'),'خانه‌ام'],[word('دفترچه‌اش'),'دفترچه‌ام'],[word('دست‌هایش'),'دست‌هایم'],
+  [word('خودش'),'خودم'],[word('او'),'من']
+ ];
+ for(const [re,to] of names)t=t.replace(re,to);
+ const verbs=[
+  ['می‌اندازد','می‌اندازم'],['می‌گوید','می‌گویم'],['می‌گیرد','می‌گیرم'],['می‌خواهد','می‌خواهم'],['می‌تواند','می‌توانم'],['می‌داند','می‌دانم'],['می‌رود','می‌روم'],['می‌شود','می‌شوم'],['می‌کند','می‌کنم'],['می‌گیرد','می‌گیرم'],['می‌برد','می‌برم'],['می‌نشیند','می‌نشینم'],['می‌آید','می‌آیم'],['می‌گذارد','می‌گذارم'],['می‌بیند','می‌بینم'],['می‌فهمد','می‌فهمم'],['می‌ماند','می‌مانم'],['می‌سازد','می‌سازم'],['می‌نویسد','می‌نویسم'],['می‌رسد','می‌رسم'],['می‌کوشد','می‌کوشم'],
+  ['می‌خواست','می‌خواستم'],['می‌توانست','می‌توانستم'],['می‌کرد','می‌کردم'],['می‌رفت','می‌رفتم'],['می‌دید','می‌دیدم'],['می‌آمد','می‌آمدم'],['می‌ماند','می‌ماندم'],['می‌گفت','می‌گفتم'],['می‌فهمید','می‌فهمیدم'],['می‌نشست','می‌نشستم'],['می‌رسید','می‌رسیدم'],['می‌گذاشت','می‌گذاشتم'],['می‌نوشت','می‌نوشتم'],
+  ['داشته باشد','داشته باشم'],['تصمیم گرفت','تصمیم گرفتم'],['شرکت کرد','شرکت کردم'],['راه انداخت','راه انداختم'],['کند','کنم'],['شود','شوم'],['باشد','باشم'],['برود','بروم'],['بماند','بمانم'],['بگیرد','بگیرم'],['ببیند','ببینم'],['بیاید','بیایم'],['بگوید','بگویم'],['بخواهد','بخواهم'],['آشنا شد','آشنا شدم'],['شروع کرد','شروع کردم'],['یاد گرفت','یاد گرفتم'],['یاد می‌گرفت','یاد می‌گرفتم'],
+  ['برگشت','برگشتم'],['بازگشت','بازگشتم'],['فهمید','فهمیدم'],['دید','دیدم'],['گفت','گفتم'],['خواست','خواستم'],['شد','شدم'],['بود','بودم'],['داشت','داشتم'],['کرد','کردم'],['رفت','رفتم'],['آمد','آمدم'],['نشست','نشستم'],['آورد','آوردم'],['ماند','ماندم'],['ساخت','ساختم'],['برد','بردم'],['باخت','باختم'],['نوشت','نوشتم'],['گذاشت','گذاشتم'],['گرفت','گرفتم']
+ ];
+ for(const [from,to] of verbs)t=t.replace(word(from),to);
+ return t;
+}
+function storyMood(text,phase,result){
+ const t=String(text||'');
+ if(phase==='outro')return result==='برد شخصیت داستانی'?'victory':'thinking';
+ if(/قهرمان|قهرمانی|برد|پیروز|لبخند|شوق|خوشحال|افتخار/.test(t))return 'victory';
+ if(/عصبانی|اعتراض|بی‌عدالتی|خشم|ظلم/.test(t))return 'reflective';
+ if(/شکست|باخت|گریه|تنها|سکوت|دلتنگ|ناامید|دلخور|شرمندگی|ناراحت|عروسک می‌خواست|پول خرید عروسک|کوچک می‌دیدم/.test(t))return 'thinking';
+ if(/مسابقه|فینال|فشار|اضطراب|ترس|نگران/.test(t))return 'surprised';
+ if(/فکر|تحلیل|تصمیم|محاسبه|بررسی|تمرین|اشتباه/.test(t))return 'focused';
+ if(/لبخند|دوست|پدر|هدیه|خانه|آغاز/.test(t))return 'smiling';
+ return 'calm';
+}
+function storyLocation(id,n){
+ if(id==='azar'&&n<=6)return 'home';
+ if(id==='azar'&&n<=10)return 'school';
+ if(id==='azar'&&n>=17&&n<=18)return 'academy';
+ if(id==='azar'&&n>=11)return 'tournament';
+ if(id==='arman'&&n<=8)return 'academy';
+ if(id==='arman'&&n<=14)return 'office';
+ if(id==='radman'&&n<=5)return 'home';
+ if(id==='radman'&&n<=10)return 'workshop';
+ if(id==='radman'&&n<=13)return 'tournament';
+ if(id==='radman'&&n<=17)return 'academy';
+ if(id==='radman'&&n<=20)return 'tournament';
+ if(n>=15)return 'tournament';
+ if(n>=10)return 'office';
+ if(n>=6)return 'school';
+ return 'home';
+}
+function splitStoryBeats(text,maxBeats=3){
+ const sentences=(String(text||'').match(/[^.!؟]+[.!؟]?/g)||[String(text||'')]).map(x=>x.trim()).filter(Boolean);
+ if(sentences.length<=maxBeats)return sentences;
+ const out=[];const per=Math.ceil(sentences.length/maxBeats);
+ for(let i=0;i<sentences.length;i+=per)out.push(sentences.slice(i,i+per).join(' '));
+ return out;
+}
 function showScene(phase,result=''){
  if(phase==='outro'){const activeMatch=$('storyMatchView');if(activeMatch)activeMatch.hidden=true}
  let layer=$('islandStoryDialog');if(!layer){layer=document.createElement('div');layer.id='islandStoryDialog';layer.className='island-dialog';document.body.appendChild(layer)}
  const person=current.name;
- const face=window.royalMentorFace?window.royalMentorFace(current.id,phase==='intro'?'calm':(result==='برد شخصیت داستانی'?'smiling':'reflective'),'island-dialog-face',person):'';
  let storyText=stage.story,lineText=stage.line;
- if(current.id==='azar'&&stage.number===1&&phase==='outro'){if(result==='برد شخصیت داستانی'){storyText='آذر برخلاف انتظار، فینال سال نخست را برد. پیروزی‌اش واقعی است؛ اما او می‌خواهد بفهمد چگونه در لحظه‌های دشوار، آرامش و تمرکزش را حفظ کرد.';lineText='بردن پایان پرسش نیست؛ حالا باید بفهمی چه چیزی تو را در لحظهٔ سخت، سرپا نگه داشت.';}else if(result==='باخت شخصیت داستانی'){storyText='آذر فینال سال نخست را باخت. هیچ‌کس شکستش را کوچک نمی‌کند؛ او فرصت دارد بازی را بازبینی کند و راه بازگشتش را خودش انتخاب کند.';lineText='شکست را پنهان نکن؛ اما اجازه هم نده آخرین کلمهٔ داستانت باشد.';}else{storyText='فینال سال نخست بدون برنده پایان یافت. آذر تصمیم می‌گیرد بازی را دوباره بررسی کند و برای سال بعد آماده شود.';lineText='گاهی نتیجه قطعی نیست؛ چیزی که می‌ماند، کیفیت تصمیم‌های توست.';}}
- layer.innerHTML='<div class="island-dialog-card"><small>ROYAL CHESS · '+(phase==='intro'?'پیش‌درآمد داستان':'پایان مسابقه')+'</small><div class="island-dialog-mentor">'+face+'<div><h2>'+person+' · '+stage.title+'</h2><p>'+storyText+'</p></div></div><blockquote>'+lineText+'</blockquote>'+(result?'<p class="match-result">'+result+'</p>':'')+'<button id="islandDialogContinue">'+(phase==='intro'?'ورود به مسابقهٔ کامل':'بازگشت به جزیره')+' ←</button></div>';
- layer.hidden=false;$('islandDialogContinue').onclick=()=>{layer.hidden=true;if(phase==='intro')startMatch();else renderIsland(current)};
+ if(current.id==='azar'&&stage.number===15&&phase==='outro'){
+  if(result==='برد شخصیت داستانی'){storyText='برخلاف انتظار، فینال سال نخست را بردم. پیروزی‌ام واقعی بود؛ اما می‌خواستم بفهمم چگونه در لحظه‌های دشوار، آرامش و تمرکزم را حفظ کردم.';lineText='بردن پایان پرسش نیست؛ حالا باید بفهمی چه چیزی تو را در لحظهٔ سخت، سرپا نگه داشت.'}
+  else if(result==='باخت شخصیت داستانی'){storyText='فینال سال نخست را باختم. هیچ‌کس شکستم را کوچک نکرد؛ فرصت داشتم بازی را بازبینی کنم و راه بازگشتم را خودم انتخاب کنم.';lineText='شکست را پنهان نکن؛ اما اجازه هم نده آخرین کلمهٔ داستانت باشد.'}
+  else{storyText='فینال سال نخست بدون برنده تمام شد. تصمیم گرفتم بازی را دوباره بررسی کنم و برای سال بعد آماده شوم.';lineText='گاهی نتیجه قطعی نیست؛ چیزی که می‌ماند، کیفیت تصمیم‌های توست.'}
+ }
+ let beats=phase==='intro'?splitStoryBeats(firstPersonStory(storyText),3):[firstPersonStory(storyText)];
+ if(phase==='intro'&&stage.number===1)beats=[storyOpenings[current.id]||firstPersonStory(storyText),...beats];
+ const pages=beats.map((text,i)=>({text,line:i===beats.length-1?lineText:(i===0?'این قصه از یک لحظهٔ کوچک شروع شد؛ اما مسیرش خیلی دورتر می‌رود.':'هر اتفاق، انتخاب بعدی را دشوارتر می‌کند.')})); 
+ let page=0;
+ const escapeText=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const draw=()=>{
+  const item=pages[page],side='left';
+  const mood=storyMood(item.text,phase,result);
+  const face=window.royalMentorFace?window.royalMentorFace(current.id,mood,'island-dialog-face',person):'';
+  const last=page===pages.length-1,location=storyLocation(current.id,stage.number);
+  layer.innerHTML='<div class="island-dialog-card story-pop-card '+(side==='left'?'mentor-enters-left':'mentor-enters-right')+'"><div class="story-pop-top"><small>ROYAL CHESS · '+(phase==='intro'?'روایت زندگی':'پس از مسابقه')+'</small><span>'+(page+1)+' / '+pages.length+'</span></div><div class="story-pop-stage scene-'+location+'"><div class="story-pop-scene '+(side==='right'?'character-right':'character-left')+'"><div class="story-pop-character">'+face+'<b>'+escapeText(person)+'</b></div><div class="story-pop-copy"><small class="story-pop-emotion">'+({calm:'آرام',smiling:'خوشحال',focused:'متمرکز',thinking:'متفکر',surprised:'غافلگیر',reflective:'متأثر',victory:'پیروزمند'}[mood]||'روایت')+'</small><h2>'+escapeText(stage.title)+'</h2><div class="story-pop-bubble"><p>'+escapeText(item.text)+'</p></div><blockquote>'+escapeText(item.line)+'</blockquote></div></div></div>'+(result?'<p class="match-result">'+escapeText(result)+'</p>':'')+'<div class="story-pop-controls">'+(page>0?'<button class="story-pop-prev" id="islandDialogPrev">قبلی</button>':'<span></span>')+'<button id="islandDialogContinue">'+(last?(phase==='intro'?'ورود به مسابقهٔ کامل':'بازگشت به جزیره'):'بعدی ←')+'</button></div></div>';
+  layer.hidden=false;
+  const changePage=next=>{const actor=layer.querySelector('.story-pop-character');if(actor){actor.classList.add('story-expression-transition');window.setTimeout(()=>{page=next;draw()},150)}else{page=next;draw()}};
+  const prev=$('islandDialogPrev');if(prev)prev.onclick=()=>changePage(Math.max(0,page-1));
+  $('islandDialogContinue').onclick=()=>{if(!last){changePage(page+1);return}layer.hidden=true;if(phase==='intro')startMatch();else renderIsland(current)};
+ };
+ draw();
 }
 function matchView(){let v=$('storyMatchView');if(!v){v=document.createElement('section');v.id='storyMatchView';v.className='view story-match-view';$('homeView').parentNode.insertBefore(v,$('homeView').nextSibling)}return v}
 function startMatch(){
  if(typeof Chess!=='function'){alert('کتابخانهٔ شطرنج بارگذاری نشده است.');return}
- game=new Chess();selected=null;engineReady=false;engineBusy=false;uciBuffer='';const v=matchView();
+ game=new Chess();selected=null;engineReady=false;engineBusy=false;uciBuffer='';lastHumanMoveAt=0;mentorLastSpokeAt=0;const v=matchView();
  ['homeView','legendaryIslandsView','armanStoryView','lessonView','legendView'].forEach(id=>{if($(id))$(id).hidden=true});
  v.hidden=false;v.innerHTML='<button id="matchExit" class="back-btn">→ خروج از مسابقه</button><header class="story-match-head"><small>'+current.name+' · '+stage.title+'</small><h1>مسابقهٔ کامل داستانی</h1><p>تو در نقش '+current.name+' بازی می‌کنی · سفید با توست.</p></header><div class="story-match-layout"><div class="story-board-wrap"><div id="storyBoard" class="story-board"></div><div class="story-match-status" id="storyMatchStatus">در حال آماده‌سازی حریف مقابل…</div><div class="story-match-controls"><button id="storyResign">تسلیم</button><button id="storyRestart">شروع دوباره</button></div></div><aside class="story-match-coach"><div id="storyCoachPortrait">'+(window.royalMentorFace?window.royalMentorFace(current.id,'calm','story-coach-face',current.name):'')+'</div><b>'+current.name+' در این مسابقه</b><p id="storyCoachLine">'+stage.line+'</p><small>بازی از وضعیت استاندارد آغاز می‌شود. همهٔ حرکت‌ها آزاد و نتیجه واقعی است.</small><ol id="storyMoveList"></ol></aside></div>';
  $('matchExit').onclick=()=>{stopEngine();v.hidden=true;renderIsland(current)};
@@ -101,7 +207,7 @@ function drawBoard(){
 function humanSquare(sq){
  if(!game||game.game_over()||!engineReady||engineBusy||game.turn()!=='w')return;
  const piece=game.get(sq);
- if(selected){let move=game.move({from:selected,to:sq,promotion:'q'});if(move){selected=null;storyCoachReact('thinking');drawBoard();if(game.game_over())return finishMatch();engineTurn();return}}
+ if(selected){let move=game.move({from:selected,to:sq,promotion:'q'});if(move){selected=null;drawBoard();onHumanMoveDialogue();if(game.game_over())return finishMatch();engineTurn();return}}
  if(piece&&piece.color==='w'){selected=sq;drawBoard()}
 }
 function showMentorPopup(mood,line){
@@ -112,12 +218,13 @@ function showMentorPopup(mood,line){
  clearTimeout(mentorPopupTimer);mentorPopupTimer=setTimeout(()=>{popup.classList.add('is-leaving');setTimeout(()=>{if(popup.classList.contains('is-leaving'))popup.hidden=true},350)},6500);
 }
 const mentorDialogue={
- arman:{thinking:['حرکتت ثبت شد؛ حالا ببین حریف چه چیزی را هدف گرفته.','خوب، حالا نوبت خواندن نقشهٔ طرف مقابل است.'],focused:['به تهدیدهای پنهان هم نگاه کن؛ همه‌چیز روی خانهٔ مقصد نیست.','این پاسخ را با نقشهٔ چند حرکت بعدت مقایسه کن.'],surprised:['این حرکت، شکل موقعیت را عوض کرد؛ اول شاهت را امن نگه دار.','یک تغییر مهم روی صفحه افتاد؛ عجله نکن و دوباره بشمار.']},
- azar:{thinking:['صبر کن؛ قبل از پاسخ، تمام کیش‌ها و تهدیدها را بررسی کن.','حرکت انجام شد. حالا دقیق ببین حریف چه اجباری برایت ساخته.'],focused:['تمرکزت را نگه دار؛ یک تمپو می‌تواند کل حمله را تغییر دهد.','به خانه‌های ضعیف نگاه کن؛ جواب تاکتیکی گاهی همان‌جاست.'],surprised:['اوه! موقعیت تیز شد. اول تهدید مستقیم را خنثی کن.','این یکی غیرمنتظره بود؛ اما هنوز راه دقیق وجود دارد.']},
- radman:{thinking:['بازی را قدم‌به‌قدم بخوان؛ لازم نیست جواب را حدس بزنی.','خوب است. حالا ببین کدام مهره کمترین کار را انجام می‌دهد.'],focused:['به آخر بازی هم فکر کن؛ هر تعویضی به سود تو نیست.','آرام بمان؛ برتری فقط وقتی ارزش دارد که حفظش کنی.'],surprised:['موقعیت عوض شد؛ اول امنیت شاه و بعد فعالیت مهره‌ها.','این حرکت سؤال تازه‌ای ساخت؛ با حوصله جوابش را پیدا کن.']}
-};
+ arman:{check:["این حرکت کیش است؛ قبل از هر نقشه‌ای باید پاسخ اجباری حریف را حساب کنی."],capture:["تعویض انجام شد؛ ببین ارزش مهره‌ها و فعالیتشان بعد از آن چه تغییری کرد."],promotion:["پیاده به خانهٔ آخر رسید؛ حالا انتخاب مهره هم بخشی از نقشه است."],castle:["شاهت را به جای امن‌تری بردی؛ حالا ستون‌ها و هماهنگی رخ‌ها را بررسی کن."],thinking:['حرکتت ثبت شد؛ حالا ببین حریف چه چیزی را هدف گرفته.','خوب، حالا نوبت خواندن نقشهٔ طرف مقابل است.','قبل از ادامه، یک نگاه هم به شاهت بنداز.'],focused:['به تهدیدهای پنهان هم نگاه کن؛ همه‌چیز روی خانهٔ مقصد نیست.','این پاسخ را با نقشهٔ چند حرکت بعدت مقایسه کن.','اگر این تعویض را انجام بدهی، آخر بازی به نفعت است؟'],surprised:['اوه، این حرکت حساب‌وکتاب تازه‌ای می‌خواهد!','یک تغییر مهم روی صفحه افتاد؛ عجله نکن و دوباره بشمار.'],quick:['فکر نمی‌کنی یه ذره سریع حرکت کردی؟ هنوز ساعت ازت شکایت نکرده!','این‌قدر تند؟ بذار مهره‌ها هم بفهمن چه اتفاقی افتاد!'],milestone:['خوب داری پیش می‌ری؛ اما هنوز بازی تموم نشده.','این چند حرکت اخیرت منسجم بود؛ همین تمرکز رو نگه دار.']},
+ azar:{check:["کیش دادی؛ حالا همهٔ پاسخ‌های قانونی حریف را بشمار، نه فقط اولین جواب را."],capture:["مهره گرفتی؛ اما قبل از خوشحالی ببین پشت این گرفتن چه تهدیدی پنهان است."],promotion:["ترفیع پیاده لحظهٔ بزرگی است؛ انتخابت را با موقعیت بسنج."],castle:["شاه را امن کردی؛ حالا می‌توانی با خیال روشن‌تری نقشهٔ حمله را ادامه بدهی."],thinking:['صبر کن؛ قبل از پاسخ، تمام کیش‌ها و تهدیدها را بررسی کن.','حرکت انجام شد. حالا دقیق ببین حریف چه اجباری برایت ساخته.','یک نفس عمیق؛ لازم نیست جواب اولی که به ذهنت می‌رسد را بازی کنی.'],focused:['تمرکزت را نگه دار؛ یک تمپو می‌تواند کل حمله را تغییر دهد.','به خانه‌های ضعیف نگاه کن؛ جواب تاکتیکی گاهی همان‌جاست.','این بار عجله نکن؛ می‌خواهی بازی را ببری، نه اینکه فقط زودتر حرکت کنی.'],surprised:['اوه! موقعیت تیز شد. اول تهدید مستقیم را خنثی کن.','این یکی غیرمنتظره بود؛ اما هنوز راه دقیق وجود دارد.'],quick:['فکر نمی‌کنی یه ذره سریع حرکت کردی؟ من هنوز داشتم حساب می‌کردم!','آروم‌تر قهرمان؛ مهره‌ها ازت جا نمونن!'],milestone:['این‌بار خوب مکث کردی؛ همین تفاوت تصمیم عجولانه و دقیق است.','داری یاد می‌گیری زیر فشار هم خودت باشی؛ ادامه بده.']},
+ radman:{check:["کیش، پاسخ حریف را محدود می‌کند؛ ادامهٔ خط را هم با دقت ببین."],capture:["بعد از گرفتن مهره، خانه‌های خالی و مهره‌های بی‌دفاع را دوباره بررسی کن."],promotion:["ترفیع پیاده نتیجهٔ یک مسیر طولانی است؛ عجله نکن و بهترین مهره را انتخاب کن."],castle:["قلعه رفتی؛ امنیت شاه مهم است، اما هماهنگی رخ‌ها را هم فراموش نکن."],thinking:['بازی را قدم‌به‌قدم بخوان؛ لازم نیست جواب را حدس بزنی.','خوب است. حالا ببین کدام مهره کمترین کار را انجام می‌دهد.','قبل از حرکت، از خودت بپرس حریف بعدش چه می‌کند.'],focused:['به آخر بازی هم فکر کن؛ هر تعویضی به سود تو نیست.','آرام بمان؛ برتری فقط وقتی ارزش دارد که حفظش کنی.','گاهی بهترین حرکت، حرکتی است که عجله را از حریف می‌گیرد.'],surprised:['موقعیت عوض شد؛ اول امنیت شاه و بعد فعالیت مهره‌ها.','این حرکت سؤال تازه‌ای ساخت؛ با حوصله جوابش را پیدا کن.'],quick:['این‌قدر سریع؟ حتی من هم برای چای ریختن بیشتر وقت می‌گذارم!','یک لحظه صبر کن؛ شطرنج مسابقهٔ سرعت انگشت‌ها نیست.'],milestone:['پیشرفت را در همین مکث‌های درست می‌شود دید.','خوب است؛ حالا این دقت را تا آخر بازی حفظ کن.']}};
 function mentorReactionLine(mood,fallback){const choices=mentorDialogue[current?.id]?.[mood]||[];return choices.length?choices[(game?.history().length||0)%choices.length]:fallback;}
-function storyCoachReact(mood,line){const speech=mentorReactionLine(mood,line);const host=$('storyCoachPortrait');if(host&&window.royalMentorFace)host.innerHTML=window.royalMentorFace(current.id,mood,'story-coach-face',current.name);const copy=$('storyCoachLine');if(copy)copy.textContent=speech;showMentorPopup(mood,speech);}
+function storyCoachReact(mood,line,event){const speech=mentorReactionLine(event||mood,line);const host=$('storyCoachPortrait');if(host&&window.royalMentorFace)host.innerHTML=window.royalMentorFace(current.id,mood,'story-coach-face',current.name);const copy=$('storyCoachLine');if(copy)copy.textContent=speech;showMentorPopup(mood,speech);}
+let lastHumanMoveAt=0,mentorLastSpokeAt=0;
+function onHumanMoveDialogue(){const now=Date.now(),elapsed=lastHumanMoveAt?now-lastHumanMoveAt:99999;lastHumanMoveAt=now;const history=game.history({verbose:true}),last=history[history.length-1],count=history.length;const event=game.in_check()?'check':last?.promotion?'promotion':last?.flags?.includes('k')||last?.flags?.includes('q')?'castle':last?.captured?'capture':null;const mood=event==='check'?'surprised':event?'focused':elapsed<2600?'quick':(count%6===0?'milestone':(count%4===0?'focused':'thinking'));if(event||count-mentorLastSpokeAt>=2||mood==='quick'||mood==='milestone'){mentorLastSpokeAt=count;storyCoachReact(mood,undefined,event);}}
 function launchEngine(){
  try{
   worker=new Worker(new URL('./engine/stockfish-18-lite-single.js',document.baseURI),{type:'classic'});

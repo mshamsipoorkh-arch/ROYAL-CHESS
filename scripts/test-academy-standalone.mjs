@@ -114,8 +114,28 @@ assert.ok(!academyWorker.includes('engine/runtime/stockfish.js'),'Academy worker
 assert.ok(islandController.includes("setoption name UCI_LimitStrength value true")&&!islandController.includes("setoption name UCI_LimitStrength value false"),'all story matches must keep UCI strength limiting enabled');
 assert.ok(islandController.includes("game.pgn()")&&islandController.includes("saveComplete(resultKey)"),'completed story matches must save the real PGN and island progress');
 assert.ok(!islandController.includes('puzzleId'),'story islands must not depend on single-position puzzle IDs');
-assert.equal((islandController.match(/^\['/gm)||[]).length,33,'island curriculum must contain 20 Arman, 5 Azar and 8 Radman stages');
+assert.equal((islandController.match(/^\[/gm)||[]).length,60,'island curriculum must contain exactly 20 authored stages for each mentor');
 assert.ok(islandController.includes("function levelFor(island,n){return 20}"),'every full story match must use exactly level 20');
+assert.ok(islandController.includes('function storyMood(')&&islandController.includes('function splitStoryBeats('),'story chapters must render as short staged dialogue beats with contextual emotion mapping');
+assert.ok(islandController.includes('function firstPersonStory(')&&islandController.includes('splitStoryBeats(firstPersonStory(storyText),3)'),'each mentor must narrate their own chapter in first person');
+assert.ok(islandController.includes('آن روزها دلم عروسک می‌خواست')&&islandController.includes('نخستین مسابقه‌ام را بردم')&&islandController.includes('یک سال بعد دوباره به فینال رسیدم'),'Azar’s 20-stage story must be authored in natural first person, not mechanically conjugated');
+assert.ok(islandController.includes('روزهای کارگاه')&&islandController.includes('هشت ساعت خواب و استراحت')&&islandController.includes('هر روز فقط یک ساعت')&&islandController.includes('پشت در ماندم')&&islandController.includes('آکادمی باید خانهٔ همه باشد'),'Radman’s complete 20-stage story must preserve his worker background, daily study, exclusion and inclusive academy arc');
+assert.ok(islandController.includes("if(current?.id==='azar'||current?.id==='radman')return t"),'Azar and Radman authored first-person stories must bypass automatic pronoun conversion');
+assert.ok(islandController.includes("if(id==='radman'&&n<=10)return 'workshop'")&&islandController.includes("if(id==='radman'&&n<=17)return 'academy'"),'Radman’s journey must move through home, workshop, tournament and academy locations');
+for(const event of ['check','capture','promotion','castle'])assert.ok(islandController.includes(event+':['),'mentor dialogue must react to real board event '+event);
+assert.ok(islandController.includes('game.history({verbose:true})')&&islandController.includes("game.in_check()?'check'"),'mentor reactions must classify actual moves and checks rather than relying only on move count');
+assert.ok(islandController.includes('بعد از شکست فینال، چند روز از سالن فاصله گرفتم')&&islandController.includes('فینال سال نخست را باختم'),'Azar’s branching match outcomes must preserve first-person narration');
+assert.ok(islandController.includes("if(id==='azar'&&n>=17&&n<=18)return 'academy'")&&islandController.includes("if(id==='azar'&&n>=11)return 'tournament'"),'Azar’s scenes must progress through home, school, competition, academy review and final');
+assert.ok(islandController.includes("const item=pages[page],side='left';"),'only the current story narrator must remain visible in the cutscene');
+assert.ok(islandController.includes('story-expression-transition'),'the narrator changes expression without introducing another character');
+assert.ok(islandController.includes('function storyLocation(')&&islandController.includes("return 'tournament'")&&islandController.includes("scene-'+location"),'story cutscenes must select a contextual location backdrop');
+assert.ok(islandController.includes('window.royalMentorFace(current.id,mood'),'each dialogue beat must swap to the approved expression portrait for its emotional state');
+assert.ok(islandController.includes("side='left'")&&islandController.includes('mentor-enters-left'),'the single narrator must enter from one consistent side');
+assert.ok(islandController.includes('story-expression-transition')&&!islandController.includes('story-character-exits-left'),'the same narrator stays visible while only the expression changes');
+const cutsceneStyles=await readFile(new URL('../academy-standalone/academy.css',import.meta.url),'utf8');
+assert.ok(cutsceneStyles.includes('.story-pop-stage.scene-home')&&cutsceneStyles.includes('.story-pop-stage.scene-office')&&cutsceneStyles.includes('.story-pop-stage.scene-tournament'),'story cutscenes must provide distinct location backdrops');
+assert.ok(cutsceneStyles.includes('@keyframes storyCharacterEnterLeft')&&cutsceneStyles.includes('@keyframes storyCharacterEnterRight'),'mentor entrances must be animated from both sides');
+assert.ok(cutsceneStyles.includes('.story-pop-bubble'),'dialogue must use a dedicated speech bubble');
 assert.ok(islandController.includes("setoption name UCI_Elo value 1320")&&islandController.includes("setoption name UCI_LimitStrength value true"),'story opponent must be hard-limited to the weakest supported Stockfish Elo');
 assert.ok(!islandController.includes("n===1||n===5?100")&&!islandController.includes("setoption name UCI_LimitStrength value false"),'no story stage may bypass the level-20 strength limit');
 assert.ok(islandController.includes('saveComplete(resultKey)'),'story progress must preserve the real result and continue without forcing a scripted loss');
@@ -132,7 +152,7 @@ assert.ok(academyCss.includes('.story-mentor-popup-card')&&academyCss.includes('
 assert.ok(islandController.includes('const opening={arman:')&&islandController.includes('function mentorReactionLine('),'story matches must show an opening mentor line and contextual dialogue reactions.');
 
 
-console.log('PASS legendary islands: 20 Arman, 5 Azar and 8 Radman stages; full standard chess games wired to local Stockfish UCI.');
+console.log('PASS legendary islands: 20 Arman, 20 Azar and 20 Radman stages; full standard chess games wired to local Stockfish UCI.');
 
 const academyEnginePath=require.resolve('stockfish18/bin/stockfish-18-lite-single.js');
 const academyEngineResult=await new Promise((resolve,reject)=>{
