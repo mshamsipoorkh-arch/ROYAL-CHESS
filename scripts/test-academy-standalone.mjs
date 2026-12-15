@@ -120,6 +120,7 @@ assert.ok(islandController.includes('function storyMood(')&&islandController.inc
 assert.ok(islandController.includes('function storyLocation(')&&islandController.includes('scene-tournament'),'story cutscenes must select a contextual location backdrop');
 assert.ok(islandController.includes('window.royalMentorFace(current.id,mood'),'each dialogue beat must swap to the approved expression portrait for its emotional state');
 assert.ok(islandController.includes('mentor-enters-left')&&islandController.includes('mentor-enters-right'),'dialogue scenes must alternate character entrance sides');
+assert.ok(islandController.includes('story-character-exits-left')&&islandController.includes('story-character-exits-right'),'previous mentor must exit before the next dialogue beat appears');
 const cutsceneStyles=await readFile(new URL('../academy-standalone/academy.css',import.meta.url),'utf8');
 assert.ok(cutsceneStyles.includes('.story-pop-stage.scene-home')&&cutsceneStyles.includes('.story-pop-stage.scene-office')&&cutsceneStyles.includes('.story-pop-stage.scene-tournament'),'story cutscenes must provide distinct location backdrops');
 assert.ok(cutsceneStyles.includes('@keyframes storyCharacterEnterLeft')&&cutsceneStyles.includes('@keyframes storyCharacterEnterRight'),'mentor entrances must be animated from both sides');
