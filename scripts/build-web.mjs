@@ -18,6 +18,16 @@ await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 await cp(join(root, 'puzzles'), join(out, 'puzzles'), { recursive: true });
 await cp(join(root, 'academy'), join(out, 'academy'), { recursive: true });
 await cp(join(root, 'academy-standalone'), join(out, 'academy-standalone'), { recursive: true });
+const approvedMentorIcon = join(out, 'academy-standalone/assets/mentors/approved-pack/arman/portrait.png');
+if (!existsSync(approvedMentorIcon)) throw new Error('Approved Arman portrait is required for the application icon.');
+await cp(approvedMentorIcon, join(out, 'assets/app-icon.png'));
+const webManifestPath = join(out, 'manifest.json');
+const webManifest = JSON.parse(await readFile(webManifestPath, 'utf8'));
+webManifest.icons = [
+  { src: './assets/app-icon.png', sizes: 'any', type: 'image/png', purpose: 'any' },
+  { src: './assets/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
+];
+await writeFile(webManifestPath, JSON.stringify(webManifest, null, 2) + '\n', 'utf8');
 // The pinned 1,000-position CC0 source and generated Legend curriculum were downloaded and validated above.
 const balancedPuzzlePath = join(out, 'puzzles/lichess-balanced-1000.csv');
 if (!existsSync(join(root, 'puzzles/lichess-balanced-1000.csv'))) throw new Error('Required offline CC0 puzzle bundle is missing.');
@@ -87,7 +97,12 @@ if (existsSync(balancedPuzzlePath)) {
     await writeFile(swPath, swForPuzzle.replace(starterEntry, starterEntry + ",'./puzzles/lichess-balanced-1000.csv'"), 'utf8');
   }
 }
-const sw = await readFile(swPath, 'utf8');
+let sw = await readFile(swPath, 'utf8');
+if (!sw.includes("'./assets/app-icon.png'")) {
+  sw = sw.replace("'./assets/icon.svg'", "'./assets/icon.svg','./assets/app-icon.png'");
+  await writeFile(swPath, sw, 'utf8');
+}
+
 const localEngineFiles = ["'./engine/runtime/stockfish.js'", "'./engine/runtime/stockfish.wasm'"];
 if (!localEngineFiles.every(file => sw.includes(file))) {
   throw new Error('Service worker must precache the direct Stockfish worker and matching WASM files');
@@ -117,7 +132,7 @@ for (const asset of ['stockfish-18-lite-single.js','stockfish-18-lite-single.was
 }
 if (!academyHtml.includes('./mentor-assets.js') || !academyHtml.includes('./island-chronicles.js')) throw new Error('Academy portrait or story scripts are not linked.');
 const academyStory = await readFile(join(out, 'academy-standalone/island-chronicles.js'), 'utf8');
-if (!academyStory.includes("new Worker('./engine/academy-stockfish18-worker.js')")) throw new Error('Academy story must use its isolated Stockfish 18 worker.');
+if (!academyStory.includes("new Worker(new URL('./engine/stockfish-18-lite-single.js',document.baseURI),{type:'classic'})")) throw new Error('Academy story must load its isolated Stockfish 18 distribution directly as a browser worker.');
 if (!bundledHtml.includes('id="openAcademy"') || !bundledHtml.includes('id="academyScreen"') || !bundledHtml.includes('academy-standalone/index.html')) throw new Error('Integrated academy navigation is missing from the built bundle');
 if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"')) {
   throw new Error('Required home navigation controls are missing from the built bundle');

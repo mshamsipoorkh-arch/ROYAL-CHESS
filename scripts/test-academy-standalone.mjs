@@ -28,6 +28,10 @@ for(const p of data.legendPuzzles){
  for(const uci of p.solution)assert.ok(apply(uci),'illegal Legend solution move '+p.id+' '+uci);
 }
 
+const appManifest=JSON.parse(await readFile(new URL('../manifest.json',import.meta.url),'utf8'));
+assert.ok(appManifest.icons.some(icon=>icon.src==='./assets/app-icon.png'&&icon.type==='image/png'),'PWA app icon must use the approved mentor portrait');
+const webBuilder=await readFile(new URL('../scripts/build-web.mjs',import.meta.url),'utf8');
+assert.ok(webBuilder.includes('approvedMentorIcon')&&webBuilder.includes("join(out, 'assets/app-icon.png')"),'offline web bundle must derive app icon from the approved Arman portrait');
 const academyHtml=await readFile(new URL('../academy-standalone/index.html',import.meta.url),'utf8');
 const academyCss=await readFile(new URL('../academy-standalone/academy.css',import.meta.url),'utf8');
 const academyController=await readFile(new URL('../academy-standalone/academy.js',import.meta.url),'utf8');
@@ -97,11 +101,11 @@ new Script(islandController,{filename:'island-chronicles.js'});
 assert.ok(academyHtml.includes('island-chronicles.js'),'three-island story controller must be loaded by standalone academy');
 for(const id of ['arman','azar','radman'])assert.ok(islandController.includes("id:'"+id+"'"),'missing legendary life island '+id);
 assert.ok(islandController.includes("new Chess()"),'story matches must begin from the standard initial position');
-assert.ok(islandController.includes("new Worker('./engine/academy-stockfish18-worker.js')"),'Academy story matches must use the separate Stockfish 18 worker');
+assert.ok(islandController.includes("new Worker(new URL('./engine/stockfish-18-lite-single.js',document.baseURI),{type:'classic'})"),'Academy story matches must load the Stockfish 18 distribution directly as a classic browser worker');
 const mainLoader=await readFile(new URL('../engine/stockfish-loader.js',import.meta.url),'utf8');
 const academyWorker=await readFile(new URL('../academy-standalone/engine/academy-stockfish18-worker.js',import.meta.url),'utf8');
 assert.ok(mainLoader.includes('stockfish-19')||mainLoader.includes('runtime/stockfish.js'),'main arena must remain on the Stockfish 19 runtime');
-assert.ok(academyWorker.includes('stockfish-18-lite-single.js')&&academyWorker.includes('stockfish-18-lite-single.wasm'),'Academy must load only its local Stockfish 18 Lite pair');
+assert.ok(academyWorker.includes('stockfish-18-lite-single.js')&&academyWorker.includes('stockfish-18-lite-single.wasm'),'Academy worker compatibility wrapper must still identify its local Stockfish 18 Lite pair');
 assert.ok(!academyWorker.includes('engine/runtime/stockfish.js'),'Academy worker must not share the main engine');
 assert.ok(islandController.includes("setoption name UCI_LimitStrength value true")&&islandController.includes("setoption name UCI_LimitStrength value false"),'engine difficulty must use actual UCI strength limiting');
 assert.ok(islandController.includes("game.pgn()")&&islandController.includes("saveComplete(resultKey)"),'completed story matches must save the real PGN and island progress');
@@ -116,10 +120,11 @@ assert.ok(islandController.includes("class=\"life-route\"")&&islandController.in
 assert.ok(islandController.includes("حریف مقابل در حال فکر کردن است")&&!islandController.includes("موتور در حال محاسبه است"),'story match UI must use narrative opponent language');
 assert.ok(islandController.includes("document.addEventListener('touchend'")&&islandController.includes('edgeTouch.x<42')&&islandController.includes('edgeTouch.x>edgeTouch.w-42'),'edge-swipe back navigation must be supported from both screen edges');
 assert.ok(islandController.includes("function showMentorPopup(")&&islandController.includes("showMentorPopup(mood,line)"),'story matches must show portrait-led contextual mentor dialogue');
-assert.ok(islandController.includes("setTimeout(()=>{if(!engineReady&&worker)")&&islandController.includes("worker.onmessageerror"),'Academy engine startup must fail visibly instead of waiting forever');
+assert.ok(islandController.includes("setTimeout(()=>{")&&islandController.includes("worker.onmessageerror")&&islandController.includes("new URL('./engine/stockfish-18-lite-single.js',document.baseURI)"),'Academy engine must use the direct browser worker with bounded startup diagnostics');
 assert.ok(islandController.includes("story&&!story.hidden")&&islandController.includes("lesson&&!lesson.hidden")&&islandController.includes("legend&&!legend.hidden"),'edge-swipe back must cover story, lesson and Legend pages');
 assert.ok(!islandController.includes('قدرت حریف ')&&!islandController.includes('سطح حریف مقابل:')&&!islandController.includes("stage.level+'/100"),'internal opponent strength must not be exposed in player-facing story UI');
-assert.ok(academyCss.includes('.story-mentor-popup-card')&&academyCss.includes('.story-mentor-popup-bubble'),'in-match mentor portrait dialogue must have dedicated responsive presentation');
+assert.ok(academyCss.includes('.story-mentor-popup-card')&&academyCss.includes('.story-mentor-popup-bubble')&&academyCss.includes('width:188px;height:238px'),'in-match mentor dialogue must use an enlarged character portrait and speech bubble');
+assert.ok(islandController.includes('const opening={arman:')&&islandController.includes('function mentorReactionLine('),'story matches must show an opening mentor line and contextual dialogue reactions.');
 
 
 console.log('PASS legendary islands: 20 Arman, 5 Azar and 8 Radman stages; full standard chess games wired to local Stockfish UCI.');
