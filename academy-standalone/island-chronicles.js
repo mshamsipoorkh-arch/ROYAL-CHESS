@@ -82,7 +82,7 @@ function renderIsland(island){
  $('islandBack').onclick=renderHub;
  host.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>beginStory(island,Number(b.dataset.stage)));
 }
-function beginStory(island,n){current=island;stage={number:n,title:island.stages[n-1][0],story:island.stages[n-1][1],line:island.stages[n-1][2],level:levelFor(island,n)};if(island.id==='azar'&&n===16){const prior=progress().results?.azar?.[15];if(prior==='win'){stage.story='آذر برخلاف انتظار، فینال سال نخست را برد. او چند روز از سالن فاصله می‌گیرد تا بفهمد چگونه توانسته زیر فشار، به بازی خودش وفادار بماند.';stage.line='پیروزی هم ارزش بازبینی دارد؛ ببین چه چیزی تو را در لحظهٔ دشوار آرام نگه داشت.';}else{stage.story='آذر پس از شکست فینال، چند روز از سالن فاصله می‌گیرد. رادمان به دیدنش می‌رود و بدون نصیحت کنارش می‌ماند.';stage.line='بازگشت را نمی‌شود به کسی بدهکار بود؛ تصمیمش با خود آذر است.';}}showScene('intro')}
+function beginStory(island,n){current=island;stage={number:n,title:island.stages[n-1][0],story:island.stages[n-1][1],line:island.stages[n-1][2],level:levelFor(island,n)};if(island.id==='azar'&&n===16){const prior=progress().results?.azar?.[15];if(prior==='win'){stage.story='برخلاف انتظار، فینال سال نخست را بردم. چند روز از سالن فاصله گرفتم تا بفهمم چطور زیر فشار توانستم به بازی خودم وفادار بمانم.';stage.line='پیروزی هم ارزش بازبینی دارد؛ ببین چه چیزی تو را در لحظهٔ دشوار آرام نگه داشت.';}else{stage.story='بعد از شکست فینال، چند روز از سالن فاصله گرفتم. رادمان به دیدنم آمد و بی‌آنکه نصیحتم کند، کنارم ماند.';stage.line='بازگشت را نمی‌شود به کسی بدهکار بود؛ تصمیمش با خود آذر است.';}}showScene('intro')}
 function firstPersonStory(text){
  let t=String(text||'');
  if(current?.id==='azar')return t;
@@ -118,6 +118,8 @@ function storyMood(text,phase,result){
 function storyLocation(id,n){
  if(id==='azar'&&n<=6)return 'home';
  if(id==='azar'&&n<=10)return 'school';
+ if(id==='azar'&&n>=17&&n<=18)return 'academy';
+ if(id==='azar'&&n>=11)return 'tournament';
  if(id==='arman'&&n<=8)return 'academy';
  if(id==='arman'&&n<=14)return 'office';
  if(id==='radman'&&n<=3)return 'workshop';
@@ -139,9 +141,9 @@ function showScene(phase,result=''){
  const person=current.name;
  let storyText=stage.story,lineText=stage.line;
  if(current.id==='azar'&&stage.number===15&&phase==='outro'){
-  if(result==='برد شخصیت داستانی'){storyText='آذر برخلاف انتظار، فینال سال نخست را برد. پیروزی‌اش واقعی است؛ اما او می‌خواهد بفهمد چگونه در لحظه‌های دشوار، آرامش و تمرکزش را حفظ کرد.';lineText='بردن پایان پرسش نیست؛ حالا باید بفهمی چه چیزی تو را در لحظهٔ سخت، سرپا نگه داشت.'}
-  else if(result==='باخت شخصیت داستانی'){storyText='آذر فینال سال نخست را باخت. هیچ‌کس شکستش را کوچک نمی‌کند؛ او فرصت دارد بازی را بازبینی کند و راه بازگشتش را خودش انتخاب کند.';lineText='شکست را پنهان نکن؛ اما اجازه هم نده آخرین کلمهٔ داستانت باشد.'}
-  else{storyText='فینال سال نخست بدون برنده پایان یافت. آذر تصمیم می‌گیرد بازی را دوباره بررسی کند و برای سال بعد آماده شود.';lineText='گاهی نتیجه قطعی نیست؛ چیزی که می‌ماند، کیفیت تصمیم‌های توست.'}
+  if(result==='برد شخصیت داستانی'){storyText='برخلاف انتظار، فینال سال نخست را بردم. پیروزی‌ام واقعی بود؛ اما می‌خواستم بفهمم چگونه در لحظه‌های دشوار، آرامش و تمرکزم را حفظ کردم.';lineText='بردن پایان پرسش نیست؛ حالا باید بفهمی چه چیزی تو را در لحظهٔ سخت، سرپا نگه داشت.'}
+  else if(result==='باخت شخصیت داستانی'){storyText='فینال سال نخست را باختم. هیچ‌کس شکستم را کوچک نکرد؛ فرصت داشتم بازی را بازبینی کنم و راه بازگشتم را خودم انتخاب کنم.';lineText='شکست را پنهان نکن؛ اما اجازه هم نده آخرین کلمهٔ داستانت باشد.'}
+  else{storyText='فینال سال نخست بدون برنده تمام شد. تصمیم گرفتم بازی را دوباره بررسی کنم و برای سال بعد آماده شوم.';lineText='گاهی نتیجه قطعی نیست؛ چیزی که می‌ماند، کیفیت تصمیم‌های توست.'}
  }
  let beats=phase==='intro'?splitStoryBeats(firstPersonStory(storyText),3):[firstPersonStory(storyText)];
  if(phase==='intro'&&stage.number===1)beats=[storyOpenings[current.id]||firstPersonStory(storyText),...beats];
