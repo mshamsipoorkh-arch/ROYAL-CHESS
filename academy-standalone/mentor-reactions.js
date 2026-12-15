@@ -9,7 +9,7 @@ function dismiss(){
  window.setTimeout(()=>{if(current.parentNode)current.remove();if(layer===current)layer=null},220);
  if(closeTimer)window.clearTimeout(closeTimer);
 }
-window.ROYAL_MENTOR_REACTION=(mentor,kind,message)=>{
+window.ROYAL_MENTOR_REACTION=(mentor,kind,message,mood)=>{
  const id=++serial;
  if(closeTimer)window.clearTimeout(closeTimer);
  if(layer)layer.remove();
@@ -18,9 +18,9 @@ window.ROYAL_MENTOR_REACTION=(mentor,kind,message)=>{
  layer.setAttribute('role','status');
  layer.setAttribute('aria-live','assertive');
  const face=document.createElement('div');face.className='mentor-reaction-face';
- if(window.royalMentorFace)face.innerHTML=window.royalMentorFace(assets[mentor]||'arman',kind==='wrong'?'reflective':'calm','mentor-face','چهرهٔ '+(names[mentor]||'استاد'));
+ if(window.royalMentorFace)face.innerHTML=window.royalMentorFace(assets[mentor]||'arman',mood||(kind==='wrong'?'reflective':kind==='finish'?'smiling':'calm'),'mentor-face','چهرهٔ '+(names[mentor]||'استاد'));
  const copy=document.createElement('div');copy.className='mentor-reaction-copy';
- const kicker=document.createElement('small');kicker.className='mentor-reaction-kicker';kicker.textContent=(names[mentor]||'استاد')+' · واکنش به حرکت تو';
+ const kicker=document.createElement('small');kicker.className='mentor-reaction-kicker';kicker.textContent=(names[mentor]||'استاد')+(kind==='finish'?' · پایان موفق مرحله':' · واکنش به حرکت تو');
  const p=document.createElement('p');p.textContent=message;
  const close=document.createElement('button');close.type='button';close.className='mentor-reaction-close';close.setAttribute('aria-label','بستن گفت‌وگو');close.textContent='×';close.addEventListener('click',dismiss);
  copy.append(kicker,p,close);layer.append(face,copy);document.body.appendChild(layer);
