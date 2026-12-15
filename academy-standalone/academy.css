@@ -353,3 +353,57 @@ footer{color:#b89c8e;border-top-color:#e8d4b51a}
  .story-pop-controls button{min-width:0;flex:1}
  .route-stop{gap:8px}
 }
+
+
+/* Story cutscene stage: illustrated locations, emotional portrait swaps and dialogue bubbles. */
+.story-pop-card{width:min(980px,100%);border:1px solid rgba(229,198,124,.55);background:linear-gradient(145deg,#102c25f7,#071713fa);box-shadow:0 28px 90px #000d,0 0 0 1px #e3c47a22;max-height:min(94vh,900px);overflow:auto}
+.story-pop-stage{position:relative;isolation:isolate;min-height:330px;margin-top:12px;border:1px solid #e7cf9650;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#243d43 0%,#7c775e 58%,#293b31 100%)}
+.story-pop-stage:before,.story-pop-stage:after{content:"";position:absolute;inset:0;pointer-events:none}
+.story-pop-stage:before{z-index:-1;background:linear-gradient(180deg,transparent 0 53%,#111b18aa 100%),radial-gradient(ellipse at 18% 20%,#f1d89b55,transparent 30%),linear-gradient(90deg,#182f2b99,#52665333 48%,#142b2699)}
+.story-pop-stage:after{z-index:-1;opacity:.72;background:linear-gradient(90deg,transparent 0 9%,#192c27 9% 11%,transparent 11% 89%,#192c27 89% 91%,transparent 91%),linear-gradient(0deg,#152b25 0 13%,transparent 13% 100%)}
+.story-pop-stage.scene-home{background:linear-gradient(180deg,#6e7c70 0%,#b29b70 58%,#40392e 100%)}
+.story-pop-stage.scene-home:after{background:linear-gradient(0deg,#302b25 0 15%,transparent 15%),linear-gradient(90deg,#493b2b 0 7%,transparent 7% 17%,#594833 17% 19%,transparent 19% 81%,#594833 81% 83%,transparent 83% 93%,#493b2b 93%)}
+.story-pop-stage.scene-school{background:linear-gradient(180deg,#7796a0 0%,#c4b58d 58%,#475d4e 100%)}
+.story-pop-stage.scene-school:after{background:linear-gradient(0deg,#394d3d 0 17%,transparent 17%),repeating-linear-gradient(90deg,transparent 0 13%,#e3d5b466 13.2% 13.8%,transparent 14% 27%)}
+.story-pop-stage.scene-academy{background:linear-gradient(180deg,#354c4d 0%,#9a8862 55%,#303e34 100%)}
+.story-pop-stage.scene-office{background:linear-gradient(180deg,#536b70 0%,#9d9274 57%,#35453d 100%)}
+.story-pop-stage.scene-office:after{background:linear-gradient(0deg,#293b34 0 17%,transparent 17%),repeating-linear-gradient(90deg,transparent 0 18%,#182d2b99 18.3% 19%,transparent 19.3% 36%)}
+.story-pop-stage.scene-workshop{background:linear-gradient(180deg,#485b5b 0%,#987b59 58%,#302f29 100%)}
+.story-pop-stage.scene-tournament{background:linear-gradient(180deg,#202f3b 0%,#6e6656 55%,#242e29 100%)}
+.story-pop-stage.scene-tournament:before{background:radial-gradient(ellipse at 50% 8%,#f2d28c55,transparent 30%),linear-gradient(180deg,#172b3c44,#17251fbb)}
+.story-pop-scene,.story-pop-scene.character-right{position:relative;z-index:1;min-height:330px;padding:18px;grid-template-columns:minmax(150px,.72fr) minmax(0,1.55fr);gap:clamp(18px,4vw,42px)}
+.story-pop-scene.character-right{grid-template-columns:minmax(0,1.55fr) minmax(150px,.72fr)}
+.story-pop-character{align-self:end;min-height:270px;justify-content:flex-end}
+.story-pop-character .island-dialog-face{width:min(100%,250px);height:290px;max-height:290px;object-fit:contain;background-size:contain!important;background-position:center bottom!important;filter:drop-shadow(0 15px 18px #000b)}
+.story-pop-character b{text-shadow:0 2px 7px #000}
+.story-pop-copy{align-self:center;max-width:650px}
+.story-pop-emotion{display:inline-block;margin-bottom:8px;padding:4px 10px;border:1px solid #e8ce8a88;border-radius:20px;background:#182b22cc;color:#f1d99a;font-size:10px}
+.story-pop-copy h2{margin:0 0 12px;text-shadow:0 2px 10px #0009}
+.story-pop-bubble{position:relative;padding:clamp(14px,2.2vw,22px);border:2px solid #e4c57e;border-radius:20px;background:linear-gradient(145deg,#fff6e5,#e7d5b3);color:#29251d;box-shadow:0 12px 32px #0008}
+.story-pop-bubble:after{content:"";position:absolute;bottom:-11px;right:32px;width:18px;height:18px;transform:rotate(45deg);background:#e7d5b3;border-right:2px solid #e4c57e;border-bottom:2px solid #e4c57e}
+.story-pop-bubble p{color:#2e291f;font-weight:700;line-height:2;white-space:normal}
+.story-pop-copy blockquote{margin-top:20px;background:#142a22dd;border-color:#e4c57e;color:#f2dda6;border-radius:0 12px 12px 0}
+.story-pop-controls{position:relative;z-index:2}
+.story-pop-controls button{min-height:46px}
+@keyframes storyCharacterEnterLeft{0%{opacity:0;transform:translateX(-95px) translateY(18px) scale(.94)}75%{opacity:1;transform:translateX(7px) translateY(-3px) scale(1.01)}100%{opacity:1;transform:translateX(0) translateY(0) scale(1)}}
+@keyframes storyCharacterEnterRight{0%{opacity:0;transform:translateX(95px) translateY(18px) scale(.94)}75%{opacity:1;transform:translateX(-7px) translateY(-3px) scale(1.01)}100%{opacity:1;transform:translateX(0) translateY(0) scale(1)}}
+.mentor-enters-left .story-pop-character{animation:storyCharacterEnterLeft .62s cubic-bezier(.2,.8,.2,1) both}
+.mentor-enters-right .story-pop-character{animation:storyCharacterEnterRight .62s cubic-bezier(.2,.8,.2,1) both}
+.story-pop-copy{animation:storyDialogueReveal .38s .12s ease-out both}
+@keyframes storyDialogueReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+ .story-pop-card{width:calc(100vw - 14px);max-height:calc(100dvh - 16px);padding:10px}
+ .story-pop-stage{min-height:0}
+ .story-pop-scene,.story-pop-scene.character-right{min-height:0;padding:10px;grid-template-columns:96px minmax(0,1fr);gap:10px}
+ .story-pop-character{min-height:190px;gap:6px}
+ .story-pop-character .island-dialog-face{width:100%;height:190px;max-height:190px}
+ .story-pop-character b{font-size:11px}
+ .story-pop-copy h2{font-size:16px;margin-bottom:7px}
+ .story-pop-bubble{padding:10px;border-radius:13px}
+ .story-pop-bubble p{font-size:11px;line-height:1.8}
+ .story-pop-copy blockquote{margin-top:13px;padding:8px 10px;font-size:10px;line-height:1.7}
+ .story-pop-emotion{font-size:9px;margin-bottom:5px}
+ .story-pop-controls{margin-top:10px}
+ .story-pop-controls button{min-height:42px;padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){.mentor-enters-left .story-pop-character,.mentor-enters-right .story-pop-character,.story-pop-copy{animation:none}}
