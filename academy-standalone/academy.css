@@ -283,3 +283,20 @@ footer{color:#b89c8e;border-top-color:#e8d4b51a}
 .story-coach-face{width:72px;height:92px;background-size:300% 600%;border-radius:12px;margin:0 auto 10px}
 
 .island-dialog-mentor>div{min-width:0;flex:1}.island-dialog-mentor h2{margin-top:0}.island-dialog-face{display:block;flex:0 0 84px;width:84px;height:112px;background-repeat:no-repeat;border:1px solid var(--gold);border-radius:14px;box-shadow:0 8px 22px #0006}.story-coach-face{display:block;width:72px;height:92px;margin:0 auto 10px;background-repeat:no-repeat;border:1px solid var(--gold);border-radius:12px}
+
+
+/* Clash-style in-game mentor reaction: portrait enters, then the speech bubble. */
+.mentor-reaction{position:fixed;z-index:1200;top:88px;right:clamp(12px,3vw,34px);width:min(560px,calc(100vw - 24px));display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;padding:13px 15px 13px 13px;border:1px solid rgba(226,194,119,.85);border-radius:18px;background:linear-gradient(135deg,rgba(49,17,28,.98),rgba(17,34,29,.98) 72%);box-shadow:0 20px 60px #000b,inset 0 1px #fff2;direction:rtl;transform-origin:90% 0;animation:mentorReactionEnter .42s cubic-bezier(.2,.8,.2,1) both}
+.mentor-reaction[hidden]{display:none}
+.mentor-reaction-face{width:112px;height:128px;overflow:hidden;border:1px solid #d8b66d;border-radius:12px;background:#171411;box-shadow:0 8px 20px #0007}
+.mentor-reaction-face .mentor-face{display:block;width:100%;height:100%;background-size:300% 600%;border-radius:inherit}
+.mentor-reaction-copy{min-width:0;position:relative;padding:4px 2px}
+.mentor-reaction-kicker{display:block;margin-bottom:6px;color:#edcf8d;font-size:10px;font-weight:900;letter-spacing:.04em}
+.mentor-reaction-copy p{margin:0;color:#fff0dd;font-size:clamp(13px,1.8vw,16px);font-weight:700;line-height:2}
+.mentor-reaction-close{position:absolute;top:-7px;left:-4px;width:28px;height:28px;border:1px solid #e6ca8c66;border-radius:50%;background:#120d0c;color:#f4dfaa;font-size:17px;cursor:pointer}
+.mentor-reaction:after{content:"";position:absolute;right:105px;bottom:-10px;width:18px;height:18px;transform:rotate(45deg);background:#24151b;border-right:1px solid #d8b66d;border-bottom:1px solid #d8b66d}
+@keyframes mentorReactionEnter{from{opacity:0;transform:translate(42px,-12px) scale(.94)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes mentorReactionExit{to{opacity:0;transform:translate(24px,-8px) scale(.97)}}
+.mentor-reaction.is-leaving{animation:mentorReactionExit .2s ease-in both}
+@media(max-width:560px){.mentor-reaction{top:auto;bottom:14px;right:10px;width:calc(100vw - 20px);grid-template-columns:86px minmax(0,1fr);gap:10px;padding:10px}.mentor-reaction-face{width:86px;height:108px}.mentor-reaction-copy p{font-size:13px;line-height:1.85}.mentor-reaction:after{right:80px;bottom:auto;top:-9px;transform:rotate(225deg)}}
+@media(prefers-reduced-motion:reduce){.mentor-reaction,.mentor-reaction.is-leaving{animation:none}}
