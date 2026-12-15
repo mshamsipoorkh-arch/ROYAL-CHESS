@@ -117,6 +117,9 @@ assert.ok(!islandController.includes('puzzleId'),'story islands must not depend 
 assert.equal((islandController.match(/^\['/gm)||[]).length,48,'island curriculum must contain 20 Arman, 20 Azar and 8 Radman stages');
 assert.ok(islandController.includes("function levelFor(island,n){return 20}"),'every full story match must use exactly level 20');
 assert.ok(islandController.includes('function storyMood(')&&islandController.includes('function splitStoryBeats('),'story chapters must render as short staged dialogue beats with contextual emotion mapping');
+assert.ok(islandController.includes('function firstPersonStory(')&&islandController.includes('splitStoryBeats(firstPersonStory(storyText),3)'),'each mentor must narrate their own chapter in first person');
+assert.ok(islandController.includes("const item=pages[page],side='left';"),'only the current story narrator must remain visible in the cutscene');
+assert.ok(islandController.includes('story-expression-transition'),'the narrator changes expression without introducing another character');
 assert.ok(islandController.includes('function storyLocation(')&&islandController.includes('scene-tournament'),'story cutscenes must select a contextual location backdrop');
 assert.ok(islandController.includes('window.royalMentorFace(current.id,mood'),'each dialogue beat must swap to the approved expression portrait for its emotional state');
 assert.ok(islandController.includes('mentor-enters-left')&&islandController.includes('mentor-enters-right'),'dialogue scenes must alternate character entrance sides');
