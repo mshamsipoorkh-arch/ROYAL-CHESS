@@ -129,18 +129,18 @@ const academyEngineResult=await new Promise((resolve,reject)=>{
  const engine=spawn(process.execPath,[academyEnginePath],{stdio:['pipe','pipe','pipe']});
  let buffer='',stderr='',settled=false,initialized=false,waitingForSearchReady=false,turns=0,game=new Chess(),timer;
  const finish=(error,value)=>{if(settled)return;settled=true;clearTimeout(timer);try{engine.kill()}catch{}if(error)reject(error);else resolve(value)};
- const send=command=>engine.stdin.write(command+'\\n');
+ const send=command=>engine.stdin.write(command+'\n');
  const makeWhiteMove=()=>{const choices=game.moves({verbose:true});assert.ok(choices.length,'Academy smoke test needs a legal white move');const m=choices[0];assert.ok(game.move({from:m.from,to:m.to,promotion:m.promotion||'q'}))};
  const beginSearch=()=>{waitingForSearchReady=true;send('isready')};
  timer=setTimeout(()=>finish(new Error('Academy Stockfish 18 Lite timed out. stderr: '+stderr)),30000);
  engine.once('error',finish);
  engine.stderr.setEncoding('utf8');engine.stderr.on('data',chunk=>{stderr+=chunk});
  engine.stdout.setEncoding('utf8');engine.stdout.on('data',chunk=>{
-  buffer+=chunk;const lines=buffer.split(/\\r?\\n/);buffer=lines.pop()||'';
+  buffer+=chunk;const lines=buffer.split(/\r?\n/);buffer=lines.pop()||'';
   for(const raw of lines){const line=raw.trim();
    if(line==='uciok'){send('setoption name Threads value 1');send('setoption name Hash value 16');send('setoption name UCI_LimitStrength value true');send('setoption name UCI_Elo value 1320');send('isready')}
    else if(line==='readyok'){if(!initialized){initialized=true;makeWhiteMove();beginSearch()}else if(waitingForSearchReady){waitingForSearchReady=false;send('position fen '+game.fen());send('go movetime 250')}}
-   else if(line.startsWith('bestmove ')){const uci=line.split(/\\s+/)[1];assert.ok(uci&&uci!=='(none)','Academy Stockfish must return a move');assert.equal(game.turn(),'b');const move=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});assert.ok(move,'Academy Stockfish returned a legal move: '+uci);turns++;if(turns>=4){finish(null,{turns,lastMove:uci});return}makeWhiteMove();beginSearch()}
+   else if(line.startsWith('bestmove ')){const uci=line.split(/\s+/)[1];assert.ok(uci&&uci!=='(none)','Academy Stockfish must return a move');assert.equal(game.turn(),'b');const move=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});assert.ok(move,'Academy Stockfish returned a legal move: '+uci);turns++;if(turns>=4){finish(null,{turns,lastMove:uci});return}makeWhiteMove();beginSearch()}
   }
  });
  engine.once('exit',(code,signal)=>{if(!settled)finish(new Error('Academy Stockfish exited early (code='+code+', signal='+signal+'). stderr: '+stderr))});
