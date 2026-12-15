@@ -43,7 +43,7 @@ const islands=[
 ['راز ناگفته','آرمان و آذر بازی قدیمی او را می‌بینند. رادمان از اشتباه خود می‌گوید، بی‌آنکه آن را پنهان کند.','تجربه یعنی بتوانی از زخمت حرف بزنی، نه اینکه وانمود کنی زخمی نبوده.']
 ]}
 ];
-let current=null,stage=null,game=null,worker=null,selected=null,engineReady=false,engineBusy=false,uciBuffer='',engineTimer=null;
+let current=null,stage=null,game=null,worker=null,selected=null,engineReady=false,engineBusy=false,uciBuffer='',engineTimer=null,mentorPopupTimer=null;
 function progress(){try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{return{}}}
 function saveComplete(resultKey){const p=progress();p[current.id]=Array.isArray(p[current.id])?p[current.id]:[];if(!p[current.id].includes(stage.number))p[current.id].push(stage.number);p.results=p.results||{};p.results[current.id]=p.results[current.id]||{};p.results[current.id][stage.number]=resultKey;localStorage.setItem(storeKey,JSON.stringify(p))}
 function levelFor(island,n){if(island.id==='azar')return n===1||n===5?100:([24,32,42][n-2]||32);return Math.round(20+30*(n-1)/(island.stages.length-1))}
@@ -58,7 +58,7 @@ function renderHub(){
 function renderIsland(island){
  current=island;const p=progress(),done=p[island.id]||[];
  const host=$('legendaryIslandsView');host.hidden=false;const activeMatch=$('storyMatchView');if(activeMatch)activeMatch.hidden=true;
- host.innerHTML='<button class="back-btn" id="islandBack">→ بازگشت به اطلس</button><header class="island-detail island-'+island.tone+'"><div class="island-symbol">'+island.symbol+'</div><div><small>'+island.role+'</small><h1>'+island.title+'</h1><p>'+island.summary+'</p><b>'+done.length+' از '+island.stages.length+' ایستگاه داستانی</b></div></header><div class="life-route"><div class="life-route-line"></div>'+island.stages.map((s,n)=>{const level=levelFor(island,n+1),open=n===0||done.includes(n)||done.includes(n-1),loc=n<2?'خانه و آکادمی':(n<5?'مدرسه و سالن تمرین':(n<10?'خانه و مسیر مستقل':(n<15?'محل کار و تورنمنت داخلی':'سالن مسابقات')));return '<section class="route-stop '+(done.includes(n+1)?'is-complete':'')+' '+(!open?'is-locked':'')+'"><span class="route-stop-node">'+String(n+1).padStart(2,'0')+'</span><div class="route-stop-copy"><small>'+loc+' · ایستگاه '+(n+1)+' · قدرت حریف '+level+'/100</small><h3>'+s[0]+'</h3><p>'+s[1]+'</p><blockquote>'+s[2]+'</blockquote></div><button data-stage="'+(n+1)+'" '+(!open?'disabled':'')+'>'+(done.includes(n+1)?'تکرار مسابقه':open?'ورود به صحنه':'هنوز قفل است')+'</button></section>'}).join('')+'</div><p class="swipe-back-hint">برای بازگشت، از هر لبهٔ صفحه به سمت داخل بکش ←</p>';
+ host.innerHTML='<button class="back-btn" id="islandBack">→ بازگشت به اطلس</button><header class="island-detail island-'+island.tone+'"><div class="island-symbol">'+island.symbol+'</div><div><small>'+island.role+'</small><h1>'+island.title+'</h1><p>'+island.summary+'</p><b>'+done.length+' از '+island.stages.length+' ایستگاه داستانی</b></div></header><div class="life-route"><div class="life-route-line"></div>'+island.stages.map((s,n)=>{const level=levelFor(island,n+1),open=n===0||done.includes(n)||done.includes(n-1),loc=n<2?'خانه و آکادمی':(n<5?'مدرسه و سالن تمرین':(n<10?'خانه و مسیر مستقل':(n<15?'محل کار و تورنمنت داخلی':'سالن مسابقات')));return '<section class="route-stop '+(done.includes(n+1)?'is-complete':'')+' '+(!open?'is-locked':'')+'"><span class="route-stop-node">'+String(n+1).padStart(2,'0')+'</span><div class="route-stop-copy"><small>'+loc+' · ایستگاه '+(n+1)+'</small><h3>'+s[0]+'</h3><p>'+s[1]+'</p><blockquote>'+s[2]+'</blockquote></div><button data-stage="'+(n+1)+'" '+(!open?'disabled':'')+'>'+(done.includes(n+1)?'تکرار مسابقه':open?'ورود به صحنه':'هنوز قفل است')+'</button></section>'}).join('')+'</div><p class="swipe-back-hint">برای بازگشت، از هر لبهٔ صفحه به سمت داخل بکش ←</p>';
  $('islandBack').onclick=renderHub;
  host.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>beginStory(island,Number(b.dataset.stage)));
 }
@@ -78,7 +78,7 @@ function startMatch(){
  if(typeof Chess!=='function'){alert('کتابخانهٔ شطرنج بارگذاری نشده است.');return}
  game=new Chess();selected=null;engineReady=false;engineBusy=false;const v=matchView();
  ['homeView','legendaryIslandsView','armanStoryView','lessonView','legendView'].forEach(id=>{if($(id))$(id).hidden=true});
- v.hidden=false;v.innerHTML='<button id="matchExit" class="back-btn">→ خروج از مسابقه</button><header class="story-match-head"><small>'+current.name+' · '+stage.title+'</small><h1>مسابقهٔ کامل داستانی</h1><p>تو در نقش '+current.name+' بازی می‌کنی · سطح حریف مقابل: <b>'+stage.level+'/100</b> · سفید با توست.</p></header><div class="story-match-layout"><div class="story-board-wrap"><div id="storyBoard" class="story-board"></div><div class="story-match-status" id="storyMatchStatus">در حال آماده‌سازی حریف مقابل…</div><div class="story-match-controls"><button id="storyResign">تسلیم</button><button id="storyRestart">شروع دوباره</button></div></div><aside class="story-match-coach"><div id="storyCoachPortrait">'+(window.royalMentorFace?window.royalMentorFace(current.id,'calm','story-coach-face',current.name):'')+'</div><b>'+current.name+' در این مسابقه</b><p id="storyCoachLine">'+stage.line+'</p><small>بازی از وضعیت استاندارد آغاز می‌شود. همهٔ حرکت‌ها آزاد و نتیجه واقعی است.</small><ol id="storyMoveList"></ol></aside></div>';
+ v.hidden=false;v.innerHTML='<button id="matchExit" class="back-btn">→ خروج از مسابقه</button><header class="story-match-head"><small>'+current.name+' · '+stage.title+'</small><h1>مسابقهٔ کامل داستانی</h1><p>تو در نقش '+current.name+' بازی می‌کنی · سفید با توست.</p></header><div class="story-match-layout"><div class="story-board-wrap"><div id="storyBoard" class="story-board"></div><div class="story-match-status" id="storyMatchStatus">در حال آماده‌سازی حریف مقابل…</div><div class="story-match-controls"><button id="storyResign">تسلیم</button><button id="storyRestart">شروع دوباره</button></div></div><aside class="story-match-coach"><div id="storyCoachPortrait">'+(window.royalMentorFace?window.royalMentorFace(current.id,'calm','story-coach-face',current.name):'')+'</div><b>'+current.name+' در این مسابقه</b><p id="storyCoachLine">'+stage.line+'</p><small>بازی از وضعیت استاندارد آغاز می‌شود. همهٔ حرکت‌ها آزاد و نتیجه واقعی است.</small><ol id="storyMoveList"></ol></aside></div>';
  $('matchExit').onclick=()=>{stopEngine();v.hidden=true;renderIsland(current)};
  $('storyRestart').onclick=()=>{stopEngine();startMatch()};
  $('storyResign').onclick=()=>finishMatch('با تسلیم بازیکن');
@@ -101,12 +101,21 @@ function humanSquare(sq){
  if(selected){let move=game.move({from:selected,to:sq,promotion:'q'});if(move){selected=null;storyCoachReact('thinking','حرکتت ثبت شد؛ حالا پاسخ حریف را با دقت ببین.');drawBoard();if(game.game_over())return finishMatch();engineTurn();return}}
  if(piece&&piece.color==='w'){selected=sq;drawBoard()}
 }
-function storyCoachReact(mood,line){const host=$('storyCoachPortrait');if(host&&window.royalMentorFace)host.innerHTML=window.royalMentorFace(current.id,mood,'story-coach-face',current.name);const copy=$('storyCoachLine');if(copy)copy.textContent=line;}
+function showMentorPopup(mood,line){
+ let popup=$('storyMentorPopup');if(!popup){popup=document.createElement('div');popup.id='storyMentorPopup';popup.className='story-mentor-popup';popup.setAttribute('role','status');popup.setAttribute('aria-live','polite');document.body.appendChild(popup)}
+ const face=window.royalMentorFace?window.royalMentorFace(current.id,mood,'story-mentor-popup-face',current.name):'<span class="story-mentor-popup-fallback">♟</span>';
+ popup.innerHTML='<div class="story-mentor-popup-card">'+face+'<div class="story-mentor-popup-bubble"><b>'+current.name+'</b><p></p></div><button type="button" class="story-mentor-popup-close" aria-label="بستن گفت‌وگو">×</button></div>';
+ popup.querySelector('p').textContent=line;popup.hidden=false;popup.classList.remove('is-leaving');popup.querySelector('button').onclick=()=>{popup.hidden=true;clearTimeout(mentorPopupTimer)};
+ clearTimeout(mentorPopupTimer);mentorPopupTimer=setTimeout(()=>{popup.classList.add('is-leaving');setTimeout(()=>{if(popup.classList.contains('is-leaving'))popup.hidden=true},350)},6500);
+}
+function storyCoachReact(mood,line){const host=$('storyCoachPortrait');if(host&&window.royalMentorFace)host.innerHTML=window.royalMentorFace(current.id,mood,'story-coach-face',current.name);const copy=$('storyCoachLine');if(copy)copy.textContent=line;showMentorPopup(mood,line);}
 function launchEngine(){
  try{worker=new Worker('./engine/academy-stockfish18-worker.js')}catch(e){$('storyMatchStatus').textContent='آماده‌سازی حریف ناموفق بود: '+e.message;return}
  worker.onmessage=e=>{const raw=typeof e.data==='string'?e.data:e.data?.toString?.()||'';onEngineLine(raw)};
- worker.onerror=e=>{$('storyMatchStatus').textContent='خطا در آماده‌سازی حریف: '+(e.message||'بارگذاری ناموفق')};
+ worker.onerror=e=>{clearTimeout(engineTimer);engineReady=false;engineBusy=false;$('storyMatchStatus').textContent='بارگذاری حریف ناموفق بود. فایل‌های آفلاین موتور یا اجرای Web Worker را بررسی کن و مسابقه را دوباره آغاز کن.';stopEngine()};
+ worker.onmessageerror=()=>{$('storyMatchStatus').textContent='پاسخ موتور قابل خواندن نبود؛ مسابقه را دوباره آغاز کن.';stopEngine()};
  worker.postMessage('uci');
+ clearTimeout(engineTimer);engineTimer=setTimeout(()=>{if(!engineReady&&worker){$('storyMatchStatus').textContent='موتور در زمان مجاز آماده نشد. فایل‌های موتور یا اجرای Web Worker در این نسخه مشکل دارد؛ مسابقه را دوباره آغاز کن.';stopEngine()}},15000);
 }
 function onEngineLine(raw){
  uciBuffer+=raw+'\n';const lines=uciBuffer.split(/\r?\n/);uciBuffer=lines.pop()||'';
@@ -116,7 +125,7 @@ function onEngineLine(raw){
    if(stage.level<100){const elo=Math.round(1320+(stage.level-1)*(3190-1320)/99);worker.postMessage('setoption name UCI_LimitStrength value true');worker.postMessage('setoption name UCI_Elo value '+elo)}
    else worker.postMessage('setoption name UCI_LimitStrength value false');
    worker.postMessage('isready');
-  }else if(line==='readyok'){engineReady=true;$('storyMatchStatus').textContent='حریف مقابل آماده است؛ حرکت نخست با توست.'}
+  }else if(line==='readyok'){clearTimeout(engineTimer);engineReady=true;$('storyMatchStatus').textContent='حریف مقابل آماده است؛ حرکت نخست با توست.'}
   else if(line.startsWith('bestmove ')){engineBusy=false;clearTimeout(engineTimer);const u=line.split(/\s+/)[1];if(!u||u==='(none)'){finishMatch();continue}const move=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!move){$('storyMatchStatus').textContent='پاسخ حریف مقابل معتبر نبود؛ مسابقه متوقف شد.';stopEngine();continue}drawBoard();if(game.game_over())finishMatch();else{$('storyMatchStatus').textContent='نوبت توست.';storyCoachReact(game.in_check()?'surprised':'focused',game.in_check()?'حریف مقابل کیش داده؛ اول امنیت شاه را بررسی کن.':'این پاسخ حریف است؛ ببین چه خانه‌هایی را تحت فشار گذاشته است.');}}
  }
 }
@@ -126,23 +135,39 @@ function engineTurn(){
  worker.postMessage('position fen '+game.fen());
  const ms=stage.level===100?9000:Math.round(900+stage.level*65);
  worker.postMessage('go movetime '+ms);
- engineTimer=setTimeout(()=>{if(engineBusy){$('storyMatchStatus').textContent='حریف مقابل بیش از حد منتظر ماند؛ مسابقه را دوباره آغاز کن.';engineBusy=false}},Math.max(20000,ms+10000));
+ engineTimer=setTimeout(()=>{if(engineBusy){$('storyMatchStatus').textContent='پاسخ حریف به‌موقع نرسید. موتور متوقف شد؛ برای تلاش دوباره مسابقه را از نو آغاز کن.';stopEngine()}},Math.max(20000,ms+10000));
 }
 function stopEngine(){clearTimeout(engineTimer);if(worker){try{worker.postMessage('quit');worker.terminate()}catch{}worker=null}engineReady=false;engineBusy=false}
 function finishMatch(extra=''){
  stopEngine();const result=game.in_checkmate()?(game.turn()==='w'?'باخت شخصیت داستانی':'برد شخصیت داستانی'):game.in_draw()?'مساوی':extra||'بازی پایان یافت';
  const pgn=game.pgn();const playerWon=game.in_checkmate()&&game.turn()==='b';const resultKey=playerWon?'win':game.in_checkmate()?'loss':game.in_draw()?'draw':extra==='با تسلیم بازیکن'?'resigned':'finished';saveComplete(resultKey);
- const v=matchView();v.innerHTML='<button id="matchResultBack" class="back-btn">→ بازگشت به جزیره</button><div class="match-end-card"><span>♛</span><small>ROYAL CHESS · نتیجهٔ واقعی</small><h1>'+result+'</h1><p>'+current.name+' · '+stage.title+'</p><p>سطح حریف مقابل: '+stage.level+'/100 · حرکت‌ها: '+game.history().length+'</p><pre>'+pgn+'</pre>'+'<p class="story-retry-note">'+(playerWon?'پیروزی واقعی ثبت شد.':'نتیجهٔ واقعی ثبت شد؛ این تجربه هم بخشی از مسیر داستان است.')+'</p><button id="matchResultContinue">ادامهٔ داستان ←</button>'+'</div>';
+ const v=matchView();v.innerHTML='<button id="matchResultBack" class="back-btn">→ بازگشت به جزیره</button><div class="match-end-card"><span>♛</span><small>ROYAL CHESS · نتیجهٔ واقعی</small><h1>'+result+'</h1><p>'+current.name+' · '+stage.title+'</p><p>تعداد حرکت‌ها: '+game.history().length+'</p><pre>'+pgn+'</pre>'+'<p class="story-retry-note">'+(playerWon?'پیروزی واقعی ثبت شد.':'نتیجهٔ واقعی ثبت شد؛ این تجربه هم بخشی از مسیر داستان است.')+'</p><button id="matchResultContinue">ادامهٔ داستان ←</button>'+'</div>';
  $('matchResultBack').onclick=()=>renderIsland(current);$('matchResultContinue').onclick=()=>showScene('outro',result);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#openArmanStory');if(!b)return;e.preventDefault();e.stopImmediatePropagation();renderHub()},true);
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('mentor-face')){e.target.hidden=true;const p=e.target.parentElement;if(p){p.classList.add('portrait-fallback');const card=p.closest('.mentor-card');p.dataset.initials=card?.querySelector('.mentor-card-copy b')?.textContent?.trim()==='آرمان'?'آر':card?.querySelector('.mentor-card-copy b')?.textContent?.trim()==='آذر'?'آذ':'را'}}},true);
 
-// بازگشت با کشیدن انگشت از لبه‌های صفحه؛ سازگار با WebView اندروید
+// بازگشت یکپارچه با کشیدن انگشت از هر دو لبه؛ برای تمام صفحات آکادمی
 let edgeTouch=null;
-document.addEventListener('touchstart',e=>{if(!e.touches||e.touches.length!==1)return;const t=e.touches[0];edgeTouch={x:t.clientX,y:t.clientY,at:Date.now(),w:window.innerWidth}}, {passive:true});
-document.addEventListener('touchend',e=>{if(!edgeTouch||!e.changedTouches||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-edgeTouch.x,dy=t.clientY-edgeTouch.y,edge=edgeTouch.x<34||edgeTouch.x>edgeTouch.w-34;edgeTouch=null;if(!edge||Math.abs(dx)<76||Math.abs(dy)>65)return;const dialog=$('islandStoryDialog');if(dialog&&!dialog.hidden){dialog.hidden=true;renderIsland(current);return}const match=$('storyMatchView');if(match&&!match.hidden){const back=$('matchExit')||$('matchResultBack');if(back)back.click();return}const island=$('legendaryIslandsView');if(island&&!island.hidden){if(current)renderHub();else $('islandHubBack')?.click();return}}, {passive:true});
-window.addEventListener('popstate',()=>{const dialog=$('islandStoryDialog');if(dialog&&!dialog.hidden){dialog.hidden=true;renderIsland(current);return}const match=$('storyMatchView');if(match&&!match.hidden){$('matchExit')?.click();return}if(current)renderHub();else $('islandHubBack')?.click()});
+function academyEdgeBack(){
+ const popup=$('storyMentorPopup');if(popup&&!popup.hidden){popup.hidden=true;clearTimeout(mentorPopupTimer);return}
+ const dialog=$('islandStoryDialog');if(dialog&&!dialog.hidden){dialog.hidden=true;renderIsland(current);return}
+ const match=$('storyMatchView');if(match&&!match.hidden){const back=$('matchExit')||$('matchResultBack');if(back)back.click();return}
+ const island=$('legendaryIslandsView');if(island&&!island.hidden){if(current)renderHub();else $('islandHubBack')?.click();return}
+ const story=$('armanStoryView');if(story&&!story.hidden){$('storyBackHome')?.click();return}
+ const lesson=$('lessonView');if(lesson&&!lesson.hidden){$('backHome')?.click();return}
+ const legend=$('legendView');if(legend&&!legend.hidden){$('legendBack')?.click();return}
+}
+document.addEventListener('touchstart',e=>{if(!e.touches||e.touches.length!==1)return;const t=e.touches[0];edgeTouch={x:t.clientX,y:t.clientY,w:window.innerWidth}}, {passive:true});
+document.addEventListener('touchend',e=>{
+ if(!edgeTouch||!e.changedTouches||!e.changedTouches.length)return;
+ const t=e.changedTouches[0],dx=t.clientX-edgeTouch.x,dy=t.clientY-edgeTouch.y;
+ const fromLeft=edgeTouch.x<42&&dx>76,fromRight=edgeTouch.x>edgeTouch.w-42&&dx< -76;
+ edgeTouch=null;if((!fromLeft&&!fromRight)||Math.abs(dy)>70)return;
+ academyEdgeBack();
+},{passive:true});
+document.addEventListener('touchcancel',()=>{edgeTouch=null},{passive:true});
+window.addEventListener('popstate',academyEdgeBack);
 
 window.ROYAL_LEGENDARY_ISLANDS=islands;
 window.ROYAL_ACADEMY_STORY_API={startStage(stage){beginStory(islands[0],stage.id)}};

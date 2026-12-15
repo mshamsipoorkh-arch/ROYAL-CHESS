@@ -300,3 +300,19 @@ footer{color:#b89c8e;border-top-color:#e8d4b51a}
 .mentor-reaction.is-leaving{animation:mentorReactionExit .2s ease-in both}
 @media(max-width:560px){.mentor-reaction{top:auto;bottom:14px;right:10px;width:calc(100vw - 20px);grid-template-columns:86px minmax(0,1fr);gap:10px;padding:10px}.mentor-reaction-face{width:86px;height:108px}.mentor-reaction-copy p{font-size:13px;line-height:1.85}.mentor-reaction:after{right:80px;bottom:auto;top:-9px;transform:rotate(225deg)}}
 @media(prefers-reduced-motion:reduce){.mentor-reaction,.mentor-reaction.is-leaving{animation:none}}
+
+
+/* In-match mentor dialogue: portrait-led pop-up inspired by game character conversations. */
+.story-mentor-popup{position:fixed;z-index:1200;inset:auto 14px max(16px,env(safe-area-inset-bottom)) 14px;display:flex;justify-content:center;pointer-events:none;animation:storyMentorEnter .24s ease-out}
+.story-mentor-popup[hidden]{display:none}
+.story-mentor-popup.is-leaving{opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s}
+.story-mentor-popup-card{position:relative;display:flex;align-items:flex-end;gap:0;width:min(620px,100%);min-height:124px;padding:10px 44px 10px 10px;border:1px solid #e0c477;border-radius:18px;background:linear-gradient(115deg,#173a30 0%,#0c211d 62%,#35251d 100%);box-shadow:0 14px 42px #000b;pointer-events:auto}
+.story-mentor-popup-face{width:104px;height:132px;align-self:flex-end;flex:0 0 104px;background-size:300% 600%;border:1px solid #d6b76e;border-radius:13px 13px 7px 7px;box-shadow:0 5px 18px #0008}
+.story-mentor-popup-bubble{position:relative;align-self:center;flex:1;min-width:0;margin:0 12px;padding:13px 16px;border:1px solid #d9bd7b77;border-radius:14px;background:linear-gradient(145deg,#f5eddb,#e6d7b7);color:#2a2419;box-shadow:0 5px 16px #0005}
+.story-mentor-popup-bubble:before{content:"";position:absolute;right:-8px;top:28px;width:14px;height:14px;transform:rotate(45deg);background:#eee2c9;border-right:1px solid #d9bd7b77;border-top:1px solid #d9bd7b77}
+.story-mentor-popup-bubble b{display:block;margin-bottom:5px;color:#795725;font-size:12px}
+.story-mentor-popup-bubble p{margin:0;font-size:14px;font-weight:700;line-height:1.9;overflow-wrap:anywhere}
+.story-mentor-popup-close{position:absolute;top:7px;left:7px;width:28px;height:28px;border:1px solid #fff5;border-radius:50%;background:#0005;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.story-mentor-popup-fallback{width:104px;height:132px;display:grid;place-items:center;color:#e8cd88;font-size:56px}
+@keyframes storyMentorEnter{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.story-mentor-popup{inset:auto 8px max(10px,env(safe-area-inset-bottom)) 8px}.story-mentor-popup-card{min-height:102px;padding:8px 34px 8px 8px;border-radius:15px}.story-mentor-popup-face{width:78px;height:108px;flex-basis:78px}.story-mentor-popup-bubble{margin:0 8px;padding:10px 12px;border-radius:11px}.story-mentor-popup-bubble p{font-size:12px;line-height:1.8}.story-mentor-popup-bubble b{font-size:11px}.story-mentor-popup-close{width:24px;height:24px;font-size:17px}.story-mentor-popup-fallback{width:78px;height:108px;font-size:42px}}
