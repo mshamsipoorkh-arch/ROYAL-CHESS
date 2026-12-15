@@ -413,3 +413,12 @@ footer{color:#b89c8e;border-top-color:#e8d4b51a}
 .story-character-exits-left{animation:storyCharacterExitLeft .18s ease-in both!important}
 .story-character-exits-right{animation:storyCharacterExitRight .18s ease-in both!important}
 @media(prefers-reduced-motion:reduce){.story-character-exits-left,.story-character-exits-right{animation:none!important;opacity:0}}
+
+/* One narrator remains in frame; only the narrator's approved expression changes. */
+.story-expression-transition{animation:storyExpressionShift .15s ease-in both}
+@keyframes storyExpressionShift{50%{opacity:.35;transform:translateY(5px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.story-pop-scene{grid-template-columns:minmax(145px,.68fr) minmax(0,1.6fr)!important}
+.story-pop-scene.character-right{grid-template-columns:minmax(145px,.68fr) minmax(0,1.6fr)!important}
+.story-pop-scene.character-right .story-pop-character{order:0}
+.story-pop-scene.character-right .story-pop-copy{order:1}
+@media(prefers-reduced-motion:reduce){.story-expression-transition{animation:none}}
