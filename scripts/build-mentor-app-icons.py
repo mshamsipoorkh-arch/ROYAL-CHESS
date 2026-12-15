@@ -101,7 +101,7 @@ if android_res.exists():
         if verified is None or verified.get(f"{{{android_ns}}}icon") != "@mipmap/royal_chess_launcher":
             raise SystemExit("Android application launcher icon was not applied to the manifest")
         for folder in density_sizes:
-            if not (android_res / folder / "ic_launcher.png").is_file():
+            if not (android_res / folder / "royal_chess_launcher.png").is_file():
                 raise SystemExit(f"Missing generated Android launcher icon: {folder}/royal_chess_launcher.png")
         if not (adaptive_dir / "royal_chess_launcher.xml").is_file() or not (foreground_dir / "royal_chess_launcher_foreground.png").is_file():
             raise SystemExit("Android adaptive launcher icon resources were not generated")
