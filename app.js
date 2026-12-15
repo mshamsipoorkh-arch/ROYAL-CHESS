@@ -547,7 +547,7 @@
     if(closeArenaOverlay())return true;
     if(!gameScreen.hidden){leaveArena();return true;}
     if(academyScreen&&!academyScreen.hidden){
-      try{if(academyFrame?.contentWindow?.RoyalAcademyHandleBack?.()===true)return true;}catch(_){}
+      try{if($('academyFrame')?.contentWindow?.RoyalAcademyHandleBack?.()===true)return true;}catch(_){}
       closeAcademy();return true;
     }
     const homeActions=[
