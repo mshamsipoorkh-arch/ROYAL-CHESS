@@ -46,7 +46,7 @@ manifest = {
     "asset_count": len(entries),
     "assets": entries
 }
-MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"Extracted {len(entries)} image assets.")
 for item in entries:
     print(f'{item["archive_path"]} -> {item["path"]} ({item["bytes"]} bytes)')
