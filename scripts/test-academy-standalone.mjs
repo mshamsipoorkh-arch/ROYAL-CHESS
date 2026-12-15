@@ -111,8 +111,9 @@ assert.ok(islandController.includes("setoption name UCI_LimitStrength value true
 assert.ok(islandController.includes("game.pgn()")&&islandController.includes("saveComplete(resultKey)"),'completed story matches must save the real PGN and island progress');
 assert.ok(!islandController.includes('puzzleId'),'story islands must not depend on single-position puzzle IDs');
 assert.equal((islandController.match(/^\['/gm)||[]).length,33,'island curriculum must contain 20 Arman, 5 Azar and 8 Radman stages');
-assert.ok(islandController.includes("20+30*(n-1)/(island.stages.length-1)"),'ordinary island difficulty must scale from level 20 to a maximum of 50');
-assert.ok(islandController.includes("n===1||n===5?100"),'only Azar first and second finals may use level 100');
+assert.ok(islandController.includes("function levelFor(island,n){return 20}"),'every full story match must use exactly level 20');
+assert.ok(islandController.includes("setoption name UCI_Elo value 1320")&&islandController.includes("setoption name UCI_LimitStrength value true"),'story opponent must be hard-limited to the weakest supported Stockfish Elo');
+assert.ok(!islandController.includes("n===1||n===5?100")&&!islandController.includes("setoption name UCI_LimitStrength value false"),'no story stage may bypass the level-20 strength limit');
 assert.ok(islandController.includes('saveComplete(resultKey)'),'story progress must preserve the real result and continue without forcing a scripted loss');
 assert.ok(islandController.includes("prior==='win'"),'Azar story must branch if the player wins her first final');
 assert.ok(islandController.includes("class=\"atlas-island atlas-'+i.id+' atlas-'+i.tone+'\""),'island hub must render as an illustrated world atlas, not generic cards');
