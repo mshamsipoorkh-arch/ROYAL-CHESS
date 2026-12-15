@@ -78,7 +78,7 @@ function renderHub(){
 function renderIsland(island){
  current=island;const p=progress(),done=p[island.id]||[];
  const host=$('legendaryIslandsView');host.hidden=false;const activeMatch=$('storyMatchView');if(activeMatch)activeMatch.hidden=true;
- host.innerHTML='<button class="back-btn" id="islandBack">→ بازگشت به اطلس</button><header class="island-detail island-'+island.tone+'"><div class="island-symbol">'+island.symbol+'</div><div><small>'+island.role+'</small><h1>'+island.title+'</h1><p>'+island.summary+'</p><b>'+done.length+' از '+island.stages.length+' ایستگاه داستانی</b></div></header><div class="life-route"><div class="life-route-line"></div>'+island.stages.map((s,n)=>{const level=levelFor(island,n+1),open=n===0||done.includes(n)||done.includes(n-1),loc=n<2?'خانه و آکادمی':(n<5?'مدرسه و سالن تمرین':(n<10?'خانه و مسیر مستقل':(n<15?'محل کار و تورنمنت داخلی':'سالن مسابقات')));return '<section class="route-stop '+(done.includes(n+1)?'is-complete':'')+' '+(!open?'is-locked':'')+'"><span class="route-stop-node">'+String(n+1).padStart(2,'0')+'</span><div class="route-stop-copy"><small>'+loc+' · ایستگاه '+(n+1)+'</small><h3>'+s[0]+'</h3><p>'+s[1]+'</p><blockquote>'+s[2]+'</blockquote></div><button data-stage="'+(n+1)+'" '+(!open?'disabled':'')+'>'+(done.includes(n+1)?'تکرار مسابقه':open?'ورود به صحنه':'هنوز قفل است')+'</button></section>'}).join('')+'</div><p class="swipe-back-hint">برای بازگشت، از هر لبهٔ صفحه به سمت داخل بکش ←</p>';
+ host.innerHTML='<button class="back-btn" id="islandBack">→ بازگشت به اطلس</button><header class="island-detail island-'+island.tone+'"><div class="island-symbol">'+island.symbol+'</div><div><small>'+island.role+'</small><h1>'+island.title+'</h1><p>'+island.summary+'</p><b>'+done.length+' از '+island.stages.length+' ایستگاه داستانی</b></div></header><div class="life-route"><div class="life-route-line"></div>'+island.stages.map((s,n)=>{const level=levelFor(island,n+1),open=n===0||done.includes(n)||done.includes(n-1),loc=n<2?'خانه و آکادمی':(n<5?'مدرسه و سالن تمرین':(n<10?'خانه و مسیر مستقل':(n<15?'محل کار و تورنمنت داخلی':'سالن مسابقات')));return '<section class="route-stop '+(done.includes(n+1)?'is-complete':'')+' '+(!open?'is-locked':'')+'"><span class="route-stop-node">'+String(n+1).padStart(2,'0')+'</span><div class="route-stop-copy"><small>'+loc+' · ایستگاه '+(n+1)+'</small><h3>'+s[0]+'</h3><span class="route-stop-teaser">روایت این بخش را با استاد دنبال کن.</span></div><button data-stage="'+(n+1)+'" '+(!open?'disabled':'')+'>'+(done.includes(n+1)?'تکرار مسابقه':open?'ورود به صحنه':'هنوز قفل است')+'</button></section>'}).join('')+'</div><p class="swipe-back-hint">برای بازگشت، از هر لبهٔ صفحه به سمت داخل بکش ←</p>';
  $('islandBack').onclick=renderHub;
  host.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>beginStory(island,Number(b.dataset.stage)));
 }
@@ -87,11 +87,25 @@ function showScene(phase,result=''){
  if(phase==='outro'){const activeMatch=$('storyMatchView');if(activeMatch)activeMatch.hidden=true}
  let layer=$('islandStoryDialog');if(!layer){layer=document.createElement('div');layer.id='islandStoryDialog';layer.className='island-dialog';document.body.appendChild(layer)}
  const person=current.name;
- const face=window.royalMentorFace?window.royalMentorFace(current.id,phase==='intro'?'calm':(result==='برد شخصیت داستانی'?'smiling':'reflective'),'island-dialog-face',person):'';
- let storyText=stage.story,lineText=stage.line;if(phase==='intro'){storyText=(storyOpenings[current.id]||'')+'\\n\\n'+storyText;}
- if(current.id==='azar'&&stage.number===15&&phase==='outro'){if(result==='برد شخصیت داستانی'){storyText='آذر برخلاف انتظار، فینال سال نخست را برد. پیروزی‌اش واقعی است؛ اما او می‌خواهد بفهمد چگونه در لحظه‌های دشوار، آرامش و تمرکزش را حفظ کرد.';lineText='بردن پایان پرسش نیست؛ حالا باید بفهمی چه چیزی تو را در لحظهٔ سخت، سرپا نگه داشت.';}else if(result==='باخت شخصیت داستانی'){storyText='آذر فینال سال نخست را باخت. هیچ‌کس شکستش را کوچک نمی‌کند؛ او فرصت دارد بازی را بازبینی کند و راه بازگشتش را خودش انتخاب کند.';lineText='شکست را پنهان نکن؛ اما اجازه هم نده آخرین کلمهٔ داستانت باشد.';}else{storyText='فینال سال نخست بدون برنده پایان یافت. آذر تصمیم می‌گیرد بازی را دوباره بررسی کند و برای سال بعد آماده شود.';lineText='گاهی نتیجه قطعی نیست؛ چیزی که می‌ماند، کیفیت تصمیم‌های توست.';}}
- layer.innerHTML='<div class="island-dialog-card"><small>ROYAL CHESS · '+(phase==='intro'?'پیش‌درآمد داستان':'پایان مسابقه')+'</small><div class="island-dialog-mentor">'+face+'<div><h2>'+person+' · '+stage.title+'</h2><p>'+storyText+'</p></div></div><blockquote>'+lineText+'</blockquote>'+(result?'<p class="match-result">'+result+'</p>':'')+'<button id="islandDialogContinue">'+(phase==='intro'?'ورود به مسابقهٔ کامل':'بازگشت به جزیره')+' ←</button></div>';
- layer.hidden=false;$('islandDialogContinue').onclick=()=>{layer.hidden=true;if(phase==='intro')startMatch();else renderIsland(current)};
+ let storyText=stage.story,lineText=stage.line;
+ if(current.id==='azar'&&stage.number===15&&phase==='outro'){
+  if(result==='برد شخصیت داستانی'){storyText='آذر برخلاف انتظار، فینال سال نخست را برد. پیروزی‌اش واقعی است؛ اما او می‌خواهد بفهمد چگونه در لحظه‌های دشوار، آرامش و تمرکزش را حفظ کرد.';lineText='بردن پایان پرسش نیست؛ حالا باید بفهمی چه چیزی تو را در لحظهٔ سخت، سرپا نگه داشت.'}
+  else if(result==='باخت شخصیت داستانی'){storyText='آذر فینال سال نخست را باخت. هیچ‌کس شکستش را کوچک نمی‌کند؛ او فرصت دارد بازی را بازبینی کند و راه بازگشتش را خودش انتخاب کند.';lineText='شکست را پنهان نکن؛ اما اجازه هم نده آخرین کلمهٔ داستانت باشد.'}
+  else{storyText='فینال سال نخست بدون برنده پایان یافت. آذر تصمیم می‌گیرد بازی را دوباره بررسی کند و برای سال بعد آماده شود.';lineText='گاهی نتیجه قطعی نیست؛ چیزی که می‌ماند، کیفیت تصمیم‌های توست.'}
+ }
+ const pages=phase==='intro'?[{text:storyOpenings[current.id]||stage.story,line:'بذار قصه‌اش را از اول برایت تعریف کنم.'},{text:stage.story,line:stage.line}]:[{text:storyText,line:lineText}];
+ let page=0;
+ const draw=()=>{
+  const item=pages[page],side=page%2===0?'left':'right';
+  const mood=phase==='intro'?(page===0?'calm':'reflective'):(result==='برد شخصیت داستانی'?'smiling':'reflective');
+  const face=window.royalMentorFace?window.royalMentorFace(current.id,mood,'island-dialog-face',person):'';
+  const last=page===pages.length-1;
+  layer.innerHTML='<div class="island-dialog-card story-pop-card '+(side==='left'?'mentor-enters-left':'mentor-enters-right')+'"><div class="story-pop-top"><small>ROYAL CHESS · '+(phase==='intro'?'روایت زندگی':'پس از مسابقه')+'</small><span>'+(page+1)+' / '+pages.length+'</span></div><div class="story-pop-scene '+(side==='right'?'character-right':'character-left')+'"><div class="story-pop-character">'+face+'<b>'+person+'</b></div><div class="story-pop-copy"><h2>'+stage.title+'</h2><p>'+item.text+'</p><blockquote>'+item.line+'</blockquote></div></div>'+(result?'<p class="match-result">'+result+'</p>':'')+'<div class="story-pop-controls">'+(page>0?'<button class="story-pop-prev" id="islandDialogPrev">قبلی</button>':'<span></span>')+'<button id="islandDialogContinue">'+(last?(phase==='intro'?'ورود به مسابقهٔ کامل':'بازگشت به جزیره'):'بعدی ←')+'</button></div></div>';
+  layer.hidden=false;
+  const prev=$('islandDialogPrev');if(prev)prev.onclick=()=>{page=Math.max(0,page-1);draw()};
+  $('islandDialogContinue').onclick=()=>{if(!last){page++;draw();return}layer.hidden=true;if(phase==='intro')startMatch();else renderIsland(current)};
+ };
+ draw();
 }
 function matchView(){let v=$('storyMatchView');if(!v){v=document.createElement('section');v.id='storyMatchView';v.className='view story-match-view';$('homeView').parentNode.insertBefore(v,$('homeView').nextSibling)}return v}
 function startMatch(){
