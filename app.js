@@ -7,7 +7,7 @@
   const files='abcdefgh';
   let game=null,selected=null,legal=[],flipped=false,lastMove=null;
   let playerColor=localStorage.getItem('royal.color')==='b'?'b':'w';
-  let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1,engineJobKind='idle',engineSearchTimer=null,engineInitTimer=null,engineRecoveryAttempts=0,engineAwaitingSearchReady=false,queuedEngineFen=null;
+  let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1,engineJobKind='idle',engineSearchTimer=null,engineInitTimer=null,engineRecoveryAttempts=0,engineAwaitingSearchReady=false,queuedEngineFen=null,configuredEngineSkill=null,engineOptionsDirty=false;
   let reviewPosition=null,reviewMoves=[],reviewIndex=0,analysisQueue=[],analysisRunning=false,analysisCurrent=null,analysisResults=[],analysisTimer=null;
   let skill=Number(localStorage.getItem('royal.level')||(localStorage.getItem('royal.skill')?((Number(localStorage.getItem('royal.skill'))-1)*5+1):1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';
   function readSavedSkill(){const value=Number(localStorage.getItem('royal.level'));return Number.isInteger(value)&&value>=1&&value<=100?value:null;}
@@ -20,11 +20,13 @@
   function weakMoveChance(){return skill>=41?0:Math.max(.04,.88-((skill-1)/39)*.84);}
   function engineThinkTime(){return Math.round(220+skill*14);}
   function applyEngineDifficulty(){
-    if(!engine)return;
+    if(!engine||configuredEngineSkill===skill)return;
     engine.postMessage('setoption name Skill Level value '+engineSkill());
     engine.postMessage('setoption name UCI_LimitStrength value '+(skill>=41?'true':'false'));
     if(skill>=41)engine.postMessage('setoption name UCI_Elo value '+engineElo());
     engine.postMessage('setoption name MultiPV value 1');
+    configuredEngineSkill=skill;
+    engineOptionsDirty=true;
   }
   function levelTitle(n){const band=Math.min(20,Math.ceil(n/5));return difficultyName[band]||'پیشرفته';}
   function status(text,ok=false){engineStatus.textContent=text;engineStatus.dataset.ready=ok?'true':'false';}
@@ -35,8 +37,8 @@
       const initializingEngine=engine=new Worker(new URL('./engine/runtime/stockfish.js',document.baseURI),{type:'classic'});
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
-        if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');applyEngineDifficulty();engine.postMessage('isready');return;}
-        if(line==='readyok'){if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}engineReady=true;status('هوش مصنوعی آماده است',true);if(engineAwaitingSearchReady){engineAwaitingSearchReady=false;startQueuedEngineSearch();return;}if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
+        if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');configuredEngineSkill=null;applyEngineDifficulty();engine.postMessage('isready');return;}
+        if(line==='readyok'){engineOptionsDirty=false;if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}engineReady=true;status('هوش مصنوعی آماده است',true);if(engineAwaitingSearchReady){engineAwaitingSearchReady=false;startQueuedEngineSearch();return;}if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
         if(line.startsWith('info ')){
           const depth=line.match(/\bdepth (\d+)/),cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/);
           if(depth&&engineThinking){status('هوش مصنوعی در حال فکر · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
@@ -359,14 +361,14 @@
     }
     if(!engine||!engineReady){enginePending=true;status('در انتظار آماده‌شدن هوش مصنوعی…');return;}
     applyEngineDifficulty();
-    engineThinking=true;engineJobKind='move';queuedEngineFen=game.fen();engineAwaitingSearchReady=true;
+    engineThinking=true;engineJobKind='move';queuedEngineFen=game.fen();
     status('ربات خشمگین در حال فکرکردن',true);
-    // Synchronize after option changes before each search. This prevents a new
-    // search from racing a pending UCI option/readiness command on mobile WebView.
-    engine.postMessage('isready');
-    armEngineSearchWatchdog(searchEpoch);
+    // UCI options need a readiness barrier only when the selected difficulty changes.
+    // Reusing the already-configured worker avoids an unnecessary round trip on every turn.
+    if(engineOptionsDirty){engineAwaitingSearchReady=true;engine.postMessage('isready');armEngineSearchWatchdog(searchEpoch);}
+    else{engineAwaitingSearchReady=false;startQueuedEngineSearch();}
   }
-  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to,color:last.color,san:last.san};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();initEngine();}
+  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to,color:last.color,san:last.san};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();}
   function squareName(r,c){return files[c]+(8-r);}
   function renderMoveHistory(){
     if(!moveHistoryEl||!game)return;
@@ -522,6 +524,7 @@
     if(savePrefs){const storedSkill=readSavedSkill();if(storedSkill!==null)skill=storedSkill;}
     $('difficulty').value=String(skill);$('playerColor').value=playerColor;$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);
     if(engine&&engineReady)applyEngineDifficulty();
+    else if(!engine&&!engineInitTimer)initEngine();
     document.body.classList.add('arena-active');
     window.scrollTo({top:0,behavior:'instant'});
     fresh();
