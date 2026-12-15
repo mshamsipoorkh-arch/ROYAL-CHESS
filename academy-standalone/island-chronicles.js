@@ -83,6 +83,35 @@ function renderIsland(island){
  host.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>beginStory(island,Number(b.dataset.stage)));
 }
 function beginStory(island,n){current=island;stage={number:n,title:island.stages[n-1][0],story:island.stages[n-1][1],line:island.stages[n-1][2],level:levelFor(island,n)};if(island.id==='azar'&&n===16){const prior=progress().results?.azar?.[15];if(prior==='win'){stage.story='آذر برخلاف انتظار، فینال سال نخست را برد. او چند روز از سالن فاصله می‌گیرد تا بفهمد چگونه توانسته زیر فشار، به بازی خودش وفادار بماند.';stage.line='پیروزی هم ارزش بازبینی دارد؛ ببین چه چیزی تو را در لحظهٔ دشوار آرام نگه داشت.';}else{stage.story='آذر پس از شکست فینال، چند روز از سالن فاصله می‌گیرد. رادمان به دیدنش می‌رود و بدون نصیحت کنارش می‌ماند.';stage.line='بازگشت را نمی‌شود به کسی بدهکار بود؛ تصمیمش با خود آذر است.';}}showScene('intro')}
+function storyMood(text,phase,result){
+ const t=String(text||'');
+ if(phase==='outro')return result==='برد شخصیت داستانی'?'victory':'reflective';
+ if(/قهرمان|قهرمانی|برد|پیروز|لبخند|شوق|خوشحال|افتخار/.test(t))return 'victory';
+ if(/عصبانی|اعتراض|بی‌عدالتی|خشم|ظلم|ناراحت|دلخور|شرمندگی/.test(t))return 'reflective';
+ if(/شکست|باخت|گریه|تنها|سکوت|دلتنگ|ناامید/.test(t))return 'thinking';
+ if(/مسابقه|فینال|فشار|اضطراب|ترس|نگران/.test(t))return 'surprised';
+ if(/فکر|تحلیل|تصمیم|محاسبه|بررسی|تمرین|اشتباه/.test(t))return 'focused';
+ if(/لبخند|دوست|پدر|هدیه|خانه|آغاز/.test(t))return 'smiling';
+ return 'calm';
+}
+function storyLocation(id,n){
+ if(id==='azar'&&n<=6)return 'home';
+ if(id==='azar'&&n<=10)return 'school';
+ if(id==='arman'&&n<=8)return 'academy';
+ if(id==='arman'&&n<=14)return 'office';
+ if(id==='radman'&&n<=3)return 'workshop';
+ if(n>=15)return 'tournament';
+ if(n>=10)return 'office';
+ if(n>=6)return 'school';
+ return 'home';
+}
+function splitStoryBeats(text,maxBeats=3){
+ const sentences=(String(text||'').match(/[^.!؟]+[.!؟]?/g)||[String(text||'')]).map(x=>x.trim()).filter(Boolean);
+ if(sentences.length<=maxBeats)return sentences;
+ const out=[];const per=Math.ceil(sentences.length/maxBeats);
+ for(let i=0;i<sentences.length;i+=per)out.push(sentences.slice(i,i+per).join(' '));
+ return out;
+}
 function showScene(phase,result=''){
  if(phase==='outro'){const activeMatch=$('storyMatchView');if(activeMatch)activeMatch.hidden=true}
  let layer=$('islandStoryDialog');if(!layer){layer=document.createElement('div');layer.id='islandStoryDialog';layer.className='island-dialog';document.body.appendChild(layer)}
@@ -93,14 +122,17 @@ function showScene(phase,result=''){
   else if(result==='باخت شخصیت داستانی'){storyText='آذر فینال سال نخست را باخت. هیچ‌کس شکستش را کوچک نمی‌کند؛ او فرصت دارد بازی را بازبینی کند و راه بازگشتش را خودش انتخاب کند.';lineText='شکست را پنهان نکن؛ اما اجازه هم نده آخرین کلمهٔ داستانت باشد.'}
   else{storyText='فینال سال نخست بدون برنده پایان یافت. آذر تصمیم می‌گیرد بازی را دوباره بررسی کند و برای سال بعد آماده شود.';lineText='گاهی نتیجه قطعی نیست؛ چیزی که می‌ماند، کیفیت تصمیم‌های توست.'}
  }
- const sentences=(storyText.match(/[^.!؟]+[.!؟]?/g)||[storyText]).map(x=>x.trim()).filter(Boolean),cut=Math.max(1,Math.ceil(sentences.length/2)),firstHalf=sentences.slice(0,cut).join(' '),secondHalf=sentences.slice(cut).join(' ');const pages=phase==='intro'?(stage.number===1?[{text:storyOpenings[current.id]||storyText,line:'بذار قصه‌اش را از اول برایت تعریف کنم.'},{text:storyText,line:stage.line}]:[{text:firstHalf||storyText,line:'این فقط بخشی از ماجراست؛ ادامه‌اش را ببین.'},{text:secondHalf||stage.line,line:stage.line}]):[{text:storyText,line:lineText}];
- let page=0;
+ let beats=phase==='intro'?splitStoryBeats(storyText,3):[storyText];
+ if(phase==='intro'&&stage.number===1)beats=[storyOpenings[current.id]||storyText,...beats];
+ const pages=beats.map((text,i)=>({text,line:i===beats.length-1?lineText:(i===0?'این قصه از یک لحظهٔ کوچک شروع شد؛ اما مسیرش خیلی دورتر می‌رود.':'هر اتفاق، انتخاب بعدی را دشوارتر می‌کند.')})); 
+ let page=0,previousSpeaker=null;
+ const escapeText=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const draw=()=>{
   const item=pages[page],side=page%2===0?'left':'right';
-  const mood=phase==='intro'?(page===0?'calm':'reflective'):(result==='برد شخصیت داستانی'?'smiling':'reflective');
+  const mood=storyMood(item.text,phase,result);
   const face=window.royalMentorFace?window.royalMentorFace(current.id,mood,'island-dialog-face',person):'';
-  const last=page===pages.length-1;
-  layer.innerHTML='<div class="island-dialog-card story-pop-card '+(side==='left'?'mentor-enters-left':'mentor-enters-right')+'"><div class="story-pop-top"><small>ROYAL CHESS · '+(phase==='intro'?'روایت زندگی':'پس از مسابقه')+'</small><span>'+(page+1)+' / '+pages.length+'</span></div><div class="story-pop-scene '+(side==='right'?'character-right':'character-left')+'"><div class="story-pop-character">'+face+'<b>'+person+'</b></div><div class="story-pop-copy"><h2>'+stage.title+'</h2><p>'+item.text+'</p><blockquote>'+item.line+'</blockquote></div></div>'+(result?'<p class="match-result">'+result+'</p>':'')+'<div class="story-pop-controls">'+(page>0?'<button class="story-pop-prev" id="islandDialogPrev">قبلی</button>':'<span></span>')+'<button id="islandDialogContinue">'+(last?(phase==='intro'?'ورود به مسابقهٔ کامل':'بازگشت به جزیره'):'بعدی ←')+'</button></div></div>';
+  const last=page===pages.length-1,location=storyLocation(current.id,stage.number);
+  layer.innerHTML='<div class="island-dialog-card story-pop-card '+(side==='left'?'mentor-enters-left':'mentor-enters-right')+'"><div class="story-pop-top"><small>ROYAL CHESS · '+(phase==='intro'?'روایت زندگی':'پس از مسابقه')+'</small><span>'+(page+1)+' / '+pages.length+'</span></div><div class="story-pop-stage scene-'+location+'"><div class="story-pop-scene '+(side==='right'?'character-right':'character-left')+'"><div class="story-pop-character">'+face+'<b>'+escapeText(person)+'</b></div><div class="story-pop-copy"><small class="story-pop-emotion">'+({calm:'آرام',smiling:'خوشحال',focused:'متمرکز',thinking:'متفکر',surprised:'غافلگیر',reflective:'متأثر',victory:'پیروزمند'}[mood]||'روایت')+'</small><h2>'+escapeText(stage.title)+'</h2><div class="story-pop-bubble"><p>'+escapeText(item.text)+'</p></div><blockquote>'+escapeText(item.line)+'</blockquote></div></div></div>'+(result?'<p class="match-result">'+escapeText(result)+'</p>':'')+'<div class="story-pop-controls">'+(page>0?'<button class="story-pop-prev" id="islandDialogPrev">قبلی</button>':'<span></span>')+'<button id="islandDialogContinue">'+(last?(phase==='intro'?'ورود به مسابقهٔ کامل':'بازگشت به جزیره'):'بعدی ←')+'</button></div></div>';
   layer.hidden=false;
   const prev=$('islandDialogPrev');if(prev)prev.onclick=()=>{page=Math.max(0,page-1);draw()};
   $('islandDialogContinue').onclick=()=>{if(!last){page++;draw();return}layer.hidden=true;if(phase==='intro')startMatch();else renderIsland(current)};
