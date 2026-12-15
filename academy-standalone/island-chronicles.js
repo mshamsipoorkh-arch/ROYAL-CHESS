@@ -59,9 +59,9 @@ const islands=[
 ]}
 ];
 const storyOpenings={
- arman:'آرمان در خانواده‌ای ثروتمند بزرگ شد و از کودکی به آکادمی شطرنج رفت؛ اما برای او احترام به آدم‌ها از جایگاه و دارایی‌شان مهم‌تر بود. ماجراجویی و عشق به شطرنج باعث شد مدیریت اموال خانواده را کنار بگذارد و زندگی مستقلی بسازد. او مدتی بعد کارمند سادهٔ یک شرکت شد، میان همکارانش تورنمنت راه انداخت و نمایندهٔ همان جمع در مسابقات رسمی شد. داستان آرمان دربارهٔ انتخاب آزاد و ساختن فرصت برابر است.',
- azar:'آذر کودکی بود که دلش عروسک می‌خواست. پدرش پول خرید عروسک را نداشت و به‌جایش یک صفحهٔ شطرنج به او هدیه داد؛ هدیه‌ای که ابتدا دلخوری آورد، اما خیلی زود به همه‌چیز آذر تبدیل شد. از بازی‌های ساده با پدر تا شکست فینال و بازگشت یک‌سال بعد، این داستان دربارهٔ عشقی است که از دل کمبود شروع شد و با پشتکار شکل گرفت.',
- radman:'رادمان کارگر ساختمان بود؛ روزهای سخت و طولانی داشت و برای استراحت و خوابش هم باید حساب‌شده وقت می‌گذاشت. با این حال هر روز یک ساعت برای یادگیری شطرنج کنار می‌گذاشت. بارها به‌خاطر لباس ساده و سهمیه‌های محدود از ورود به بعضی رقابت‌ها کنار گذاشته شد. بعدها تصمیم گرفت آکادمی‌ای بسازد که در آن هیچ‌کس به‌خاطر لباس یا درآمدش پشت در نماند. مسیر او از یک صفحهٔ کوچک تا ساختن جایی برای همه ادامه پیدا می‌کند.'
+ arman:'من در خانواده‌ای ثروتمند بزرگ شدم و از کودکی به آکادمی شطرنج رفتم؛ اما برای من احترام به آدم‌ها از جایگاه و دارایی‌شان مهم‌تر بود. ماجراجویی و عشق به شطرنج باعث شد مدیریت اموال خانواده را کنار بگذارم و زندگی مستقلی بسازم. مدتی بعد کارمند سادهٔ یک شرکت شدم، میان همکارانم تورنمنت راه انداختم و نمایندهٔ همان جمع در مسابقات رسمی شدم. این داستان، مسیر انتخاب‌های من است.',
+ azar:'من کودکی بودم که دلم عروسک می‌خواست. پدرم پول خرید عروسک را نداشت و به‌جایش یک صفحهٔ شطرنج به من هدیه داد؛ هدیه‌ای که اول دلخورم کرد، اما خیلی زود به همه‌چیزم تبدیل شد. از بازی‌های ساده با پدرم تا شکست فینال و بازگشتم یک‌سال بعد، این قصه دربارهٔ عشقی است که از دل کمبود شروع شد و با پشتکار شکل گرفت.',
+ radman:'من کارگر ساختمان بودم؛ روزهای سخت و طولانی داشتم و برای استراحت و خوابم هم باید حساب‌شده وقت می‌گذاشتم. با این حال هر روز یک ساعت برای یادگیری شطرنج کنار می‌گذاشتم. بارها به‌خاطر لباس ساده و سهمیه‌های محدود از ورود به بعضی رقابت‌ها کنار گذاشته شدم. بعدها تصمیم گرفتم آکادمی‌ای بسازم که در آن هیچ‌کس به‌خاطر لباس یا درآمدش پشت در نماند. این مسیر من است.'
 };
 let current=null,stage=null,game=null,worker=null,selected=null,engineReady=false,engineBusy=false,uciBuffer='',engineTimer=null,mentorPopupTimer=null;
 function progress(){try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{return{}}}
@@ -83,6 +83,22 @@ function renderIsland(island){
  host.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>beginStory(island,Number(b.dataset.stage)));
 }
 function beginStory(island,n){current=island;stage={number:n,title:island.stages[n-1][0],story:island.stages[n-1][1],line:island.stages[n-1][2],level:levelFor(island,n)};if(island.id==='azar'&&n===16){const prior=progress().results?.azar?.[15];if(prior==='win'){stage.story='آذر برخلاف انتظار، فینال سال نخست را برد. او چند روز از سالن فاصله می‌گیرد تا بفهمد چگونه توانسته زیر فشار، به بازی خودش وفادار بماند.';stage.line='پیروزی هم ارزش بازبینی دارد؛ ببین چه چیزی تو را در لحظهٔ دشوار آرام نگه داشت.';}else{stage.story='آذر پس از شکست فینال، چند روز از سالن فاصله می‌گیرد. رادمان به دیدنش می‌رود و بدون نصیحت کنارش می‌ماند.';stage.line='بازگشت را نمی‌شود به کسی بدهکار بود؛ تصمیمش با خود آذر است.';}}showScene('intro')}
+function firstPersonStory(text){
+ let t=String(text||'');
+ const name=current?.name||'';
+ const replacements=[
+  [new RegExp(name+'‌ها','g'),'من'],[new RegExp(name+'ها','g'),'من'],
+  [new RegExp(name+'(?![\u0600-\u06FF])','g'),'من'],
+  [/پدرش/g,'پدرم'],[/مادرش/g,'مادرم'],[/خانواده‌اش/g,'خانواده‌ام'],[/خانه‌اش/g,'خانه‌ام'],[/دفترچه‌اش/g,'دفترچه‌ام'],[/دست‌هایش/g,'دست‌هایم'],[/خودش/g,'خودم'],[/او\b/g,'من']
+ ];
+ for(const [re,to] of replacements)t=t.replace(re,to);
+ const verbs=[
+  [/می‌خواست/g,'می‌خواستم'],[/می‌توانست/g,'می‌توانستم'],[/می‌کرد/g,'می‌کردم'],[/می‌رفت/g,'می‌رفتم'],[/می‌دید/g,'می‌دیدم'],[/می‌آمد/g,'می‌آمدم'],[/می‌ماند/g,'می‌ماندم'],[/می‌گفت/g,'می‌گفتم'],[/می‌فهمید/g,'می‌فهمیدم'],[/می‌نشست/g,'می‌نشستم'],[/می‌رسید/g,'می‌رسیدم'],[/می‌گذاشت/g,'می‌گذاشتم'],[/می‌نوشت/g,'می‌نوشتم'],
+  [/تصمیم گرفت/g,'تصمیم گرفتم'],[/شرکت کرد/g,'شرکت کردم'],[/آشنا شد/g,'آشنا شدم'],[/برگشت/g,'برگشتم'],[/بازگشت/g,'بازگشتم'],[/شروع کرد/g,'شروع کردم'],[/یاد گرفت/g,'یاد گرفتم'],[/یاد می‌گرفت/g,'یاد می‌گرفتم'],[/فهمید/g,'فهمیدم'],[/دید/g,'دیدم'],[/گفت/g,'گفتم'],[/خواست/g,'خواستم'],[/شد/g,'شدم'],[/بود/g,'بودم'],[/داشت/g,'داشتم'],[/کرد/g,'کردم'],[/رفت/g,'رفتم'],[/آمد/g,'آمدم'],[/نشست/g,'نشستم'],[/آورد/g,'آوردم'],[/ماند/g,'ماندم'],[/ساخت/g,'ساختم'],[/برد/g,'بردم'],[/باخت/g,'باختم'],[/نوشت/g,'نوشتم'],[/گذاشت/g,'گذاشتم']
+ ];
+ for(const [re,to] of verbs)t=t.replace(re,to);
+ return t;
+}
 function storyMood(text,phase,result){
  const t=String(text||'');
  if(phase==='outro')return result==='برد شخصیت داستانی'?'victory':'reflective';
@@ -122,19 +138,19 @@ function showScene(phase,result=''){
   else if(result==='باخت شخصیت داستانی'){storyText='آذر فینال سال نخست را باخت. هیچ‌کس شکستش را کوچک نمی‌کند؛ او فرصت دارد بازی را بازبینی کند و راه بازگشتش را خودش انتخاب کند.';lineText='شکست را پنهان نکن؛ اما اجازه هم نده آخرین کلمهٔ داستانت باشد.'}
   else{storyText='فینال سال نخست بدون برنده پایان یافت. آذر تصمیم می‌گیرد بازی را دوباره بررسی کند و برای سال بعد آماده شود.';lineText='گاهی نتیجه قطعی نیست؛ چیزی که می‌ماند، کیفیت تصمیم‌های توست.'}
  }
- let beats=phase==='intro'?splitStoryBeats(storyText,3):[storyText];
- if(phase==='intro'&&stage.number===1)beats=[storyOpenings[current.id]||storyText,...beats];
+ let beats=phase==='intro'?splitStoryBeats(firstPersonStory(storyText),3):[firstPersonStory(storyText)];
+ if(phase==='intro'&&stage.number===1)beats=[storyOpenings[current.id]||firstPersonStory(storyText),...beats];
  const pages=beats.map((text,i)=>({text,line:i===beats.length-1?lineText:(i===0?'این قصه از یک لحظهٔ کوچک شروع شد؛ اما مسیرش خیلی دورتر می‌رود.':'هر اتفاق، انتخاب بعدی را دشوارتر می‌کند.')})); 
- let page=0,previousSpeaker=null;
+ let page=0;
  const escapeText=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const draw=()=>{
-  const item=pages[page],side=page%2===0?'left':'right';
+  const item=pages[page],side='left';
   const mood=storyMood(item.text,phase,result);
   const face=window.royalMentorFace?window.royalMentorFace(current.id,mood,'island-dialog-face',person):'';
   const last=page===pages.length-1,location=storyLocation(current.id,stage.number);
   layer.innerHTML='<div class="island-dialog-card story-pop-card '+(side==='left'?'mentor-enters-left':'mentor-enters-right')+'"><div class="story-pop-top"><small>ROYAL CHESS · '+(phase==='intro'?'روایت زندگی':'پس از مسابقه')+'</small><span>'+(page+1)+' / '+pages.length+'</span></div><div class="story-pop-stage scene-'+location+'"><div class="story-pop-scene '+(side==='right'?'character-right':'character-left')+'"><div class="story-pop-character">'+face+'<b>'+escapeText(person)+'</b></div><div class="story-pop-copy"><small class="story-pop-emotion">'+({calm:'آرام',smiling:'خوشحال',focused:'متمرکز',thinking:'متفکر',surprised:'غافلگیر',reflective:'متأثر',victory:'پیروزمند'}[mood]||'روایت')+'</small><h2>'+escapeText(stage.title)+'</h2><div class="story-pop-bubble"><p>'+escapeText(item.text)+'</p></div><blockquote>'+escapeText(item.line)+'</blockquote></div></div></div>'+(result?'<p class="match-result">'+escapeText(result)+'</p>':'')+'<div class="story-pop-controls">'+(page>0?'<button class="story-pop-prev" id="islandDialogPrev">قبلی</button>':'<span></span>')+'<button id="islandDialogContinue">'+(last?(phase==='intro'?'ورود به مسابقهٔ کامل':'بازگشت به جزیره'):'بعدی ←')+'</button></div></div>';
   layer.hidden=false;
-  const changePage=next=>{const actor=layer.querySelector('.story-pop-character');if(actor){actor.classList.add(side==='left'?'story-character-exits-left':'story-character-exits-right');window.setTimeout(()=>{page=next;draw()},190)}else{page=next;draw()}};
+  const changePage=next=>{const actor=layer.querySelector('.story-pop-character');if(actor){actor.classList.add('story-expression-transition');window.setTimeout(()=>{page=next;draw()},150)}else{page=next;draw()}};
   const prev=$('islandDialogPrev');if(prev)prev.onclick=()=>changePage(Math.max(0,page-1));
   $('islandDialogContinue').onclick=()=>{if(!last){changePage(page+1);return}layer.hidden=true;if(phase==='intro')startMatch();else renderIsland(current)};
  };
