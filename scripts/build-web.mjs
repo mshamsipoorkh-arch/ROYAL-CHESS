@@ -24,7 +24,7 @@ await cp(approvedMentorIcon, join(out, 'assets/app-icon.png'));
 const webManifestPath = join(out, 'manifest.json');
 const webManifest = JSON.parse(await readFile(webManifestPath, 'utf8'));
 webManifest.icons = [{ src: './assets/app-icon.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }];
-await writeFile(webManifestPath, JSON.stringify(webManifest, null, 2) + '\\n', 'utf8');
+await writeFile(webManifestPath, JSON.stringify(webManifest, null, 2) + '\n', 'utf8');
 // The pinned 1,000-position CC0 source and generated Legend curriculum were downloaded and validated above.
 const balancedPuzzlePath = join(out, 'puzzles/lichess-balanced-1000.csv');
 if (!existsSync(join(root, 'puzzles/lichess-balanced-1000.csv'))) throw new Error('Required offline CC0 puzzle bundle is missing.');
