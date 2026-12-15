@@ -134,8 +134,9 @@ function showScene(phase,result=''){
   const last=page===pages.length-1,location=storyLocation(current.id,stage.number);
   layer.innerHTML='<div class="island-dialog-card story-pop-card '+(side==='left'?'mentor-enters-left':'mentor-enters-right')+'"><div class="story-pop-top"><small>ROYAL CHESS · '+(phase==='intro'?'روایت زندگی':'پس از مسابقه')+'</small><span>'+(page+1)+' / '+pages.length+'</span></div><div class="story-pop-stage scene-'+location+'"><div class="story-pop-scene '+(side==='right'?'character-right':'character-left')+'"><div class="story-pop-character">'+face+'<b>'+escapeText(person)+'</b></div><div class="story-pop-copy"><small class="story-pop-emotion">'+({calm:'آرام',smiling:'خوشحال',focused:'متمرکز',thinking:'متفکر',surprised:'غافلگیر',reflective:'متأثر',victory:'پیروزمند'}[mood]||'روایت')+'</small><h2>'+escapeText(stage.title)+'</h2><div class="story-pop-bubble"><p>'+escapeText(item.text)+'</p></div><blockquote>'+escapeText(item.line)+'</blockquote></div></div></div>'+(result?'<p class="match-result">'+escapeText(result)+'</p>':'')+'<div class="story-pop-controls">'+(page>0?'<button class="story-pop-prev" id="islandDialogPrev">قبلی</button>':'<span></span>')+'<button id="islandDialogContinue">'+(last?(phase==='intro'?'ورود به مسابقهٔ کامل':'بازگشت به جزیره'):'بعدی ←')+'</button></div></div>';
   layer.hidden=false;
-  const prev=$('islandDialogPrev');if(prev)prev.onclick=()=>{page=Math.max(0,page-1);draw()};
-  $('islandDialogContinue').onclick=()=>{if(!last){page++;draw();return}layer.hidden=true;if(phase==='intro')startMatch();else renderIsland(current)};
+  const changePage=next=>{const actor=layer.querySelector('.story-pop-character');if(actor){actor.classList.add(side==='left'?'story-character-exits-left':'story-character-exits-right');window.setTimeout(()=>{page=next;draw()},190)}else{page=next;draw()}};
+  const prev=$('islandDialogPrev');if(prev)prev.onclick=()=>changePage(Math.max(0,page-1));
+  $('islandDialogContinue').onclick=()=>{if(!last){changePage(page+1);return}layer.hidden=true;if(phase==='intro')startMatch();else renderIsland(current)};
  };
  draw();
 }
