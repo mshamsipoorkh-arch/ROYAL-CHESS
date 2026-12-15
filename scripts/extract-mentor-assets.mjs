@@ -37,7 +37,8 @@ for (let index = 0; index < entryCount; index++) {
   cursor += 46 + nameLength + extraLength + commentLength;
 
   if (!archiveName || archiveName.endsWith('/') || archiveName.startsWith('/') || archiveName.split('/').includes('..') || archiveName.startsWith('__MACOSX/')) continue;
-  if (!/\\.(png|jpe?g|webp|avif|svg)$/i.test(archiveName)) continue;
+  const extension = archiveName.slice(archiveName.lastIndexOf('.')).toLowerCase();
+  if (!['.png', '.jpg', '.jpeg', '.webp', '.avif', '.svg'].includes(extension)) continue;
 
   if (archive.readUInt32LE(localHeaderOffset) !== 0x04034b50) throw new Error('Invalid local ZIP header for ' + archiveName);
   const localNameLength = archive.readUInt16LE(localHeaderOffset + 26);
