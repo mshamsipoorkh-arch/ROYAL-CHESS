@@ -17,12 +17,12 @@ function renderHome(){
 function openPack(id){pack=data.packs.find(p=>p.id===id);puzzles=data.puzzles.filter(p=>p.pack===id);index=0;$('homeView').hidden=true;$('lessonView').hidden=false;$('lessonKicker').textContent='مسیر یادگیری · '+pack.tone;$('lessonTitle').textContent=pack.title;$('lessonDesc').textContent=pack.description;openPuzzle()}
 function openPuzzle(){
  if(!puzzles.length){feedback('در این فصل هنوز معمای قابل‌نمایشی وجود ندارد.','bad');return}
- const p=puzzles[index];selected=null;expectedIndex=0;hintStage=0;showingSolution=false;attempts=0;puzzleError=false;
+ const p=puzzles[index];let setupMove=null;selected=null;expectedIndex=0;hintStage=0;showingSolution=false;attempts=0;puzzleError=false;
  try{
   game=new Chess(p.fen);
   if(!game||typeof game.move!=='function')throw new Error('Chess position could not be initialized');
-  const setup=applyUci(p.setupMove);
-  if(!setup)throw new Error('Invalid forced setup move: '+p.id);
+  setupMove=applyUci(p.setupMove);
+  if(!setupMove)throw new Error('Invalid forced setup move: '+p.id);
   solverColor=game.turn();
  }catch(error){
   puzzleError=true;game=null;
@@ -39,7 +39,7 @@ function openPuzzle(){
  $('difficulty').textContent=p.difficulty;$('ratingLabel').textContent='درجهٔ معما '+p.rating;
  $('turnLabel').textContent=game.turn()==='w'?'نوبت سفید':'نوبت سیاه';
  $('questionTitle').textContent=pack.title+'؛ حرکت دقیق را پیدا کن';
- $('questionText').textContent='حریف حرکت '+san({san:p.setupSan||p.setupMove})+' را انجام داده است. حالا نوبت توست. بهترین ادامه را روی صفحه پیدا کن.';
+ $('questionText').textContent='حریف حرکت '+san(setupMove)+' را انجام داده است. حالا نوبت توست. بهترین ادامه را روی صفحه پیدا کن.';
  $('feedback').className='feedback';$('feedback').textContent='مهره را انتخاب کن و سپس خانهٔ مقصد را لمس کن.';
  $('hintBox').hidden=true;$('explainBox').hidden=true;$('nextBtn').disabled=true;$('nextBtn').textContent=index===puzzles.length-1?'بازگشت به فصل‌ها':'معمای بعدی ←';
  const source=validSource(p.source);$('sourceLink').href=source||'#';$('sourceLink').hidden=!source;
@@ -92,6 +92,7 @@ function finish(){
  $('nextBtn').disabled=false;draw();
 }
 function hint(){
+ if(puzzleError||!game)return;
  const line=puzzles[index].solution;if(expectedIndex>=line.length)return;
  hintStage=Math.min(2,hintStage+1);const current=line[expectedIndex],from=current.slice(0,2),to=current.slice(2,4);
  $('hintBox').hidden=false;$('hintBox').textContent=hintStage===1?'راهنمایی اول: مهرهٔ درست را پیدا کن؛ از خانهٔ '+from+' شروع می‌شود.':'راهنمایی دوم: مهره را از '+from+' به '+to+' ببر.';
