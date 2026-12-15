@@ -24,7 +24,7 @@ await cp(approvedMentorIcon, join(out, 'assets/app-icon.png'));
 const webManifestPath = join(out, 'manifest.json');
 const webManifest = JSON.parse(await readFile(webManifestPath, 'utf8'));
 webManifest.icons = [
-  { src: './assets/app-icon.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+  { src: './assets/app-icon.png', sizes: 'any', type: 'image/png', purpose: 'any' },
   { src: './assets/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
 ];
 await writeFile(webManifestPath, JSON.stringify(webManifest, null, 2) + '\n', 'utf8');
