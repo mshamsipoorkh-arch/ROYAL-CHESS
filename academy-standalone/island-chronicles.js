@@ -112,8 +112,10 @@ function storyCoachReact(mood,line){const host=$('storyCoachPortrait');if(host&&
 function launchEngine(){
  try{worker=new Worker('./engine/academy-stockfish18-worker.js')}catch(e){$('storyMatchStatus').textContent='آماده‌سازی حریف ناموفق بود: '+e.message;return}
  worker.onmessage=e=>{const raw=typeof e.data==='string'?e.data:e.data?.toString?.()||'';onEngineLine(raw)};
- worker.onerror=e=>{$('storyMatchStatus').textContent='خطا در آماده‌سازی حریف: '+(e.message||'بارگذاری ناموفق')};
+ worker.onerror=e=>{clearTimeout(engineTimer);engineReady=false;engineBusy=false;$('storyMatchStatus').textContent='بارگذاری حریف ناموفق بود. فایل‌های آفلاین موتور یا اجرای Web Worker را بررسی کن و مسابقه را دوباره آغاز کن.';stopEngine()};
+ worker.onmessageerror=()=>{$('storyMatchStatus').textContent='پاسخ موتور قابل خواندن نبود؛ مسابقه را دوباره آغاز کن.';stopEngine()};
  worker.postMessage('uci');
+ clearTimeout(engineTimer);engineTimer=setTimeout(()=>{if(!engineReady&&worker){$('storyMatchStatus').textContent='موتور در زمان مجاز آماده نشد. فایل‌های موتور یا اجرای Web Worker در این نسخه مشکل دارد؛ مسابقه را دوباره آغاز کن.';stopEngine()}},15000);
 }
 function onEngineLine(raw){
  uciBuffer+=raw+'\n';const lines=uciBuffer.split(/\r?\n/);uciBuffer=lines.pop()||'';
@@ -123,7 +125,7 @@ function onEngineLine(raw){
    if(stage.level<100){const elo=Math.round(1320+(stage.level-1)*(3190-1320)/99);worker.postMessage('setoption name UCI_LimitStrength value true');worker.postMessage('setoption name UCI_Elo value '+elo)}
    else worker.postMessage('setoption name UCI_LimitStrength value false');
    worker.postMessage('isready');
-  }else if(line==='readyok'){engineReady=true;$('storyMatchStatus').textContent='حریف مقابل آماده است؛ حرکت نخست با توست.'}
+  }else if(line==='readyok'){clearTimeout(engineTimer);engineReady=true;$('storyMatchStatus').textContent='حریف مقابل آماده است؛ حرکت نخست با توست.'}
   else if(line.startsWith('bestmove ')){engineBusy=false;clearTimeout(engineTimer);const u=line.split(/\s+/)[1];if(!u||u==='(none)'){finishMatch();continue}const move=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!move){$('storyMatchStatus').textContent='پاسخ حریف مقابل معتبر نبود؛ مسابقه متوقف شد.';stopEngine();continue}drawBoard();if(game.game_over())finishMatch();else{$('storyMatchStatus').textContent='نوبت توست.';storyCoachReact(game.in_check()?'surprised':'focused',game.in_check()?'حریف مقابل کیش داده؛ اول امنیت شاه را بررسی کن.':'این پاسخ حریف است؛ ببین چه خانه‌هایی را تحت فشار گذاشته است.');}}
  }
 }
@@ -133,7 +135,7 @@ function engineTurn(){
  worker.postMessage('position fen '+game.fen());
  const ms=stage.level===100?9000:Math.round(900+stage.level*65);
  worker.postMessage('go movetime '+ms);
- engineTimer=setTimeout(()=>{if(engineBusy){$('storyMatchStatus').textContent='حریف مقابل بیش از حد منتظر ماند؛ مسابقه را دوباره آغاز کن.';engineBusy=false}},Math.max(20000,ms+10000));
+ engineTimer=setTimeout(()=>{if(engineBusy){$('storyMatchStatus').textContent='پاسخ حریف به‌موقع نرسید. موتور متوقف شد؛ برای تلاش دوباره مسابقه را از نو آغاز کن.';stopEngine()}},Math.max(20000,ms+10000));
 }
 function stopEngine(){clearTimeout(engineTimer);if(worker){try{worker.postMessage('quit');worker.terminate()}catch{}worker=null}engineReady=false;engineBusy=false}
 function finishMatch(extra=''){
