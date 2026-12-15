@@ -12,7 +12,7 @@ on:
       - 'sw.js'
       - 'package.json'
   pull_request:
-    branches: [feature/independent-piece-families]
+    branches: [academy/standalone-html-prototype]
     paths:
       - 'academy-standalone/**'
       - 'index.html'
