@@ -106,10 +106,10 @@ function firstPersonStory(text){
 }
 function storyMood(text,phase,result){
  const t=String(text||'');
- if(phase==='outro')return result==='برد شخصیت داستانی'?'victory':'reflective';
+ if(phase==='outro')return result==='برد شخصیت داستانی'?'victory':'thinking';
  if(/قهرمان|قهرمانی|برد|پیروز|لبخند|شوق|خوشحال|افتخار/.test(t))return 'victory';
- if(/عصبانی|اعتراض|بی‌عدالتی|خشم|ظلم|ناراحت|دلخور|شرمندگی/.test(t))return 'reflective';
- if(/شکست|باخت|گریه|تنها|سکوت|دلتنگ|ناامید/.test(t))return 'thinking';
+ if(/عصبانی|اعتراض|بی‌عدالتی|خشم|ظلم/.test(t))return 'reflective';
+ if(/شکست|باخت|گریه|تنها|سکوت|دلتنگ|ناامید|دلخور|شرمندگی|ناراحت|عروسک می‌خواست|پول خرید عروسک|کوچک می‌دیدم/.test(t))return 'thinking';
  if(/مسابقه|فینال|فشار|اضطراب|ترس|نگران/.test(t))return 'surprised';
  if(/فکر|تحلیل|تصمیم|محاسبه|بررسی|تمرین|اشتباه/.test(t))return 'focused';
  if(/لبخند|دوست|پدر|هدیه|خانه|آغاز/.test(t))return 'smiling';
