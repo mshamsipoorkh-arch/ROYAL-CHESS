@@ -180,7 +180,7 @@ function tap(sq){
  if(expectedIndex>=puzzles[index].solution.length){finish();return}
  feedback('خوب دیدی. حریف پاسخ داد: '+replyMove.san+'؛ حالا ادامه را محاسبه کن.','');$('mentorSpeech').textContent=mentorLine('correct');paintMentorMood('correct');
 }
-function feedback(msg,type){$('feedback').className='feedback '+(type||'');$('feedback').textContent=msg;const mentorKind=type==='good'?'correct':type==='bad'?'wrong':'correct';$('mentorSpeech').textContent=mentorLine(mentorKind);paintMentorMood(mentorKind)}
+function feedback(msg,type){$('feedback').className='feedback '+(type||'');$('feedback').textContent=msg;const mentorKind=type==='good'?'correct':type==='bad'?'wrong':'correct';$('mentorSpeech').textContent=mentorLine(mentorKind);paintMentorMood(mentorKind);if(type==='bad'&&window.ROYAL_MENTOR_REACTION)window.ROYAL_MENTOR_REACTION(activeMentor,mentorKind,$('mentorSpeech').textContent)}
 function finish(){
  const clean=mistakes===0&&hintStage===0&&!showingSolution;recordAttemptEvent('completed',{clean,solutionPlies:puzzles[index].solution.length});if(pack?.id==='arman-story'&&window.ROYAL_ACADEMY_STORY_COMPLETE)window.ROYAL_ACADEMY_STORY_COMPLETE();
  solved.add(puzzles[index].id);if(clean)cleanSolved.add(puzzles[index].id);save();$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
