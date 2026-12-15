@@ -11,6 +11,7 @@ if not SOURCE.exists():
 
 portrait = Image.open(SOURCE).convert("RGBA")
 square = ImageOps.fit(portrait, (512, 512), method=Image.Resampling.LANCZOS, centering=(0.5, 0.38))
+square.save(SOURCE, format="PNG", optimize=True)
 
 # Windows executable icon: retain the actual approved painted face at multiple sizes.
 desktop_icon = ROOT / "desktop" / "app-icon.ico"
