@@ -132,7 +132,7 @@ for (const asset of ['stockfish-18-lite-single.js','stockfish-18-lite-single.was
 }
 if (!academyHtml.includes('./mentor-assets.js') || !academyHtml.includes('./island-chronicles.js')) throw new Error('Academy portrait or story scripts are not linked.');
 const academyStory = await readFile(join(out, 'academy-standalone/island-chronicles.js'), 'utf8');
-if (!academyStory.includes("new Worker('./engine/academy-stockfish18-worker.js')")) throw new Error('Academy story must use its isolated Stockfish 18 worker.');
+if (!academyStory.includes("new Worker(new URL('./engine/stockfish-18-lite-single.js',document.baseURI),{type:'classic'})")) throw new Error('Academy story must load its isolated Stockfish 18 distribution directly as a browser worker.');
 if (!bundledHtml.includes('id="openAcademy"') || !bundledHtml.includes('id="academyScreen"') || !bundledHtml.includes('academy-standalone/index.html')) throw new Error('Integrated academy navigation is missing from the built bundle');
 if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"')) {
   throw new Error('Required home navigation controls are missing from the built bundle');
