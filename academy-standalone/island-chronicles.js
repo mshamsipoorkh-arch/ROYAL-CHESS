@@ -101,7 +101,14 @@ function humanSquare(sq){
  if(selected){let move=game.move({from:selected,to:sq,promotion:'q'});if(move){selected=null;storyCoachReact('thinking','حرکتت ثبت شد؛ حالا پاسخ حریف را با دقت ببین.');drawBoard();if(game.game_over())return finishMatch();engineTurn();return}}
  if(piece&&piece.color==='w'){selected=sq;drawBoard()}
 }
-function storyCoachReact(mood,line){const host=$('storyCoachPortrait');if(host&&window.royalMentorFace)host.innerHTML=window.royalMentorFace(current.id,mood,'story-coach-face',current.name);const copy=$('storyCoachLine');if(copy)copy.textContent=line;}
+function showMentorPopup(mood,line){
+ let popup=$('storyMentorPopup');if(!popup){popup=document.createElement('div');popup.id='storyMentorPopup';popup.className='story-mentor-popup';popup.setAttribute('role','status');popup.setAttribute('aria-live','polite');document.body.appendChild(popup)}
+ const face=window.royalMentorFace?window.royalMentorFace(current.id,mood,'story-mentor-popup-face',current.name):'<span class="story-mentor-popup-fallback">♟</span>';
+ popup.innerHTML='<div class="story-mentor-popup-card">'+face+'<div class="story-mentor-popup-bubble"><b>'+current.name+'</b><p></p></div><button type="button" class="story-mentor-popup-close" aria-label="بستن گفت‌وگو">×</button></div>';
+ popup.querySelector('p').textContent=line;popup.hidden=false;popup.classList.remove('is-leaving');popup.querySelector('button').onclick=()=>{popup.hidden=true;clearTimeout(mentorPopupTimer)};
+ clearTimeout(mentorPopupTimer);mentorPopupTimer=setTimeout(()=>{popup.classList.add('is-leaving');setTimeout(()=>{if(popup.classList.contains('is-leaving'))popup.hidden=true},350)},6500);
+}
+function storyCoachReact(mood,line){const host=$('storyCoachPortrait');if(host&&window.royalMentorFace)host.innerHTML=window.royalMentorFace(current.id,mood,'story-coach-face',current.name);const copy=$('storyCoachLine');if(copy)copy.textContent=line;showMentorPopup(mood,line);}
 function launchEngine(){
  try{worker=new Worker('./engine/academy-stockfish18-worker.js')}catch(e){$('storyMatchStatus').textContent='آماده‌سازی حریف ناموفق بود: '+e.message;return}
  worker.onmessage=e=>{const raw=typeof e.data==='string'?e.data:e.data?.toString?.()||'';onEngineLine(raw)};
