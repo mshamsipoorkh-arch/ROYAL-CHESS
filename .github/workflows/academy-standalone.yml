@@ -1,7 +1,7 @@
 name: Standalone Tactical Academy
 on:
   push:
-    branches: [academy/standalone-html-prototype]
+    branches: [academy/standalone-html-prototype, fix/academy-runtime-safety-2026-12-15]
     paths:
       - 'academy-standalone/**'
       - '.github/workflows/academy-standalone.yml'
