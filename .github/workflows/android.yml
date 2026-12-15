@@ -37,6 +37,9 @@ jobs:
       - name: Install project dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Test Academy curriculum and approved mentor portraits
+        run: npm run test:academy-standalone
+
       - name: Test chess rules and Stockfish 18 UCI
         run: npm run test:engine
 
@@ -51,6 +54,17 @@ jobs:
 
       - name: Sync Android project
         run: npx cap sync android
+
+      - name: Set up Python for mentor launcher icon
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install image tooling
+        run: python -m pip install --upgrade Pillow
+
+      - name: Install approved mentor portrait as Android launcher icon
+        run: python scripts/build-mentor-app-icons.py
 
       - name: Build debug APK
         working-directory: android
