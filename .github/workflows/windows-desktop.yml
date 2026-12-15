@@ -15,6 +15,8 @@ on:
       - 'engine/**'
       - 'puzzles/**'
       - 'academy/**'
+      - 'academy-standalone/**'
+      - 'manifest.json'
       - 'scripts/**'
       - 'desktop/**'
       - 'package.json'
@@ -34,15 +36,25 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Run desktop, navigation, engine and Bluetooth regression tests
-        run: npm run test:desktop && npm run test:home && npm run test:engine && npm run test:bluetooth
+        run: npm run test:desktop && npm run test:home && npm run test:engine && npm run test:bluetooth && npm run test:academy-standalone
       - name: Build offline web payload
         run: npm run build:web
-      - name: Verify local Stockfish runtime is packaged
+      - name: Set up Python for mentor app icon
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image tooling
+        run: python -m pip install --upgrade Pillow
+      - name: Generate Windows app icon from approved Arman portrait
+        run: python scripts/build-mentor-app-icons.py
+      - name: Verify local Stockfish runtime and mentor icon are packaged
         shell: pwsh
         run: |
           if (!(Test-Path "www/engine/runtime/stockfish.js")) { throw "Stockfish worker missing" }
           if (!(Test-Path "www/engine/runtime/stockfish.wasm")) { throw "Stockfish WASM missing" }
           if (!(Test-Path "www/vendor/chess.js")) { throw "Chess rules library missing" }
+          if (!(Test-Path "desktop/app-icon.ico")) { throw "Approved mentor app icon missing" }
+          if (!(Test-Path "www/assets/app-icon.png")) { throw "Approved mentor PWA icon missing" }
       - name: Build Windows x64 installer and portable app
         run: npx electron-builder --win nsis portable --x64 --publish never
       - name: Upload Windows desktop packages

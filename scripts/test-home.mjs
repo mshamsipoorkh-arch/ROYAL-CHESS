@@ -16,6 +16,8 @@ const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'),
 assert.ok(menu.includes('id="openAcademy"') && menu.indexOf('id="openBluetoothDuel"') < menu.indexOf('id="openAcademy"') && menu.indexOf('id="openAcademy"') < menu.indexOf('id="settingsOpenTile"'), 'Academy card sits after Bluetooth duel and before Settings');
 assert.ok(html.includes('id="academyScreen"') && html.includes('id="academyFrame"') && html.includes('./academy-standalone/index.html'), 'Home opens the integrated full-screen academy');
 assert.ok(app.includes("$('openAcademy')?.addEventListener('click',openAcademy)") && app.includes('function closeAcademy()'), 'Academy entry and back navigation are connected');
+assert.ok(app.includes('window.RoyalChessHandleBack=()=>') && app.includes('RoyalAcademyHandleBack?.()===true'), 'Android system back gesture routes through every app screen and into Academy navigation');
+assert.ok(app.includes('appEdgeTouch') && app.includes('fromLeft') && app.includes('fromRight'), 'edge-swipe back is enabled globally on both sides, not only inside the chess arena');
 assert.ok(build.includes("cp(join(root, 'academy-standalone'), join(out, 'academy-standalone')"), 'Academy files are included in the Android web build');
 assert.ok(sw.includes('./academy-standalone/index.html') && sw.includes('./academy-standalone/vendor/chess.js'), 'Academy HTML and chess rules library are precached for offline use');
 assert.ok(sw.includes('./academy-standalone/legend-puzzles.js'), 'generated Legend curriculum is precached for offline use');
@@ -31,11 +33,11 @@ for (const removed of ['openOnline','openTournament','openEngineUpdates','openPr
 assert.ok(!html.includes('engine-updater.js'), 'Updater script must not ship');
 assert.ok(!build.includes('engine-updater.js'), 'Updater must not be copied into Android bundle');
 assert.ok(!sw.includes('royal-chess-engine-updates'), 'Service worker must not retain update cache');
-assert.ok(sw.includes('royal-chess-shell-v62'), 'Shell cache must be versioned');
+assert.ok(sw.includes('royal-chess-shell-v63'), 'Shell cache must be versioned');
 assert.ok(app.includes("new URL('./engine/runtime/stockfish.js',document.baseURI)"), 'Android loads the Stockfish worker directly from its colocated JS/WASM runtime');
 assert.ok(!app.includes("./engine/stockfish-loader.js"), 'No intermediate importScripts worker wrapper is used');
 assert.ok(sw.includes("'./engine/runtime/stockfish.js'") && sw.includes("'./engine/runtime/stockfish.wasm'"), 'Service worker precaches direct Stockfish JS and WASM');
-assert.ok(sw.includes('royal-chess-shell-v62'), 'Settings and icon changes invalidate previous shell cache');
+assert.ok(sw.includes('royal-chess-shell-v63'), 'Settings and icon changes invalidate previous shell cache');
 assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI entry remains connected');
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry remains connected');
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');
@@ -49,7 +51,7 @@ assert.ok(html.includes('id="musicTrack"') && html.includes('id="musicVolume"'),
 assert.ok(app.includes("board.classList.add('theme-'+boardStyle)") && app.includes("localStorage.setItem('royal.boardStyle'"), 'Board theme selection applies and persists');
 assert.ok(app.includes("span.className='piece '+(p.color==='w'?'white':'black')+' style-'+activePieceStyle") && app.includes("activePieceStyle!=='unicode'"), 'Piece appearance is applied to newly rendered pieces');
 
-assert.ok(sw.includes('royal-chess-shell-v62') && sw.includes('./royal-customization-gallery.css?v=1'), 'Refined customization stylesheet is cached for offline use');
+assert.ok(sw.includes('royal-chess-shell-v63') && sw.includes('./royal-customization-gallery.css?v=1'), 'Refined customization stylesheet is cached for offline use');
 assert.ok(html.includes('id="playerColor"') && html.includes('value="w">سفید') && html.includes('value="b">سیاه'), 'Player can choose White or Black');
 assert.ok(app.includes("localStorage.setItem('royal.color',playerColor)"), 'Player color preference persists');
 assert.ok(app.includes("game.turn()===playerColor||game.game_over()"), 'AI moves whenever it is not the selected player color');
