@@ -12,6 +12,7 @@ body.champions-active{overflow:hidden}.champions-shell{width:min(1240px,100%);ma
 .champions-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:18px;align-items:start}
 .champions-arena{position:relative;padding:16px;border:1px solid #d6b66b55;border-radius:26px;background:radial-gradient(ellipse at 50% 50%,#245340 0,#102d24 58%,#0a201a 100%);box-shadow:inset 0 0 0 5px #d5b66b0b,0 22px 55px #0005}
 .champions-arena:before{content:"";position:absolute;inset:9px;border:1px solid #d6b66b20;border-radius:20px;pointer-events:none}
+.champions-arena:after{content:"";position:absolute;inset:3% 6%;z-index:0;border:1px dashed #d6b66b2b;border-radius:50%/44%;box-shadow:0 0 0 22px #d6b66b08,0 0 0 48px #d6b66b05;pointer-events:none}
 .champions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;z-index:1}
 .legend-champion-card{min-width:0;min-height:152px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:12px 8px 10px;border:1px solid #d8c18435;border-radius:17px;background:linear-gradient(150deg,#1d4939,#0d2b22 75%);color:#f6ebcf;font:inherit;text-align:center;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
 .legend-champion-card:hover{transform:translateY(-3px);border-color:#e4c879a8}.legend-champion-card[aria-pressed=true]{border:2px solid #edcf83;background:linear-gradient(150deg,#315f47,#16392b);box-shadow:0 0 0 3px #d7b66a18,0 10px 24px #0004}
