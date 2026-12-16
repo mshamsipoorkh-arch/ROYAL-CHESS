@@ -20,6 +20,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
+          node --check hall-of-champions.js
           node --check royal-enhancements.js
           node --check academy.js
           node --check scripts/test-academy.mjs
@@ -47,6 +48,8 @@ jobs:
         run: |
           test -s www/royal-enhancements.js
           test -s www/royal-emerald-reference.css
+          test -s www/hall-of-champions.css
+          test -s www/hall-of-champions.js
           test -s www/academy/lessons.json
           test -s www/PUZZLE_DATA_NOTICE.md
           test -s www/puzzles/lichess-starter-300.csv
@@ -96,6 +99,8 @@ jobs:
         run: npm run test:academy
       - name: Validate Academy engine separation, story and mentor portraits
         run: npm run test:academy-standalone
+      - name: Validate Hall of Champions and offline integration
+        run: npm run test:hall
       - name: Validate navigation, distinct Academy positions and tablet layout
         run: npm run test:home
       - name: Validate all 300 offline puzzle solutions
