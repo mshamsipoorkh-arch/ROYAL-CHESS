@@ -17,12 +17,12 @@ assert.ok(html.includes('id="championsHall"')&&html.includes('id="championsGrid"
 assert.ok(html.includes('hall-of-champions.css')&&html.includes('hall-of-champions.js'),'hall assets must be linked');
 for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','anand','carlsen','polgar'])assert.ok(js.includes("id:'"+id+"'"),'missing grandmaster '+id);
 assert.ok(js.includes("id:'angry-robot'")&&js.includes("fa:'ربات خشمگین'"),'tenth opponent must be Angry Robot');
-assert.ok(js.includes('function renderGrid()')&&js.includes('function renderDetail()')&&js.includes('function openHall()'),'hall selection and profile details must be interactive');
+assert.ok(js.includes('function renderGrid()')&&js.includes('function renderDetail()')&&js.includes('function openHall()')&&js.includes('function enterHall()')&&js.includes('function backToIntro()'),'two-stage entry and hall selection/profile details must be interactive');
 assert.ok(js.includes('window.RoyalChessCloseChampions')&&js.includes('window.RoyalChessHandleBack'),'hall must support Android back');
 assert.ok(css.includes('.champions-grid')&&css.includes('.legend-robot-card')&&css.includes('@media(max-width:520px)'),'arena must be responsive and distinguish the robot');
-assert.ok(css.includes('scroll-snap-type:x mandatory')&&css.includes('flex:0 0 clamp(112px,27vw,235px)'),'Hall must show a three-card horizontal strip matching the reference');
-assert.ok(js.includes("let selected=champions.find(p=>p.id==='polgar')")&&!js.includes("scrollIntoView({block:'nearest',inline:'center'"),'reference opens on Judit Polgar details without auto-scrolling away from the first three champions');
-assert.ok(css.includes('.champions-topbar{display:none!important}')&&css.includes('.champion-detail{'),'reference composition hides the extra topbar and emphasizes the large selected champion detail');
+assert.ok(html.includes('id="championsIntro"')&&html.includes('id="enterChampionsHall"'),'reference entry screen must exist and lead into the hall');
+assert.ok(js.includes("let selected=champions[0]")&&js.includes("champions.map((p,i)=>card(p,i)),card(robot,9,true)"),'inner hall opens on Fischer and renders all nine grandmasters followed by the tenth robot');
+assert.ok(css.includes('.intro-lineup')&&css.includes('grid-template-columns:repeat(10,minmax(0,1fr))'),'both reference screens and the ten-card one-row inner hall must be styled');
 assert.ok(builder.includes("'hall-of-champions.css'")&&builder.includes("'hall-of-champions.js'"),'web build must bundle both hall assets');
 assert.ok(sw.includes('./hall-of-champions.css')&&sw.includes('./hall-of-champions.js'),'offline service worker must precache hall assets');
 assert.ok(app.includes('window.RoyalChessStartLegend')&&app.includes('activeLegendProfile'),'selected legend must launch the existing chess arena with profile context');
@@ -33,4 +33,4 @@ assert.ok(personalityCss.includes("assets/legend-portraits.webp")&&personalityCs
 assert.doesNotThrow(()=>new Function(personality),'grandmaster personality script must parse');
 assert.ok(sw.includes('legend-personality.js')&&sw.includes('./assets/legend-portraits.webp'),'personality layer and actual portrait sprite must be cached offline');
 assert.ok(builder.includes('legend-personality.js')&&builder.includes('legend-personality.css')&&builder.includes("join(root, 'assets')"),'web build must package personality and portrait assets');
-console.log('PASS Hall of Champions: home entry, nine grandmasters, Angry Robot, responsive arena, offline assets and launch integration.');
+console.log('PASS Hall of Champions: two reference-matched screens, nine grandmasters, tenth robot, ten-card row, responsive layout, offline assets and launch integration.');
