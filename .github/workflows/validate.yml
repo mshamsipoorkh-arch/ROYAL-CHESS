@@ -20,7 +20,8 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
-          node --check hall-of-champions.js\n          node --check legend-personality.js
+          node --check hall-of-champions.js
+          node --check legend-personality.js
           node --check royal-enhancements.js
           node --check academy.js
           node --check scripts/test-academy.mjs
