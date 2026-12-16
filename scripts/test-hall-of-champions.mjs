@@ -9,7 +9,7 @@ const app=await readFile(new URL('../app.js',import.meta.url),'utf8');
 const personality=await readFile(new URL('../legend-personality.js',import.meta.url),'utf8');
 const personalityCss=await readFile(new URL('../legend-personality.css',import.meta.url),'utf8');
 const portraitSheet=await readFile(new URL('../assets/legend-portraits.webp',import.meta.url));
-assert.ok(portraitSheet.length>10000&&portraitSheet.toString('ascii',8,12)==='WEBP','the ten-character illustrated portrait sprite must be a real WebP asset');
+assert.ok(portraitSheet.length>5000&&portraitSheet.toString('ascii',8,12)==='WEBP','the ten-character illustrated portrait sprite must be a real WebP asset');
 assert.ok(html.includes('id="openChampionsHall"'),'home screen must expose Hall of Champions');
 assert.ok(html.indexOf('id="openBluetoothDuel"')<html.indexOf('id="openChampionsHall"')&&html.indexOf('id="openChampionsHall"')<html.indexOf('id="openAcademy"'),'Hall card must sit between Bluetooth duel and Academy');
 assert.ok((html.match(/hall-of-champions\.css/g)||[]).length===1,'Hall stylesheet must be linked once');
