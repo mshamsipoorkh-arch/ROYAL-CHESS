@@ -1,0 +1,50 @@
+/* ROYAL CHESS — Arena of Legends */
+(() => {
+'use strict';
+const $=id=>document.getElementById(id),hall=$('championsHall'),grid=$('championsGrid'),detail=$('championDetail');
+if(!hall||!grid||!detail)return;
+const champions=[
+{id:'fischer',fa:'بابی فیشر',en:'Bobby Fischer',years:'۱۹۴۳–۲۰۰۸',country:'ایالات متحده',title:'قهرمان جهان ۱۹۷۲–۱۹۷۵',style:'دقت محاسباتی و بازی فعال',level:94,mark:'♘',tone:'ivory',bio:'قهرمانی که با تمرکز، آمادگی و محاسبهٔ دقیق، مسیر شطرنج جهان را تغییر داد.',challenge:'در یک موقعیت پیچیده، بهترین ادامه را با دقت پیدا کن.'},
+{id:'kasparov',fa:'گری کاسپاروف',en:'Garry Kasparov',years:'۱۹۶۳–',country:'روسیه',title:'قهرمان جهان ۱۹۸۵–۲۰۰۰',style:'تهاجم، ابتکار عمل و فشار',level:98,mark:'♜',tone:'ruby',bio:'یکی از برجسته‌ترین چهره‌های تاریخ شطرنج؛ مشهور به آمادگی عمیق و بازی پرانرژی.',challenge:'زیر فشار حمله، ابتکار عمل را از دست نده.'},
+{id:'tal',fa:'میخائیل تال',en:'Mikhail Tal',years:'۱۹۳۶–۱۹۹۲',country:'لتونی',title:'قهرمان جهان ۱۹۶۰–۱۹۶۱',style:'تاکتیک و قربانی‌های خلاقانه',level:92,mark:'♗',tone:'violet',bio:'جادوگر ریگا؛ استاد ساختن موقعیت‌های پیچیده و حمله‌هایی که حریف را وادار به تصمیم‌های دشوار می‌کرد.',challenge:'ترکیب‌های تاکتیکی و دفاع دقیق را هم‌زمان پیدا کن.'},
+{id:'karpov',fa:'آناتولی کارپف',en:'Anatoly Karpov',years:'۱۹۵۱–',country:'روسیه',title:'قهرمان جهان ۱۹۷۵–۱۹۸۵',style:'فشار تدریجی و تسلط موقعیتی',level:95,mark:'♕',tone:'blue',bio:'استاد محدود کردن امکانات حریف؛ برتری‌های کوچک را با صبر و دقت به نتیجه تبدیل می‌کرد.',challenge:'در موقعیتی آرام، ضعف‌های کوچک حریف را پیدا کن.'},
+{id:'capablanca',fa:'خوزه رائول کاپابلانکا',en:'José Raúl Capablanca',years:'۱۸۸۸–۱۹۴۲',country:'کوبا',title:'قهرمان جهان ۱۹۲۱–۱۹۲۷',style:'سادگی، هماهنگی و آخر‌بازی',level:90,mark:'♔',tone:'gold',bio:'قهرمان کوبایی که به سادگی و شفافیت بازی شهرت داشت؛ در آخر‌بازی‌ها مهارتی استثنایی نشان می‌داد.',challenge:'با ساده‌سازی درست، برتری کوچک را حفظ کن.'},
+{id:'alekhine',fa:'الکساندر آلخین',en:'Alexander Alekhine',years:'۱۸۹۲–۱۹۴۶',country:'روسیه / فرانسه',title:'قهرمان جهان ۱۹۲۷–۱۹۳۵ و ۱۹۳۷–۱۹۴۶',style:'ترکیب‌های چندمرحله‌ای',level:96,mark:'♞',tone:'crimson',bio:'شطرنج‌بازی خلاق با قدرت محاسبهٔ عمیق و ترکیب‌هایی که از هماهنگی چند مهره شکل می‌گرفتند.',challenge:'تهدیدهای پنهان و ادامه‌های چندحرکتی را محاسبه کن.'},
+{id:'anand',fa:'ویشواناتان آناند',en:'Viswanathan Anand',years:'۱۹۶۹–',country:'هند',title:'قهرمان جهان ۲۰۰۷–۲۰۱۳',style:'سرعت، انعطاف و آمادگی',level:97,mark:'♖',tone:'teal',bio:'قهرمان هندی با محاسبهٔ سریع، انعطاف‌پذیری و توانایی سازگاری با انواع موقعیت‌ها.',challenge:'در زمان محدود، میان چند ادامهٔ خوب بهترین را انتخاب کن.'},
+{id:'carlsen',fa:'مگنوس کارلسن',en:'Magnus Carlsen',years:'۱۹۹۰–',country:'نروژ',title:'قهرمان جهان ۲۰۱۳–۲۰۲۳',style:'فشار مداوم و آخر‌بازی',level:100,mark:'♚',tone:'ice',bio:'قهرمانی مدرن که حتی در موقعیت‌های ظاهراً مساوی، فرصت‌های کوچک را پیدا می‌کند و حریف را تحت فشار نگه می‌دارد.',challenge:'در یک آخر‌بازی طولانی، بدون عجله از کوچک‌ترین برتری استفاده کن.'},
+{id:'polgar',fa:'یودیت پولگار',en:'Judit Polgár',years:'۱۹۷۶–',country:'مجارستان',title:'استاد بزرگ؛ از برجسته‌ترین شطرنج‌بازان تاریخ',style:'جسارت، ابتکار و حمله',level:94,mark:'♙',tone:'rose',bio:'یکی از نیرومندترین شطرنج‌بازان تاریخ؛ با بازی جسورانه و نتایج درخشان برابر قهرمانان جهان شناخته می‌شود.',challenge:'با حفظ تعادل، حمله‌ای فعال و دقیق طراحی کن.'}
+];
+const robot={id:'angry-robot',fa:'ربات خشمگین',en:'THE ANGRY ROBOT',years:'هوش مصنوعی ROYAL CHESS',country:'حریف نهایی',title:'چالش دهم · قدرت کامل',style:'قدرت محاسباتی حداکثری',level:100,mark:'♟',tone:'robot',bio:'حریفی بی‌وقفه و بی‌خستگی؛ آخرین ایستگاه میدان قهرمانان. این جایگاه نمایندهٔ هوش مصنوعی خود بازی است.',challenge:'در برابر قوی‌ترین سطح هوش مصنوعی بازی کن.'};
+let selected=champions[1];
+const safe=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function card(p,i,isRobot=false){
+const n=isRobot?'X':String(i+1).padStart(2,'0');
+return '<button type="button" class="legend-champion-card '+(isRobot?'legend-robot-card':'')+' tone-'+p.tone+'" data-champion="'+p.id+'" aria-pressed="'+(p.id===selected.id)+'"><span class="legend-card-number">'+n+'</span><span class="legend-portrait" aria-hidden="true"><i>'+p.mark+'</i></span><span class="legend-card-name">'+safe(p.fa)+'</span><span class="legend-card-en">'+safe(p.en)+'</span><span class="legend-card-style">'+safe(p.style)+'</span></button>';
+}
+function renderGrid(){
+grid.innerHTML=champions.map(card).join('')+card(robot,9,true);
+grid.querySelectorAll('[data-champion]').forEach(b=>b.addEventListener('click',()=>{
+selected=b.dataset.champion===robot.id?robot:champions.find(p=>p.id===b.dataset.champion)||champions[0];
+renderGrid();renderDetail();
+}));
+}
+function renderDetail(){
+const isRobot=selected.id===robot.id;
+detail.innerHTML='<div class="legend-detail-portrait tone-'+selected.tone+'"><span>'+selected.mark+'</span><small>'+(isRobot?'FINAL OPPONENT':'LEGENDARY GRANDMASTER')+'</small></div><div class="legend-detail-copy"><div class="legend-detail-kicker">'+safe(selected.en)+'</div><h2>'+safe(selected.fa)+'</h2><p class="legend-detail-title">'+safe(selected.title)+'</p><div class="legend-detail-facts"><span>'+safe(selected.years)+'</span><span>'+safe(selected.country)+'</span></div><p class="legend-detail-bio">'+safe(selected.bio)+'</p><div class="legend-style-box"><small>سبک شاخص</small><b>'+safe(selected.style)+'</b></div><div class="legend-challenge-box"><small>چالش امضای این حریف</small><b>'+safe(selected.challenge)+'</b></div><div class="legend-detail-actions"><button type="button" class="legend-start-btn" id="legendStartMatch">شروع مسابقه <span>♟</span></button><span class="legend-power">قدرت پیشنهادی: '+selected.level+'/۱۰۰</span></div></div>';
+$('legendStartMatch').addEventListener('click',()=>{
+const profile={...selected};closeHall();
+if(typeof window.RoyalChessStartLegend==='function')window.RoyalChessStartLegend(profile);
+else {const msg=$('featureText');if(msg)msg.textContent='بخش مسابقهٔ تالار مشاهیر هنوز آماده نشده است.';}
+});
+}
+function openHall(){hall.hidden=false;hall.setAttribute('aria-hidden','false');document.body.classList.add('champions-active');renderGrid();renderDetail();$('championsBack')?.focus();}
+function closeHall(){hall.hidden=true;hall.setAttribute('aria-hidden','true');document.body.classList.remove('champions-active');$('openChampionsHall')?.focus();}
+window.RoyalChessCloseChampions=closeHall;
+const previousBack=window.RoyalChessHandleBack;
+window.RoyalChessHandleBack=()=>{if(!hall.hidden){closeHall();return true;}return previousBack?previousBack():false;};
+$('openChampionsHall')?.addEventListener('click',openHall);
+$('championsBack')?.addEventListener('click',closeHall);
+hall.addEventListener('click',e=>{if(e.target===hall)closeHall();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!hall.hidden)closeHall();});
+renderGrid();renderDetail();
+})();
