@@ -26,6 +26,6 @@ assert.ok(personality.includes('MultiPV value 5')&&personality.includes('chooseM
 assert.ok(personality.includes('legendCompanion')&&personality.includes('MutationObserver'),'a live portrait companion must join matches and react to moves');
 assert.ok(personalityCss.includes("assets/legend-portraits.webp")&&personalityCss.includes('portrait-kasparov')&&personalityCss.includes('portrait-angry-robot'),'illustrated portrait sprite must map all opponents');
 assert.doesNotThrow(()=>new Function(personality),'grandmaster personality script must parse');
-assert.ok(sw.includes('legend-personality.js'),'personality layer must be cached offline; portrait sprite is added to precache once uploaded');
-assert.ok(builder.includes('legend-personality.js')&&builder.includes('legend-personality.css'),'web build must package personality assets');
+assert.ok(sw.includes('legend-personality.js')&&sw.includes('./assets/legend-portraits.webp'),'personality layer and actual portrait sprite must be cached offline');
+assert.ok(builder.includes('legend-personality.js')&&builder.includes('legend-personality.css')&&builder.includes("join(root, 'assets')"),'web build must package personality and portrait assets');
 console.log('PASS Hall of Champions: home entry, nine grandmasters, Angry Robot, responsive arena, offline assets and launch integration.');
