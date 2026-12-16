@@ -35,12 +35,12 @@ for (const removed of ['openOnline','openTournament','openEngineUpdates','openPr
 assert.ok(!html.includes('engine-updater.js'), 'Updater script must not ship');
 assert.ok(!build.includes('engine-updater.js'), 'Updater must not be copied into Android bundle');
 assert.ok(!sw.includes('royal-chess-engine-updates'), 'Service worker must not retain update cache');
-assert.ok(sw.includes('royal-chess-shell-v64'), 'Shell cache must be versioned');
+assert.ok(sw.includes('royal-chess-shell-v65'), 'Shell cache must be versioned');
 assert.ok(app.includes("new URL('./engine/runtime/stockfish.js',document.baseURI)"), 'Android loads the Stockfish worker directly from its colocated JS/WASM runtime');
 assert.ok(!app.includes("./engine/stockfish-loader.js"), 'No intermediate importScripts worker wrapper is used');
 assert.ok(sw.includes("'./engine/runtime/stockfish.js'") && sw.includes("'./engine/runtime/stockfish.wasm'"), 'Service worker precaches direct Stockfish JS and WASM');
 assert.ok(sw.includes('royal-chess-shell-v64'), 'Settings and icon changes invalidate previous shell cache');
-assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI entry remains connected');
+assert.ok(app.includes("$('enterArena').addEventListener('click',()=>{activeLegendProfile=null;enterArena();})"), 'AI entry remains connected and clears the selected legend profile');
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry remains connected');
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');
 assert.ok(app.includes("localStorage.setItem('royal.level',String(skill))"), 'Difficulty persistence remains');
@@ -64,11 +64,11 @@ assert.ok(app.includes("else fresh();});") && app.includes("if(gameScreen.hidden
 assert.ok(app.includes("closeUnfinishedMatch") && app.includes("fresh();leaveArena()"), 'Saving a new level closes an unfinished match and returns home');
 const fa = enhancements.slice(enhancements.indexOf('const homeFa ='), enhancements.indexOf('const homeEn ='));
 const en = enhancements.slice(enhancements.indexOf('const homeEn ='), enhancements.indexOf('function applyLanguage'));
-assert.equal((fa.match(/\['/g) || []).length, 5, 'Persian home translations match five home cards');
-assert.equal((en.match(/\['/g) || []).length, 5, 'English home translations match four home cards');
-assert.ok(fa.includes('آکادمی شطرنج') && fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels map to history and settings');
+assert.equal((fa.match(/\['/g) || []).length, 6, 'Persian home translations match five home cards');
+assert.equal((en.match(/\['/g) || []).length, 6, 'English home translations match four home cards');
+assert.ok(fa.includes('تالار مشاهیر') && fa.includes('آکادمی شطرنج') && fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels map to history and settings');
 assert.ok(fa.indexOf("['بازی با هوش مصنوعی'") < fa.indexOf("['دوئل بلوتوث'") && fa.indexOf("['دوئل بلوتوث'") < fa.indexOf("['آکادمی شطرنج'"), 'Persian labels follow AI, Bluetooth, then Academy order');
-assert.ok(en.includes('Chess Academy') && en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels map to history and settings');
+assert.ok(en.includes('Hall of Champions') && en.includes('Chess Academy') && en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels map to history and settings');
 assert.ok(en.indexOf("['Play against AI'") < en.indexOf("['Bluetooth duel'") && en.indexOf("['Bluetooth duel'") < en.indexOf("['Chess Academy'"), 'English labels follow AI, Bluetooth, then Academy card order');
 assert.ok(enhancements.includes('دوئل بلوتوث') && enhancements.includes('Bluetooth duel'), 'Bluetooth duel is localized in both languages');
 
