@@ -1,0 +1,145 @@
+/* ROYAL CHESS — responsive Hall of Champions
+   Desktop keeps the reference lineup; tablet/mobile reflow instead of shrinking it. */
+
+/* Wide desktop: four grandmasters | angry robot | five grandmasters. */
+@media (min-width:1101px){
+  .champions-intro .intro-lineup{
+    display:grid;
+    grid-template-areas:"left robot right";
+    grid-template-columns:minmax(0,1fr) minmax(180px,18%) minmax(0,1fr);
+    align-items:stretch;
+  }
+  .champions-intro .intro-left{grid-area:left;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .champions-intro .intro-robot{grid-area:robot}
+  .champions-intro .intro-right{grid-area:right;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .champions-intro .intro-legend{min-width:0}
+}
+
+/* Tablet portrait/landscape: give every portrait a usable card width. */
+@media (min-width:701px) and (max-width:1100px){
+  .champions-intro{overflow-y:auto}
+  .champions-intro .intro-frame{min-height:100%;height:auto;padding:12px 18px 22px}
+  .champions-intro .intro-lineup{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-auto-flow:row;gap:12px;padding:12px 4px 18px;
+  }
+  .champions-intro .intro-left,
+  .champions-intro .intro-right{display:contents}
+  .champions-intro .intro-robot{
+    grid-column:1/-1;grid-row:1;min-height:150px;
+    display:grid;grid-template-columns:clamp(118px,16vw,170px) minmax(0,1fr);
+    grid-template-rows:1fr 1fr;align-items:center;justify-items:start;
+    padding:10px 18px;gap:4px 18px;
+  }
+  .champions-intro .intro-robot-glow{inset:8% auto 8% 5%;width:30%}
+  .champions-intro .intro-robot-portrait{
+    grid-column:1;grid-row:1/3;width:100%;height:clamp(118px,16vw,170px);
+  }
+  .champions-intro .intro-robot b{grid-column:2;grid-row:1;align-self:end;margin:0;font-size:clamp(17px,2vw,24px)}
+  .champions-intro .intro-robot small{grid-column:2;grid-row:2;align-self:start;font-size:clamp(12px,1.4vw,16px)}
+  .champions-intro .intro-legend{min-height:clamp(150px,21vw,220px);padding:8px 5px}
+  .champions-intro .intro-portrait{height:clamp(105px,14vw,150px)}
+  .champions-intro .intro-legend b{font-size:clamp(11px,1.35vw,15px)}
+  .champions-intro .intro-legend small{font-size:clamp(9px,1vw,12px)}
+  .champions-intro .intro-footer{grid-template-columns:1fr 1.25fr 1fr;gap:10px}
+  .champions-intro .intro-plaque{min-height:68px}
+  .champions-intro .intro-plaque b{font-size:clamp(10px,1.15vw,14px)}
+}
+
+/* Standard phones: robot feature card followed by a readable 3x3 portrait grid. */
+@media (max-width:700px){
+  .champions-intro{overflow-y:auto;overscroll-behavior:contain}
+  .champions-intro .intro-frame{min-height:100%;height:auto;padding:8px 10px 18px}
+  .champions-intro .intro-header{min-height:42px;gap:7px}
+  .champions-intro .intro-brand{font-size:clamp(14px,4vw,18px)}
+  .champions-intro .intro-player{font-size:8px;padding:3px 7px}
+  .champions-intro .intro-player-avatar{width:29px;height:29px;font-size:18px}
+  .champions-intro .intro-settings{width:35px;height:35px;font-size:18px}
+  .champions-intro .intro-title{width:min(100%,520px);margin:8px auto 10px;padding:7px 12px 9px}
+  .champions-intro .intro-title h1{font-size:clamp(22px,6vw,27px)}
+  .champions-intro .intro-title strong{font-size:10px;letter-spacing:2px}
+  .champions-intro .intro-title p{font-size:clamp(9px,2.7vw,12px)}
+  .champions-intro .intro-lineup{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-auto-flow:row;gap:7px;padding:8px 1px 12px;
+  }
+  .champions-intro .intro-left,
+  .champions-intro .intro-right{display:contents}
+  .champions-intro .intro-robot{
+    grid-column:1/-1;grid-row:1;min-height:106px;
+    display:grid;grid-template-columns:88px minmax(0,1fr);
+    grid-template-rows:1fr 1fr;align-items:center;justify-items:start;
+    padding:7px 12px;gap:2px 12px;border-radius:14px;
+  }
+  .champions-intro .intro-robot-glow{display:none}
+  .champions-intro .intro-robot-portrait{
+    grid-column:1;grid-row:1/3;width:100%;height:90px;
+    border-radius:9px;
+  }
+  .champions-intro .intro-robot b{grid-column:2;grid-row:1;align-self:end;margin:0;font-size:clamp(12px,3.8vw,16px)}
+  .champions-intro .intro-robot small{grid-column:2;grid-row:2;align-self:start;font-size:clamp(9px,2.8vw,12px)}
+  .champions-intro .intro-legend{
+    min-width:0;min-height:clamp(112px,31vw,138px);
+    padding:5px 3px 6px;gap:3px;border-radius:24% 24% 7px 7px;
+  }
+  .champions-intro .intro-portrait{
+    width:100%;height:clamp(72px,20vw,92px);
+    border-width:1px;border-radius:25% 25% 4px 4px;
+  }
+  .champions-intro .intro-legend b{font-size:clamp(8px,2.35vw,10px);line-height:1.35}
+  .champions-intro .intro-legend small{font-size:clamp(7px,1.9vw,8px)}
+  .champions-intro .intro-footer{
+    grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:7px;padding-top:10px;
+  }
+  .champions-intro .intro-plaque{min-height:55px;padding:5px 3px;gap:4px;border-width:1px}
+  .champions-intro .intro-plaque span{font-size:19px}
+  .champions-intro .intro-plaque b{font-size:clamp(8px,2.2vw,10px);line-height:1.5}
+  .champions-intro .intro-enter{grid-column:1/-1;grid-row:2;min-height:54px;padding:7px;font-size:14px;border-radius:16px}
+}
+
+/* The inner hall remains one row at every size; touch devices scroll horizontally. */
+@media (max-width:1100px){
+  .champions-hall .champions-arena{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+  .champions-hall .champions-grid{
+    display:grid!important;grid-template-columns:repeat(10,minmax(124px,1fr))!important;
+    grid-template-rows:1fr!important;grid-auto-flow:column!important;
+    width:max-content!important;min-width:100%!important;
+    gap:8px!important;
+  }
+  .champions-hall .legend-champion-card,
+  .champions-hall .legend-robot-card{min-height:225px!important}
+  .champions-hall .legend-portrait,
+  .champions-hall .legend-robot-card .legend-portrait{height:128px!important}
+}
+@media (max-width:700px){
+  .champions-hall .champions-shell{padding:6px 8px 14px}
+  .champions-hall .champions-hero h1{font-size:22px}
+  .champions-hall .champions-arena{min-height:258px!important;padding:9px 5px 13px}
+  .champions-hall .champions-grid{grid-template-columns:repeat(10,minmax(112px,1fr))!important;gap:6px!important}
+  .champions-hall .legend-champion-card,
+  .champions-hall .legend-robot-card{min-height:214px!important}
+  .champions-hall .legend-portrait,
+  .champions-hall .legend-robot-card .legend-portrait{height:118px!important}
+  .champions-hall .champion-detail{grid-template-columns:86px minmax(0,1fr);gap:4px;min-height:230px}
+  .champions-hall .legend-detail-portrait{width:76px!important;height:100px!important;margin:8px 4px!important}
+  .champions-hall .legend-detail-copy{padding:8px 6px}
+  .champions-hall .legend-detail-copy h2{font-size:16px}
+  .champions-hall .legend-detail-bio{font-size:9px;line-height:1.65}
+  .champions-hall .legend-style-box,.champions-hall .legend-challenge-box{min-width:0;width:100%}
+}
+@media (max-width:360px){
+  .champions-intro .intro-frame{padding-inline:7px}
+  .champions-intro .intro-lineup{gap:5px}
+  .champions-intro .intro-legend{min-height:108px}
+  .champions-intro .intro-portrait{height:68px}
+  .champions-hall .champions-grid{grid-template-columns:repeat(10,minmax(104px,1fr))!important}
+}
+@media (max-height:620px) and (min-width:701px){
+  .champions-intro .intro-title{margin:4px auto;padding:4px 20px}
+  .champions-intro .intro-title h1{font-size:27px}
+  .champions-intro .intro-lineup{gap:7px;padding:6px 2px 9px}
+  .champions-intro .intro-robot{min-height:118px}
+  .champions-intro .intro-robot-portrait{height:108px}
+  .champions-intro .intro-legend{min-height:122px}
+  .champions-intro .intro-portrait{height:82px}
+}
