@@ -8,6 +8,8 @@ const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');
 const app=await readFile(new URL('../app.js',import.meta.url),'utf8');
 const personality=await readFile(new URL('../legend-personality.js',import.meta.url),'utf8');
 const personalityCss=await readFile(new URL('../legend-personality.css',import.meta.url),'utf8');
+const portraitSheet=await readFile(new URL('../assets/legend-portraits.webp',import.meta.url));
+assert.ok(portraitSheet.length>10000&&portraitSheet.toString('ascii',8,12)==='WEBP','the ten-character illustrated portrait sprite must be a real WebP asset');
 assert.ok(html.includes('id="openChampionsHall"'),'home screen must expose Hall of Champions');
 assert.ok(html.indexOf('id="openBluetoothDuel"')<html.indexOf('id="openChampionsHall"')&&html.indexOf('id="openChampionsHall"')<html.indexOf('id="openAcademy"'),'Hall card must sit between Bluetooth duel and Academy');
 assert.ok((html.match(/hall-of-champions\.css/g)||[]).length===1,'Hall stylesheet must be linked once');
@@ -22,7 +24,7 @@ assert.ok(builder.includes("'hall-of-champions.css'")&&builder.includes("'hall-o
 assert.ok(sw.includes('./hall-of-champions.css')&&sw.includes('./hall-of-champions.js'),'offline service worker must precache hall assets');
 assert.ok(app.includes('window.RoyalChessStartLegend')&&app.includes('activeLegendProfile'),'selected legend must launch the existing chess arena with profile context');
 assert.ok(html.includes('legend-personality.js')&&html.includes('legend-personality.css'),'personality layer must load in the application');
-assert.ok(personality.includes('MultiPV value 5')&&personality.includes('chooseMove')&&personality.includes('styleBonus'),'grandmaster profiles must select moves from multiple engine candidates using distinct style weights');
+assert.ok(personality.includes('value \'+(active?5:1)')&&personality.includes('chooseMove')&&personality.includes('styleBonus'),'grandmaster profiles use MultiPV style selection and restore normal search outside the Hall');
 assert.ok(personality.includes('legendCompanion')&&personality.includes('MutationObserver'),'a live portrait companion must join matches and react to moves');
 assert.ok(personalityCss.includes("assets/legend-portraits.webp")&&personalityCss.includes('portrait-kasparov')&&personalityCss.includes('portrait-angry-robot'),'illustrated portrait sprite must map all opponents');
 assert.doesNotThrow(()=>new Function(personality),'grandmaster personality script must parse');
