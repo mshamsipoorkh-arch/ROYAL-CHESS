@@ -24,7 +24,8 @@ assert.ok(app.includes('window.RoyalChessStartLegend')&&app.includes('activeLege
 assert.ok(html.includes('legend-personality.js')&&html.includes('legend-personality.css'),'personality layer must load in the application');
 assert.ok(personality.includes('MultiPV value 5')&&personality.includes('chooseMove')&&personality.includes('styleBonus'),'grandmaster profiles must select moves from multiple engine candidates using distinct style weights');
 assert.ok(personality.includes('legendCompanion')&&personality.includes('MutationObserver'),'a live portrait companion must join matches and react to moves');
-assert.ok(personality.includes('legend-portraits/part-1.txt')&&personalityCss.includes('portrait-kasparov'),'portrait sheet and per-grandmaster crop styles must be wired');
-assert.ok(sw.includes('legend-personality.js')&&sw.includes('legend-portraits/part-4.txt'),'personality and portrait assets must be cached offline');
+assert.ok(personalityCss.includes("assets/legend-portraits/fischer.webp")&&personalityCss.includes('portrait-kasparov')&&personalityCss.includes('portrait-angry-robot'),'individual painted portraits must be wired for all opponents');
+assert.doesNotThrow(()=>new Function(personality),'grandmaster personality script must parse');
+assert.ok(sw.includes('legend-personality.js')&&sw.includes('assets/legend-portraits/angry-robot.webp'),'personality and portrait assets must be cached offline');
 assert.ok(builder.includes('legend-personality.js')&&builder.includes('legend-personality.css'),'web build must package personality assets');
 console.log('PASS Hall of Champions: home entry, nine grandmasters, Angry Robot, responsive arena, offline assets and launch integration.');
