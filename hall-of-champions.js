@@ -43,8 +43,9 @@ function openHall(){
   renderIntro();$('enterChampionsHall')?.focus();
 }
 function renderIntro(){
-  const target=$('introGrandmasters');if(!target)return;
-  target.innerHTML=champions.map((p,i)=>'<div class="intro-legend"><span class="intro-portrait portrait-'+p.id+'"></span><b>'+safe(p.fa)+'</b><small>'+safe(p.country)+'</small></div>').join('');
+  const left=$('introGrandmastersLeft'),right=$('introGrandmastersRight');if(!left||!right)return;
+  const tile=p=>'<div class="intro-legend"><span class="intro-portrait portrait-'+p.id+'"></span><b>'+safe(p.fa)+'</b><small>'+safe(p.country)+'</small></div>';
+  left.innerHTML=champions.slice(0,4).map(tile).join('');right.innerHTML=champions.slice(4).map(tile).join('');
 }
 function enterHall(){
   const intro=$('championsIntro');intro.hidden=true;intro.setAttribute('aria-hidden','true');
