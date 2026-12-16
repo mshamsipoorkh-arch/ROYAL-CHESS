@@ -48,11 +48,12 @@ function launchSelected(challengeMode){
 }
 function renderDetail(){
  const isRobot=selected.id===robot.id;
- detail.innerHTML='<div class="legend-detail-portrait tone-'+selected.tone+' portrait-'+selected.id+'"><span>'+selected.mark+'</span><small>'+(isRobot?'FINAL OPPONENT':'LEGENDARY GRANDMASTER')+'</small></div><div class="legend-detail-copy"><div class="legend-detail-kicker">'+safe(selected.en)+'</div><h2>'+safe(selected.fa)+'</h2><p class="legend-detail-title">'+safe(selected.title)+'</p><div class="legend-detail-facts"><span>'+safe(selected.years)+'</span><span>'+safe(selected.country)+'</span></div><p class="legend-detail-bio">'+safe(selected.bio)+'</p><div class="legend-style-box"><small>سبک شاخص</small><b>'+safe(selected.style)+'</b></div><div class="legend-challenge-box"><small>چالش امضای این حریف</small><b>'+safe(selected.challenge)+'</b></div><div class="legend-detail-actions"><button type="button" class="legend-back-btn">بازگشت</button><button type="button" class="legend-bio-btn">زندگی‌نامه و افتخارات</button><button type="button" class="legend-start-btn">شروع مسابقه ♟</button><button type="button" class="legend-challenge-btn">چالش اختصاصی</button></div><div class="legend-power">قدرت پیشنهادی: '+selected.level+'/۱۰۰</div></div>';
+ const flag=({fischer:'🇺🇸',kasparov:'🇷🇺',tal:'🇱🇻',karpov:'🇷🇺',capablanca:'🇨🇺',alekhine:'🇫🇷',anand:'🇮🇳',carlsen:'🇳🇴',polgar:'🇭🇺'})[selected.id]||'♟';
+ detail.innerHTML='<div class="legend-detail-panel"><div class="legend-detail-portrait portrait-'+selected.id+'"><small>'+(isRobot?'FINAL OPPONENT':'WORLD CHESS LEGEND')+'</small></div><div class="legend-detail-copy"><div class="legend-detail-kicker">'+safe(selected.en)+'</div><h2>'+safe(selected.fa)+' <span class="legend-detail-flag">'+flag+'</span></h2><p class="legend-detail-title">'+safe(selected.title)+'</p><div class="legend-detail-facts"><span>'+safe(selected.years)+'</span><span>'+safe(selected.country)+'</span></div><p class="legend-detail-bio">'+safe(selected.bio)+'</p><div class="legend-detail-highlights"><div><b>🏆</b><span>قهرمان جهان</span></div><div><b>♞</b><span>'+safe(selected.style)+'</span></div><div><b>⭐</b><span>سطح پیشنهادی: '+selected.level+'/۱۰۰</span></div></div></div></div><div class="legend-detail-actions"><button type="button" class="legend-back-btn">بازگشت</button><button type="button" class="legend-bio-btn">زندگی‌نامه و افتخارات</button><button type="button" class="legend-start-btn">⚔ شروع مسابقه</button><button type="button" class="legend-challenge-btn">چالش اختصاصی</button></div>';
  detail.querySelector('.legend-back-btn').addEventListener('click',backToIntro);
- detail.querySelector('.legend-bio-btn').addEventListener('click',()=>showLegendDialog(selected.fa+' · زندگی‌نامه و افتخارات',selected.bio+'\n\n'+selected.title+'\n'+selected.years+'\n'+selected.country+'\nسبک بازی: '+selected.style));
+ detail.querySelector('.legend-bio-btn').addEventListener('click',()=>showLegendDialog(selected.fa+' · زندگی‌نامه و افتخارات',selected.bio+'\\n\\n'+selected.title+'\\n'+selected.years+'\\n'+selected.country+'\\nسبک بازی: '+selected.style));
  detail.querySelector('.legend-start-btn').addEventListener('click',()=>launchSelected(false));
- detail.querySelector('.legend-challenge-btn').addEventListener('click',()=>showLegendDialog('چالش اختصاصی · '+selected.fa,selected.challenge+'\n\nقدرت پیشنهادی این حریف: '+selected.level+' از ۱۰۰', [{label:'شروع چالش',run:()=>launchSelected(true)},{label:'بازگشت',run:()=>{}}]));
+ detail.querySelector('.legend-challenge-btn').addEventListener('click',()=>showLegendDialog('چالش اختصاصی · '+selected.fa,selected.challenge+'\\n\\nقدرت پیشنهادی این حریف: '+selected.level+' از ۱۰۰', [{label:'شروع چالش',run:()=>launchSelected(true)},{label:'بازگشت',run:()=>{}}]));
 }
 function openHall(){
   const intro=$('championsIntro');intro.hidden=false;intro.setAttribute('aria-hidden','false');
@@ -67,7 +68,7 @@ function renderIntro(){
 function enterHall(){
   const intro=$('championsIntro');intro.hidden=true;intro.setAttribute('aria-hidden','true');
   hall.hidden=false;hall.setAttribute('aria-hidden','false');renderGrid();renderDetail();grid.scrollLeft=0;
-  $('championsBack')?.focus();
+  $('championsHome')?.focus();
 }
 function closeHall(){
   const intro=$('championsIntro');intro.hidden=true;intro.setAttribute('aria-hidden','true');
@@ -83,7 +84,7 @@ window.RoyalChessCloseChampions=closeHall;
 const previousBack=window.RoyalChessHandleBack;
 window.RoyalChessHandleBack=()=>{const intro=$('championsIntro');if(!hall.hidden){backToIntro();return true;}if(intro&&!intro.hidden){closeHall();return true;}return previousBack?previousBack():false;};
 $('openChampionsHall')?.addEventListener('click',openHall);
-$('championsBack')?.addEventListener('click',backToIntro);
+$('championsHome')?.addEventListener('click',closeHall);\n$('championsSettings')?.addEventListener('click',()=>$('settingsOpen')?.click());\n$('introSettingsOpen')?.addEventListener('click',()=>$('settingsOpen')?.click());
 $('enterChampionsHall')?.addEventListener('click',enterHall);
 hall.addEventListener('click',e=>{if(e.target===hall)backToIntro();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const intro=$('championsIntro');if(!hall.hidden)backToIntro();else if(intro&&!intro.hidden)closeHall();}});
