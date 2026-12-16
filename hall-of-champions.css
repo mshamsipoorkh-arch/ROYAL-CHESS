@@ -49,3 +49,132 @@ body.champions-active{overflow:hidden}
 @media(max-width:900px){.champions-shell{padding:9px 10px 18px}.champions-grid{min-width:1040px;justify-content:flex-start}.legend-champion-card{flex:0 0 100px}.legend-robot-card{flex-basis:118px}.champions-arena{padding:10px 8px 14px}.champions-hall .legend-portrait{height:115px}.champion-detail{grid-template-columns:112px minmax(0,1fr)}.champions-hall .legend-detail-portrait{width:96px;height:116px;margin:8px}.legend-detail-copy{padding:10px 10px 10px 4px}}
 @media(max-width:520px){.champions-topbar{gap:7px}.champions-back{font-size:10px;padding:8px 10px}.champions-brand{font-size:11px;letter-spacing:.5px}.champions-brand b{font-size:10px}.champions-live{font-size:9px;padding:6px 8px}.champions-hero{padding:10px 0}.champions-hero h1{font-size:25px;padding-inline:24px}.champions-hero p{font-size:10px}.champions-counts span{font-size:9px;padding:5px 9px}.champions-arena{border-radius:18px}.champions-grid{min-width:1060px;gap:8px}.legend-champion-card{flex-basis:100px;padding:7px 5px}.champions-hall .legend-portrait{height:118px}.legend-card-name{font-size:11px}.legend-card-en,.legend-card-style{font-size:8px}.legend-robot-card{flex-basis:118px}.champion-detail{grid-template-columns:84px minmax(0,1fr);gap:4px}.champions-hall .legend-detail-portrait{width:72px;height:90px;margin:7px}.legend-detail-copy{padding:8px 8px 8px 3px}.legend-detail-copy h2{font-size:16px}.legend-detail-title,.legend-detail-bio{font-size:9px}.legend-detail-facts span{font-size:8px}.legend-style-box,.legend-challenge-box{min-width:100%;margin:3px 0 0}.legend-style-box b,.legend-challenge-box b{font-size:9px}.legend-detail-actions{margin-top:5px}.legend-start-btn{padding:7px 11px;font-size:10px}.legend-power{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.legend-champion-card{transition:none}.legend-champion-card:hover{transform:none}}
+
+
+/* === GRAND ROYAL HALL: radial hero composition === */
+.champions-hall{
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(51,125,79,.42),transparent 46%),
+    radial-gradient(ellipse at 50% 0%,#376b4a 0,#102f22 48%,#030b08 100%);
+}
+.champions-shell{max-width:1500px;padding-top:clamp(8px,1.3vh,18px)}
+.champions-hero{padding:clamp(7px,1.2vh,16px) 0}
+.champions-hero h1{letter-spacing:.02em}
+.champions-layout{gap:clamp(8px,1.4vh,16px)}
+.champions-arena{
+  min-height:clamp(310px,49vh,540px);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding:clamp(18px,3vw,42px) clamp(10px,2vw,28px) clamp(22px,4vw,48px);
+  border:3px solid #c9a052;border-radius:46% 46% 18px 18px / 17% 17% 18px 18px;
+  background:
+    radial-gradient(ellipse at 50% 18%,rgba(244,211,125,.18),transparent 42%),
+    linear-gradient(90deg,rgba(218,180,94,.12) 0 2%,transparent 2% 8%,rgba(218,180,94,.10) 8% 10%,transparent 10% 90%,rgba(218,180,94,.10) 90% 92%,transparent 92% 98%,rgba(218,180,94,.12) 98%),
+    linear-gradient(180deg,#1d5038 0%,#0d3022 55%,#07170f 100%);
+  box-shadow:inset 0 0 0 5px #f0d48a20,inset 0 0 80px #020906a8,0 20px 55px #000b;
+}
+.champions-arena:before{
+  inset:10px 4%;border:2px solid #d8b96b80;border-bottom:0;border-radius:48% 48% 0 0 / 24% 24% 0 0;
+  box-shadow:inset 0 0 0 8px #d8b96b0d,0 0 35px #d8b96b20;
+  background:
+    linear-gradient(90deg,transparent 0 8%,#d7b56b22 8.2% 8.8%,transparent 9% 91%,#d7b56b22 91.2% 91.8%,transparent 92%),
+    repeating-linear-gradient(90deg,transparent 0 19.5%,#e0c47b15 19.7% 20%,transparent 20.2% 39.5%);
+  z-index:0;
+}
+.champions-arena:after{
+  height:25%;left:0;right:0;bottom:0;border-top:2px solid #d8b15c66;
+  background:
+    linear-gradient(90deg,#d9b45b18 1px,transparent 1px),
+    linear-gradient(0deg,#d9b45b18 1px,transparent 1px),
+    linear-gradient(180deg,transparent,#030a07a8);
+  background-size:clamp(24px,4vw,56px) clamp(24px,4vw,56px),clamp(24px,4vw,56px) clamp(24px,4vw,56px),100% 100%;
+  transform:perspective(220px) rotateX(28deg);transform-origin:bottom;
+  pointer-events:none;z-index:0;
+}
+.champions-grid{
+  width:min(100%,1120px);min-width:0;display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  align-items:end;justify-items:center;gap:clamp(8px,1.5vw,22px);
+  direction:ltr;padding:0;position:relative;z-index:2;
+}
+.legend-champion-card{
+  width:100%;max-width:190px;min-width:0;min-height:clamp(128px,19vh,205px);
+  padding:clamp(7px,1vw,12px) 6px 10px;gap:5px;
+  border-width:2px;border-radius:48% 48% 12px 12px / 15% 15% 9px 9px;
+  background:linear-gradient(180deg,#24583c 0%,#123523 62%,#091a12 100%);
+  box-shadow:0 12px 20px #0009,inset 0 0 0 3px #e0bf6a18,inset 0 0 20px #e0bf6a0d;
+}
+.legend-champion-card:before{inset:5px;border-radius:48% 48% 8px 8px / 15% 15% 8px 8px;border-color:#e3c77a66}
+.legend-champion-card[aria-pressed=true]{border-color:#ffe8a0;box-shadow:0 0 0 4px #f0d17b35,0 14px 28px #000b,0 0 32px #e5c46b55}
+.champions-hall .legend-portrait{
+  width:min(100%,clamp(76px,10vw,148px));height:clamp(78px,14vh,148px);
+  max-width:148px;border-width:3px;border-radius:48% 48% 8px 8px / 18% 18% 5px 5px;
+  background-color:#172c21!important;box-shadow:0 0 0 4px #d7b66a24,0 7px 18px #000b;
+}
+.legend-card-number{top:9px;inset-inline-start:10px;font-size:10px}
+.legend-card-name{font-size:clamp(9px,1vw,14px);line-height:1.45}
+.legend-card-en{font-size:clamp(7px,.72vw,10px)}
+.legend-card-style{font-size:clamp(7px,.68vw,10px);min-height:2em}
+.legend-champion-card:nth-child(1){grid-area:1/1}
+.legend-champion-card:nth-child(2){grid-area:1/2}
+.legend-champion-card:nth-child(3){grid-area:1/3}
+.legend-champion-card:nth-child(4){grid-area:1/4}
+.legend-champion-card:nth-child(5){grid-area:1/5}
+.legend-champion-card:nth-child(6){grid-area:2/3}
+.legend-champion-card:nth-child(7){grid-area:2/1}
+.legend-champion-card:nth-child(8){grid-area:2/2}
+.legend-champion-card:nth-child(9){grid-area:2/4}
+.legend-champion-card:nth-child(10){grid-area:2/5}
+.legend-robot-card{
+  width:112%;max-width:220px;min-height:clamp(150px,22vh,230px);
+  transform:translateY(-7px);z-index:3;
+  border:3px solid #ed6754;border-radius:48% 48% 12px 12px / 15% 15% 9px 9px;
+  background:radial-gradient(ellipse at 50% 25%,#8d3128 0,#3e1c1b 55%,#140d0d 100%);
+  box-shadow:0 0 0 5px #e24e3a2b,0 0 42px #f04c3d88,0 18px 30px #000c;
+}
+.legend-robot-card:hover,.legend-robot-card[aria-pressed=true]{transform:translateY(-12px)}
+.champions-hall .legend-robot-card .legend-portrait{width:min(100%,clamp(88px,12vw,166px));height:clamp(90px,16vh,160px);border-color:#ff8a70;box-shadow:0 0 0 5px #e24e3a35,0 0 34px #f04c3d99}
+.legend-robot-card .legend-card-name{font-size:clamp(11px,1.15vw,16px);color:#ffe0d2}
+.champion-detail{max-width:1120px;min-height:126px}
+.champions-footnote{margin-top:5px}
+@media(max-width:700px){
+ .champions-shell{padding:6px 8px 12px}
+ .champions-topbar{padding-bottom:7px}
+ .champions-hero{padding:6px 0 8px}
+ .champions-hero h1{font-size:22px;padding:2px 18px 5px}
+ .champions-hero p{font-size:9px}
+ .champions-counts{margin-top:5px;gap:4px}
+ .champions-counts span{font-size:8px;padding:4px 7px}
+ .champions-layout{gap:7px}
+ .champions-arena{min-height:clamp(300px,44vh,410px);padding:17px 5px 22px;border-radius:44% 44% 13px 13px / 12% 12% 13px 13px}
+ .champions-grid{width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px 4px}
+ .legend-champion-card{min-height:clamp(118px,18vh,154px);padding:6px 2px 7px;gap:3px;border-radius:45% 45% 8px 8px / 13% 13% 6px 6px}
+ .champions-hall .legend-portrait{width:90%;height:clamp(66px,10vh,90px);border-width:2px}
+ .legend-card-number{top:5px;inset-inline-start:5px;font-size:8px}
+ .legend-card-name{font-size:clamp(7px,2.1vw,10px)}
+ .legend-card-en,.legend-card-style{font-size:clamp(6px,1.6vw,8px);line-height:1.35}
+ .legend-robot-card{width:108%;min-height:clamp(138px,20vh,170px);transform:translateY(-5px)}
+ .champions-hall .legend-robot-card .legend-portrait{width:96%;height:clamp(78px,12vh,102px)}
+ .legend-robot-card .legend-card-name{font-size:clamp(8px,2.4vw,11px)}
+ .champion-detail{grid-template-columns:76px minmax(0,1fr);gap:3px;min-height:0}
+ .champions-hall .legend-detail-portrait{width:64px;height:80px;margin:6px}
+ .legend-detail-copy{padding:7px 7px 7px 3px}
+ .legend-detail-copy h2{font-size:14px}
+ .legend-detail-title,.legend-detail-bio{font-size:8px;line-height:1.6}
+ .legend-detail-facts{gap:4px;margin:4px 0}
+ .legend-detail-facts span{font-size:7px;padding:3px 5px}
+ .legend-style-box,.legend-challenge-box{min-width:100%;padding:4px 6px;margin:2px 0 0}
+ .legend-style-box small,.legend-challenge-box small{font-size:7px}
+ .legend-style-box b,.legend-challenge-box b{font-size:8px}
+ .legend-detail-actions{margin-top:4px}
+ .legend-start-btn{padding:6px 9px;font-size:9px}
+ .legend-power{font-size:7px}
+}
+@media(max-width:380px){
+ .champions-live{display:none}
+ .champions-arena{min-height:292px}
+ .legend-champion-card{min-height:112px}
+ .champions-hall .legend-portrait{height:62px}
+ .legend-robot-card{min-height:132px}
+ .champions-hall .legend-robot-card .legend-portrait{height:74px}
+}
