@@ -28,14 +28,31 @@ selected=b.dataset.champion===robot.id?robot:champions.find(p=>p.id===b.dataset.
 renderGrid();renderDetail();
 }));
 }
+function showLegendDialog(title,body,actions=[]){
+ let modal=$('legendInfoDialog');
+ if(!modal){modal=document.createElement('div');modal.id='legendInfoDialog';modal.className='legend-info-overlay';modal.innerHTML='<section class="legend-info-panel" role="dialog" aria-modal="true" aria-labelledby="legendInfoTitle"><button type="button" class="legend-info-close" aria-label="بستن">×</button><h2 id="legendInfoTitle"></h2><div class="legend-info-body"></div><div class="legend-info-actions"></div></section>';document.body.appendChild(modal);
+ modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true;});
+ modal.querySelector('.legend-info-close').addEventListener('click',()=>modal.hidden=true);
+ }
+ modal.querySelector('#legendInfoTitle').textContent=title;
+ modal.querySelector('.legend-info-body').textContent=body;
+ const area=modal.querySelector('.legend-info-actions');area.replaceChildren();
+ actions.forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a.label;b.addEventListener('click',()=>{modal.hidden=true;a.run();});area.appendChild(b);});
+ modal.hidden=false;modal.querySelector('.legend-info-close').focus();
+}
+function launchSelected(challengeMode){
+ const profile={...selected,challengeMode:!!challengeMode};
+ closeHall();
+ if(typeof window.RoyalChessStartLegend==='function')window.RoyalChessStartLegend(profile);
+ else showLegendDialog('مسابقه آماده نیست','اتصال شروع مسابقهٔ تالار مشاهیر در نسخهٔ فعلی بازی فعال نشده است. انتخاب قهرمان و اطلاعات او همچنان در دسترس است.');
+}
 function renderDetail(){
-const isRobot=selected.id===robot.id;
-detail.innerHTML='<div class="legend-detail-portrait tone-'+selected.tone+' portrait-'+selected.id+'"><span>'+selected.mark+'</span><small>'+(isRobot?'FINAL OPPONENT':'LEGENDARY GRANDMASTER')+'</small></div><div class="legend-detail-copy"><div class="legend-detail-kicker">'+safe(selected.en)+'</div><h2>'+safe(selected.fa)+'</h2><p class="legend-detail-title">'+safe(selected.title)+'</p><div class="legend-detail-facts"><span>'+safe(selected.years)+'</span><span>'+safe(selected.country)+'</span></div><p class="legend-detail-bio">'+safe(selected.bio)+'</p><div class="legend-style-box"><small>سبک شاخص</small><b>'+safe(selected.style)+'</b></div><div class="legend-challenge-box"><small>چالش امضای این حریف</small><b>'+safe(selected.challenge)+'</b></div><div class="legend-detail-actions"><button type="button" class="legend-start-btn" id="legendStartMatch">شروع مسابقه <span>♟</span></button><span class="legend-power">قدرت پیشنهادی: '+selected.level+'/۱۰۰</span></div></div>';
-$('legendStartMatch').addEventListener('click',()=>{
-const profile={...selected};closeHall();
-if(typeof window.RoyalChessStartLegend==='function')window.RoyalChessStartLegend(profile);
-else {const msg=$('featureText');if(msg)msg.textContent='بخش مسابقهٔ تالار مشاهیر هنوز آماده نشده است.';}
-});
+ const isRobot=selected.id===robot.id;
+ detail.innerHTML='<div class="legend-detail-portrait tone-'+selected.tone+' portrait-'+selected.id+'"><span>'+selected.mark+'</span><small>'+(isRobot?'FINAL OPPONENT':'LEGENDARY GRANDMASTER')+'</small></div><div class="legend-detail-copy"><div class="legend-detail-kicker">'+safe(selected.en)+'</div><h2>'+safe(selected.fa)+'</h2><p class="legend-detail-title">'+safe(selected.title)+'</p><div class="legend-detail-facts"><span>'+safe(selected.years)+'</span><span>'+safe(selected.country)+'</span></div><p class="legend-detail-bio">'+safe(selected.bio)+'</p><div class="legend-style-box"><small>سبک شاخص</small><b>'+safe(selected.style)+'</b></div><div class="legend-challenge-box"><small>چالش امضای این حریف</small><b>'+safe(selected.challenge)+'</b></div><div class="legend-detail-actions"><button type="button" class="legend-back-btn">بازگشت</button><button type="button" class="legend-bio-btn">زندگی‌نامه و افتخارات</button><button type="button" class="legend-start-btn">شروع مسابقه ♟</button><button type="button" class="legend-challenge-btn">چالش اختصاصی</button></div><div class="legend-power">قدرت پیشنهادی: '+selected.level+'/۱۰۰</div></div>';
+ detail.querySelector('.legend-back-btn').addEventListener('click',backToIntro);
+ detail.querySelector('.legend-bio-btn').addEventListener('click',()=>showLegendDialog(selected.fa+' · زندگی‌نامه و افتخارات',selected.bio+'\n\n'+selected.title+'\n'+selected.years+'\n'+selected.country+'\nسبک بازی: '+selected.style));
+ detail.querySelector('.legend-start-btn').addEventListener('click',()=>launchSelected(false));
+ detail.querySelector('.legend-challenge-btn').addEventListener('click',()=>showLegendDialog('چالش اختصاصی · '+selected.fa,selected.challenge+'\n\nقدرت پیشنهادی این حریف: '+selected.level+' از ۱۰۰', [{label:'شروع چالش',run:()=>launchSelected(true)},{label:'بازگشت',run:()=>{}}]));
 }
 function openHall(){
   const intro=$('championsIntro');intro.hidden=false;intro.setAttribute('aria-hidden','false');
