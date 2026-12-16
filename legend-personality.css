@@ -1,7 +1,7 @@
 /* Grandmaster personality portrait companion */
 :root{--legend-portrait-sheet:url('./assets/legend-portraits.webp')}
 .legend-portrait,.legend-detail-portrait,.legend-companion-portrait{background-image:var(--legend-portrait-sheet);background-repeat:no-repeat;background-size:500% 200%}
-.legend-portrait i,.legend-detail-portrait>span{display:none!important}
+.legend-portrait i,.legend-detail-portrait>span{display:grid;place-items:center}.legend-portraits-ready .legend-portrait i,.legend-portraits-ready .legend-detail-portrait>span{display:none!important}
 .portrait-fischer{background-position:0% 0%!important}.portrait-kasparov{background-position:25% 0%!important}.portrait-tal{background-position:50% 0%!important}.portrait-karpov{background-position:75% 0%!important}.portrait-capablanca{background-position:100% 0%!important}
 .portrait-alekhine{background-position:0% 100%!important}.portrait-anand{background-position:25% 100%!important}.portrait-carlsen{background-position:50% 100%!important}.portrait-polgar{background-position:75% 100%!important}.portrait-angry-robot{background-position:100% 100%!important}
 .legend-detail-portrait{width:190px;height:190px;min-height:190px;margin:12px auto;border-radius:18px;background-size:500% 200%;background-repeat:no-repeat}
