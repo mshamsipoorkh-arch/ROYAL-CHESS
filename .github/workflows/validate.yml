@@ -23,6 +23,7 @@ jobs:
           node --check hall-of-champions.js
           node --check legend-personality.js
           node --check scripts/prepare-legend-training-data.mjs
+          node --check scripts/evaluate-legend-training-data.mjs
           node --check scripts/test-legend-training-data.mjs
           node --check royal-enhancements.js
           node --check academy.js
