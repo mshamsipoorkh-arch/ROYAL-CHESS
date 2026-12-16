@@ -464,3 +464,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;
  animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Live Stockfish move analysis for the Academy story matches. */
+.story-move-analysis{margin:14px 0;padding:16px;border:1px solid #d8bd79;border-radius:16px;background:linear-gradient(145deg,#102c25f2,#173c31f2);color:#f7ecd0;box-shadow:0 10px 28px #061b16aa}
+.story-move-analysis[hidden]{display:none}
+.story-move-analysis header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+.story-move-analysis header small{color:#d8c28e;font-size:10px;letter-spacing:.04em}
+.story-move-analysis header strong{padding:5px 10px;border:1px solid #d8bd79;border-radius:999px;color:#ffe5a0;font-size:12px}
+.story-move-analysis>b{display:block;color:#fff4d8;font-size:14px}
+.story-move-analysis p{margin:8px 0 0;color:#e9e1cf;font-size:12px;line-height:2}
+.story-move-analysis details{margin-top:10px;padding-top:9px;border-top:1px solid #d8bd7944}
+.story-move-analysis summary{color:#f0d48f;font-size:12px;font-weight:700;cursor:pointer}
+.story-move-analysis details p{direction:ltr;text-align:left;overflow-wrap:anywhere;font-family:ui-monospace,monospace;color:#f8e9be}
+.story-move-analysis[data-quality="اشتباه"],.story-move-analysis[data-quality="اشتباه فاحش"]{border-color:#c77d70;background:linear-gradient(145deg,#382522f5,#251c1bf5)}
+.story-move-analysis[data-quality="بهترین حرکت"],.story-move-analysis[data-quality="عالی"]{border-color:#a9c58a}
+@media(max-width:600px){.story-move-analysis{padding:12px;margin:10px 0}.story-move-analysis p{font-size:11px}}
