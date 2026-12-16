@@ -140,7 +140,7 @@ const report = {
   matched_games: matchedGames,
   duplicate_games_skipped: duplicateGames,
   rejected_games: rejected,
-  source_files: files.map(file => ({ file: basename(file), sha256: sha256(await readFile(file)) }))
+  source_files: await Promise.all(files.map(async file => ({ file: basename(file), sha256: sha256(await readFile(file)) })))
 };
 const reportPath = outputPath.replace(/\.jsonl$/i, '.manifest.json');
 await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
