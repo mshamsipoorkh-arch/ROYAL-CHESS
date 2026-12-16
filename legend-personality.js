@@ -16,7 +16,7 @@
   let active=null, portraitUrl='', pendingOpponentReaction=false, observer=null, lastHistory='';
   const $=id=>document.getElementById(id);
   const pieceValue={p:1,n:3,b:3,r:5,q:9,k:0};
-  function loadPortraitSheet(){return Promise.resolve(true);}
+  function loadPortraitSheet(){if(portraitUrl)return Promise.resolve(true);return new Promise(resolve=>{const img=new Image();img.onload=()=>{portraitUrl='./assets/legend-portraits.webp';document.documentElement.classList.add('legend-portraits-ready');resolve(true);};img.onerror=()=>resolve(false);img.src='./assets/legend-portraits.webp';});}
   function material(chess,color){
     return chess.board().flat().reduce((sum,p)=>sum+(p&&p.color===color?(pieceValue[p.type]||0):0),0);
   }
@@ -183,5 +183,6 @@
     };
   }
   window.addEventListener('popstate',()=>{if(!document.body.classList.contains('arena-active')&&active)clearCompanion();});
+  loadPortraitSheet();
   window.RoyalChessLegendPersonality={setProfile,clear:clearCompanion};
 })();
