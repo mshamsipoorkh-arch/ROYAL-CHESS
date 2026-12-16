@@ -1,0 +1,44 @@
+/* Exact-reference Hall of Fame screens. The artwork is kept at its original 16:9 composition. */
+.champions-intro,.champions-hall{position:fixed!important;inset:0!important;z-index:121!important;display:flex;align-items:center;justify-content:center;overflow:hidden!important;background:#030807!important;padding:0!important}
+.champions-intro[hidden],.champions-hall[hidden]{display:none!important}
+.champions-intro:not([hidden]),.champions-hall:not([hidden]){display:flex!important}
+.champions-intro .intro-frame,.champions-hall .champions-shell{
+  position:relative!important;flex:none!important;width:min(100vw,177.7778vh)!important;height:min(100vh,56.25vw)!important;
+  min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;
+  aspect-ratio:16/9!important;background-position:center!important;background-repeat:no-repeat!important;background-size:100% 100%!important;
+}
+.champions-intro .intro-frame{background-image:url('./assets/hall-of-fame-entry-4k.webp')!important}
+.champions-hall .champions-shell{background-image:url('./assets/hall-of-fame-inner-4k.webp')!important}
+.champions-intro .intro-frame>*{visibility:hidden!important}
+.champions-intro #enterChampionsHall{
+  visibility:visible!important;position:absolute!important;left:37.2%!important;top:85.7%!important;width:25.8%!important;height:13.2%!important;
+  min-height:0!important;padding:0!important;border:0!important;border-radius:2.4%!important;background:transparent!important;
+  box-shadow:none!important;color:transparent!important;font-size:0!important;z-index:8!important;cursor:pointer!important
+}
+.champions-intro #enterChampionsHall span{display:none!important}
+.champions-hall .champions-shell>*{visibility:hidden!important}
+.champions-hall .champions-shell>.hall-reference-hitlayer{visibility:visible!important}
+.hall-reference-hitlayer{position:absolute!important;inset:0!important;z-index:20!important;pointer-events:none!important}
+.hall-reference-hitlayer button{position:absolute!important;display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:transparent!important;box-shadow:none!important;min-width:0!important;min-height:0!important;font-size:0!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important}
+.hall-reference-hitlayer button:focus-visible{outline:3px solid #fff2a8!important;outline-offset:-4px!important;background:#ffe8a522!important}
+.hall-reference-hitlayer .hall-card-hit{top:22.5%;height:36.5%;width:10%}
+.hall-reference-hitlayer .hall-card-hit:nth-child(1){left:0}
+.hall-reference-hitlayer .hall-card-hit:nth-child(2){left:10%}
+.hall-reference-hitlayer .hall-card-hit:nth-child(3){left:20%}
+.hall-reference-hitlayer .hall-card-hit:nth-child(4){left:30%}
+.hall-reference-hitlayer .hall-card-hit:nth-child(5){left:40%}
+.hall-reference-hitlayer .hall-card-hit:nth-child(6){left:50%}
+.hall-reference-hitlayer .hall-card-hit:nth-child(7){left:60%}
+.hall-reference-hitlayer .hall-card-hit:nth-child(8){left:70%}
+.hall-reference-hitlayer .hall-card-hit:nth-child(9){left:80%}
+.hall-reference-hitlayer .hall-card-hit:nth-child(10){left:90%}
+.hall-reference-hitlayer .hall-back-hit{left:0.5%;top:88.5%;width:12%;height:10.5%}
+.hall-reference-hitlayer .hall-bio-hit{left:16%;top:88.5%;width:18%;height:10.5%}
+.hall-reference-hitlayer .hall-start-hit{left:37.5%;top:87.5%;width:25%;height:12%}
+.hall-reference-hitlayer .hall-challenge-hit{left:66%;top:88.5%;width:18%;height:10.5%}
+@media(max-aspect-ratio:16/9){
+  .champions-intro .intro-frame,.champions-hall .champions-shell{width:100vw!important;height:56.25vw!important}
+}
+@media(min-aspect-ratio:16/9){
+  .champions-intro .intro-frame,.champions-hall .champions-shell{width:177.7778vh!important;height:100vh!important}
+}
