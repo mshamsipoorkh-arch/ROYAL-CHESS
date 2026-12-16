@@ -1,0 +1,46 @@
+/* ROYAL CHESS — Arena of Legends */
+.champions-home-card .home-card-icon{color:#d7b66a;text-shadow:0 0 12px #d7b66a55}
+.champions-hall{position:fixed;inset:0;z-index:120;overflow:auto;overscroll-behavior:contain;color:#f5edda;background:radial-gradient(ellipse at 50% 8%,#315b48 0,#173b30 34%,#081b17 78%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body.champions-active{overflow:hidden}.champions-shell{width:min(1240px,100%);margin:auto;padding:16px clamp(14px,3vw,34px) 34px}
+.champions-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 16px;border-bottom:1px solid #d5b66b35}
+.champions-back{border:1px solid #d6b66c66;border-radius:12px;padding:9px 14px;background:#ffffff0b;color:#f2dfad;font:inherit;font-size:12px}
+.champions-brand{display:flex;align-items:center;gap:9px;color:#e8cf8e;font:700 12px Georgia,serif;letter-spacing:1.5px}.champions-brand b{font:700 12px Tahoma,sans-serif;letter-spacing:0}
+.champions-live{font-size:10px;color:#a8d7b8;border:1px solid #76bd8a55;border-radius:30px;padding:6px 10px}
+.champions-hero{text-align:center;padding:22px 0 18px}.champions-eyebrow{font:10px Georgia,serif;letter-spacing:3px;color:#d7b66a}
+.champions-hero h1{font-size:clamp(25px,4vw,42px);line-height:1.4;margin:8px 0 4px;color:#f4e4b7}.champions-hero p{margin:0;color:#b9c9bd;font-size:12px;line-height:2}
+.champions-counts{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:13px}.champions-counts span{border:1px solid #d7b66a38;background:#ffffff08;border-radius:30px;padding:6px 12px;color:#e5d4a9;font-size:10px}
+.champions-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:18px;align-items:start}
+.champions-arena{position:relative;padding:16px;border:1px solid #d6b66b55;border-radius:26px;background:radial-gradient(ellipse at 50% 50%,#245340 0,#102d24 58%,#0a201a 100%);box-shadow:inset 0 0 0 5px #d5b66b0b,0 22px 55px #0005}
+.champions-arena:before{content:"";position:absolute;inset:9px;border:1px solid #d6b66b20;border-radius:20px;pointer-events:none}
+.champions-arena:after{content:"";position:absolute;inset:3% 6%;z-index:0;border:1px dashed #d6b66b2b;border-radius:50%/44%;box-shadow:0 0 0 22px #d6b66b08,0 0 0 48px #d6b66b05;pointer-events:none}
+.champions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;z-index:1}
+.legend-champion-card{min-width:0;min-height:152px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:12px 8px 10px;border:1px solid #d8c18435;border-radius:17px;background:linear-gradient(150deg,#1d4939,#0d2b22 75%);color:#f6ebcf;font:inherit;text-align:center;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.legend-champion-card:hover{transform:translateY(-3px);border-color:#e4c879a8}.legend-champion-card[aria-pressed=true]{border:2px solid #edcf83;background:linear-gradient(150deg,#315f47,#16392b);box-shadow:0 0 0 3px #d7b66a18,0 10px 24px #0004}
+.legend-card-number{position:absolute;top:8px;inset-inline-start:10px;color:#d4b66e;font:10px Georgia,serif}
+.legend-portrait{width:62px;height:62px;display:grid;place-items:center;margin:2px auto 3px;border-radius:50%;border:1px solid #d8bd79;background:radial-gradient(circle at 35% 25%,#f0dfb0,#a17b3d 58%,#47351e);box-shadow:0 0 0 4px #d4b56d15,inset 0 0 12px #fff5}
+.legend-portrait i{font-style:normal;font-size:34px;color:#172d22;text-shadow:0 1px 0 #fff8}
+.legend-card-name{font-weight:800;font-size:12px;line-height:1.5}.legend-card-en{font:9px Georgia,serif;color:#d4c49e;direction:ltr}.legend-card-style{font-size:9px;color:#a9c5b3;line-height:1.5}
+.tone-ruby .legend-portrait,.tone-crimson .legend-portrait{background:radial-gradient(circle at 35% 25%,#f0c2ae,#a74e43 58%,#44201f)}
+.tone-violet .legend-portrait{background:radial-gradient(circle at 35% 25%,#e6d3f0,#9071a8 58%,#34233e)}.tone-blue .legend-portrait{background:radial-gradient(circle at 35% 25%,#dce7f3,#6c8ca8 58%,#24394d)}
+.tone-gold .legend-portrait,.tone-ivory .legend-portrait{background:radial-gradient(circle at 35% 25%,#fff0c9,#c4a15b 58%,#4a371c)}.tone-teal .legend-portrait{background:radial-gradient(circle at 35% 25%,#d0eee2,#5a9b88 58%,#1d4138)}
+.tone-ice .legend-portrait{background:radial-gradient(circle at 35% 25%,#f4f8fa,#8ba8b5 58%,#263e49)}.tone-rose .legend-portrait{background:radial-gradient(circle at 35% 25%,#f7dce5,#bd8297 58%,#4b2837)}
+.legend-robot-card{grid-column:2;background:linear-gradient(145deg,#2c2525,#111b1b 65%,#291b1c);border-color:#b65c4d88;min-height:165px}
+.legend-robot-card .legend-portrait{width:74px;height:74px;background:radial-gradient(circle at 35% 25%,#f3a18a,#a52c2c 48%,#151313 78%);border-color:#e16c58;box-shadow:0 0 0 5px #c24d3c20,0 0 28px #d54c3b38}
+.legend-robot-card .legend-portrait i{color:#fff0d6;text-shadow:0 0 10px #f54b35}.legend-robot-card .legend-card-name{color:#ffd2c5}.legend-robot-card .legend-card-style{color:#e39a8b}
+.champion-detail{position:sticky;top:14px;overflow:hidden;border:1px solid #d7b66a50;border-radius:22px;background:linear-gradient(155deg,#173e31,#0a211b 80%);box-shadow:0 18px 45px #0004}
+.legend-detail-portrait{min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 35%,#d9bd7a,#805e2d 52%,#1a382b 100%);border-bottom:1px solid #d7b66a4d}
+.legend-detail-portrait>span{font-size:76px;line-height:1;color:#172b20;text-shadow:0 3px 0 #fff8,0 8px 18px #0005}.legend-detail-portrait small{font:9px Georgia,serif;letter-spacing:2px;color:#fff2d4}
+.legend-detail-portrait.tone-robot{background:radial-gradient(circle at 50% 35%,#b14b3f,#3c1d20 50%,#101817 100%)}.legend-detail-portrait.tone-robot>span{color:#ffcfb4;text-shadow:0 0 18px #ed4d3a}
+.legend-detail-copy{padding:18px}.legend-detail-kicker{font:10px Georgia,serif;color:#d7b66a;letter-spacing:1.4px;direction:ltr;text-align:right}
+.legend-detail-copy h2{margin:6px 0;font-size:22px;color:#f5e6bf}.legend-detail-title{margin:0;color:#d9c99f;font-size:11px;line-height:1.8}
+.legend-detail-facts{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.legend-detail-facts span{padding:5px 8px;border-radius:8px;background:#ffffff0b;color:#b8cabb;font-size:10px}
+.legend-detail-bio{font-size:11px;line-height:2;color:#d2dfd5;margin:10px 0 14px}
+.legend-style-box,.legend-challenge-box{display:flex;flex-direction:column;gap:5px;padding:10px 12px;margin-top:8px;border-right:2px solid #d7b66a;background:#ffffff08;border-radius:0 9px 9px 0}
+.legend-style-box small,.legend-challenge-box small{font-size:9px;color:#d7b66a}.legend-style-box b,.legend-challenge-box b{font-size:11px;line-height:1.8;color:#f0e5c7}
+.legend-detail-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+.legend-start-btn{border:1px solid #f1d88e;border-radius:12px;padding:11px 16px;background:linear-gradient(145deg,#f3dfa5,#b68d42);color:#1b3024;font:800 12px Tahoma,sans-serif;cursor:pointer;box-shadow:0 7px 20px #0003}
+.legend-start-btn span{font-size:17px;margin-inline-start:8px}.legend-power{font-size:9px;color:#a9c5b3}
+.champions-footnote{margin:15px 3px 0;color:#9eb4a7;font-size:10px;line-height:2;text-align:center}
+@media(max-width:850px){.champions-layout{grid-template-columns:1fr}.champion-detail{position:relative;top:auto}.champions-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.legend-champion-card{min-height:145px}}
+@media(max-width:520px){.champions-shell{padding:10px 10px 22px}.champions-topbar{padding-bottom:11px}.champions-hero{padding:16px 0 14px}.champions-arena{padding:10px;border-radius:19px}.champions-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.legend-champion-card{min-height:137px;padding:10px 5px}.legend-portrait{width:54px;height:54px}.legend-card-name{font-size:11px}.legend-card-en{font-size:8px}.legend-card-style{font-size:8px}.legend-robot-card{grid-column:1/-1;min-height:145px}.champions-counts span{font-size:9px}.legend-detail-copy{padding:15px}.champions-brand{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.legend-champion-card{transition:none}.legend-champion-card:hover{transform:none}}

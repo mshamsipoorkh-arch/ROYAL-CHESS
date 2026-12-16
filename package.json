@@ -1,0 +1,76 @@
+{
+  "name": "royal-chess",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Persian ad-free Royal Chess PWA, Android and Windows desktop app",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "test:engine": "node scripts/test-engine.mjs",
+    "build:android": "npm run build:web && npx cap sync android",
+    "test:academy": "node scripts/test-academy.mjs",
+    "test:academy-standalone": "node scripts/extract-mentor-assets.mjs && node scripts/build-legend-puzzles.mjs && node scripts/test-academy-standalone.mjs",
+    "test:home": "node --check app.js && node scripts/test-home.mjs",
+    "test:hall": "node --check hall-of-champions.js && node scripts/test-hall-of-champions.mjs",
+    "test:bluetooth": "node --check scripts/install-android-bluetooth.mjs && node scripts/test-bluetooth-installer.mjs",
+    "desktop:dev": "npm run build:web && electron .",
+    "desktop:dist": "npm run build:web && electron-builder --win nsis portable --x64",
+    "test:desktop": "node --check desktop/main.cjs && node --check desktop/static-server.cjs && node scripts/test-desktop.mjs",
+    "test:academy-browser": "node scripts/test-academy-worker-browser.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@capacitor/android": "7.4.3",
+    "@capacitor/cli": "7.4.3",
+    "@capacitor/core": "7.4.3",
+    "chess.js": "0.10.3",
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0",
+    "stockfish": "19.0.2",
+    "stockfish18": "npm:stockfish@18.0.8"
+  },
+  "build": {
+    "appId": "com.royalchess.desktop",
+    "productName": "ROYAL CHESS",
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "files": [
+      "desktop/**/*",
+      "www/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "artifactName": "Royal-Chess-${version}-${arch}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "RoyalChess",
+      "icon": "desktop/app-icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ROYAL CHESS"
+    },
+    "portable": {
+      "artifactName": "Royal-Chess-${version}-Portable-${arch}.${ext}"
+    },
+    "npmRebuild": false
+  }
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7ded8"/><stop offset=".18" stop-color="#59665f"/><stop offset=".48" stop-color="#111b18"/><stop offset=".72" stop-color="#39443d"/><stop offset="1" stop-color="#050907"/></linearGradient>
+ <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#f0d28a"/><stop offset=".45" stop-color="#96713a"/><stop offset="1" stop-color="#3b2b16"/></linearGradient>
+ <linearGradient id="emerald" x2="0" y2="1"><stop stop-color="#c0ff9a"/><stop offset=".35" stop-color="#19e77a"/><stop offset="1" stop-color="#00552e"/></linearGradient>
+ <radialGradient id="bg"><stop stop-color="#174b35"/><stop offset=".68" stop-color="#07160f"/><stop offset="1" stop-color="#020604"/></radialGradient>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="512" height="512" rx="110" fill="url(#bg)"/>
+<path d="M256 15 282 87 346 37 352 119 426 93 399 171 474 211 408 256 456 322 376 333 383 421 310 390 256 493 202 390 129 421 136 333 56 322 104 256 38 211 113 171 86 93 160 119 166 37 230 87Z" fill="#020806" stroke="#92733e" stroke-width="8" stroke-linejoin="round"/>
+<path d="M256 38 286 106 354 91 381 151 423 203 385 260 394 332 332 359 256 465 180 359 118 332 127 260 89 203 131 151 158 91 226 106Z" fill="url(#steel)" stroke="url(#edge)" stroke-width="12" stroke-linejoin="round"/>
+<path d="m256 49 39 70-39 75-39-75z" fill="#071a11" stroke="url(#edge)" stroke-width="9"/>
+<path d="m256 70 21 45-21 39-21-39z" fill="url(#emerald)" filter="url(#glow)"/>
+<path d="M143 178 219 154 203 222 137 247 115 220Z" fill="#09120f" stroke="#b18b4d" stroke-width="8"/>
+<path d="m369 178-76-24 16 68 66 25 22-27Z" fill="#09120f" stroke="#b18b4d" stroke-width="8"/>
+<path d="m143 195 59-18-22 43-44 13Z" fill="url(#emerald)" filter="url(#glow)"/>
+<path d="m369 195-59-18 22 43 44 13Z" fill="url(#emerald)" filter="url(#glow)"/>
+<path d="m122 270 77-29 28 33-36 70-54-23Z" fill="#1a2721" stroke="#9e814d" stroke-width="7"/>
+<path d="m390 270-77-29-28 33 36 70 54-23Z" fill="#1a2721" stroke="#9e814d" stroke-width="7"/>
+<path d="m201 292 55 28 55-28-19 91-36 42-36-42Z" fill="#060c09" stroke="url(#edge)" stroke-width="9"/>
+<path d="m221 339 35 18 35-18-13 37-22 19-22-19Z" fill="#101a14" stroke="#526b59" stroke-width="5"/>
+<path d="m181 364 37 22 38-9 38 9 37-22-19 91-56 32-56-32Z" fill="url(#steel)" stroke="#967746" stroke-width="8"/>
+<path d="m209 405 47 13 47-13-22 36-25 15-25-15Z" fill="#030806" stroke="#19b96a" stroke-width="5"/>
+<path d="M103 186 72 147 89 229 119 250M409 186l31-39-17 82-30 21" fill="none" stroke="#d1ad65" stroke-width="9" stroke-linejoin="round"/>
+<path d="m156 102 17-57 28 62m155-5-17-57-28 62" fill="none" stroke="#d9bb78" stroke-width="8" stroke-linejoin="round"/>
+<path d="M256 15v35" stroke="#e7d39d" stroke-width="8" stroke-linecap="round"/>
+<path d="m145 293-25 25 27 6m220-31 25 25-27 6" fill="none" stroke="#1be17b" stroke-width="7" filter="url(#glow)"/>
+</svg>

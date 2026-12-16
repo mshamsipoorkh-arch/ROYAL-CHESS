@@ -1,0 +1,104 @@
+/* ROYAL CHESS — unified UX polish layer
+   Presentation-only: no gameplay IDs, data, event handlers, engine or Bluetooth code is changed. */
+:root{
+  --ux-gold:#e5c77d;--ux-gold-soft:#f5e8c5;--ux-forest:#092719;
+  --ux-panel:rgba(9,31,21,.94);--ux-line:rgba(221,190,117,.42);
+  --ux-focus:#fff0b7;
+}
+html{scrollbar-gutter:stable}
+body.royal-emerald button,body.royal-emerald select,
+body.arena-active button,body.arena-active select{
+  -webkit-tap-highlight-color:transparent;
+}
+body.royal-emerald button,body.arena-active button{
+  touch-action:manipulation;
+}
+body.royal-emerald button:focus-visible,
+body.arena-active button:focus-visible,
+body.royal-emerald select:focus-visible,
+body.arena-active select:focus-visible{
+  outline:2px solid var(--ux-focus)!important;outline-offset:3px!important;
+}
+body.royal-emerald button:disabled,
+body.arena-active button:disabled{
+  opacity:.52;cursor:not-allowed;filter:saturate(.55);
+}
+body.royal-emerald .home-menu.royal-main-menu .royal-action{
+  min-height:58px;gap:12px;isolation:isolate;
+}
+body.royal-emerald .home-menu.royal-main-menu .royal-action:focus-visible{
+  border-color:var(--ux-focus)!important;
+  box-shadow:0 0 0 4px #e5c77d30,0 12px 24px #0009!important;
+}
+body.royal-emerald .royal-action .home-card-copy{min-width:0}
+body.royal-emerald .royal-action .home-card-copy b,
+body.royal-emerald .royal-action .home-card-copy small{
+  overflow-wrap:anywhere;text-wrap:pretty;
+}
+body.royal-emerald .top-actions{gap:9px}
+body.royal-emerald .icon-btn,
+body.arena-active .arena-back,
+body.arena-active .arena-settings{
+  min-width:44px;min-height:44px;
+}
+body.royal-emerald .feature-overlay{
+  padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));
+  overflow-y:auto;overscroll-behavior:contain;
+}
+body.royal-emerald .feature-dialog,
+body.royal-emerald .settings-modal{
+  max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#b99555 #0a2116;
+}
+body.royal-emerald .feature-dialog :is(input,select,textarea),
+body.royal-emerald .settings-modal :is(input,select,textarea){
+  max-width:100%;min-height:42px;
+}
+body.arena-active .game-screen{
+  min-height:100svh;min-height:100dvh;
+  padding-top:max(8px,env(safe-area-inset-top));
+  padding-bottom:max(16px,env(safe-area-inset-bottom));
+}
+body.arena-active .arena-layout{width:min(100%,700px)}
+body.arena-active .board-frame{width:min(100%,660px);align-self:center}
+body.arena-active #board.board{width:100%;aspect-ratio:1}
+body.arena-active .game-controls .control-btn{
+  min-width:0;min-height:48px;line-height:1.45;overflow-wrap:anywhere;
+}
+body.arena-active .position-status,
+body.arena-active .move-history,
+body.arena-active .engine-insight{max-width:100%;overflow-wrap:anywhere}
+body.academy-active #academyScreen{padding-bottom:env(safe-area-inset-bottom)}
+body.academy-active #academyScreen iframe{
+  min-height:0;height:calc(100dvh - 58px - env(safe-area-inset-bottom));
+}
+@media(max-width:700px){
+  body.royal-emerald .landing-header.royal-topbar{inset-inline:16px}
+  body.royal-emerald .top-actions{gap:7px}
+  body.royal-emerald .icon-btn{width:40px;height:40px}
+  body.royal-emerald .home-menu.royal-main-menu .royal-action{
+    min-height:54px;padding:7px 10px;gap:9px;
+  }
+  body.royal-emerald .royal-action .home-card-copy small{font-size:8px;line-height:1.5}
+  body.arena-active .arena-topbar{height:66px;flex-basis:66px}
+  body.arena-active .arena-layout{padding-inline:0}
+  body.arena-active .player-strip{gap:9px}
+  body.arena-active .player-strip .player-info{min-width:0}
+  body.arena-active .player-strip .player-info b,
+  body.arena-active .player-strip .player-info small{overflow-wrap:anywhere}
+  body.arena-active .player-strip .rating{font-size:9px;padding:5px 6px}
+}
+@media(max-height:700px){
+  body.royal-emerald .landing-screen{
+    height:auto;min-height:100svh;overflow-x:hidden;overflow-y:auto;
+  }
+  body.royal-emerald .royal-home-stage{min-height:700px}
+  body.arena-active .game-screen{padding-top:4px;padding-bottom:10px}
+  body.arena-active .arena-topbar{margin-bottom:5px}
+  body.arena-active .arena-layout{gap:7px}
+  body.arena-active .player-strip{min-height:54px;padding:6px 9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

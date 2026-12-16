@@ -1,0 +1,65 @@
+name: Vendor Stockfish Full
+
+on:
+  push:
+    paths:
+      - '.github/workflows/vendor-stockfish.yml'
+      - 'engine/stockfish-loader.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Download pinned Stockfish 19.0.2 Full Single from npm
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p engine/vendor "$RUNNER_TEMP/stockfish19"
+          npm pack stockfish@19.0.2 --silent --pack-destination "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP/stockfish-19.0.2.tgz" -C "$RUNNER_TEMP/stockfish19"
+          cp "$RUNNER_TEMP/stockfish19/package/bin/stockfish-19-single.js" engine/vendor/
+          cp "$RUNNER_TEMP/stockfish19/package/bin/stockfish-19-single.wasm" engine/vendor/
+          test -s engine/vendor/stockfish-19-single.js
+          test -s engine/vendor/stockfish-19-single.wasm
+
+      - name: Record upstream license and provenance
+        shell: bash
+        run: |
+          cat > engine/vendor/README.md <<'EOF'
+          # Stockfish.js 19.0.2 — Full Single
+
+          These two unmodified browser-engine files are distributed under GNU GPL-3.0:
+          - stockfish-19-single.js
+          - stockfish-19-single.wasm
+
+          Upstream project: https://github.com/nmrugg/stockfish.js
+          Pinned npm release: https://www.npmjs.com/package/stockfish/v/19.0.2
+
+          The Full Single build is single-threaded and does not require cross-origin isolation.
+          See the upstream project for the corresponding source code and full license text.
+          EOF
+
+      - name: Commit vendored engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f engine/vendor/stockfish-19-lite-single.js engine/vendor/stockfish-19-lite-single.wasm engine/vendor/stockfish-18-lite-single.js engine/vendor/stockfish-18-lite-single.wasm
+          git add engine/vendor
+          if git diff --cached --quiet; then
+            echo "Vendored engine is already up to date."
+          else
+            git commit -m "Vendor Stockfish 19.0.2 Full Single locally"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi

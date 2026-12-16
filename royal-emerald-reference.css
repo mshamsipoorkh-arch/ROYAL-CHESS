@@ -1,0 +1,388 @@
+/* ROYAL CHESS — Emerald Royal home, consolidated stylesheet
+   Replaces conflicting experimental layers; preserves existing HTML IDs and actions. */
+:root{--rc-gold:#e4bd68;--rc-gold-light:#fff0bd;--rc-emerald:#092719;--rc-deep:#020a06}
+body.royal-emerald .landing-screen{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  min-height:100svh;height:100svh;overflow:hidden;padding:0;
+  color:#fff0c8;background:radial-gradient(ellipse at 38% 38%,#155b39 0%,#082718 48%,#020805 100%);
+}
+body.royal-emerald .landing-screen:before{
+  content:"";position:absolute;z-index:-1;inset:10px;border:1px solid #d9b86699;
+  border-radius:18px;box-shadow:inset 0 0 65px #0009,0 0 22px #d9b86620;pointer-events:none;
+}
+body.royal-emerald .landing-header.royal-topbar{
+  position:absolute;z-index:10;inset:max(16px,env(safe-area-inset-top)) 24px auto;
+  width:auto;height:auto;min-height:0;margin:0;padding:0;border:0;background:transparent;
+  display:flex;align-items:center;justify-content:space-between;pointer-events:none;
+}
+body.royal-emerald .top-languages,body.royal-emerald .top-actions{display:flex;align-items:center;gap:8px;pointer-events:auto}
+body.royal-emerald .language-pill,body.royal-emerald .top-actions .icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;opacity:1;
+  border:1px solid var(--rc-gold);border-radius:11px;
+  background:linear-gradient(145deg,#19452d,#06170e);color:#ffedc0;
+  box-shadow:0 4px 14px #0009;font-family:Tahoma, sans-serif
+}
+body.royal-emerald .language-pill{min-height:34px;padding:6px 12px;font-size:11px}
+body.royal-emerald .language-pill.is-active{background:linear-gradient(145deg,#9a7131,#493315);color:#fff4d5}
+body.royal-emerald .top-actions .icon-btn{width:42px;height:42px;font-size:22px}
+body.royal-emerald .landing-brand{display:none}
+body.royal-emerald .royal-home{
+  position:relative;z-index:1;display:block;width:100%;height:100%;min-height:0;
+  max-width:none;margin:0;padding:0;
+}
+body.royal-emerald .royal-home-stage{
+  position:relative;width:min(100%,1280px);height:100%;min-height:0;margin:0 auto;
+  overflow:hidden;background-image:url("./assets/royal-emerald-scene.svg");
+  background-position:center center;background-size:cover;background-repeat:no-repeat;
+}
+body.royal-emerald .royal-home-stage:before{
+  content:"";position:absolute;inset:2.5% 2.2% 2%;z-index:0;display:block;
+  border:1px solid #d8b45d70;border-radius:48% 48% 10px 10px / 18% 18% 10px 10px;
+  box-shadow:inset 0 0 70px #0008;pointer-events:none;
+}
+body.royal-emerald .royal-home-stage:after{
+  content:"";position:absolute;z-index:0;left:0;right:0;bottom:0;height:22%;
+  background:linear-gradient(0deg,#020a07b8,transparent);pointer-events:none;
+}
+body.royal-emerald .home-intro{
+  position:absolute;z-index:3;top:8%;left:0;right:0;max-width:620px;margin:0 auto;text-align:center;
+}
+body.royal-emerald .royal-main-crown{
+  display:block;color:#f4d17c;font:clamp(48px,6.5vw,76px)/.95 Georgia,serif;
+  text-shadow:0 0 18px #f4c85d88,0 5px 16px #000;
+}
+body.royal-emerald .home-intro h1{
+  margin:7px 0 0;color:#ffedb9;font:clamp(32px,5.4vw,62px)/1 Georgia,serif;
+  letter-spacing:2px;text-shadow:0 3px 2px #4c2b08,0 0 24px #e8b94d66;
+}
+body.royal-emerald .home-intro p{
+  margin:9px 0 0;color:#e8c979;font:clamp(9px,1.2vw,13px) Georgia,serif;letter-spacing:2.5px;
+}
+body.royal-emerald .royal-chess-king{
+  position:absolute;z-index:2;left:5%;bottom:7%;width:42%;display:block;
+  color:#e8bd5b;text-align:center;font:clamp(190px,31vw,370px)/.95 Georgia,serif;
+  text-shadow:0 8px 4px #4b2b08,0 0 28px #e4b54a66,0 25px 24px #000;
+  filter:drop-shadow(0 0 16px #d8a43c30);
+}
+body.royal-emerald .home-menu.royal-main-menu{
+  position:absolute;z-index:5;right:7%;top:43%;width:min(39%,450px);margin:0;
+  display:flex;flex-direction:column;gap:12px;
+}
+body.royal-emerald .home-menu.royal-main-menu .royal-action{
+  position:relative;display:flex;flex:0 0 auto;align-items:center;gap:12px;
+  width:100%;min-height:62px;padding:9px 16px;border:1.5px solid #e0bd68;
+  border-radius:13px;background:linear-gradient(105deg,#17472df5,#04140cf7);
+  color:#ffedbd;box-shadow:0 7px 18px #000a,inset 0 1px #fff3;
+  opacity:1;cursor:pointer;transition:transform .18s ease,filter .18s ease,background .18s ease;
+}
+body.royal-emerald .home-menu.royal-main-menu .royal-action:before{
+  content:"";position:absolute;inset:3px;border:1px solid #d4ae5555;border-radius:9px;pointer-events:none;
+}
+body.royal-emerald .home-menu.royal-main-menu .royal-action:hover{
+  transform:translateX(-3px);filter:brightness(1.18);background:linear-gradient(105deg,#28613d,#092417);
+}
+body.royal-emerald .royal-action .home-card-icon{
+  display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;
+  border:1px solid #d9b86666;border-radius:9px;background:#06170d;color:#f1ca70;font-size:23px;
+}
+body.royal-emerald .royal-action .home-card-copy{display:block;flex:1;text-align:right}
+body.royal-emerald .royal-action .home-card-copy b{font-size:clamp(13px,1.5vw,17px);color:#ffedbd}
+body.royal-emerald .royal-action .home-card-copy small{display:none}
+body.royal-emerald .royal-action .home-card-arrow{display:block;margin-right:auto;color:#f4cb69;font-size:24px}
+body.royal-emerald .royal-extra-menu{
+  position:absolute;z-index:6;right:7%;bottom:5%;display:block;color:#e7cf91;font-size:11px;
+}
+body.royal-emerald .royal-extra-menu summary{
+  cursor:pointer;list-style:none;border:1px solid #98763b;border-radius:20px;
+  padding:7px 14px;background:#06170fee;color:#f4e3b5;
+}
+body.royal-emerald .royal-extra-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;max-width:300px}
+body.royal-emerald .royal-extra-actions .home-card{
+  min-height:32px;padding:5px 9px;font-size:10px;border:1px solid #96753d;
+  border-radius:8px;background:#0b2418;color:#f5e1ae;
+}
+body.royal-emerald .home-footer-note{
+  position:absolute;z-index:4;left:0;right:0;bottom:1.8%;text-align:center;
+  color:#e2c36f;font:10px Georgia,serif;letter-spacing:.5px;
+}
+body.royal-emerald .landing-footer{
+  position:absolute;z-index:7;left:0;right:0;bottom:0;display:none;
+}
+@media(max-width:700px){
+  body.royal-emerald .landing-header.royal-topbar{inset:max(10px,env(safe-area-inset-top)) 12px auto}
+  body.royal-emerald .language-pill{min-height:30px;padding:5px 7px;font-size:9px;border-radius:9px}
+  body.royal-emerald .top-actions .icon-btn{width:34px;height:34px;font-size:18px;border-radius:9px}
+  body.royal-emerald .royal-home-stage{width:100%;background-position:43% center;background-size:auto 100%}
+  body.royal-emerald .home-intro{top:13%;max-width:90%}
+  body.royal-emerald .royal-main-crown{font-size:50px}
+  body.royal-emerald .home-intro h1{font-size:clamp(28px,8.5vw,43px);letter-spacing:1px}
+  body.royal-emerald .home-intro p{font-size:8px;margin-top:6px}
+  body.royal-emerald .royal-chess-king{left:-5%;bottom:11%;width:54%;font-size:clamp(160px,48vw,255px)}
+  body.royal-emerald .home-menu.royal-main-menu{right:4%;top:46%;width:54%;gap:9px}
+  body.royal-emerald .home-menu.royal-main-menu .royal-action{min-height:49px;padding:6px 8px;gap:6px;border-radius:10px}
+  body.royal-emerald .royal-action .home-card-icon{width:25px;height:25px;flex-basis:25px;font-size:18px;border-radius:7px}
+  body.royal-emerald .royal-action .home-card-copy b{font-size:clamp(10px,3vw,13px)}
+  body.royal-emerald .royal-action .home-card-arrow{font-size:18px}
+  body.royal-emerald .royal-extra-menu{right:4%;bottom:6%;font-size:9px}
+  body.royal-emerald .home-footer-note{bottom:1.5%;font-size:8px}
+}
+@media(max-height:650px) and (orientation:landscape){
+  body.royal-emerald .home-intro{top:5%}
+  body.royal-emerald .royal-main-crown{font-size:38px}
+  body.royal-emerald .home-intro h1{font-size:34px}
+  body.royal-emerald .royal-chess-king{font-size:175px;bottom:3%}
+  body.royal-emerald .home-menu.royal-main-menu{top:34%;gap:5px}
+  body.royal-emerald .home-menu.royal-main-menu .royal-action{min-height:38px}
+  body.royal-emerald .royal-extra-menu{bottom:2%}
+}
+
+/* ROYAL HOME — responsive, scroll-safe layout and clear Academy priority */
+body.royal-emerald .academy-primary-action{
+  min-height:72px!important;
+  border:2px solid #f0d58a!important;
+  background:linear-gradient(105deg,#285b39 0%,#123a25 58%,#071b11 100%)!important;
+  box-shadow:0 9px 24px #000b,0 0 0 2px #d8b45d25,inset 0 1px #fff5!important;
+}
+body.royal-emerald .academy-primary-action .home-card-icon{
+  width:42px;height:42px;flex-basis:42px;
+  border-color:#f0d58a;background:linear-gradient(145deg,#6f5727,#2a351d);
+  color:#fff0b8;font-size:27px;
+}
+body.royal-emerald .academy-primary-action .home-card-copy small{
+  display:block!important;margin-top:4px;color:#e4d4a7;
+  font-size:10px;line-height:1.5;white-space:normal;
+}
+body.royal-emerald .academy-primary-action .home-card-copy b{color:#fff2c8}
+@media(max-width:700px){
+  body.royal-emerald .royal-home{height:100%;min-height:0}
+  body.royal-emerald .royal-home-stage{
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+    width:100%;height:100%;min-height:100%;overflow-x:hidden;overflow-y:auto;
+    padding:82px 16px 20px;background-position:center center;background-size:cover;
+    scrollbar-width:thin;overscroll-behavior-y:contain;
+  }
+  body.royal-emerald .royal-home-stage:before{position:fixed;inset:7px 7px 7px;pointer-events:none}
+  body.royal-emerald .home-intro{
+    position:relative;top:auto;left:auto;right:auto;z-index:3;
+    width:100%;max-width:100%;margin:0 auto 24px;padding:0 4px;text-align:center;
+  }
+  body.royal-emerald .royal-main-crown{font-size:46px}
+  body.royal-emerald .home-intro h1{font-size:clamp(27px,8vw,39px)}
+  body.royal-emerald .home-intro p{font-size:9px;letter-spacing:2px}
+  body.royal-emerald .royal-chess-king{
+    position:absolute;z-index:1;left:-12%;right:auto;bottom:8%;width:70%;
+    font-size:clamp(170px,55vw,270px);opacity:.22;pointer-events:none;
+  }
+  body.royal-emerald .home-menu.royal-main-menu{
+    position:relative;z-index:5;top:auto;right:auto;left:auto;
+    width:min(100%,480px);margin:0 auto;gap:10px;
+  }
+  body.royal-emerald .home-menu.royal-main-menu .royal-action{
+    width:100%;min-height:58px;padding:8px 12px;gap:10px;border-radius:12px;
+  }
+  body.royal-emerald .home-menu.royal-main-menu .academy-primary-action{min-height:72px}
+  body.royal-emerald .royal-action .home-card-icon{width:34px;height:34px;flex-basis:34px;font-size:21px}
+  body.royal-emerald .royal-action .home-card-copy b{font-size:13px}
+  body.royal-emerald .academy-primary-action .home-card-copy small{font-size:9px}
+  body.royal-emerald .royal-action .home-card-arrow{font-size:22px}
+  body.royal-emerald .royal-extra-menu{
+    position:relative;right:auto;bottom:auto;z-index:6;
+    width:min(100%,480px);margin:16px auto 0;text-align:right;font-size:11px;
+  }
+  body.royal-emerald .royal-extra-actions{max-width:none}
+  body.royal-emerald .royal-extra-actions .home-card{font-size:11px}
+  body.royal-emerald .home-footer-note{
+    position:relative;left:auto;right:auto;bottom:auto;z-index:4;
+    margin:17px auto 4px;padding:0 4px;text-align:center;font-size:9px;line-height:1.8;
+  }
+}
+@media(max-width:390px){
+  body.royal-emerald .royal-home-stage{padding-inline:12px}
+  body.royal-emerald .home-menu.royal-main-menu{gap:8px}
+  body.royal-emerald .home-menu.royal-main-menu .royal-action{min-height:54px}
+  body.royal-emerald .home-menu.royal-main-menu .academy-primary-action{min-height:68px}
+}
+@media(max-width:700px) and (orientation:landscape) and (max-height:520px){
+  body.royal-emerald .royal-home-stage{padding-top:60px}
+  body.royal-emerald .home-intro{margin-bottom:12px}
+  body.royal-emerald .royal-main-crown{font-size:32px}
+  body.royal-emerald .home-intro h1{font-size:26px}
+  body.royal-emerald .home-intro p{margin-top:3px}
+  body.royal-emerald .royal-chess-king{font-size:150px;bottom:4%}
+}
+
+
+/* Tablet portrait: use the same complete, scrollable composition as mobile. */
+@media (min-width:701px) and (max-width:1024px) and (orientation:portrait){
+  body.royal-emerald .landing-screen{height:100svh;min-height:100svh;overflow:hidden}
+  body.royal-emerald .royal-home{height:100%;min-height:0}
+  body.royal-emerald .royal-home-stage{
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+    width:100%;height:100%;min-height:100%;overflow-x:hidden;overflow-y:auto;
+    padding:92px 28px 26px;background-position:center center;background-size:cover;
+    scrollbar-width:thin;overscroll-behavior-y:contain;
+  }
+  body.royal-emerald .royal-home-stage:before{position:fixed;inset:10px;pointer-events:none}
+  body.royal-emerald .home-intro{
+    position:relative;top:auto;left:auto;right:auto;z-index:3;
+    width:100%;max-width:100%;margin:0 auto 28px;padding:0 4px;text-align:center;
+  }
+  body.royal-emerald .royal-main-crown{font-size:58px}
+  body.royal-emerald .home-intro h1{font-size:clamp(38px,6vw,54px)}
+  body.royal-emerald .home-intro p{font-size:11px;letter-spacing:2.5px}
+  body.royal-emerald .royal-chess-king{
+    position:absolute;z-index:1;left:-5%;right:auto;bottom:7%;width:48%;
+    font-size:clamp(240px,35vw,360px);opacity:.18;pointer-events:none;
+  }
+  body.royal-emerald .home-menu.royal-main-menu{
+    position:relative;z-index:5;top:auto;right:auto;left:auto;
+    width:min(100%,680px);margin:0 auto;gap:12px;
+  }
+  body.royal-emerald .home-menu.royal-main-menu .royal-action{
+    width:100%;min-height:68px;padding:10px 16px;gap:13px;border-radius:13px;
+  }
+  body.royal-emerald .royal-action .home-card-icon{width:42px;height:42px;flex-basis:42px;font-size:25px}
+  body.royal-emerald .royal-action .home-card-copy b{font-size:16px}
+  body.royal-emerald .royal-action .home-card-copy small{display:block;margin-top:4px;color:#d9cfac;font-size:11px;line-height:1.5}
+  body.royal-emerald .academy-primary-action .home-card-copy small{font-size:11px}
+  body.royal-emerald .royal-extra-menu{
+    position:relative;right:auto;bottom:auto;z-index:6;
+    width:min(100%,680px);margin:18px auto 0;text-align:right;font-size:13px;
+  }
+  body.royal-emerald .royal-extra-actions{max-width:none;gap:9px}
+  body.royal-emerald .royal-extra-actions .home-card{min-height:40px;padding:8px 13px;font-size:12px}
+  body.royal-emerald .home-footer-note{
+    position:relative;left:auto;right:auto;bottom:auto;z-index:4;
+    margin:20px auto 6px;padding:0 4px;text-align:center;font-size:11px;line-height:1.8;
+  }
+}
+@media (min-width:701px) and (max-width:820px) and (orientation:portrait){
+  body.royal-emerald .royal-home-stage{padding-inline:20px}
+  body.royal-emerald .home-menu.royal-main-menu .royal-action{min-height:62px}
+  body.royal-emerald .royal-extra-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.royal-emerald .royal-extra-actions .home-card{width:100%}
+}
+
+
+/* FINAL TABLET PORTRAIT SAFETY OVERRIDE
+   Scroll the document itself; do not depend on a narrow CSS-pixel width band. */
+@media (orientation:portrait) and (max-width:1400px){
+  body.royal-emerald .landing-screen{
+    height:auto!important;min-height:100svh!important;overflow:visible!important;
+  }
+  body.royal-emerald .royal-home{
+    height:auto!important;min-height:100svh!important;overflow:visible!important;
+  }
+  body.royal-emerald .royal-home-stage{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    justify-content:flex-start!important;width:100%!important;height:auto!important;
+    min-height:100svh!important;overflow:visible!important;
+    padding:100px clamp(18px,4vw,42px) 28px!important;
+    background-position:center top!important;background-size:cover!important;
+  }
+  body.royal-emerald .royal-home-stage:before,
+  body.royal-emerald .royal-home-stage:after{pointer-events:none!important}
+  body.royal-emerald .home-intro{
+    position:relative!important;inset:auto!important;z-index:3!important;
+    width:100%!important;max-width:100%!important;margin:0 auto 28px!important;
+  }
+  body.royal-emerald .royal-chess-king{
+    position:absolute!important;z-index:1!important;left:-4%!important;right:auto!important;
+    bottom:8%!important;width:48%!important;opacity:.15!important;pointer-events:none!important;
+  }
+  body.royal-emerald .home-menu.royal-main-menu{
+    position:relative!important;z-index:20!important;inset:auto!important;
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:min(100%,900px)!important;margin:0 auto!important;gap:12px!important;
+  }
+  body.royal-emerald .home-menu.royal-main-menu .royal-action{
+    position:relative!important;z-index:21!important;min-width:0!important;
+    min-height:72px!important;width:100%!important;pointer-events:auto!important;
+    touch-action:manipulation!important;
+  }
+  body.royal-emerald .royal-extra-menu{
+    position:relative!important;z-index:22!important;inset:auto!important;
+    display:block!important;width:min(100%,900px)!important;margin:20px auto 0!important;
+  }
+  body.royal-emerald .royal-extra-menu summary,
+  body.royal-emerald .royal-extra-actions .home-card{
+    position:relative!important;z-index:23!important;pointer-events:auto!important;
+    touch-action:manipulation!important;
+  }
+  body.royal-emerald .royal-extra-actions{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    max-width:none!important;gap:9px!important;
+  }
+  body.royal-emerald .royal-extra-actions .home-card{width:100%!important;min-height:46px!important}
+  body.royal-emerald .home-footer-note{
+    position:relative!important;inset:auto!important;z-index:4!important;
+    margin:20px auto 6px!important;line-height:1.9!important;
+  }
+}
+@media (orientation:portrait) and (max-width:520px){
+  body.royal-emerald .home-menu.royal-main-menu,
+  body.royal-emerald .royal-extra-actions{grid-template-columns:1fr!important}
+}
+
+
+/* Portrait layout v08: document-level scrolling, independent of WebView CSS width. */
+@media (orientation:portrait){
+  html,body{min-height:100%;height:auto;overflow-x:hidden!important;overflow-y:auto!important}
+  body.royal-emerald .landing-screen{display:flex!important;position:relative!important;height:auto!important;min-height:100dvh!important;overflow:visible!important}
+  body.royal-emerald .landing-header.royal-topbar{position:absolute!important;z-index:30!important;top:max(10px,env(safe-area-inset-top))!important;left:12px!important;right:12px!important;inset-inline:12px!important}
+  body.royal-emerald .royal-home{display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:100dvh!important;overflow:visible!important}
+  body.royal-emerald .royal-home-stage{display:flex!important;position:relative!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;width:100%!important;height:auto!important;min-height:100dvh!important;overflow:visible!important;overscroll-behavior:auto!important;padding:calc(82px + env(safe-area-inset-top)) clamp(14px,3vw,34px) 28px!important;background-position:center top!important;background-size:cover!important}
+  body.royal-emerald .royal-home-stage:before{position:absolute!important;inset:7px!important;z-index:0!important;pointer-events:none!important}
+  body.royal-emerald .royal-home-stage:after{pointer-events:none!important}
+  body.royal-emerald .home-intro{position:relative!important;inset:auto!important;z-index:3!important;width:100%!important;max-width:100%!important;margin:0 auto 22px!important}
+  body.royal-emerald .royal-chess-king{position:absolute!important;z-index:1!important;left:-5%!important;right:auto!important;bottom:4%!important;width:48%!important;opacity:.12!important;pointer-events:none!important}
+  body.royal-emerald .home-menu.royal-main-menu{position:relative!important;inset:auto!important;z-index:5!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:min(100%,900px)!important;margin:0 auto!important;gap:12px!important}
+  body.royal-emerald .home-menu.royal-main-menu .royal-action{position:relative!important;z-index:6!important;width:100%!important;min-width:0!important;min-height:76px!important;pointer-events:auto!important;touch-action:manipulation!important}
+  body.royal-emerald .royal-extra-menu{position:relative!important;inset:auto!important;z-index:7!important;display:block!important;width:min(100%,900px)!important;margin:18px auto 0!important}
+  body.royal-emerald .royal-extra-menu summary,body.royal-emerald .royal-extra-actions .home-card{position:relative!important;z-index:8!important;pointer-events:auto!important;touch-action:manipulation!important}
+  body.royal-emerald .royal-extra-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:none!important;gap:9px!important}
+  body.royal-emerald .royal-extra-actions .home-card{width:100%!important;min-height:48px!important}
+  body.royal-emerald .home-footer-note{position:relative!important;inset:auto!important;z-index:4!important;margin:18px auto 4px!important;line-height:1.9!important}
+  body.royal-emerald .landing-footer{position:relative!important;inset:auto!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px 18px!important;padding:14px 18px!important}
+}
+@media (orientation:portrait) and (max-width:560px){
+  body.royal-emerald .home-menu.royal-main-menu,body.royal-emerald .royal-extra-actions{grid-template-columns:1fr!important}
+  body.royal-emerald .royal-home-stage{padding-inline:12px!important}
+}
+.history-dialog{text-align:right;width:min(680px,100%)}
+.history-list{display:grid;gap:8px;margin-top:16px;text-align:right}
+.history-record{display:grid;gap:4px;padding:12px 14px;border:1px solid #d8c99f;border-radius:12px;background:#fff;color:#344235}
+.history-record b{font-size:13px}.history-record span{font-size:11px;color:#718093;line-height:1.8}
+
+/* Distinct learning modes: explanation, hands-on exercise, and transfer challenge. */
+.academy-lesson[data-phase="teach"] .academy-learning-layout{
+  grid-template-columns:minmax(0,1fr) minmax(300px,.92fr);
+  align-items:start;
+}
+.academy-lesson[data-phase="exercise"] .academy-learning-layout{
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  align-items:stretch;
+}
+.academy-lesson[data-phase="exercise"] .academy-board-card{
+  order:-1;border-width:2px;border-color:#d7b96f;
+  background:linear-gradient(145deg,#213e2a,#08170e);
+}
+.academy-lesson[data-phase="exercise"] .academy-board{
+  max-width:580px;box-shadow:0 14px 30px #0009,0 0 0 3px #d6b66c22;
+}
+.academy-lesson[data-phase="transfer"] .academy-learning-layout{
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+}
+.academy-lesson[data-phase="transfer"] .academy-teaching-card{
+  width:100%;max-width:850px;border-right:4px solid #d6b66c;
+  background:linear-gradient(110deg,#142a1c,#203d29 58%,#0a180f);
+}
+.academy-lesson[data-phase="transfer"] .academy-board-card{
+  width:min(100%,680px);border-style:dashed;border-width:2px;
+  background:linear-gradient(145deg,#10251a,#07120b);
+}
+.academy-lesson[data-phase="transfer"] .academy-board{max-width:560px}
+@media(max-width:760px){
+  .academy-lesson[data-phase="exercise"] .academy-learning-layout{display:flex;flex-direction:column}
+  .academy-lesson[data-phase="exercise"] .academy-board-card{order:-1;width:100%}
+}
