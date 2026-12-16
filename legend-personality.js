@@ -16,15 +16,7 @@
   let active=null, portraitUrl='', pendingOpponentReaction=false, observer=null, lastHistory='';
   const $=id=>document.getElementById(id);
   const pieceValue={p:1,n:3,b:3,r:5,q:9,k:0};
-  function loadPortraitSheet(){
-    if(portraitUrl)return Promise.resolve(portraitUrl);
-    const parts=[1,2,3,4].map(n=>fetch('./assets/legend-portraits/part-'+n+'.txt').then(r=>{if(!r.ok)throw new Error('portrait chunk unavailable');return r.text();}));
-    return Promise.all(parts).then(chunks=>{
-      portraitUrl='data:image/webp;base64,'+chunks.join('').trim();
-      document.documentElement.style.setProperty('--legend-portrait-sheet','url("'+portraitUrl+'")');
-      return portraitUrl;
-    }).catch(error=>{console.warn('Legend portrait sheet unavailable',error);return '';});
-  }
+  function loadPortraitSheet(){return Promise.resolve(true);}
   function material(chess,color){
     return chess.board().flat().reduce((sum,p)=>sum+(p&&p.color===color?(pieceValue[p.type]||0):0),0);
   }
@@ -160,7 +152,7 @@
         const next=history.textContent||'';
         if(next===lastHistory)return;
         lastHistory=next;
-        if(pendingOpponentReaction){pendingOpponentReaction=false;return;}
+        if(pendingOpponentReaction){pendingOpponentReaction=false;showComment(profile,'opponent');return;}
         showComment(profile,'player');
       });
       observer.observe(history,{childList:true,subtree:true,characterData:true});
