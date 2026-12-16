@@ -1,4 +1,5 @@
 /* ROYAL CHESS — Arena of Legends */
+.champions-home-card .home-card-icon{color:#d7b66a;text-shadow:0 0 12px #d7b66a55}
 .champions-hall{position:fixed;inset:0;z-index:120;overflow:auto;overscroll-behavior:contain;color:#f5edda;background:radial-gradient(ellipse at 50% 8%,#315b48 0,#173b30 34%,#081b17 78%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 body.champions-active{overflow:hidden}.champions-shell{width:min(1240px,100%);margin:auto;padding:16px clamp(14px,3vw,34px) 34px}
 .champions-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 16px;border-bottom:1px solid #d5b66b35}
