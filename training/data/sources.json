@@ -14,6 +14,18 @@
       "reported_year_range": "1955–1992",
       "status": "identified_not_downloaded",
       "notes": "The BobbyChess archive describes 949 uniquely attributed complete scores and explicitly identifies the underlying game database and CC BY 4.0. Verify the downloadable source file, its checksum and exact license metadata before ingestion."
+    },
+    {
+      "id": "fischer-chesstoteles-schaigorodsky",
+      "profile": "fischer",
+      "title": "Robert Fischer collection — chesstoteles",
+      "landing_page": "https://www.chesstoteles.com/en/database/",
+      "license": "CC BY 4.0",
+      "attribution": "Chess Database by Ana Schaigorodsky (2016), Figshare DOI 10.6084/m9.figshare.4276523; CC BY 4.0. Collection selected and split by chesstoteles.",
+      "reported_games": 954,
+      "reported_year_range": "1955–1992",
+      "status": "identified_collection_not_downloaded",
+      "notes": "The database page lists 954 Fischer games and the underlying single PGN dataset under CC BY 4.0. Verify file retrieval and checksum before training; counts differ from the 949-score BobbyChess subset."
     }
   ]
 }
