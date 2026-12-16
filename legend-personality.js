@@ -75,9 +75,9 @@
       worker.postMessage=(data,...rest)=>{
         if(typeof data==='string'){
           if(data.startsWith('position fen ')){fen=data.slice(13);candidates.clear();}
-          if(data.startsWith('go movetime ')&&active){
+          if(data.startsWith('go movetime ')){
             candidates.clear();
-            post('setoption name MultiPV value 5');
+            post('setoption name MultiPV value '+(active?5:1));
           }
         }
         return post(data,...rest);
