@@ -546,7 +546,13 @@
     for(const id of Object.keys(actions)){const node=document.getElementById(id);if(node&&!node.hidden){actions[id]();return true;}}
     return false;
   }
+  let lastBackDispatchAt=0;
   window.RoyalChessHandleBack=()=>{
+    // Native Android and Capacitor can report the same completed edge gesture.
+    // Debounce duplicate delivery so one physical gesture can never navigate twice.
+    const now=Date.now();
+    if(now-lastBackDispatchAt<500)return true;
+    lastBackDispatchAt=now;
     if(closeArenaOverlay())return true;
     if(!gameScreen.hidden){leaveArena();return true;}
     if(academyScreen&&!academyScreen.hidden){
@@ -569,21 +575,8 @@
       leaveArena(true);
     }
   });
-  // Native Android edge-back gestures and browser touch gestures share one router.
-  let appEdgeTouch=null;
-  document.addEventListener('touchstart',e=>{
-    if(!e.touches||e.touches.length!==1)return;
-    const t=e.touches[0],x=t.clientX,w=window.innerWidth;
-    if(x<=44||x>=w-44)appEdgeTouch={x,y:t.clientY,width:w};
-  },{passive:true,capture:true});
-  document.addEventListener('touchend',e=>{
-    if(!appEdgeTouch||!e.changedTouches?.length){appEdgeTouch=null;return;}
-    const t=e.changedTouches[0],dx=t.clientX-appEdgeTouch.x,dy=t.clientY-appEdgeTouch.y;
-    const fromLeft=appEdgeTouch.x<=44&&dx>=76,fromRight=appEdgeTouch.x>=appEdgeTouch.width-44&&dx<=-76;
-    appEdgeTouch=null;
-    if((fromLeft||fromRight)&&Math.abs(dy)<=Math.max(58,Math.abs(dx)*.65))window.RoyalChessHandleBack();
-  },{passive:true});
-  document.addEventListener('touchcancel',()=>{appEdgeTouch=null},{passive:true});
+  // Side-edge navigation is owned only by Android's native back dispatcher.
+  // Do not synthesize a second back action from WebView touch events.
   const capacitorApp=window.Capacitor?.Plugins?.App;
   capacitorApp?.addListener?.('backButton',()=>window.RoyalChessHandleBack());
 
