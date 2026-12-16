@@ -19,7 +19,7 @@ let selected=champions[1];
 const safe=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function card(p,i,isRobot=false){
 const n=isRobot?'X':String(i+1).padStart(2,'0');
-return '<button type="button" class="legend-champion-card '+(isRobot?'legend-robot-card':'')+' tone-'+p.tone+'" data-champion="'+p.id+'" aria-pressed="'+(p.id===selected.id)+'"><span class="legend-card-number">'+n+'</span><span class="legend-portrait" aria-hidden="true"><i>'+p.mark+'</i></span><span class="legend-card-name">'+safe(p.fa)+'</span><span class="legend-card-en">'+safe(p.en)+'</span><span class="legend-card-style">'+safe(p.style)+'</span></button>';
+return '<button type="button" class="legend-champion-card '+(isRobot?'legend-robot-card':'')+' tone-'+p.tone+'" data-champion="'+p.id+'" aria-pressed="'+(p.id===selected.id)+'"><span class="legend-card-number">'+n+'</span><span class="legend-portrait portrait-'+p.id+'" aria-hidden="true"><i>'+p.mark+'</i></span><span class="legend-card-name">'+safe(p.fa)+'</span><span class="legend-card-en">'+safe(p.en)+'</span><span class="legend-card-style">'+safe(p.style)+'</span></button>';
 }
 function renderGrid(){
 grid.innerHTML=champions.map(card).join('')+card(robot,9,true);
@@ -30,7 +30,7 @@ renderGrid();renderDetail();
 }
 function renderDetail(){
 const isRobot=selected.id===robot.id;
-detail.innerHTML='<div class="legend-detail-portrait tone-'+selected.tone+'"><span>'+selected.mark+'</span><small>'+(isRobot?'FINAL OPPONENT':'LEGENDARY GRANDMASTER')+'</small></div><div class="legend-detail-copy"><div class="legend-detail-kicker">'+safe(selected.en)+'</div><h2>'+safe(selected.fa)+'</h2><p class="legend-detail-title">'+safe(selected.title)+'</p><div class="legend-detail-facts"><span>'+safe(selected.years)+'</span><span>'+safe(selected.country)+'</span></div><p class="legend-detail-bio">'+safe(selected.bio)+'</p><div class="legend-style-box"><small>سبک شاخص</small><b>'+safe(selected.style)+'</b></div><div class="legend-challenge-box"><small>چالش امضای این حریف</small><b>'+safe(selected.challenge)+'</b></div><div class="legend-detail-actions"><button type="button" class="legend-start-btn" id="legendStartMatch">شروع مسابقه <span>♟</span></button><span class="legend-power">قدرت پیشنهادی: '+selected.level+'/۱۰۰</span></div></div>';
+detail.innerHTML='<div class="legend-detail-portrait tone-'+selected.tone+' portrait-'+selected.id+'"><span>'+selected.mark+'</span><small>'+(isRobot?'FINAL OPPONENT':'LEGENDARY GRANDMASTER')+'</small></div><div class="legend-detail-copy"><div class="legend-detail-kicker">'+safe(selected.en)+'</div><h2>'+safe(selected.fa)+'</h2><p class="legend-detail-title">'+safe(selected.title)+'</p><div class="legend-detail-facts"><span>'+safe(selected.years)+'</span><span>'+safe(selected.country)+'</span></div><p class="legend-detail-bio">'+safe(selected.bio)+'</p><div class="legend-style-box"><small>سبک شاخص</small><b>'+safe(selected.style)+'</b></div><div class="legend-challenge-box"><small>چالش امضای این حریف</small><b>'+safe(selected.challenge)+'</b></div><div class="legend-detail-actions"><button type="button" class="legend-start-btn" id="legendStartMatch">شروع مسابقه <span>♟</span></button><span class="legend-power">قدرت پیشنهادی: '+selected.level+'/۱۰۰</span></div></div>';
 $('legendStartMatch').addEventListener('click',()=>{
 const profile={...selected};closeHall();
 if(typeof window.RoyalChessStartLegend==='function')window.RoyalChessStartLegend(profile);
