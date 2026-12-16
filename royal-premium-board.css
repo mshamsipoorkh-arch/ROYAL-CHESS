@@ -1,6 +1,6 @@
 /* ROYAL CHESS — Premium dark royal arena skin
    Presentation-only layer. Existing gameplay IDs and modules remain intact. */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+/* Offline-first font stack: no remote font request is required. */
 :root{--rc-gold-light:#fceabb;--rc-gold:#d4af37;--rc-gold-deep:#a77b20;--rc-night:#0b1320;--rc-panel:rgba(20,30,48,.82);--rc-line:rgba(212,175,55,.34);--rc-ink:#e7edf5}
 body.arena-active{font-family:'Vazirmatn',Tahoma,sans-serif!important;color:var(--rc-ink)!important;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.16),transparent 48%),radial-gradient(ellipse at 12% 75%,rgba(28,66,59,.22),transparent 42%),#0b1320!important}
 body.arena-active .ambient{opacity:.08}

@@ -422,3 +422,45 @@ footer{color:#b89c8e;border-top-color:#e8d4b51a}
 .story-pop-scene.character-right .story-pop-character{order:0}
 .story-pop-scene.character-right .story-pop-copy{order:1}
 @media(prefers-reduced-motion:reduce){.story-expression-transition{animation:none}}
+
+
+/* Responsive and accessible finishing layer; lesson and chessboard behavior is unchanged. */
+:where(button,a,select,input,textarea,[tabindex]):focus-visible{
+ outline:2px solid #f5df9a;outline-offset:3px;
+}
+button,a{ -webkit-tap-highlight-color:transparent;touch-action:manipulation; }
+button:disabled{opacity:.5;cursor:not-allowed}
+.view{min-width:0}
+.pack-card,.mentor-card,.story-entry,.legend-gate{min-width:0}
+.mentor-card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.mentor-card:active,.pack-card:active{transform:translateY(1px) scale(.995)}
+@media(max-width:760px){
+ .topbar{height:64px;padding-inline:14px}
+ .shell{padding:24px 14px 36px}
+ .academy-masthead{gap:16px}
+ .mentor-roster{gap:10px}
+ .mentor-card{min-width:0}
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .board-panel,.coach-panel{padding:13px;border-radius:16px}
+ .lesson-head{align-items:flex-start;flex-wrap:wrap}
+ .story-entry{grid-template-columns:auto minmax(0,1fr)}
+ .story-entry-btn{grid-column:1/-1;width:100%}
+}
+@media(max-width:520px){
+ .pack-grid{grid-template-columns:minmax(0,1fr)}
+ .academy-title-lockup{align-items:flex-start}
+ .academy-intro-meta{gap:8px}
+ .mentor-lounge-head{align-items:flex-start;flex-direction:column}
+ .mentor-roster{grid-template-columns:minmax(0,1fr)}
+ .mentor-card{width:100%}
+ .legend-gate{grid-template-columns:1fr}
+ .legend-art{min-height:130px}
+ .legend-footer{align-items:stretch;flex-direction:column}
+ .legend-enter{width:100%}
+ .lesson-head h1{font-size:27px}
+ .board-panel,.coach-panel{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;
+ animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
