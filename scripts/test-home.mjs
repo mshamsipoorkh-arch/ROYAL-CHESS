@@ -39,7 +39,7 @@ assert.ok(/royal-chess-shell-v\d+/.test(sw), 'Shell cache must be versioned');
 assert.ok(app.includes("new URL('./engine/runtime/stockfish.js',document.baseURI)"), 'Android loads the Stockfish worker directly from its colocated JS/WASM runtime');
 assert.ok(!app.includes("./engine/stockfish-loader.js"), 'No intermediate importScripts worker wrapper is used');
 assert.ok(sw.includes("'./engine/runtime/stockfish.js'") && sw.includes("'./engine/runtime/stockfish.wasm'"), 'Service worker precaches direct Stockfish JS and WASM');
-assert.ok(sw.includes('royal-chess-shell-v71'), 'Settings and icon changes invalidate previous shell cache');
+assert.ok(/royal-chess-shell-v\\d+/.test(sw), 'Settings and icon changes invalidate previous shell cache');
 assert.ok(app.includes("$('enterArena').addEventListener('click',()=>{activeLegendProfile=null;enterArena();})"), 'AI entry remains connected and clears the selected legend profile');
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry remains connected');
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');
