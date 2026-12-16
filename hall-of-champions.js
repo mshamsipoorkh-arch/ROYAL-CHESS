@@ -15,7 +15,7 @@ const champions=[
 {id:'polgar',fa:'یودیت پولگار',en:'Judit Polgár',years:'۱۹۷۶–',country:'مجارستان',title:'استاد بزرگ؛ از برجسته‌ترین شطرنج‌بازان تاریخ',style:'جسارت، ابتکار و حمله',level:94,mark:'♙',tone:'rose',bio:'یکی از نیرومندترین شطرنج‌بازان تاریخ؛ با بازی جسورانه و نتایج درخشان برابر قهرمانان جهان شناخته می‌شود.',challenge:'با حفظ تعادل، حمله‌ای فعال و دقیق طراحی کن.'}
 ];
 const robot={id:'angry-robot',fa:'ربات خشمگین',en:'THE ANGRY ROBOT',years:'هوش مصنوعی ROYAL CHESS',country:'حریف نهایی',title:'چالش دهم · قدرت کامل',style:'قدرت محاسباتی حداکثری',level:100,mark:'♟',tone:'robot',bio:'حریفی بی‌وقفه و بی‌خستگی؛ آخرین ایستگاه میدان قهرمانان. این جایگاه نمایندهٔ هوش مصنوعی خود بازی است.',challenge:'در برابر قوی‌ترین سطح هوش مصنوعی بازی کن.'};
-let selected=champions[0];
+let selected=champions.find(p=>p.id==='polgar')||champions[0];
 const safe=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function card(p,i,isRobot=false){
 const n=isRobot?'X':String(i+1).padStart(2,'0');
@@ -37,7 +37,7 @@ if(typeof window.RoyalChessStartLegend==='function')window.RoyalChessStartLegend
 else {const msg=$('featureText');if(msg)msg.textContent='بخش مسابقهٔ تالار مشاهیر هنوز آماده نشده است.';}
 });
 }
-function openHall(){hall.hidden=false;hall.setAttribute('aria-hidden','false');document.body.classList.add('champions-active');renderGrid();renderDetail();$('championsBack')?.focus();requestAnimationFrame(()=>grid.querySelector('[data-champion=angry-robot]')?.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}));}
+function openHall(){hall.hidden=false;hall.setAttribute('aria-hidden','false');document.body.classList.add('champions-active');renderGrid();renderDetail();grid.scrollLeft=0;$('championsBack')?.focus();}
 function closeHall(){hall.hidden=true;hall.setAttribute('aria-hidden','true');document.body.classList.remove('champions-active');$('openChampionsHall')?.focus();}
 window.RoyalChessCloseChampions=closeHall;
 const previousBack=window.RoyalChessHandleBack;
