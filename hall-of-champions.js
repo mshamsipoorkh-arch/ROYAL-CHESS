@@ -45,7 +45,7 @@ function openHall(){
 function renderIntro(){
   const left=$('introGrandmastersLeft'),right=$('introGrandmastersRight');if(!left||!right)return;
   const tile=p=>'<div class="intro-legend"><span class="intro-portrait portrait-'+p.id+'"></span><b>'+safe(p.fa)+'</b><small>'+safe(p.country)+'</small></div>';
-  left.innerHTML=champions.slice(0,4).map(tile).join('');right.innerHTML=champions.slice(4).map(tile).join('');
+  left.innerHTML=champions.slice(0,4).map(tile).join('');right.innerHTML=champions.filter(p=>p.id!=='angry-robot').slice(4,9).map(tile).join('');
 }
 function enterHall(){
   const intro=$('championsIntro');intro.hidden=true;intro.setAttribute('aria-hidden','true');
