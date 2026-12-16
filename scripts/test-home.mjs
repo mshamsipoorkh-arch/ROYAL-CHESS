@@ -115,5 +115,5 @@ assert.ok(!html.includes('STOCKFISH <b>18</b>') && !html.includes('موتور St
 
 assert.ok(html.includes('royal-ux-polish.css?v=1'), 'unified UX polish stylesheet is linked in the app shell');
 assert.ok(build.includes("'royal-ux-polish.css'"), 'unified UX polish stylesheet is copied into the offline web and Android bundle');
-assert.ok(sw.includes('./royal-ux-polish.css?v=1') && /royal-chess-shell-v\\d+/.test(sw), 'new visual layer is precached and invalidates the previous offline shell');
+assert.ok(sw.includes('./royal-ux-polish.css?v=1') && /royal-chess-shell-v\d+/.test(sw), 'new visual layer is precached and invalidates the previous offline shell');
 assert.ok(uxCss.includes('prefers-reduced-motion') && uxCss.includes('focus-visible') && uxCss.includes('max-height:700px'), 'UX polish covers accessibility, reduced motion and short-screen layouts');
