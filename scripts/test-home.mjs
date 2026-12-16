@@ -35,11 +35,11 @@ for (const removed of ['openOnline','openTournament','openEngineUpdates','openPr
 assert.ok(!html.includes('engine-updater.js'), 'Updater script must not ship');
 assert.ok(!build.includes('engine-updater.js'), 'Updater must not be copied into Android bundle');
 assert.ok(!sw.includes('royal-chess-engine-updates'), 'Service worker must not retain update cache');
-assert.ok(/royal-chess-shell-v\\d+/.test(sw), 'Shell cache must be versioned');
+assert.ok(/royal-chess-shell-v\d+/.test(sw), 'Shell cache must be versioned');
 assert.ok(app.includes("new URL('./engine/runtime/stockfish.js',document.baseURI)"), 'Android loads the Stockfish worker directly from its colocated JS/WASM runtime');
 assert.ok(!app.includes("./engine/stockfish-loader.js"), 'No intermediate importScripts worker wrapper is used');
 assert.ok(sw.includes("'./engine/runtime/stockfish.js'") && sw.includes("'./engine/runtime/stockfish.wasm'"), 'Service worker precaches direct Stockfish JS and WASM');
-assert.ok(sw.includes('royal-chess-shell-v68'), 'Settings and icon changes invalidate previous shell cache');
+assert.ok(sw.includes('royal-chess-shell-v71'), 'Settings and icon changes invalidate previous shell cache');
 assert.ok(app.includes("$('enterArena').addEventListener('click',()=>{activeLegendProfile=null;enterArena();})"), 'AI entry remains connected and clears the selected legend profile');
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry remains connected');
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');
@@ -53,7 +53,7 @@ assert.ok(html.includes('id="musicTrack"') && html.includes('id="musicVolume"'),
 assert.ok(app.includes("board.classList.add('theme-'+boardStyle)") && app.includes("localStorage.setItem('royal.boardStyle'"), 'Board theme selection applies and persists');
 assert.ok(app.includes("span.className='piece '+(p.color==='w'?'white':'black')+' style-'+activePieceStyle") && app.includes("activePieceStyle!=='unicode'"), 'Piece appearance is applied to newly rendered pieces');
 
-assert.ok(/royal-chess-shell-v\\d+/.test(sw) && sw.includes('./royal-customization-gallery.css?v=1'), 'Refined customization stylesheet is cached for offline use');
+assert.ok(/royal-chess-shell-v\d+/.test(sw) && sw.includes('./royal-customization-gallery.css?v=1'), 'Refined customization stylesheet is cached for offline use');
 assert.ok(html.includes('id="playerColor"') && html.includes('value="w">سفید') && html.includes('value="b">سیاه'), 'Player can choose White or Black');
 assert.ok(app.includes("localStorage.setItem('royal.color',playerColor)"), 'Player color preference persists');
 assert.ok(app.includes("game.turn()===playerColor||game.game_over()"), 'AI moves whenever it is not the selected player color');
@@ -115,5 +115,5 @@ assert.ok(!html.includes('STOCKFISH <b>18</b>') && !html.includes('موتور St
 
 assert.ok(html.includes('royal-ux-polish.css?v=1'), 'unified UX polish stylesheet is linked in the app shell');
 assert.ok(build.includes("'royal-ux-polish.css'"), 'unified UX polish stylesheet is copied into the offline web and Android bundle');
-assert.ok(sw.includes('./royal-ux-polish.css?v=1') && sw.includes('royal-chess-shell-v68'), 'new visual layer is precached and invalidates the previous offline shell');
+assert.ok(sw.includes('./royal-ux-polish.css?v=1') && sw.includes('royal-chess-shell-v71'), 'new visual layer is precached and invalidates the previous offline shell');
 assert.ok(uxCss.includes('prefers-reduced-motion') && uxCss.includes('focus-visible') && uxCss.includes('max-height:700px'), 'UX polish covers accessibility, reduced motion and short-screen layouts');
