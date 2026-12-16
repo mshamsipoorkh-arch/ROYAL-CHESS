@@ -20,6 +20,7 @@ assert.ok(app.includes('window.RoyalChessHandleBack=()=>') && app.includes('Roya
 assert.ok(!app.includes('appEdgeTouch') && !app.includes('fromLeft') && !app.includes('fromRight'), 'WebView must not synthesize a second back action from side-touch gestures');
 assert.ok(app.includes('lastBackDispatchAt') && app.includes('now-lastBackDispatchAt<500'), 'duplicate native back events from one edge gesture are debounced');
 assert.ok(app.includes("capacitorApp?.addListener?.('backButton'"), 'native Android back remains routed through the Capacitor back event');
+assert.ok(pkg.includes('"@capacitor/app": "7.0.1"'), 'the Capacitor App plugin is installed so Android system and edge-gesture back events reach the web app');
 assert.ok(build.includes("cp(join(root, 'academy-standalone'), join(out, 'academy-standalone')"), 'Academy files are included in the Android web build');
 assert.ok(sw.includes('./academy-standalone/index.html') && sw.includes('./academy-standalone/vendor/chess.js'), 'Academy HTML and chess rules library are precached for offline use');
 assert.ok(sw.includes('./academy-standalone/legend-puzzles.js'), 'generated Legend curriculum is precached for offline use');
