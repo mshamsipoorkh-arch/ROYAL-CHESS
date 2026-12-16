@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "policy": "Record provenance for every imported PGN collection. This manifest records sources identified for review; it does not claim that their files have been downloaded or ingested.",
+  "sources": [
+    {
+      "id": "fischer-figshare-2009",
+      "profile": "fischer",
+      "title": "Chess Database by Ana L. Schaigorodsky",
+      "landing_page": "https://www.bobbychess.com/en/games/",
+      "doi": "10.6084/m9.figshare.4276523",
+      "license": "CC BY 4.0",
+      "attribution": "Chess Database by Ana L. Schaigorodsky; source DOI 10.6084/m9.figshare.4276523; CC BY 4.0.",
+      "reported_games": 949,
+      "reported_year_range": "1955–1992",
+      "status": "identified_not_downloaded",
+      "notes": "The BobbyChess archive describes 949 uniquely attributed complete scores and explicitly identifies the underlying game database and CC BY 4.0. Verify the downloadable source file, its checksum and exact license metadata before ingestion."
+    }
+  ]
+}
