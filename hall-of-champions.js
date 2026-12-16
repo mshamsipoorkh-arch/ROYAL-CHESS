@@ -15,14 +15,14 @@ const champions=[
 {id:'polgar',fa:'یودیت پولگار',en:'Judit Polgár',years:'۱۹۷۶–',country:'مجارستان',title:'استاد بزرگ؛ از برجسته‌ترین شطرنج‌بازان تاریخ',style:'جسارت، ابتکار و حمله',level:94,mark:'♙',tone:'rose',bio:'یکی از نیرومندترین شطرنج‌بازان تاریخ؛ با بازی جسورانه و نتایج درخشان برابر قهرمانان جهان شناخته می‌شود.',challenge:'با حفظ تعادل، حمله‌ای فعال و دقیق طراحی کن.'}
 ];
 const robot={id:'angry-robot',fa:'ربات خشمگین',en:'THE ANGRY ROBOT',years:'هوش مصنوعی ROYAL CHESS',country:'حریف نهایی',title:'چالش دهم · قدرت کامل',style:'قدرت محاسباتی حداکثری',level:100,mark:'♟',tone:'robot',bio:'حریفی بی‌وقفه و بی‌خستگی؛ آخرین ایستگاه میدان قهرمانان. این جایگاه نمایندهٔ هوش مصنوعی خود بازی است.',challenge:'در برابر قوی‌ترین سطح هوش مصنوعی بازی کن.'};
-let selected=champions.find(p=>p.id==='polgar')||champions[0];
+let selected=champions[0];
 const safe=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function card(p,i,isRobot=false){
 const n=isRobot?'X':String(i+1).padStart(2,'0');
 return '<button type="button" class="legend-champion-card '+(isRobot?'legend-robot-card':'')+' tone-'+p.tone+'" data-champion="'+p.id+'" aria-pressed="'+(p.id===selected.id)+'"><span class="legend-card-number">'+n+'</span><span class="legend-portrait portrait-'+p.id+'" aria-hidden="true"><i>'+p.mark+'</i></span><span class="legend-card-name">'+safe(p.fa)+'</span><span class="legend-card-en">'+safe(p.en)+'</span><span class="legend-card-style">'+safe(p.style)+'</span></button>';
 }
 function renderGrid(){
-grid.innerHTML=[...champions.slice(0,5).map((p,i)=>card(p,i)),card(robot,9,true),...champions.slice(5).map((p,i)=>card(p,i+5))].join('');
+grid.innerHTML=[...champions.map((p,i)=>card(p,i)),card(robot,9,true)].join('');
 grid.querySelectorAll('[data-champion]').forEach(b=>b.addEventListener('click',()=>{
 selected=b.dataset.champion===robot.id?robot:champions.find(p=>p.id===b.dataset.champion)||champions[0];
 renderGrid();renderDetail();
@@ -37,14 +37,37 @@ if(typeof window.RoyalChessStartLegend==='function')window.RoyalChessStartLegend
 else {const msg=$('featureText');if(msg)msg.textContent='بخش مسابقهٔ تالار مشاهیر هنوز آماده نشده است.';}
 });
 }
-function openHall(){hall.hidden=false;hall.setAttribute('aria-hidden','false');document.body.classList.add('champions-active');renderGrid();renderDetail();grid.scrollLeft=0;$('championsBack')?.focus();}
-function closeHall(){hall.hidden=true;hall.setAttribute('aria-hidden','true');document.body.classList.remove('champions-active');$('openChampionsHall')?.focus();}
+function openHall(){
+  const intro=$('championsIntro');intro.hidden=false;intro.setAttribute('aria-hidden','false');
+  hall.hidden=true;hall.setAttribute('aria-hidden','true');document.body.classList.add('champions-active');
+  renderIntro();$('enterChampionsHall')?.focus();
+}
+function renderIntro(){
+  const target=$('introGrandmasters');if(!target)return;
+  target.innerHTML=champions.map((p,i)=>'<div class="intro-legend"><span class="intro-portrait portrait-'+p.id+'"></span><b>'+safe(p.fa)+'</b><small>'+safe(p.country)+'</small></div>').join('');
+}
+function enterHall(){
+  const intro=$('championsIntro');intro.hidden=true;intro.setAttribute('aria-hidden','true');
+  hall.hidden=false;hall.setAttribute('aria-hidden','false');renderGrid();renderDetail();grid.scrollLeft=0;
+  $('championsBack')?.focus();
+}
+function closeHall(){
+  const intro=$('championsIntro');intro.hidden=true;intro.setAttribute('aria-hidden','true');
+  hall.hidden=true;hall.setAttribute('aria-hidden','true');document.body.classList.remove('champions-active');
+  $('openChampionsHall')?.focus();
+}
+function backToIntro(){
+  hall.hidden=true;hall.setAttribute('aria-hidden','true');
+  const intro=$('championsIntro');intro.hidden=false;intro.setAttribute('aria-hidden','false');
+  $('enterChampionsHall')?.focus();
+}
 window.RoyalChessCloseChampions=closeHall;
 const previousBack=window.RoyalChessHandleBack;
-window.RoyalChessHandleBack=()=>{if(!hall.hidden){closeHall();return true;}return previousBack?previousBack():false;};
+window.RoyalChessHandleBack=()=>{const intro=$('championsIntro');if(!hall.hidden){backToIntro();return true;}if(intro&&!intro.hidden){closeHall();return true;}return previousBack?previousBack():false;};
 $('openChampionsHall')?.addEventListener('click',openHall);
-$('championsBack')?.addEventListener('click',closeHall);
-hall.addEventListener('click',e=>{if(e.target===hall)closeHall();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!hall.hidden)closeHall();});
+$('championsBack')?.addEventListener('click',backToIntro);
+$('enterChampionsHall')?.addEventListener('click',enterHall);
+hall.addEventListener('click',e=>{if(e.target===hall)backToIntro();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const intro=$('championsIntro');if(!hall.hidden)backToIntro();else if(intro&&!intro.hidden)closeHall();}});
 renderGrid();renderDetail();
 })();
