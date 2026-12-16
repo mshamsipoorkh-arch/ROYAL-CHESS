@@ -20,6 +20,9 @@ assert.ok(js.includes("id:'angry-robot'")&&js.includes("fa:'ربات خشمگی�
 assert.ok(js.includes('function renderGrid()')&&js.includes('function renderDetail()')&&js.includes('function openHall()'),'hall selection and profile details must be interactive');
 assert.ok(js.includes('window.RoyalChessCloseChampions')&&js.includes('window.RoyalChessHandleBack'),'hall must support Android back');
 assert.ok(css.includes('.champions-grid')&&css.includes('.legend-robot-card')&&css.includes('@media(max-width:520px)'),'arena must be responsive and distinguish the robot');
+assert.ok(css.includes('scroll-snap-type:x mandatory')&&css.includes('flex:0 0 clamp(112px,27vw,235px)'),'Hall must show a three-card horizontal strip matching the reference');
+assert.ok(js.includes("let selected=champions.find(p=>p.id==='polgar')")&&!js.includes("scrollIntoView({block:'nearest',inline:'center'"),'reference opens on Judit Polgar details without auto-scrolling away from the first three champions');
+assert.ok(css.includes('.champions-topbar{display:none!important}')&&css.includes('.champion-detail{'),'reference composition hides the extra topbar and emphasizes the large selected champion detail');
 assert.ok(builder.includes("'hall-of-champions.css'")&&builder.includes("'hall-of-champions.js'"),'web build must bundle both hall assets');
 assert.ok(sw.includes('./hall-of-champions.css')&&sw.includes('./hall-of-champions.js'),'offline service worker must precache hall assets');
 assert.ok(app.includes('window.RoyalChessStartLegend')&&app.includes('activeLegendProfile'),'selected legend must launch the existing chess arena with profile context');
