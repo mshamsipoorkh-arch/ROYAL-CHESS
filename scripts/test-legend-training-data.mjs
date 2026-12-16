@@ -30,6 +30,15 @@ try {
     const move = position.move({ from: row.uci.slice(0, 2), to: row.uci.slice(2, 4), promotion: row.uci[4] });
     assert.ok(move, 'each exported target move must be legal in its source FEN');
   }
+  const evaluatedOutput = join(temp, 'fischer.evaluated.jsonl');
+  const evaluation = spawnSync(process.execPath, [
+    join(root, 'scripts/evaluate-legend-training-data.mjs'),
+    '--input', output, '--output', evaluatedOutput, '--nodes', '1000', '--limit', '2'
+  ], { cwd: root, encoding: 'utf8' });
+  assert.equal(evaluation.status, 0, 'Stockfish 19 evaluation must succeed: ' + evaluation.stderr + evaluation.stdout);
+  const evaluated = (await readFile(evaluatedOutput, 'utf8')).trim().split('\\n').map(line => JSON.parse(line));
+  assert.equal(evaluated.length, 2);
+  assert.ok(evaluated.every(row => row.engine === 'Stockfish 19' && row.engine_best_uci && Array.isArray(row.engine_candidates)));
   const report = JSON.parse(await readFile(output.replace(/\.jsonl$/i, '.manifest.json'), 'utf8'));
   assert.equal(report.positions, 3);
   assert.equal(report.matched_games, 1);
