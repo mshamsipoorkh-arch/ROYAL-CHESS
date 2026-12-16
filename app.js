@@ -575,7 +575,9 @@
       leaveArena(true);
     }
   });
-  // Side-edge navigation is owned only by Android's native back dispatcher.\n  // Do not synthesize a second back action from WebView touch events.\n  const capacitorApp=window.Capacitor?.Plugins?.App;
+  // Side-edge navigation is owned only by Android's native back dispatcher.
+  // Do not synthesize a second back action from WebView touch events.
+  const capacitorApp=window.Capacitor?.Plugins?.App;
   capacitorApp?.addListener?.('backButton',()=>window.RoyalChessHandleBack());
 
   // Navigation is intentionally limited to AI play, settings and game history.
