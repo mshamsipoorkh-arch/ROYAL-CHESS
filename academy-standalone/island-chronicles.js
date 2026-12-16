@@ -75,7 +75,7 @@ const storyOpenings={
  azar:'من کودکی بودم که دلم عروسک می‌خواست. پدرم پول خرید عروسک را نداشت و به‌جایش یک صفحهٔ شطرنج به من هدیه داد؛ هدیه‌ای که اول دلخورم کرد، اما خیلی زود به همه‌چیزم تبدیل شد. از بازی‌های ساده با پدرم تا شکست فینال و بازگشتم یک‌سال بعد، این قصه دربارهٔ عشقی است که از دل کمبود شروع شد و با پشتکار شکل گرفت.',
  radman:'من کارگر ساختمان بودم؛ روزهای سخت و طولانی داشتم و برای استراحت و خوابم هم باید حساب‌شده وقت می‌گذاشتم. با این حال هر روز یک ساعت برای یادگیری شطرنج کنار می‌گذاشتم. بارها به‌خاطر لباس ساده و سهمیه‌های محدود از ورود به بعضی رقابت‌ها کنار گذاشته شدم. بعدها تصمیم گرفتم آکادمی‌ای بسازم که در آن هیچ‌کس به‌خاطر لباس یا درآمدش پشت در نماند. این مسیر من است.'
 };
-let current=null,stage=null,game=null,worker=null,selected=null,engineReady=false,engineBusy=false,uciBuffer='',engineTimer=null,mentorPopupTimer=null;
+let current=null,stage=null,game=null,worker=null,selected=null,engineReady=false,engineBusy=false,uciBuffer='',engineTimer=null,mentorPopupTimer=null,engineSearchMode='idle',latestEngineInfo=null,pendingMoveAnalysis=null,analysisFallbackPending=false;
 function progress(){try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{return{}}}
 function saveComplete(resultKey){const p=progress();p[current.id]=Array.isArray(p[current.id])?p[current.id]:[];if(!p[current.id].includes(stage.number))p[current.id].push(stage.number);p.results=p.results||{};p.results[current.id]=p.results[current.id]||{};p.results[current.id][stage.number]=resultKey;localStorage.setItem(storeKey,JSON.stringify(p))}
 function levelFor(island,n){return 20}
@@ -182,9 +182,9 @@ function showScene(phase,result=''){
 function matchView(){let v=$('storyMatchView');if(!v){v=document.createElement('section');v.id='storyMatchView';v.className='view story-match-view';$('homeView').parentNode.insertBefore(v,$('homeView').nextSibling)}return v}
 function startMatch(){
  if(typeof Chess!=='function'){alert('کتابخانهٔ شطرنج بارگذاری نشده است.');return}
- game=new Chess();selected=null;engineReady=false;engineBusy=false;uciBuffer='';lastHumanMoveAt=0;mentorLastSpokeAt=0;const v=matchView();
+ game=new Chess();selected=null;engineReady=false;engineBusy=false;uciBuffer='';lastHumanMoveAt=0;mentorLastSpokeAt=0;engineSearchMode='idle';latestEngineInfo=null;pendingMoveAnalysis=null;analysisFallbackPending=false;const v=matchView();
  ['homeView','legendaryIslandsView','armanStoryView','lessonView','legendView'].forEach(id=>{if($(id))$(id).hidden=true});
- v.hidden=false;v.innerHTML='<button id="matchExit" class="back-btn">→ خروج از مسابقه</button><header class="story-match-head"><small>'+current.name+' · '+stage.title+'</small><h1>مسابقهٔ کامل داستانی</h1><p>تو در نقش '+current.name+' بازی می‌کنی · سفید با توست.</p></header><div class="story-match-layout"><div class="story-board-wrap"><div id="storyBoard" class="story-board"></div><div class="story-match-status" id="storyMatchStatus">در حال آماده‌سازی حریف مقابل…</div><div class="story-match-controls"><button id="storyResign">تسلیم</button><button id="storyRestart">شروع دوباره</button></div></div><aside class="story-match-coach"><div id="storyCoachPortrait">'+(window.royalMentorFace?window.royalMentorFace(current.id,'calm','story-coach-face',current.name):'')+'</div><b>'+current.name+' در این مسابقه</b><p id="storyCoachLine">'+stage.line+'</p><small>بازی از وضعیت استاندارد آغاز می‌شود. همهٔ حرکت‌ها آزاد و نتیجه واقعی است.</small><ol id="storyMoveList"></ol></aside></div>';
+ v.hidden=false;v.innerHTML='<button id="matchExit" class="back-btn">→ خروج از مسابقه</button><header class="story-match-head"><small>'+current.name+' · '+stage.title+'</small><h1>مسابقهٔ کامل داستانی</h1><p>تو در نقش '+current.name+' بازی می‌کنی · سفید با توست.</p></header><div class="story-match-layout"><div class="story-board-wrap"><div id="storyBoard" class="story-board"></div><div class="story-match-status" id="storyMatchStatus">در حال آماده‌سازی حریف مقابل…</div><section id="storyMoveAnalysis" class="story-move-analysis" hidden aria-live="polite"><header><small>ROYAL CHESS · تحلیل حرکت</small><strong id="storyMoveGrade">—</strong></header><b id="storyMoveTitle">بررسی آخرین حرکت</b><p id="storyMoveSummary"></p><details><summary>دیدن خط پیشنهادی هوش مصنوعی</summary><p id="storyMoveLine"></p></details></section><div class="story-match-controls"><button id="storyResign">تسلیم</button><button id="storyRestart">شروع دوباره</button></div></div><aside class="story-match-coach"><div id="storyCoachPortrait">'+(window.royalMentorFace?window.royalMentorFace(current.id,'calm','story-coach-face',current.name):'')+'</div><b>'+current.name+' در این مسابقه</b><p id="storyCoachLine">'+stage.line+'</p><small>بازی از وضعیت استاندارد آغاز می‌شود. همهٔ حرکت‌ها آزاد و نتیجه واقعی است.</small><ol id="storyMoveList"></ol></aside></div>';
  $('matchExit').onclick=()=>{stopEngine();v.hidden=true;renderIsland(current)};
  $('storyRestart').onclick=()=>{stopEngine();startMatch()};
  $('storyResign').onclick=()=>finishMatch('با تسلیم بازیکن');
@@ -207,7 +207,16 @@ function drawBoard(){
 function humanSquare(sq){
  if(!game||game.game_over()||!engineReady||engineBusy||game.turn()!=='w')return;
  const piece=game.get(sq);
- if(selected){let move=game.move({from:selected,to:sq,promotion:'q'});if(move){selected=null;drawBoard();onHumanMoveDialogue();if(game.game_over())return finishMatch();engineTurn();return}}
+ if(selected){
+  const beforeFen=game.fen();
+  let move=game.move({from:selected,to:sq,promotion:'q'});
+  if(move){
+   selected=null;drawBoard();
+   const event=onHumanMoveDialogue(move);
+   beginMoveAnalysis(beforeFen,move,event);
+   return;
+  }
+ }
  if(piece&&piece.color==='w'){selected=sq;drawBoard()}
 }
 function showMentorPopup(mood,line){
@@ -224,7 +233,107 @@ const mentorDialogue={
 function mentorReactionLine(mood,fallback){const choices=mentorDialogue[current?.id]?.[mood]||[];return choices.length?choices[(game?.history().length||0)%choices.length]:fallback;}
 function storyCoachReact(mood,line,event){const speech=mentorReactionLine(event||mood,line);const host=$('storyCoachPortrait');if(host&&window.royalMentorFace)host.innerHTML=window.royalMentorFace(current.id,mood,'story-coach-face',current.name);const copy=$('storyCoachLine');if(copy)copy.textContent=speech;showMentorPopup(mood,speech);}
 let lastHumanMoveAt=0,mentorLastSpokeAt=0;
-function onHumanMoveDialogue(){const now=Date.now(),elapsed=lastHumanMoveAt?now-lastHumanMoveAt:99999;lastHumanMoveAt=now;const history=game.history({verbose:true}),last=history[history.length-1],count=history.length;const event=game.in_check()?'check':last?.promotion?'promotion':last?.flags?.includes('k')||last?.flags?.includes('q')?'castle':last?.captured?'capture':null;const mood=event==='check'?'surprised':event?'focused':elapsed<2600?'quick':(count%6===0?'milestone':(count%4===0?'focused':'thinking'));if(event||count-mentorLastSpokeAt>=2||mood==='quick'||mood==='milestone'){mentorLastSpokeAt=count;storyCoachReact(mood,undefined,event);}}
+function onHumanMoveDialogue(move){
+ const now=Date.now(),elapsed=lastHumanMoveAt?now-lastHumanMoveAt:99999;lastHumanMoveAt=now;
+ const history=game.history({verbose:true}),last=history[history.length-1],count=history.length;
+ const event=game.in_check()?'check':last?.promotion?'promotion':last?.flags?.includes('k')||last?.flags?.includes('q')?'castle':last?.captured?'capture':null;
+ const mood=event==='check'?'surprised':event?'focused':elapsed<2600?'quick':(count%6===0?'milestone':(count%4===0?'focused':'thinking'));
+ mentorLastSpokeAt=count;
+ const opening=event==='check'?'کیش دادی؛ حرکتت را با خط اصلی و پاسخ‌های اجباری می‌سنجم.':event==='capture'?'مهره‌ای گرفتی؛ حالا ارزش این تعویض را با ادامهٔ دقیق مقایسه می‌کنم.':event==='promotion'?'پیاده را به آخر رساندی؛ انتخابت را از نظر تحلیل بررسی می‌کنم.':event==='castle'?'قلعه رفتی؛ اثر این تصمیم را روی امنیت شاه و هماهنگی رخ‌ها می‌سنجم.':'حرکتت ثبت شد؛ قبل از پاسخ حریف، کیفیتش را با خط پیشنهادی مقایسه می‌کنم.';
+ storyCoachReact(mood,opening);
+ return event;
+}
+function scoreFromInfo(line){
+ const cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/);
+ if(cp)return Number(cp[1])/100;
+ if(mate)return Number(mate[1])>0?1000:-1000;
+ return null;
+}
+function uciToSan(fen,uci){
+ if(!uci||uci==='(none)')return '';
+ try{const probe=new Chess(fen),move=probe.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});return move?move.san:''}catch{return ''}
+}
+function pvToSan(fen,pv){
+ if(!pv||!pv.length)return '';
+ const probe=new Chess(fen),out=[];
+ for(const uci of pv.slice(0,5)){try{const move=probe.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(!move)break;out.push(move.san)}catch{break}}
+ return out.join(' · ');
+}
+function moveGrade(analysis){
+ if(analysis.bestUci===analysis.playedUci)return{label:'بهترین حرکت',mood:'victory'};
+ if(!Number.isFinite(analysis.loss))return{label:'نیازمند بررسی بیشتر',mood:'thinking'};
+ if(analysis.loss<=.2)return{label:'عالی',mood:'smiling'};
+ if(analysis.loss<=.5)return{label:'خوب',mood:'focused'};
+ if(analysis.loss<=1)return{label:'قابل‌قبول',mood:'thinking'};
+ if(analysis.loss<=2)return{label:'نادقیق',mood:'reflective'};
+ if(analysis.loss<=4)return{label:'اشتباه',mood:'surprised'};
+ return{label:'اشتباه فاحش',mood:'reflective'};
+}
+function mentorAnalysisLine(a){
+ const move=a.playedSan||'حرکت تو',best=a.bestSan||'ادامهٔ پیشنهادی هوش مصنوعی',loss=Number.isFinite(a.loss)?a.loss.toFixed(2)+' پیاده':'نامشخص';
+ const delta=Number.isFinite(a.loss)?'تغییر ارزیابی نسبت به خط اصلی حدود '+loss+' بود.':'ارزیابی عددی این نوبت کامل نشد؛ خط پیشنهادی را ببین.';
+ if(current.id==='azar'){
+  if(a.event==='check'&&a.grade==='بهترین حرکت')return 'آفرین! '+move+' کیش دقیقی بود و با انتخاب برتر تحلیل هم‌خوانی دارد. با این حال پاسخ اجباری حریف را هم دنبال کن.';
+  if(a.grade==='بهترین حرکت'||a.grade==='عالی')return 'این بار '+move+' را دقیق پیدا کردی. '+(a.bestSan?'خط اصلی از '+best+' شروع می‌شود. ':'')+'حالا پاسخ حریف را هم حساب کن؛ ترکیب با حرکت اول تمام نمی‌شود.';
+  return 'اینجا باید مکث می‌کردی. '+move+' از بهترین ادامه فاصله گرفت؛ تحلیل '+best+' را پیشنهاد می‌کند. '+delta+' ببین بعد از آن چه پاسخ‌هایی برای حریف باز می‌شود.';
+ }
+ if(current.id==='radman'){
+  const pieces=game.board().flat().filter(Boolean).length;
+  if(pieces<=12)return a.grade==='بهترین حرکت'||a.grade==='عالی'?'حرکت '+move+' از نظر تحلیل دقیق بود. در آخر‌بازی، همین دقت در جای شاه و پیاده‌های آزاد تعیین‌کننده است.':'در این آخر‌بازی، '+move+' نتیجه را به اندازهٔ '+loss+' تغییر داد. '+best+' انتخاب بهتری بود؛ جای شاه و پیاده‌های آزاد را با هم مقایسه کن.';
+  return a.grade==='بهترین حرکت'||a.grade==='عالی'?'خوب بازی کردی؛ '+move+' با خط برتر هماهنگ است. حالا ببین این تصمیم چطور مهره‌هایت را برای مرحلهٔ بعد آماده می‌کند.':'حرکت '+move+' از نظر موقعیت بهترین نبود. '+best+' هماهنگی مهره‌ها را بهتر نگه می‌داشت. '+delta;
+ }
+ if(a.grade==='بهترین حرکت'||a.grade==='عالی')return 'دقیقاً همین را می‌خواستم ببینم: '+move+' با انتخاب برتر تحلیل برابر است. حالا نقشه را یک گام جلوتر ببر و ببین کدام مهره باید وارد بازی شود.';
+ return 'حرکت '+move+' قانونی بود، اما نقشهٔ بهتری هم وجود داشت: '+best+'. '+delta+' پیش از تصمیم بعدی، تهدید حریف و مهرهٔ کم‌فعال خودت را دوباره بررسی کن.';
+}
+function renderMoveAnalysis(a){
+ const panel=$('storyMoveAnalysis');if(!panel)return;
+ const grade=moveGrade(a);a.grade=grade.label;
+ panel.hidden=false;
+ $('storyMoveGrade').textContent=grade.label;
+ $('storyMoveTitle').textContent=(a.playedSan||'حرکت بازیکن')+' · '+grade.label;
+ $('storyMoveSummary').textContent=mentorAnalysisLine(a);
+ $('storyMoveLine').textContent=a.pvSan||a.bestSan||'خط پیشنهادی در این نوبت دریافت نشد.';
+ panel.dataset.quality=grade.label;
+ storyCoachReact(grade.mood,mentorAnalysisLine(a));
+}
+function startCoachSearch(fen,mode,movetime=520){
+ engineSearchMode=mode;latestEngineInfo=null;
+ worker.postMessage('position fen '+fen);
+ worker.postMessage('go movetime '+movetime);
+ clearTimeout(engineTimer);
+ engineTimer=setTimeout(()=>handleCoachSearchTimeout(),15000);
+}
+function beginMoveAnalysis(beforeFen,move,event){
+ pendingMoveAnalysis={beforeFen,afterFen:game.fen(),playedUci:move.from+move.to+(move.promotion||''),playedSan:move.san,beforeScore:null,afterScore:null,bestUci:'',replyUci:'',pv:[],event,gameOver:game.game_over()};
+ engineBusy=true;
+ $('storyMatchStatus').textContent='استاد در حال مقایسهٔ حرکت تو با خط پیشنهادی هوش مصنوعی است…';
+ startCoachSearch(beforeFen,'coach-before',650);
+}
+function finishMoveAnalysis(replyUci){
+ const a=pendingMoveAnalysis;if(!a)return;
+ a.replyUci=replyUci||'';
+ const afterPlayerScore=Number.isFinite(a.afterScore)?-a.afterScore:null;
+ a.loss=Number.isFinite(a.beforeScore)&&Number.isFinite(afterPlayerScore)?Math.max(0,a.beforeScore-afterPlayerScore):null;
+ a.bestSan=uciToSan(a.beforeFen,a.bestUci);
+ a.pvSan=pvToSan(a.beforeFen,a.pv);
+ renderMoveAnalysis(a);
+ pendingMoveAnalysis=null;
+ if(a.gameOver){engineBusy=false;engineSearchMode='idle';finishMatch();return}
+ if(!replyUci||replyUci==='(none)'){engineBusy=false;engineSearchMode='idle';finishMatch();return}
+ const reply=game.move({from:replyUci.slice(0,2),to:replyUci.slice(2,4),promotion:replyUci[4]||'q'});
+ if(!reply){engineBusy=false;engineSearchMode='idle';$('storyMatchStatus').textContent='پاسخ حریف نامعتبر بود؛ برای حفظ بازی، مسابقه را دوباره آغاز کن.';return}
+ drawBoard();
+ if(game.game_over()){engineBusy=false;engineSearchMode='idle';finishMatch();return}
+ engineBusy=false;engineSearchMode='idle';$('storyMatchStatus').textContent='نوبت توست؛ استاد حرکت بعدی‌ات را هم بررسی می‌کند.';
+}
+function handleCoachSearchTimeout(){
+ if(!pendingMoveAnalysis)return;
+ const gameOver=pendingMoveAnalysis.gameOver;
+ pendingMoveAnalysis=null;engineSearchMode='idle';engineBusy=false;latestEngineInfo=null;
+ $('storyMatchStatus').textContent='تحلیل این نوبت بیش از زمان مجاز طول کشید؛ بازی را بدون توقف ادامه می‌دهیم.';
+ if(gameOver){finishMatch();return}
+ analysisFallbackPending=true;stopEngine();launchEngine();
+}
 function launchEngine(){
  try{
   worker=new Worker(new URL('./engine/stockfish-18-lite-single.js',document.baseURI),{type:'classic'});
@@ -260,19 +369,45 @@ function onEngineLine(raw){
    worker.postMessage('setoption name UCI_LimitStrength value true');
    worker.postMessage('setoption name UCI_Elo value 1320');
    worker.postMessage('isready');
-  }else if(line==='readyok'){clearTimeout(engineTimer);engineReady=true;$('storyMatchStatus').textContent='حریف مقابل آماده است؛ حرکت نخست با توست.'}
-  else if(line.startsWith('bestmove ')){engineBusy=false;clearTimeout(engineTimer);const u=line.split(/\s+/)[1];if(!u||u==='(none)'){finishMatch();continue}const move=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!move){$('storyMatchStatus').textContent='پاسخ حریف مقابل معتبر نبود؛ مسابقه متوقف شد.';stopEngine();continue}drawBoard();if(game.game_over())finishMatch();else{$('storyMatchStatus').textContent='نوبت توست.';storyCoachReact(game.in_check()?'surprised':'focused',game.in_check()?'حریف کیش داده؛ اول امنیت شاه را بررسی کن.':undefined);}}
+  }else if(line==='readyok'){
+   clearTimeout(engineTimer);engineReady=true;$('storyMatchStatus').textContent='حریف مقابل آماده است؛ حرکت نخست با توست.';
+   if(analysisFallbackPending){analysisFallbackPending=false;engineTurn()}
+  }else if(line.startsWith('info ')&&engineBusy&&(engineSearchMode==='coach-before'||engineSearchMode==='coach-after')){
+   const score=scoreFromInfo(line),depth=line.match(/\bdepth (\d+)/),pv=line.match(/\bpv (.*)$/);
+   if(score!==null||pv)latestEngineInfo={score:score!==null?score:(latestEngineInfo?.score??null),depth:depth?Number(depth[1]):(latestEngineInfo?.depth||0),pv:pv?pv[1].trim().split(/\s+/):latestEngineInfo?.pv||[]};
+  }else if(line.startsWith('bestmove ')){
+   clearTimeout(engineTimer);const u=line.split(/\s+/)[1]||'';
+   if(engineSearchMode==='coach-before'&&pendingMoveAnalysis){
+    pendingMoveAnalysis.bestUci=u;
+    pendingMoveAnalysis.beforeScore=latestEngineInfo?.score??null;
+    pendingMoveAnalysis.pv=latestEngineInfo?.pv||[];
+    if(pendingMoveAnalysis.gameOver){engineBusy=false;engineSearchMode='idle';finishMoveAnalysis('');continue}
+    startCoachSearch(pendingMoveAnalysis.afterFen,'coach-after',520);
+    continue;
+   }
+   if(engineSearchMode==='coach-after'&&pendingMoveAnalysis){
+    pendingMoveAnalysis.afterScore=latestEngineInfo?.score??null;
+    engineSearchMode='idle';engineBusy=false;
+    finishMoveAnalysis(u);
+    continue;
+   }
+   engineBusy=false;engineSearchMode='idle';
+   if(!u||u==='(none)'){finishMatch();continue}
+   const move=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});
+   if(!move){$('storyMatchStatus').textContent='پاسخ حریف مقابل معتبر نبود؛ مسابقه متوقف شد.';stopEngine();continue}
+   drawBoard();if(game.game_over())finishMatch();else{$('storyMatchStatus').textContent='نوبت توست.';storyCoachReact(game.in_check()?'surprised':'focused',game.in_check()?'حریف کیش داده؛ اول امنیت شاه را بررسی کن.':undefined);}
+  }
  }
 }
 function engineTurn(){
  if(!worker||!engineReady||engineBusy)return;
- engineBusy=true;$('storyMatchStatus').textContent='حریف مقابل در حال فکر کردن است…';
+ engineBusy=true;engineSearchMode='reply';$('storyMatchStatus').textContent='حریف مقابل در حال فکر کردن است…';
  worker.postMessage('position fen '+game.fen());
  const ms=stage.level===100?9000:Math.round(900+stage.level*65);
  worker.postMessage('go movetime '+ms);
- engineTimer=setTimeout(()=>{if(engineBusy){$('storyMatchStatus').textContent='پاسخ حریف به‌موقع نرسید. موتور متوقف شد؛ برای تلاش دوباره مسابقه را از نو آغاز کن.';stopEngine()}},Math.max(20000,ms+10000));
+ engineTimer=setTimeout(()=>{if(engineBusy){$('storyMatchStatus').textContent='پاسخ حریف به‌موقع نرسید. ربات متوقف شد؛ برای تلاش دوباره مسابقه را از نو آغاز کن.';stopEngine()}},Math.max(20000,ms+10000));
 }
-function stopEngine(){clearTimeout(engineTimer);if(worker){try{worker.postMessage('quit');worker.terminate()}catch{}worker=null}engineReady=false;engineBusy=false}
+function stopEngine(){clearTimeout(engineTimer);if(worker){try{worker.postMessage('quit');worker.terminate()}catch{}worker=null}engineReady=false;engineBusy=false;engineSearchMode='idle';latestEngineInfo=null;pendingMoveAnalysis=null}
 function finishMatch(extra=''){
  stopEngine();const result=game.in_checkmate()?(game.turn()==='w'?'باخت شخصیت داستانی':'برد شخصیت داستانی'):game.in_draw()?'مساوی':extra||'بازی پایان یافت';
  const pgn=game.pgn();const playerWon=game.in_checkmate()&&game.turn()==='b';const resultKey=playerWon?'win':game.in_checkmate()?'loss':game.in_draw()?'draw':extra==='با تسلیم بازیکن'?'resigned':'finished';saveComplete(resultKey);
