@@ -84,7 +84,7 @@ body.academy-active{overflow:hidden}
     <header class="intro-header">
       <div class="intro-brand">♛ <span>ROYAL CHESS</span></div>
       <div class="intro-player"><span class="intro-player-avatar">♙</span><span>بازیکن گرامی<br><b>سطح ۱۲ ⭐</b></span></div>
-      <button type="button" class="intro-settings" aria-label="تنظیمات">⚙</button>
+      <button type="button" id="introSettingsOpen" class="intro-settings" aria-label="تنظیمات">⚙</button>
     </header>
     <section class="intro-title">
       <div class="intro-crown">♛</div>
@@ -110,15 +110,15 @@ body.academy-active{overflow:hidden}
 <main id="championsHall" class="champions-hall" hidden aria-hidden="true">
   <div class="champions-shell">
     <header class="champions-topbar">
-      <button type="button" id="championsBack" class="champions-back">‹ بازگشت به صفحهٔ اصلی</button>
-      <div class="champions-brand"><span>♛</span><b>ROYAL CHESS · LEGENDS</b></div>
-      <span class="champions-live">۱۰ جایگاه افسانه‌ای</span>
+      <button type="button" id="championsHome" class="champions-home" aria-label="بازگشت به خانه">⌂</button>
+      <div class="champions-brand"><span>♛</span><b>ROYAL CHESS</b></div>
+      <div class="champions-hall-stats"><span class="hall-stat"><b>🏆</b><strong>100</strong></span><span class="hall-stat"><b>🏅</b><strong>12</strong></span></div>
+      <button type="button" id="championsSettings" class="champions-settings" aria-label="تنظیمات">⚙</button>
     </header>
     <section class="champions-hero">
-      <div class="champions-eyebrow">THE ARENA OF LEGENDS</div>
-      <h1>میدان قهرمانان</h1>
-      <p>۹ استاد بزرگ تاریخ شطرنج؛ و یک حریف که هرگز خسته نمی‌شود.</p>
-      <div class="champions-counts"><span>۹ استاد بزرگ</span><span>۱ ربات خشمگین</span><span>کاملاً آفلاین</span></div>
+      <div class="champions-title-crown">♛</div>
+      <h1>تالار مشاهیر</h1>
+      <div class="champions-ribbon">با بزرگان شطرنج جهان روبه‌رو شو</div>
     </section>
     <div class="champions-layout">
       <section class="champions-arena" aria-label="انتخاب قهرمان">
@@ -126,7 +126,7 @@ body.academy-active{overflow:hidden}
       </section>
       <aside id="championDetail" class="champion-detail" aria-live="polite"></aside>
     </div>
-    <p class="champions-footnote">در نسخهٔ نخست، قدرت حریف بر اساس سطح پیشنهادی هر شخصیت تنظیم می‌شود؛ شبیه‌سازی دقیق سبک تاریخی استادان در مرحلهٔ بعد توسعه می‌یابد.</p>
+
   </div>
 </main>
 
