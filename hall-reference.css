@@ -176,3 +176,15 @@ body.champions-active{overflow:hidden}
  .legend-detail-actions button{min-height:35px;padding:4px 3px;font-size:7px;border-width:1px;border-radius:7px}
  .legend-detail-actions .legend-back-btn{min-width:0}
 }
+
+/* Preserve left-to-right ordering of the reference lineup and the ten champion pedestals. */
+.intro-lineup{direction:ltr}
+.intro-grandmasters{direction:rtl}
+.intro-footer{direction:ltr}
+.intro-plaque{direction:rtl}
+.champions-grid{direction:ltr}
+.legend-champion-card{direction:rtl}
+@media(max-width:560px){
+ .champions-grid{grid-template-columns:repeat(10,minmax(72px,1fr));min-width:780px}
+ .champions-arena{overflow-x:auto;overflow-y:hidden}
+}
