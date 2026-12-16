@@ -152,6 +152,15 @@ assert.ok(academyCss.includes('.story-mentor-popup-card')&&academyCss.includes('
 assert.ok(islandController.includes('const opening={arman:')&&islandController.includes('function mentorReactionLine('),'story matches must show an opening mentor line and contextual dialogue reactions.');
 
 
+assert.ok(islandController.includes("engineSearchMode==='coach-before'")&&islandController.includes("engineSearchMode==='coach-after'"),'every human move must pass through the two-position Stockfish analysis flow');
+assert.ok(islandController.includes('scoreFromInfo(line)')&&islandController.includes('score cp')&&islandController.includes('score mate'),'mentor move grades must be based on actual Stockfish evaluations, including mate scores');
+assert.ok(islandController.includes('pendingMoveAnalysis.bestUci')&&islandController.includes('pendingMoveAnalysis.afterScore'),'the analysis must compare the played move with the engine best move and resulting position');
+assert.ok(islandController.includes('function moveGrade(')&&islandController.includes('اشتباه فاحش')&&islandController.includes('بهترین حرکت'),'move-quality labels must be derived from evaluation loss rather than generic reactions');
+assert.ok(islandController.includes('storyMoveAnalysis')&&islandController.includes('storyMoveLine')&&islandController.includes('دیدن خط پیشنهادی هوش مصنوعی'),'the in-game analysis panel must expose the move grade, explanation and principal variation');
+assert.ok(islandController.includes('function mentorAnalysisLine(')&&islandController.includes("current.id==='azar'")&&islandController.includes("current.id==='radman'"),'Arman, Azar and Radman must explain the same engine evidence in distinct teaching voices');
+assert.ok(islandController.includes('handleCoachSearchTimeout')&&islandController.includes('analysisFallbackPending'),'a slow analysis must recover the match and still request the opponent reply');
+assert.ok(academyCss.includes('.story-move-analysis')&&academyCss.includes('.story-move-analysis[data-quality="اشتباه فاحش"]'),'the analysis panel must have responsive, quality-aware visual states');
+
 console.log('PASS legendary islands: 20 Arman, 20 Azar and 20 Radman stages; full standard chess games wired to local Stockfish UCI.');
 
 const academyEnginePath=require.resolve('stockfish18/bin/stockfish-18-lite-single.js');
