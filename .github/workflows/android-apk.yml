@@ -11,7 +11,7 @@ on:
       - 'academy/**'
       - 'academy-standalone/**'
       - 'hall-of-champions.css'
-      - 'hall-of-champions.js'
+      - 'hall-of-champions.js'\n      - 'legend-personality.js'\n      - 'legend-personality.css'
       - 'sw.js'
       - 'index.html'
       - 'styles.css'
