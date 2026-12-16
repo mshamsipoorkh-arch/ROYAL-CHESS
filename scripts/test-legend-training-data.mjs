@@ -13,7 +13,7 @@ try {
   const input = join(temp, 'pgn');
   const output = join(temp, 'fischer.jsonl');
   await mkdir(input, { recursive: true });
-  const pgn = '[Event "Pipeline fixture"]\n[Site "Local test"]\n[Date "2020.01.01"]\n[Round "1"]\n[White "Bobby Fischer"]\n[Black "Training Opponent"]\n[Result "*"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 *\n';
+  const pgn = '[Event "Pipeline fixture"]\n[Site "Local test"]\n[Date "2020.01.01"]\n[Round "1"]\n[White "Fischer, Robert James"]\n[Black "Training Opponent"]\n[Result "*"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 *\n';
   await writeFile(join(input, 'one.pgn'), pgn);
   await writeFile(join(input, 'duplicate.pgn'), pgn);
   const run = spawnSync(process.execPath, [
