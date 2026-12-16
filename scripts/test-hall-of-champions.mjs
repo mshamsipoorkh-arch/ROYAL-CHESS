@@ -20,9 +20,9 @@ assert.ok(js.includes("id:'angry-robot'")&&js.includes("fa:'ربات خشمگی�
 assert.ok(js.includes('function renderGrid()')&&js.includes('function renderDetail()')&&js.includes('function openHall()')&&js.includes('function enterHall()')&&js.includes('function backToIntro()'),'two-stage entry and hall selection/profile details must be interactive');
 assert.ok(js.includes('window.RoyalChessCloseChampions')&&js.includes('window.RoyalChessHandleBack'),'hall must support Android back');
 assert.ok(css.includes('.champions-grid')&&css.includes('.legend-robot-card')&&css.includes('@media(max-width:520px)'),'arena must be responsive and distinguish the robot');
-assert.ok(html.includes('id="championsIntro"')&&html.includes('id="enterChampionsHall"'),'reference entry screen must exist and lead into the hall');
+assert.ok(html.includes('id="championsIntro"')&&html.includes('id="enterChampionsHall"')&&html.includes('id="introGrandmastersLeft"')&&html.includes('id="introGrandmastersRight"'),'reference entry screen must exist and lead into the hall');
 assert.ok(js.includes("let selected=champions[0]")&&js.includes("champions.map((p,i)=>card(p,i)),card(robot,9,true)"),'inner hall opens on Fischer and renders all nine grandmasters followed by the tenth robot');
-assert.ok(css.includes('.intro-lineup')&&css.includes('grid-template-columns:repeat(10,minmax(0,1fr))'),'both reference screens and the ten-card one-row inner hall must be styled');
+assert.ok(css.includes('.intro-lineup')&&css.includes('.intro-right')&&css.includes('grid-template-columns:repeat(10,minmax(0,1fr))'),'both reference screens and the ten-card one-row inner hall must be styled');
 assert.ok(builder.includes("'hall-of-champions.css'")&&builder.includes("'hall-of-champions.js'"),'web build must bundle both hall assets');
 assert.ok(sw.includes('./hall-of-champions.css')&&sw.includes('./hall-of-champions.js'),'offline service worker must precache hall assets');
 assert.ok(app.includes('window.RoyalChessStartLegend')&&app.includes('activeLegendProfile'),'selected legend must launch the existing chess arena with profile context');
