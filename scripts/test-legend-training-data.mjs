@@ -36,7 +36,7 @@ try {
     '--input', output, '--output', evaluatedOutput, '--nodes', '1000', '--limit', '2'
   ], { cwd: root, encoding: 'utf8' });
   assert.equal(evaluation.status, 0, 'Stockfish 19 evaluation must succeed: ' + evaluation.stderr + evaluation.stdout);
-  const evaluated = (await readFile(evaluatedOutput, 'utf8')).trim().split('\\n').map(line => JSON.parse(line));
+  const evaluated = (await readFile(evaluatedOutput, 'utf8')).trim().split(/\r?\n/).map(line => JSON.parse(line));
   assert.equal(evaluated.length, 2);
   assert.ok(evaluated.every(row => row.engine === 'Stockfish 19' && row.engine_best_uci && Array.isArray(row.engine_candidates)));
   const report = JSON.parse(await readFile(output.replace(/\.jsonl$/i, '.manifest.json'), 'utf8'));
