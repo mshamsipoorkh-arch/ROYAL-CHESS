@@ -7,6 +7,8 @@ const builder=await readFile(new URL('../scripts/build-web.mjs',import.meta.url)
 const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');
 const app=await readFile(new URL('../app.js',import.meta.url),'utf8');
 assert.ok(html.includes('id="openChampionsHall"'),'home screen must expose Hall of Champions');
+assert.ok(html.indexOf('id="openBluetoothDuel"')<html.indexOf('id="openChampionsHall"')&&html.indexOf('id="openChampionsHall"')<html.indexOf('id="openAcademy"'),'Hall card must sit between Bluetooth duel and Academy');
+assert.ok((html.match(/hall-of-champions\.css/g)||[]).length===1,'Hall stylesheet must be linked once');
 assert.ok(html.includes('id="championsHall"')&&html.includes('id="championsGrid"')&&html.includes('id="championDetail"'),'dedicated Arena of Legends screen must exist');
 assert.ok(html.includes('hall-of-champions.css')&&html.includes('hall-of-champions.js'),'hall assets must be linked');
 for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','anand','carlsen','polgar'])assert.ok(js.includes("id:'"+id+"'"),'missing grandmaster '+id);
