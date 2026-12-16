@@ -15,14 +15,14 @@ const champions=[
 {id:'polgar',fa:'یودیت پولگار',en:'Judit Polgár',years:'۱۹۷۶–',country:'مجارستان',title:'استاد بزرگ؛ از برجسته‌ترین شطرنج‌بازان تاریخ',style:'جسارت، ابتکار و حمله',level:94,mark:'♙',tone:'rose',bio:'یکی از نیرومندترین شطرنج‌بازان تاریخ؛ با بازی جسورانه و نتایج درخشان برابر قهرمانان جهان شناخته می‌شود.',challenge:'با حفظ تعادل، حمله‌ای فعال و دقیق طراحی کن.'}
 ];
 const robot={id:'angry-robot',fa:'ربات خشمگین',en:'THE ANGRY ROBOT',years:'هوش مصنوعی ROYAL CHESS',country:'حریف نهایی',title:'چالش دهم · قدرت کامل',style:'قدرت محاسباتی حداکثری',level:100,mark:'♟',tone:'robot',bio:'حریفی بی‌وقفه و بی‌خستگی؛ آخرین ایستگاه میدان قهرمانان. این جایگاه نمایندهٔ هوش مصنوعی خود بازی است.',challenge:'در برابر قوی‌ترین سطح هوش مصنوعی بازی کن.'};
-let selected=champions[1];
+let selected=champions[0];
 const safe=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function card(p,i,isRobot=false){
 const n=isRobot?'X':String(i+1).padStart(2,'0');
 return '<button type="button" class="legend-champion-card '+(isRobot?'legend-robot-card':'')+' tone-'+p.tone+'" data-champion="'+p.id+'" aria-pressed="'+(p.id===selected.id)+'"><span class="legend-card-number">'+n+'</span><span class="legend-portrait portrait-'+p.id+'" aria-hidden="true"><i>'+p.mark+'</i></span><span class="legend-card-name">'+safe(p.fa)+'</span><span class="legend-card-en">'+safe(p.en)+'</span><span class="legend-card-style">'+safe(p.style)+'</span></button>';
 }
 function renderGrid(){
-grid.innerHTML=champions.map(card).join('')+card(robot,9,true);
+grid.innerHTML=[...champions.slice(0,5).map((p,i)=>card(p,i)),card(robot,9,true),...champions.slice(5).map((p,i)=>card(p,i+5))].join('');
 grid.querySelectorAll('[data-champion]').forEach(b=>b.addEventListener('click',()=>{
 selected=b.dataset.champion===robot.id?robot:champions.find(p=>p.id===b.dataset.champion)||champions[0];
 renderGrid();renderDetail();
@@ -37,7 +37,7 @@ if(typeof window.RoyalChessStartLegend==='function')window.RoyalChessStartLegend
 else {const msg=$('featureText');if(msg)msg.textContent='بخش مسابقهٔ تالار مشاهیر هنوز آماده نشده است.';}
 });
 }
-function openHall(){hall.hidden=false;hall.setAttribute('aria-hidden','false');document.body.classList.add('champions-active');renderGrid();renderDetail();$('championsBack')?.focus();}
+function openHall(){hall.hidden=false;hall.setAttribute('aria-hidden','false');document.body.classList.add('champions-active');renderGrid();renderDetail();$('championsBack')?.focus();requestAnimationFrame(()=>grid.querySelector('[data-champion=angry-robot]')?.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}));}
 function closeHall(){hall.hidden=true;hall.setAttribute('aria-hidden','true');document.body.classList.remove('champions-active');$('openChampionsHall')?.focus();}
 window.RoyalChessCloseChampions=closeHall;
 const previousBack=window.RoyalChessHandleBack;
