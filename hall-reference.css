@@ -188,3 +188,5 @@ body.champions-active{overflow:hidden}
  .champions-grid{grid-template-columns:repeat(10,minmax(72px,1fr));min-width:780px}
  .champions-arena{overflow-x:auto;overflow-y:hidden}
 }
+
+.intro-enter{font-family:inherit;font-size:clamp(14px,1.5vw,19px);font-weight:900}
