@@ -259,3 +259,46 @@ body.champions-active{overflow:hidden}
  .legend-style-box,.legend-challenge-box{display:flex;width:100%;margin:4px 0}
  .legend-detail-actions{padding-top:7px}
 }
+
+
+/* v76 visual lock: preserve the reference composition on narrow screens */
+.champions-hall .champions-grid{
+  display:grid!important;
+  grid-template-columns:repeat(10,minmax(0,1fr))!important;
+  grid-template-rows:1fr!important;
+  grid-auto-flow:column!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.champions-hall .champions-arena{overflow-x:auto!important;overflow-y:hidden!important}
+.champions-hall .legend-champion-card,
+.champions-hall .legend-robot-card{
+  min-width:0!important;max-width:none!important;flex:none!important;
+  grid-area:auto!important;transform:none;
+}
+.champions-hall .legend-champion-card:hover,
+.champions-hall .legend-champion-card[aria-pressed=true]{transform:translateY(-5px)}
+@media(max-width:700px){
+  .champions-hall .champions-grid{
+    width:max-content!important;min-width:100%!important;
+    grid-template-columns:repeat(10,minmax(88px,1fr))!important;
+    grid-template-rows:1fr!important;grid-auto-flow:column!important;
+    gap:6px!important;
+  }
+  .champions-hall .champions-arena{min-height:270px!important}
+  .champions-hall .legend-champion-card,
+  .champions-hall .legend-robot-card{min-height:218px!important}
+  .champions-hall .legend-portrait,
+  .champions-hall .legend-robot-card .legend-portrait{height:122px!important}
+  .champions-hall .champion-detail{min-height:230px}
+  .champions-intro .intro-lineup{
+    grid-template-columns:minmax(0,1fr) 88px minmax(0,1.15fr)!important;
+  }
+  .champions-intro .intro-grandmasters{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))}
+  .champions-intro .intro-right{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:1fr!important}
+  .champions-intro .intro-legend{min-width:0;padding:3px 1px 5px}
+  .champions-intro .intro-portrait{height:clamp(72px,13vh,112px)!important}
+  .champions-intro .intro-legend b{font-size:clamp(6px,1.8vw,8px)}
+  .champions-intro .intro-legend small{font-size:clamp(5px,1.35vw,7px)}
+}
