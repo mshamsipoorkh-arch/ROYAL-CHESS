@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./royal-emerald-design-upgrade.css?v=1">
   <link rel="stylesheet" href="./royal-customization-gallery.css?v=1">
   <link rel="stylesheet" href="./royal-ux-polish.css?v=1">
+  <link rel="stylesheet" href="./hall-of-champions.css?v=1">
   <title>ROYAL CHESS | شطرنج سلطنتی</title>
 <style>
 .academy-screen{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:#071914;min-height:100dvh}
@@ -56,6 +57,7 @@ body.academy-active{overflow:hidden}
       <div class="home-menu royal-main-menu">
         <button type="button" class="home-card royal-action" id="enterArena" aria-label="شروع بازی با هوش مصنوعی"><span class="home-card-icon" aria-hidden="true">♟</span><span class="home-card-copy"><b>بازی با هوش مصنوعی</b><small>بازی تک‌نفره · هوش مصنوعی آفلاین</small></span><span class="home-card-arrow" aria-hidden="true">‹</span></button>
         <button type="button" class="home-card royal-action" id="openBluetoothDuel"><span class="home-card-icon">♞</span><span class="home-card-copy"><b>دوئل بلوتوث</b><small>بازی دونفرهٔ آفلاین با دو گوشی</small></span><span class="home-card-arrow">‹</span></button>
+        <button type="button" class="home-card royal-action champions-home-card" id="openChampionsHall" aria-label="ورود به تالار مشاهیر"><span class="home-card-icon" aria-hidden="true">♛</span><span class="home-card-copy"><b>تالار مشاهیر</b><small>۹ استاد بزرگ جهان · ربات خشمگین</small></span><span class="home-card-arrow" aria-hidden="true">‹</span></button>
         <button type="button" class="home-card royal-action academy-home-card" id="openAcademy" aria-label="ورود به آکادمی شطرنج"><span class="home-card-icon">♛</span><span class="home-card-copy"><b>آکادمی شطرنج</b><small>آموزش تاکتیک‌ها · معماهای واقعی · پیشرفت شخصی</small></span><span class="home-card-arrow">‹</span></button>
         <button type="button" class="home-card royal-action" id="openHistory"><span class="home-card-icon">♜</span><span class="home-card-copy"><b>سوابق و تحلیل بازی‌ها</b><small>بازی‌های ذخیره‌شده و مرور حرکت‌ها</small></span><span class="home-card-arrow">‹</span></button>
         <button type="button" class="home-card royal-action" id="settingsOpenTile"><span class="home-card-icon">⚙</span><span class="home-card-copy"><b>تنظیمات</b><small>قدرت حریف، صفحه، مهره‌ها و صدا</small></span><span class="home-card-arrow">‹</span></button>
@@ -71,6 +73,31 @@ body.academy-active{overflow:hidden}
   <footer class="landing-footer"><span>ROYAL CHESS</span><span>ساخته‌شده برای عشق به شطرنج</span><span>بدون تبلیغات · همیشه</span><span class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</span></footer>
 </main>
 
+
+
+<!-- Arena of Legends: independent Hall of Champions -->
+<main id="championsHall" class="champions-hall" hidden aria-hidden="true">
+  <div class="champions-shell">
+    <header class="champions-topbar">
+      <button type="button" id="championsBack" class="champions-back">‹ بازگشت به صفحهٔ اصلی</button>
+      <div class="champions-brand"><span>♛</span><b>ROYAL CHESS · LEGENDS</b></div>
+      <span class="champions-live">۱۰ جایگاه افسانه‌ای</span>
+    </header>
+    <section class="champions-hero">
+      <div class="champions-eyebrow">THE ARENA OF LEGENDS</div>
+      <h1>میدان قهرمانان</h1>
+      <p>۹ استاد بزرگ تاریخ شطرنج؛ و یک حریف که هرگز خسته نمی‌شود.</p>
+      <div class="champions-counts"><span>۹ استاد بزرگ</span><span>۱ ربات خشمگین</span><span>کاملاً آفلاین</span></div>
+    </section>
+    <div class="champions-layout">
+      <section class="champions-arena" aria-label="انتخاب قهرمان">
+        <div id="championsGrid" class="champions-grid"></div>
+      </section>
+      <aside id="championDetail" class="champion-detail" aria-live="polite"></aside>
+    </div>
+    <p class="champions-footnote">در نسخهٔ نخست، قدرت حریف بر اساس سطح پیشنهادی هر شخصیت تنظیم می‌شود؛ شبیه‌سازی دقیق سبک تاریخی استادان در مرحلهٔ بعد توسعه می‌یابد.</p>
+  </div>
+</main>
 
 <!-- Integrated full-screen tactical academy -->
 <main id="academyScreen" class="academy-screen" hidden aria-hidden="true">
@@ -184,5 +211,6 @@ body.academy-active{overflow:hidden}
 <script src="./assets/royal-chess/piece-families.js"></script>
 <script src="./app.js"></script>
 <script src="./royal-enhancements.js"></script>
+<script src="./hall-of-champions.js"></script>
 </body>
 </html>
