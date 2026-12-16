@@ -6,6 +6,8 @@ const js=await readFile(new URL('../hall-of-champions.js',import.meta.url),'utf8
 const builder=await readFile(new URL('../scripts/build-web.mjs',import.meta.url),'utf8');
 const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');
 const app=await readFile(new URL('../app.js',import.meta.url),'utf8');
+const personality=await readFile(new URL('../legend-personality.js',import.meta.url),'utf8');
+const personalityCss=await readFile(new URL('../legend-personality.css',import.meta.url),'utf8');
 assert.ok(html.includes('id="openChampionsHall"'),'home screen must expose Hall of Champions');
 assert.ok(html.indexOf('id="openBluetoothDuel"')<html.indexOf('id="openChampionsHall"')&&html.indexOf('id="openChampionsHall"')<html.indexOf('id="openAcademy"'),'Hall card must sit between Bluetooth duel and Academy');
 assert.ok((html.match(/hall-of-champions\.css/g)||[]).length===1,'Hall stylesheet must be linked once');
@@ -19,4 +21,10 @@ assert.ok(css.includes('.champions-grid')&&css.includes('.legend-robot-card')&&c
 assert.ok(builder.includes("'hall-of-champions.css'")&&builder.includes("'hall-of-champions.js'"),'web build must bundle both hall assets');
 assert.ok(sw.includes('./hall-of-champions.css')&&sw.includes('./hall-of-champions.js'),'offline service worker must precache hall assets');
 assert.ok(app.includes('window.RoyalChessStartLegend')&&app.includes('activeLegendProfile'),'selected legend must launch the existing chess arena with profile context');
+assert.ok(html.includes('legend-personality.js')&&html.includes('legend-personality.css'),'personality layer must load in the application');
+assert.ok(personality.includes('MultiPV value 5')&&personality.includes('chooseMove')&&personality.includes('styleBonus'),'grandmaster profiles must select moves from multiple engine candidates using distinct style weights');
+assert.ok(personality.includes('legendCompanion')&&personality.includes('MutationObserver'),'a live portrait companion must join matches and react to moves');
+assert.ok(personality.includes('legend-portraits/part-1.txt')&&personalityCss.includes('portrait-kasparov'),'portrait sheet and per-grandmaster crop styles must be wired');
+assert.ok(sw.includes('legend-personality.js')&&sw.includes('legend-portraits/part-4.txt'),'personality and portrait assets must be cached offline');
+assert.ok(builder.includes('legend-personality.js')&&builder.includes('legend-personality.css'),'web build must package personality assets');
 console.log('PASS Hall of Champions: home entry, nine grandmasters, Angry Robot, responsive arena, offline assets and launch integration.');
