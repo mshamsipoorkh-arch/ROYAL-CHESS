@@ -35,3 +35,22 @@
 - CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 - CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
 - CC BY-SA 3.0 Netherlands: https://creativecommons.org/licenses/by-sa/3.0/nl/
+
+
+## فایل‌های موقت پرترهٔ مستقل که در رابط تالار استفاده می‌شوند
+
+پرتره‌های زیر از فایل‌های مستقل Wikimedia Commons به‌صورت موقت در CSS بارگذاری می‌شوند. تصاویر پس از اولین بارگذاری موفق، توسط Service Worker در cache پویا ذخیره می‌شوند؛ در اولین اجرای کاملاً آفلاین ممکن است هنوز در دسترس نباشند. صفحهٔ هر فایل مرجع نهایی انتساب و مجوز است.
+
+| شخصیت | فایل اصلی | پدیدآورنده / مجوز |
+|---|---|---|
+| بابی فیشر | [Bobby Fischer 1966 portrait](https://commons.wikimedia.org/wiki/File:Bobby_Fischer_1966_portrait.jpg) | John Lent / Associated Press؛ مالکیت عمومی |
+| گری کاسپاروف | [Garry Kasparov EU 2023](https://commons.wikimedia.org/wiki/File:Garry_Kasparov_European_Union_2023_(cropped).jpg) | Lukasz Kobus / European Commission؛ CC BY 4.0 |
+| میخائیل تال | [Mikhail Tal 1962](https://commons.wikimedia.org/wiki/File:Mikhail_Tal_1962.jpg) | Harry Pot / Anefo؛ CC BY-SA 3.0 NL |
+| آناتولی کارپف | [Anatoly Karpov 2017](https://commons.wikimedia.org/wiki/File:Anatoly_Karpov_2017.jpg) | Veni Markovski؛ CC BY-SA 4.0 |
+| خوزه رائول کاپابلانکا | [José Raúl Capablanca 1931](https://commons.wikimedia.org/wiki/File:José_Raúl_Capablanca_1931.jpg) | Anonymous / Keystone-France؛ Public domain |
+| الکساندر آلخین | [Alekhine Bain portrait](https://commons.wikimedia.org/wiki/File:Alekhine-Bain-portrait.jpg) | George Grantham Bain Collection / Library of Congress؛ Public domain |
+| ویسواناتان آناند | [Viswanathan Anand](https://commons.wikimedia.org/wiki/File:Viswanathan_Anand.jpg) | Wolfgang Jekel؛ CC BY 2.0 |
+| مگنوس کارلسن | [MagnusCarlsen](https://commons.wikimedia.org/wiki/File:MagnusCarlsen.jpg) | Sergey Rassokha؛ CC BY-SA 3.0 |
+| یودیت پولگار | [Judit Polgar](https://commons.wikimedia.org/wiki/File:Judit_Polgar.jpg) | Stefan64؛ CC BY-SA 3.0 |
+
+تصاویر در کارت‌های ورودی، کارت‌های تالار و پنل جزئیات به‌کار می‌روند. ربات خشمگین همچنان از دارایی تصویری اختصاصی بازی استفاده می‌کند. تصاویر تاریخی فقط موقت‌اند و پس از تولید پرتره‌های اختصاصی جایگزین خواهند شد.
