@@ -13,7 +13,7 @@ assert.ok(app.includes("$('openBluetooth').addEventListener('click'"));
 assert.ok(html.includes('id="playerColor"') && html.includes('id="userColorLabel"') && (html.match(/class="setting-extra"/g)||[]).length===1 && app.includes("playerColor=$('playerColor').value==='b'?'b':'w'") && app.includes("if(playerColor==='b')requestEngineMove()"));
 assert.ok(app.includes("fresh();message.textContent='تنظیمات ذخیره شد و بازی تازه با قدرت جدید آغاز شد.'"));
 assert.ok(css.includes('overflow-y:auto') && mobileCss.includes('touch-action:manipulation'));
-assert.ok(css.includes('royal-emerald-scene.svg') && css.includes('max-width:520px'));
+assert.ok(css.includes('royal-emerald-scene.svg') && css.includes('max-width:520px') && mobileCss.includes('#hallOfFame'));
 assert.ok(manifest.includes('"orientation":"portrait"'));
 assert.ok(build.includes("'royal-premium-board.css'") && boardCss.length>0);
 assert.ok(build.includes("'mobile-shell.css'") && build.includes('Verified Android/web source copies'));
