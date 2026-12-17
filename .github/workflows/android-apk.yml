@@ -54,8 +54,15 @@ jobs:
         run: npx cap add android
       - name: Restrict production Android support to phones in portrait mode
         run: |
-          sed -i 's/<application/<supports-screens android:smallScreens="true" android:normalScreens="true" android:largeScreens="false" android:xlargeScreens="false" android:anyDensity="true" \/>\\n    <application/' android/app/src/main/AndroidManifest.xml
-          sed -i 's/<activity /<activity android:screenOrientation="portrait" android:resizeableActivity="false" /' android/app/src/main/AndroidManifest.xml
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          source = manifest.read_text()
+          screens = '<supports-screens android:smallScreens="true" android:normalScreens="true" android:largeScreens="false" android:xlargeScreens="false" android:anyDensity="true" />'
+          source = source.replace("<application", screens + "\\n    <application", 1)
+          source = source.replace("<activity ", '<activity android:screenOrientation="portrait" android:resizeableActivity="false" ', 1)
+          manifest.write_text(source)
+          PY
       - name: Install native Android back gesture bridge
         run: |
           cat > android/app/src/main/java/com/royalchess/app/MainActivity.java <<'JAVA'
