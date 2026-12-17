@@ -48,7 +48,7 @@ assert.ok(js.includes('champions.slice(0,5)')&&js.includes('champions.slice(5,9)
 assert.ok(referenceCss.includes('grid-template-columns:repeat(5,minmax(0,1fr))')&&referenceCss.includes('grid-template-columns:repeat(4,minmax(0,1fr))'),'phone entry layout must preserve five masters and four masters in readable groups');
 assert.ok(referenceCss.includes('grid-template-columns:repeat(10,minmax(116px,1fr))')&&referenceCss.includes('min-width:1160px'),'phone interior uses a readable swipeable ten-pedestal strip');
 assert.ok(html.includes('hall-reference.js')&&builder.includes("'hall-reference.js'")&&sw.includes('./hall-reference.js'),'reference interaction adapter is loaded, bundled and precached');
-assert.ok(referenceJs.includes('window.RoyalChessHallReference={ready:true')&&referenceJs.includes('.legend-start-btn')===false,'reference adapter initializes without inventing parallel actions');
+assert.ok(referenceJs.includes('window.RoyalChessHallReference={ready:true')&&referenceJs.includes('.legend-start-btn,.legend-challenge-btn')&& !referenceJs.includes('legendStartMatch') && !referenceJs.includes('window.alert'),'reference adapter initializes without inventing parallel actions');
 assert.ok(referenceJs.includes('ArrowLeft')&&referenceJs.includes('ArrowRight')&&referenceJs.includes('data-reference-hotspot'),'reference controls support keyboard navigation and accessible hotspot labels');
 assert.ok(!portraitSheet.toString('utf8').includes('[object Object]'),'portrait atlas must not contain invalid generated SVG path data');
 
