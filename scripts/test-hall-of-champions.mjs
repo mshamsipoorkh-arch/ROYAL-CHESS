@@ -33,4 +33,10 @@ assert.ok(personalityCss.includes("assets/legend-portraits.svg")&&personalityCss
 assert.doesNotThrow(()=>new Function(personality),'grandmaster personality script must parse');
 assert.ok(sw.includes('legend-personality.js')&&sw.includes('./assets/legend-portraits.svg'),'personality layer and actual portrait sprite must be cached offline');
 assert.ok(builder.includes('legend-personality.js')&&builder.includes('legend-personality.css')&&builder.includes("join(root, 'assets')"),'web build must package personality and portrait assets');
+const intro=html.slice(html.indexOf('<main id="championsIntro"'),html.indexOf('<main id="championsHall"'));
+assert.ok(intro.indexOf('introGrandmastersLeft')<intro.indexOf('class="intro-robot"')&&intro.indexOf('class="intro-robot"')<intro.indexOf('introGrandmastersRight'),'entry lineup must place the Angry Robot between left and right master groups');
+assert.ok(js.includes('champions.slice(0,5)')&&js.includes('champions.slice(5,9)'),'entry reference must show five masters left and four masters right');
+assert.ok(css.includes('grid-template-areas:"left robot right"')&&css.includes('.intro-left{grid-area:left;display:flex')&&css.includes('.intro-right{grid-area:right;display:flex'),'wide entry layout must preserve the one-row left/robot/right composition');
+assert.ok(css.includes('grid-template-areas:"robot" "left" "right"'),'phone layout must keep every master and the robot accessible without clipping');
+assert.ok(!portraitSheet.toString('utf8').includes('[object Object]'),'portrait atlas must not contain invalid generated SVG path data');
 console.log('PASS Hall of Champions: two reference-matched screens, nine grandmasters, tenth robot, ten-card row, responsive layout, offline assets and launch integration.');
