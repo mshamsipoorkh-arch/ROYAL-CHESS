@@ -14,6 +14,7 @@ on:
       - 'index.html'
       - 'styles.css'
       - 'royal-emerald-reference.css'
+      - 'royal-premium-board.css'
       - 'mobile-shell.css'
       - 'manifest.json'
       - 'assets/**'
@@ -107,6 +108,7 @@ jobs:
           cmp www/hall-of-fame.css android/app/src/main/assets/public/hall-of-fame.css
           cmp www/academy.js android/app/src/main/assets/public/academy.js
           cmp www/royal-emerald-reference.css android/app/src/main/assets/public/royal-emerald-reference.css
+          cmp www/royal-premium-board.css android/app/src/main/assets/public/royal-premium-board.css
           cmp www/mobile-shell.css android/app/src/main/assets/public/mobile-shell.css
           cmp www/sw.js android/app/src/main/assets/public/sw.js
       - name: Build debug APK

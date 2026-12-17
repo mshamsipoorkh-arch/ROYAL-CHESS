@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html,app,academy,css,build,sw,workflow,hall,hallCss,mobileCss,manifest] = await Promise.all(['index.html','app.js','academy.js','royal-emerald-reference.css','scripts/build-web.mjs','sw.js','.github/workflows/android-apk.yml','hall-of-fame.js','hall-of-fame.css','mobile-shell.css','manifest.json'].map(read));
+const [html,app,academy,css,boardCss,build,sw,workflow,hall,hallCss,mobileCss,manifest] = await Promise.all(['index.html','app.js','academy.js','royal-emerald-reference.css','royal-premium-board.css','scripts/build-web.mjs','sw.js','.github/workflows/android-apk.yml','hall-of-fame.js','hall-of-fame.css','mobile-shell.css','manifest.json'].map(read));
 for (const id of ['enterArena','openBluetooth','openAcademy','openProfile','settingsOpenTile','openHistory']) assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,'missing or duplicate '+id);
 assert.ok(html.includes('id="academyScreen"') && html.includes('./academy.js'));
 assert.ok(academy.includes('window.RoyalChessAcademy=Object.freeze({open,home})'));
@@ -14,6 +14,7 @@ assert.ok(app.includes("fresh();message.textContent='تنظیمات ذخیره �
 assert.ok(css.includes('overflow-y:auto') && mobileCss.includes('touch-action:manipulation'));
 assert.ok(css.includes('royal-emerald-scene.svg') && css.includes('max-width:520px'));
 assert.ok(manifest.includes('"orientation":"portrait"'));
+assert.ok(build.includes("'royal-premium-board.css'") && boardCss.length>0);
 assert.ok(build.includes("'mobile-shell.css'") && build.includes('Verified Android/web source copies'));
 assert.ok(sw.includes('royal-chess-shell-v49') && sw.includes('mobile-shell.css?v=1'));
 assert.ok(workflow.includes("'mobile-shell.css'") && workflow.includes('cmp www/mobile-shell.css'));
