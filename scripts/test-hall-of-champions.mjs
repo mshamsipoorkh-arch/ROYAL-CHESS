@@ -11,8 +11,8 @@ const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');
 const app=await readFile(new URL('../app.js',import.meta.url),'utf8');
 const personality=await readFile(new URL('../legend-personality.js',import.meta.url),'utf8');
 const personalityCss=await readFile(new URL('../legend-personality.css',import.meta.url),'utf8');
-const portraitSheet=await readFile(new URL('../assets/legend-portraits.svg',import.meta.url));
-assert.ok(portraitSheet.length>5000&&portraitSheet.toString('utf8',0,4)==='<svg','the ten-character scalable SVG portrait atlas must be present');
+const portraitSheet=await readFile(new URL('../assets/legend-portraits.webp',import.meta.url));
+assert.ok(portraitSheet.length>5000&&portraitSheet.subarray(0,4).toString('ascii')==='RIFF'&&portraitSheet.subarray(8,12).toString('ascii')==='WEBP','the ten-character offline WebP portrait atlas must be present');
 for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','anand','carlsen','polgar']){
   assert.ok(css.includes('.portrait-'+id+'{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/'),'Hall of Fame must load a credited independent Commons portrait for '+id);
 }
@@ -28,6 +28,7 @@ assert.ok(js.includes('window.RoyalChessCloseChampions')&&js.includes('window.Ro
 assert.ok(js.includes('data-intro-champion')&&js.includes("$('championsIntro')?.addEventListener('click'"),'entry portraits must be real selectable controls that open the selected master profile');
 assert.ok(html.includes('data-intro-champion="angry-robot"'),'the central robot must also be selectable from the entry screen');
 assert.ok(referenceCss.includes('touch-action:manipulation')&&referenceCss.includes('scroll-snap-type:x proximity'),'touch devices must support native touch selection and snap scrolling');
+assert.ok(referenceCss.includes('background-size:500% 200%!important')&&!referenceCss.includes('commons.wikimedia.org/wiki/Special:FilePath/'),'all ten portraits must use the bundled offline atlas rather than network-only image URLs');
 assert.ok(css.includes('.champions-grid')&&css.includes('.legend-robot-card')&&css.includes('@media(max-width:520px)'),'arena must be responsive and distinguish the robot');
 assert.ok(html.includes('id="championsIntro"')&&html.includes('id="enterChampionsHall"')&&html.includes('id="introGrandmastersLeft"')&&html.includes('id="introGrandmastersRight"'),'reference entry screen must exist and lead into the hall');
 assert.ok(js.includes("let selected=champions[0]")&&js.includes("champions.map((p,i)=>card(p,i)),card(robot,9,true)"),'inner hall opens on Fischer and renders all nine grandmasters followed by the tenth robot');
@@ -39,9 +40,9 @@ assert.ok(app.includes('window.RoyalChessStartLegend')&&app.includes('activeLege
 assert.ok(html.includes('legend-personality.js')&&html.includes('legend-personality.css'),'personality layer must load in the application');
 assert.ok(personality.includes('value \'+(active?5:1)')&&personality.includes('chooseMove')&&personality.includes('styleBonus'),'grandmaster profiles use MultiPV style selection and restore normal search outside the Hall');
 assert.ok(personality.includes('legendCompanion')&&personality.includes('MutationObserver'),'a live portrait companion must join matches and react to moves');
-assert.ok(personalityCss.includes("assets/legend-portraits.svg")&&personalityCss.includes('portrait-kasparov')&&personalityCss.includes('portrait-angry-robot'),'illustrated portrait sprite must map all opponents');
+assert.ok(personalityCss.includes("assets/legend-portraits.webp")&&personalityCss.includes('portrait-kasparov')&&personalityCss.includes('portrait-angry-robot'),'offline WebP portrait sprite must map all opponents');
 assert.doesNotThrow(()=>new Function(personality),'grandmaster personality script must parse');
-assert.ok(sw.includes('legend-personality.js')&&sw.includes('./assets/legend-portraits.svg'),'personality layer and actual portrait sprite must be cached offline');
+assert.ok(sw.includes('legend-personality.js')&&sw.includes('./assets/legend-portraits.webp'),'personality layer and actual WebP portrait sprite must be cached offline');
 assert.ok(builder.includes('legend-personality.js')&&builder.includes('legend-personality.css')&&builder.includes("join(root, 'assets')"),'web build must package personality and portrait assets');
 const intro=html.slice(html.indexOf('<main id="championsIntro"'),html.indexOf('<main id="championsHall"'));
 assert.ok(intro.indexOf('introGrandmastersLeft')<intro.indexOf('class="intro-robot"')&&intro.indexOf('class="intro-robot"')<intro.indexOf('introGrandmastersRight'),'entry lineup must place the Angry Robot between left and right master groups');
@@ -55,7 +56,7 @@ assert.ok(responsiveCss.includes('grid-template-columns:repeat(10,minmax(0,1fr))
 assert.ok(responsiveCss.includes('orientation:portrait')&&responsiveCss.includes('max-width:700px'),'portrait tablet and phone layouts have independent responsive rules');
 assert.ok(referenceJs.includes('window.RoyalChessHallReference={ready:true')&&referenceJs.includes('.legend-start-btn,.legend-challenge-btn')&& !referenceJs.includes('legendStartMatch') && !referenceJs.includes('window.alert'),'reference adapter initializes without inventing parallel actions');
 assert.ok(referenceJs.includes('ArrowLeft')&&referenceJs.includes('ArrowRight')&&referenceJs.includes('dataset.referenceHotspot'),'reference controls support keyboard navigation and accessible hotspot labels');
-assert.ok(!portraitSheet.toString('utf8').includes('[object Object]'),'portrait atlas must not contain invalid generated SVG path data');
+assert.ok(portraitSheet.subarray(0,4).toString('ascii')==='RIFF'&&portraitSheet.subarray(8,12).toString('ascii')==='WEBP','offline portrait atlas must be a valid WebP asset');
 
 for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','anand','carlsen','polgar']){
   assert.ok(referenceCss.includes('.champions-hall .legend-detail-portrait.portrait-'+id)&&referenceCss.includes('https://commons.wikimedia.org/wiki/Special:FilePath/'),'reference interaction stylesheet must map an independent image for '+id);
