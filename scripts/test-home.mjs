@@ -17,6 +17,7 @@ assert.ok(manifest.includes('"orientation":"portrait"'));
 assert.ok(build.includes("'royal-premium-board.css'") && boardCss.length>0);
 assert.ok(build.includes("'mobile-shell.css'") && build.includes('Verified Android/web source copies'));
 assert.ok(sw.includes('royal-chess-shell-v49') && sw.includes('mobile-shell.css?v=1'));
+assert.ok(workflow.includes('supports-screens') && workflow.includes('screenOrientation="portrait"'));
 assert.ok(workflow.includes("'mobile-shell.css'") && workflow.includes('cmp www/mobile-shell.css'));
 const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]));
 const targets = [...app.matchAll(/\$\(['"]([^'"]+)['"]\)\.addEventListener/g)].map(m=>m[1]);
