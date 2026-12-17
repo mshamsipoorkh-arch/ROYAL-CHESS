@@ -292,3 +292,21 @@ body.champions-active{overflow:hidden}
 .champions-intro .intro-portrait.portrait-anand{background-position:25% 100%}
 .champions-intro .intro-portrait.portrait-carlsen{background-position:50% 100%}
 .champions-intro .intro-portrait.portrait-polgar{background-position:75% 100%}
+
+
+/* Touch-first, keyboard-accessible selection on the reference entry screen. */
+.champions-intro .intro-legend,
+.champions-intro .intro-robot{
+  appearance:none;-webkit-appearance:none;min-width:0;width:100%;font:inherit;
+  cursor:pointer;touch-action:manipulation;pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;
+}
+.champions-intro .intro-legend:active,
+.champions-intro .intro-robot:active{transform:translateY(-3px);filter:brightness(1.16)}
+.champions-intro .intro-legend:focus-visible,
+.champions-intro .intro-robot:focus-visible{outline:3px solid #fff0a8;outline-offset:3px}
+.champions-intro .intro-robot{border:2px solid #d65a49;color:#ffd1bd}
+@media(max-width:700px){
+  .champions-hall .champions-arena{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+  .champions-hall .champions-grid{width:max-content;min-width:900px;grid-template-columns:repeat(10,minmax(82px,1fr));}
+}
