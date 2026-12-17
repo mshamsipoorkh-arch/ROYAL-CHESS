@@ -10,6 +10,13 @@ on:
       - 'academy.js'
       - 'academy/**'
       - 'academy-standalone/**'
+      - 'hall-of-champions.css'
+      - 'hall-of-champions.js'
+      - 'hall-reference.css'
+      - 'hall-reference.js'
+      - 'hall-responsive.css'
+      - 'legend-personality.js'
+      - 'legend-personality.css'
       - 'sw.js'
       - 'index.html'
       - 'styles.css'
@@ -51,11 +58,22 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Run navigation and engine regression tests
-        run: npm run test:home && npm run test:engine && npm run test:bluetooth && npm run test:academy-standalone
+        run: npm run test:home && npm run test:hall && npm run test:engine && npm run test:bluetooth && npm run test:academy-standalone
       - name: Build local-first web bundle
         run: npm run build:web
       - name: Generate Android project
         run: npx cap add android
+      - name: Restrict install target to phone-sized Android screens
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('android/app/src/main/AndroidManifest.xml')
+          s = p.read_text()
+          marker = '<manifest xmlns:android="http://schemas.android.com/apk/res/android">'
+          if marker not in s: raise SystemExit('Android manifest root not found')
+          s = s.replace(marker, marker + '\\n    <supports-screens android:smallScreens="true" android:normalScreens="true" android:largeScreens="false" android:xlargeScreens="false" />', 1)
+          p.write_text(s)
+          PY
       - name: Set Android application version
         run: |
           sed -i 's/versionCode 1/versionCode 102/' android/app/build.gradle
@@ -68,6 +86,8 @@ jobs:
           package com.royalchess.app;
 
           import android.os.Bundle;
+          import android.content.pm.ActivityInfo;
+          import android.webkit.JavascriptInterface;
           import androidx.activity.OnBackPressedCallback;
           import com.getcapacitor.BridgeActivity;
 
@@ -77,6 +97,15 @@ jobs:
             @Override
             protected void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
+              if (getBridge() != null && getBridge().getWebView() != null) {
+                getBridge().getWebView().addJavascriptInterface(new Object() {
+                  @JavascriptInterface public void setLandscape(boolean enabled) {
+                    runOnUiThread(() -> setRequestedOrientation(enabled
+                      ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+                      : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED));
+                  }
+                }, "RoyalChessNative");
+              }
               getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
                 @Override
                 public void handleOnBackPressed() {

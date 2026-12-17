@@ -11,7 +11,7 @@ const out = join(root, 'www');
 // Always rebuild from a clean output directory so removed engine versions cannot survive in stale bundles.
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'royal-premium-board.css', 'royal-emerald-design-upgrade.css', 'royal-customization-gallery.css', 'royal-ux-polish.css', 'app.js', 'royal-enhancements.js', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md']) {
+for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'royal-premium-board.css', 'royal-emerald-design-upgrade.css', 'royal-customization-gallery.css', 'royal-ux-polish.css', 'hall-of-champions.css', 'hall-of-champions.js', 'hall-reference.css', 'hall-reference.js', 'hall-responsive.css', 'royal-mobile-interface.css', 'legend-personality.css', 'legend-personality.js', 'app.js', 'royal-enhancements.js', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md', 'CREDITS_AND_LICENSES.md']) {
   await cp(join(root, file), join(out, file));
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
@@ -108,7 +108,7 @@ if (!localEngineFiles.every(file => sw.includes(file))) {
   throw new Error('Service worker must precache the direct Stockfish worker and matching WASM files');
 }
 // Verify that the exact source files—not stale or previously generated variants—land in www.
-const mirroredFiles = ['index.html','styles.css','royal-emerald-reference.css','royal-premium-board.css','royal-emerald-design-upgrade.css','royal-customization-gallery.css','app.js','royal-enhancements.js','academy.js'];
+const mirroredFiles = ['index.html','styles.css','hall-reference.css','hall-responsive.css','royal-emerald-reference.css','royal-premium-board.css','royal-emerald-design-upgrade.css','royal-customization-gallery.css','app.js','royal-enhancements.js','academy.js'];
 for (const file of mirroredFiles) {
   const source = await readFile(join(root, file));
   const bundled = await readFile(join(out, file));

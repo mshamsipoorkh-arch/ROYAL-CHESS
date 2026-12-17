@@ -22,16 +22,20 @@
   const homeFa = [
     ['بازی با هوش مصنوعی','حریف هوشمند · قدرت ۱ تا ۱۰۰'],
     ['دوئل بلوتوث','بازی دونفرهٔ آفلاین با دو گوشی'],
+    ['تالار مشاهیر','۹ استاد بزرگ جهان · ربات خشمگین'],
     ['آکادمی شطرنج','آموزش تاکتیک‌ها · معماهای واقعی · پیشرفت شخصی'],
     ['سوابق بازی‌ها و تحلیل','مرور بازی‌های ذخیره‌شده و تحلیل حرکت‌ها'],
-    ['تنظیمات','قدرت حریف، صفحه، مهره‌ها، صدا و زبان']
+    ['تنظیمات','قدرت حریف، صفحه، مهره‌ها، صدا و زبان'],
+    ['دربارهٔ بازی','داستان شکل‌گیری، سپاسگزاری و منابع']
   ];
   const homeEn = [
     ['Play against AI','Smart opponent · strength 1–100'],
     ['Bluetooth duel','Offline two-player match between phones'],
+    ['Hall of Champions','Nine grandmasters · the Angry Robot'],
     ['Chess Academy','Tactical lessons · real puzzles · personal progress'],
     ['Game history & analysis','Review saved games and move analysis'],
-    ['Settings','Opponent strength, board, pieces, sound and language']
+    ['Settings','Opponent strength, board, pieces, sound and language'],
+    ['About the Game','The story, acknowledgements and sources']
   ];
   function applyLanguage(lang) {
     currentLanguage=lang==='en'?'en':'fa';
@@ -39,6 +43,8 @@
     document.documentElement.lang=currentLanguage;
     document.documentElement.dir=isEnglish()?'ltr':'rtl';
     document.body.dir=isEnglish()?'ltr':'rtl';
+    if($('aboutContentFa'))$('aboutContentFa').hidden=isEnglish();
+    if($('aboutContentEn'))$('aboutContentEn').hidden=!isEnglish();
     if($('languageSelect'))$('languageSelect').value=currentLanguage;
     document.querySelectorAll('.home-card-copy').forEach((node,i)=>{
       const pair=(isEnglish()?homeEn:homeFa)[i];if(!pair)return;

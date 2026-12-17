@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "objective": "maximum_competitive_strength_with_historical_style",
+  "policy": {
+    "engine": "Stockfish 19",
+    "candidate_source": "legal Stockfish MultiPV candidates",
+    "selection": "engine-score-first with learned-policy reranking",
+    "max_allowed_centipawn_loss": 35,
+    "style_strength_default": 0.25,
+    "style_strength_range": [
+      0,
+      0.6
+    ],
+    "never_select_outside_candidate_set": true,
+    "never_override_forced_mate_or_only_legal_move": true
+  },
+  "profiles": [
+    {
+      "id": "fischer",
+      "display_name": "Bobby Fischer",
+      "aliases": [
+        "Bobby Fischer",
+        "Robert James Fischer",
+        "Fischer, Robert James",
+        "Fischer, Robert J.",
+        "Fischer, Bobby"
+      ],
+      "status": "pilot"
+    },
+    {
+      "id": "kasparov",
+      "display_name": "Garry Kasparov",
+      "aliases": [
+        "Garry Kasparov",
+        "Garry Kimovich Kasparov"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "tal",
+      "display_name": "Mikhail Tal",
+      "aliases": [
+        "Mikhail Tal",
+        "Mihail Tal"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "karpov",
+      "display_name": "Anatoly Karpov",
+      "aliases": [
+        "Anatoly Karpov",
+        "Anatoli Karpov"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "capablanca",
+      "display_name": "José Raúl Capablanca",
+      "aliases": [
+        "José Raúl Capablanca",
+        "Jose Raul Capablanca",
+        "José Capablanca"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "alekhine",
+      "display_name": "Alexander Alekhine",
+      "aliases": [
+        "Alexander Alekhine",
+        "Aleksandr Alekhine"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "anand",
+      "display_name": "Viswanathan Anand",
+      "aliases": [
+        "Viswanathan Anand",
+        "Vishy Anand"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "carlsen",
+      "display_name": "Magnus Carlsen",
+      "aliases": [
+        "Magnus Carlsen"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "polgar",
+      "display_name": "Judit Polgár",
+      "aliases": [
+        "Judit Polgár",
+        "Judit Polgar"
+      ],
+      "status": "planned"
+    }
+  ]
+}
