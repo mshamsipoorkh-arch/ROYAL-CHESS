@@ -40,4 +40,9 @@ assert.ok(js.includes('champions.slice(0,5)')&&js.includes('champions.slice(5,9)
 assert.ok(referenceCss.includes('grid-template-areas:"left robot right"')&&referenceCss.includes('.intro-left{grid-area:left;display:flex')&&referenceCss.includes('.intro-right{grid-area:right;display:flex'),'wide entry layout must preserve the one-row left/robot/right composition');
 assert.ok(referenceCss.includes('grid-template-areas:"robot" "left" "right"'),'phone layout must keep every master and the robot accessible without clipping');
 assert.ok(!portraitSheet.toString('utf8').includes('[object Object]'),'portrait atlas must not contain invalid generated SVG path data');
+
+for(const [id,position] of Object.entries({fischer:'0% 0%',kasparov:'25% 0%',tal:'50% 0%',karpov:'75% 0%',capablanca:'100% 0%',alekhine:'0% 100%',anand:'25% 100%',carlsen:'50% 100%',polgar:'75% 100%'})){
+  assert.ok(referenceCss.includes('.champions-intro .intro-portrait.portrait-'+id+'{background-position:'+position+'}'),'entry screen must map '+id+' to its own portrait atlas cell');
+}
+
 console.log('PASS Hall of Champions: two reference-matched screens, nine grandmasters, tenth robot, ten-card row, responsive layout, offline assets and launch integration.');
