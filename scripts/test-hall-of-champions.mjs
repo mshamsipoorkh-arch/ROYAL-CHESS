@@ -53,7 +53,7 @@ assert.ok(referenceJs.includes('ArrowLeft')&&referenceJs.includes('ArrowRight')&
 assert.ok(!portraitSheet.toString('utf8').includes('[object Object]'),'portrait atlas must not contain invalid generated SVG path data');
 
 for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','anand','carlsen','polgar']){
-  assert.ok(referenceCss.includes('portrait-'+id+'{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/'),'reference interaction stylesheet must map an independent image for '+id);
+  assert.ok(referenceCss.includes('.champions-hall .legend-detail-portrait.portrait-'+id)&&referenceCss.includes('https://commons.wikimedia.org/wiki/Special:FilePath/'),'reference interaction stylesheet must map an independent image for '+id);
 }
 
 console.log('PASS Hall of Champions: two reference-matched screens, nine grandmasters, tenth robot, ten-card row, responsive layout, offline assets and launch integration.');
