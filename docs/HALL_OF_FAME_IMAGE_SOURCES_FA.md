@@ -48,9 +48,9 @@
 | میخائیل تال | [Mikhail Tal 1962](https://commons.wikimedia.org/wiki/File:Mikhail_Tal_1962.jpg) | Harry Pot / Anefo؛ CC BY-SA 3.0 NL |
 | آناتولی کارپف | [Anatoly Karpov 2017](https://commons.wikimedia.org/wiki/File:Anatoly_Karpov_2017.jpg) | Veni Markovski؛ CC BY-SA 4.0 |
 | خوزه رائول کاپابلانکا | [José Raúl Capablanca 1931](https://commons.wikimedia.org/wiki/File:José_Raúl_Capablanca_1931.jpg) | Anonymous / Keystone-France؛ Public domain |
-| الکساندر آلخین | [Alekhine Bain portrait](https://commons.wikimedia.org/wiki/File:Alexandre Alekhine 01.jpg) | George Grantham Bain Collection / Library of Congress؛ Public domain |
-| ویسواناتان آناند | [Viswanathan Anand](https://commons.wikimedia.org/wiki/File:Viswanathan Anand (2016) (cropped).jpeg) | Wolfgang Jekel؛ CC BY 2.0 |
-| مگنوس کارلسن | [MagnusCarlsen](https://commons.wikimedia.org/wiki/File:Magnus Carlsen in 2025.jpg) | Sergey Rassokha؛ CC BY-SA 3.0 |
+| الکساندر آلخین | [Alekhine Bain portrait](https://commons.wikimedia.org/wiki/File:Alexandre Alekhine 01.jpg) | George Grantham Bain Collection / Library of Congress؛ Public domain (US) |
+| ویسواناتان آناند | [Viswanathan Anand](https://commons.wikimedia.org/wiki/File:Viswanathan Anand (2016) (cropped).jpeg) | Wolfgang Jekel؛ CC BY 2.0 (نسخهٔ برش‌خوردهٔ ۲۰۱۶، ۲۶۲۱×۲۸۳۲) |
+| مگنوس کارلسن | [MagnusCarlsen](https://commons.wikimedia.org/wiki/File:Magnus Carlsen in 2025.jpg) | SpyroeBM؛ CC BY 4.0 (نسخهٔ برش‌خورده از عکس Miroslav Vajdić) |
 | یودیت پولگار | [Judit Polgar](https://commons.wikimedia.org/wiki/File:Judit Polgar.jpg) | Stefan64؛ CC BY-SA 3.0 |
 
 تصاویر در کارت‌های ورودی، کارت‌های تالار و پنل جزئیات به‌کار می‌روند. ربات خشمگین همچنان از دارایی تصویری اختصاصی بازی استفاده می‌کند. تصاویر تاریخی فقط موقت‌اند و پس از تولید پرتره‌های اختصاصی جایگزین خواهند شد.
