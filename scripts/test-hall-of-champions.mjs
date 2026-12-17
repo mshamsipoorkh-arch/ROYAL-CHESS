@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const css=await readFile(new URL('../hall-of-champions.css',import.meta.url),'utf8');
 const referenceCss=await readFile(new URL('../hall-reference.css',import.meta.url),'utf8');
+const responsiveCss=await readFile(new URL('../hall-responsive.css',import.meta.url),'utf8');
 const referenceJs=await readFile(new URL('../hall-reference.js',import.meta.url),'utf8');
 const js=await readFile(new URL('../hall-of-champions.js',import.meta.url),'utf8');
 const builder=await readFile(new URL('../scripts/build-web.mjs',import.meta.url),'utf8');
@@ -48,6 +49,10 @@ assert.ok(js.includes('champions.slice(0,5)')&&js.includes('champions.slice(5,9)
 assert.ok(referenceCss.includes('grid-template-columns:repeat(5,minmax(0,1fr))')&&referenceCss.includes('grid-template-columns:repeat(4,minmax(0,1fr))'),'phone entry layout must preserve five masters and four masters in readable groups');
 assert.ok(referenceCss.includes('grid-template-columns:repeat(10,minmax(116px,1fr))')&&referenceCss.includes('min-width:1160px'),'phone interior uses a readable swipeable ten-pedestal strip');
 assert.ok(html.includes('hall-reference.js')&&builder.includes("'hall-reference.js'")&&sw.includes('./hall-reference.js'),'reference interaction adapter is loaded, bundled and precached');
+assert.ok(html.indexOf('hall-reference.css')<html.indexOf('hall-responsive.css'),'authoritative responsive Hall layout must load after all other Hall styles');
+assert.ok(responsiveCss.includes('grid-template-columns:minmax(0,5fr) minmax(95px,1fr) minmax(0,4fr)'),'tablet landscape preserves five masters, central robot and four masters');
+assert.ok(responsiveCss.includes('grid-template-columns:repeat(10,minmax(0,1fr))')&&responsiveCss.includes('grid-template-rows:minmax(0,1fr)'),'tablet landscape fits the ten inner-hall pedestals in one ordered row');
+assert.ok(responsiveCss.includes('orientation:portrait')&&responsiveCss.includes('max-width:700px'),'portrait tablet and phone layouts have independent responsive rules');
 assert.ok(referenceJs.includes('window.RoyalChessHallReference={ready:true')&&referenceJs.includes('.legend-start-btn,.legend-challenge-btn')&& !referenceJs.includes('legendStartMatch') && !referenceJs.includes('window.alert'),'reference adapter initializes without inventing parallel actions');
 assert.ok(referenceJs.includes('ArrowLeft')&&referenceJs.includes('ArrowRight')&&referenceJs.includes('dataset.referenceHotspot'),'reference controls support keyboard navigation and accessible hotspot labels');
 assert.ok(!portraitSheet.toString('utf8').includes('[object Object]'),'portrait atlas must not contain invalid generated SVG path data');
