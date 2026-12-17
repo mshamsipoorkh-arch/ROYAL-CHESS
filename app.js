@@ -522,6 +522,8 @@
   }
   let arenaHistoryActive=false;
   async function enterArena(){
+    // Phone game sessions use forced landscape for a full-width chessboard.
+    window.RoyalChessNative?.setLandscape?.(true);
     // Explicitly switch between two independent application screens.
     landingScreen.hidden=true;landingScreen.style.display='none';landingScreen.setAttribute('aria-hidden','true');
     gameScreen.hidden=false;gameScreen.style.display='flex';gameScreen.setAttribute('aria-hidden','false');
@@ -538,6 +540,7 @@
   window.RoyalChessStartLegend=async profile=>{if(!profile||!profile.id)return;activeLegendProfile={id:String(profile.id),fa:String(profile.fa||'قهرمان'),level:Math.max(1,Math.min(100,Number(profile.level)||100)),challengeMode:!!profile.challengeMode,challenge:String(profile.challenge||'')};skill=activeLegendProfile.level;await enterArena();};
   async function leaveArena(fromPop=false){
     if(gameScreen.hidden)return;
+    window.RoyalChessNative?.setLandscape?.(false);
     if(duelActive)await duelDisconnect(false);
     gameScreen.hidden=true;gameScreen.style.display='none';gameScreen.setAttribute('aria-hidden','true');
     landingScreen.hidden=false;landingScreen.style.display='flex';landingScreen.setAttribute('aria-hidden','false');document.body.classList.remove('arena-active');
