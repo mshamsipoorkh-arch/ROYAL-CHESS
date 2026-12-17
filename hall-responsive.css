@@ -16,12 +16,12 @@
 .champions-intro .intro-left{grid-template-columns:repeat(5,minmax(0,1fr))}
 .champions-intro .intro-right{grid-template-columns:repeat(4,minmax(0,1fr))}
 .champions-intro .intro-legend{min-width:0;min-height:0;height:auto;padding:5px 3px 7px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;overflow:hidden;border:1px solid #d8b65f;border-radius:38% 38% 7px 7px;background:linear-gradient(180deg,#24513b,#102b20 72%,#080f0c);box-shadow:0 7px 18px #0009,inset 0 0 0 2px #f4d98a16;color:#fff0c8}
-.champions-intro .intro-portrait{display:block;width:100%;height:clamp(76px,20vh,200px);flex:none;border:2px solid #d6b45e;border-radius:38% 38% 4px 4px;background-color:#172c21;background-size:500% 200%!important;background-position:var(--portrait-position,0% 0%)!important;box-shadow:0 0 0 2px #d7b45b28,0 4px 12px #0009}
+.champions-intro .intro-portrait{display:block;width:100%;height:clamp(76px,20vh,200px);flex:none;border:2px solid #d6b45e;border-radius:38% 38% 4px 4px;background-color:#172c21;background-size:cover,500% 200%!important;background-position:center 20%,var(--portrait-position,0% 0%)!important;box-shadow:0 0 0 2px #d7b45b28,0 4px 12px #0009}
 .champions-intro .intro-legend b{font-size:clamp(8px,.86vw,14px);line-height:1.35;text-align:center}
 .champions-intro .intro-legend small{font-size:clamp(7px,.65vw,10px);line-height:1.2;white-space:nowrap}
 .champions-intro .intro-robot{position:relative;align-self:stretch;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;padding:8px 5px 12px;border:2px solid #d84c3d;border-radius:18px 18px 8px 8px;background:radial-gradient(ellipse at 50% 20%,#792e2a,#311b1c 58%,#100e0e);box-shadow:0 0 0 4px #d94d3d22,0 0 30px #e33e3155,0 12px 24px #000b;color:#ffe0d1;overflow:hidden}
 .champions-intro .intro-robot-glow{position:absolute;inset:5% 5% 28%;border-radius:50%;background:#ff4d382b;filter:blur(20px);pointer-events:none}
-.champions-intro .intro-robot-portrait{position:relative;z-index:1;display:block;width:min(100%,190px);height:clamp(100px,27vh,260px);background-size:500% 200%!important;background-position:var(--portrait-position,100% 100%)!important;background-repeat:no-repeat!important}
+.champions-intro .intro-robot-portrait{position:relative;z-index:1;display:block;width:min(100%,190px);height:clamp(100px,27vh,260px);background-size:cover,500% 200%!important;background-position:center 20%,var(--portrait-position,100% 100%)!important;background-repeat:no-repeat,no-repeat!important}
 .champions-intro .intro-robot b,.champions-intro .intro-robot small{position:relative;z-index:1;text-align:center}
 .champions-intro .intro-robot b{font-size:clamp(12px,1.1vw,17px)}
 .champions-intro .intro-robot small{font-size:clamp(8px,.75vw,11px)}
@@ -247,4 +247,4 @@
   .champions-hall .legend-champion-card,.champions-hall .legend-robot-card{padding-bottom:14px}
 }
 
-.champions-hall .legend-detail-portrait{background-size:500% 200%!important;background-position:var(--portrait-position,0% 0%)!important}
+.champions-hall .legend-detail-portrait{background-size:cover,500% 200%!important;background-position:center 20%,var(--portrait-position,0% 0%)!important}
