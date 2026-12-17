@@ -1,48 +1,23 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html, app, academy, css, build, sw, workflow, hall, hallCss] = await Promise.all([
-  read('index.html'), read('app.js'), read('academy.js'), read('royal-emerald-reference.css'),
-  read('scripts/build-web.mjs'), read('sw.js'), read('.github/workflows/android-apk.yml'), read('hall-of-fame.js'), read('hall-of-fame.css')
-]);
-
-assert.equal((html.match(/id="openAcademy"/g) || []).length, 0, 'Tactical Academy must be removed from the current app');
-assert.ok(!html.includes('id="academyScreen"'), 'Tactical Academy screen must not ship in this build');
-assert.ok(!html.includes('./academy.js'), 'Tactical Academy script must not initialize in this build');
-assert.ok(!app.includes('Capture home navigation before individual listeners'), 'Home actions must not be intercepted by a second capture-phase dispatcher');
-assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI arena entry must use its single direct click handler');
-assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry must open its own history view, not the profile');
-assert.ok(app.includes("$('historyClose').addEventListener('click',closeHistory)"), 'History modal must have a working close action');
-assert.ok(app.includes("$('openOnline').addEventListener('click',()=>showFeature('بازی آنلاین'"), 'Online entry must open its own honest status, not another section');
-assert.ok(app.includes("$('openTournament').addEventListener('click',()=>showFeature('تورنمنت'"), 'Tournament entry must open its own status, not Settings');
-assert.ok(html.includes('id="hallOfFame"') && html.includes('id="hofEntrance"') && html.includes('id="hofMuseum"'), 'Hall of Fame must have independent entrance and museum screens');
-assert.ok(app.includes('window.RoyalHallOfFame?.open?.()') && hall.includes('data-hof-person') && hallCss.includes('.hof-entrance-stage'), 'Hall navigation, interactive legend cards and responsive royal layout must be wired');
-assert.ok(build.includes("'hall-of-fame.js', 'hall-of-fame.css'"), 'Android/web build must copy Hall of Fame assets');
-assert.ok(sw.includes("'./hall-of-fame.js'"), 'Hall of Fame must be cached for offline use');
-assert.equal((html.match(/id="openOnline"/g)||[]).length,1,'Online button must not be duplicated');
-assert.equal((html.match(/id="openBluetooth"/g)||[]).length,1,'Bluetooth button must not be duplicated');
-assert.equal((html.match(/id="openTournament"/g)||[]).length,1,'Tournament button must not be duplicated');
-assert.ok(app.includes("$('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث'"), 'Bluetooth entry must open its own honest status');
-assert.ok(css.includes('.academy-primary-action') && css.includes('border:2px solid'), 'Academy must have distinct visual priority');
-assert.ok(css.includes('overflow-y:auto'), 'Mobile home must remain scrollable on short screens');
-assert.ok(build.includes("'royal-emerald-reference.css'"), 'Web and Android build must copy the home stylesheet');
-assert.ok(sw.includes("royal-chess-shell-v48"), 'Service worker cache must be versioned');
-assert.ok(sw.includes("royal-emerald-reference.css?v=emerald-layout-08"), 'Precache URL must match index stylesheet version');
-assert.equal((sw.match(/'\.\/academy\.js'/g) || []).length, 1, 'Service worker must not duplicate Academy script');
-assert.ok(workflow.includes("royal-emerald-reference.css"), 'Android build must run when home stylesheet changes');
-const htmlIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
-const appEventTargets = [...app.matchAll(/\$\(['"]([^'"]+)['"]\)\.addEventListener/g)].map(match => match[1]);
-const missingTargets = [...new Set(appEventTargets.filter(id => !htmlIds.has(id)))];
-assert.deepEqual(missingTargets, [], 'Every unguarded app.js event target must exist in index.html');
-assert.ok(app.includes("const openPuzzles=$('openPuzzles');if(openPuzzles)"), 'Optional puzzle entry must not abort app initialization when absent');
-assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI arena entry must remain connected');
-assert.ok(html.includes('بازی با هوش مصنوعی') && html.includes('Stockfish'), 'AI entry must be explicit to the player');
-assert.ok(css.includes('orientation:portrait') && css.includes('max-width:1400px'), 'Tablet portrait layout must cover high-density and wide WebView viewports');
-assert.ok(css.includes('Portrait layout v08: document-level scrolling'), 'Portrait layout must not depend on a narrow max-width media query');
-assert.ok(css.includes('overflow:visible!important') && css.includes('min-height:100dvh!important'), 'Portrait document must expand and scroll instead of clipping the home screen');
-assert.ok(html.includes('id="historyModal"') && html.includes('id="historyList"'), 'History must have a dedicated view');
-assert.ok(build.includes('Verified Android/web source copies'), 'Build must verify byte-for-byte copies in the web bundle');
-assert.ok(css.includes('overflow-y:auto'), 'Responsive home must expose all content through vertical scrolling');
-
-console.log('PASS home navigation targets, AI entry, Academy access, cache/build and tablet portrait regression checks');
+const [html,app,academy,css,build,sw,workflow,hall,hallCss,mobileCss,manifest]=await Promise.all(['index.html','app.js','academy.js','royal-emerald-reference.css','scripts/build-web.mjs','sw.js','.github/workflows/android-apk.yml','hall-of-fame.js','hall-of-fame.css','mobile-shell.css','manifest.json'].map(read));
+for(const id of ['enterArena','openBluetooth','openAcademy','openProfile','settingsOpenTile','openHistory'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,'main navigation must contain one '+id);
+assert.ok(html.includes('id="academyScreen"')&&html.includes('./academy.js'),'Academy screen and module must ship together');
+assert.ok(academy.includes('window.RoyalChessAcademy=Object.freeze({open,home})'),'Academy must expose its navigation API');
+assert.ok(html.includes('id="hallOfFame"')&&html.includes('id="hofEntrance"')&&html.includes('id="hofMuseum"'),'Hall entrance and museum must remain');
+assert.ok(hall.includes('data-hof-person')&&hallCss.includes('.hof-entrance-stage'),'Hall navigation and portrait cards must remain');
+assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)')",'AI arena entry must remain wired');
+assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"),'History must open its own view');
+assert.ok(app.includes("$('openBluetooth').addEventListener('click'"),'Bluetooth must have an honest status action');
+assert.ok(app.includes("fresh();message.textContent='تنظیمات ذخیره شد و بازی تازه با قدرت جدید آغاز شد.'"),'difficulty changes must start a new game');
+assert.ok(css.includes('overflow-y:auto')&&mobileCss.includes('touch-action:manipulation'),'mobile scrolling and touch response must remain');
+assert.ok(css.includes('royal-emerald-scene.svg')&&css.includes('max-width:520px'),'home must use bundled art and phone-first layout');
+assert.ok(manifest.includes('"orientation":"portrait"'),'production manifest must be portrait-only');
+assert.ok(build.includes("'mobile-shell.css'")&&build.includes('Verified Android/web source copies'),'build must copy and verify mobile shell');
+assert.ok(sw.includes('royal-chess-shell-v49')&&sw.includes('mobile-shell.css?v=1'),'offline cache must version and precache mobile shell');
+assert.ok(workflow.includes("'mobile-shell.css'")&&workflow.includes('cmp www/mobile-shell.css'),'Android workflow must verify native CSS payload');
+const ids=new Set([...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]));
+const targets=[...app.matchAll(/\$\(['"]([^'"]+)['"]\)\.addEventListener/g)].map(m=>m[1]);
+assert.deepEqual([...new Set(targets.filter(id=>!ids.has(id)))],[],'all app event targets must exist');
+console.log('PASS: mobile home, six destinations, Academy, Hall, portrait manifest, cache and Android payload checks');

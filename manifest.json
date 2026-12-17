@@ -7,7 +7,7 @@
   "start_url":"./",
   "scope":"./",
   "display":"standalone",
-  "orientation":"any",
+  "orientation":"portrait",
   "background_color":"#0b2118",
   "theme_color":"#0b2118",
   "description":"شطرنج کلاسیک، فارسی و بدون تبلیغات",

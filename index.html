@@ -14,7 +14,9 @@
   <link rel="stylesheet" href="./royal-emerald-reference.css?v=emerald-layout-08">
   <link rel="stylesheet" href="./royal-premium-board.css?v=1">
   <link rel="stylesheet" href="./hall-of-fame.css?v=1">
+<link rel="stylesheet" href="./mobile-shell.css?v=1">
   <title>ROYAL CHESS | شطرنج سلطنتی</title>
+  <link rel="stylesheet" href="./mobile-shell.css?v=1">
 </head>
 <body class="light-classic royal-emerald" data-home-design="emerald-royal-01">
 <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -39,20 +41,14 @@
         <p>THE ART OF STRATEGY</p>
       </div>
       <div class="royal-chess-king" aria-hidden="true">♚</div>
-      <div class="home-menu royal-main-menu">
-        <button type="button" class="home-card royal-action" id="enterArena" aria-label="شروع بازی با هوش مصنوعی"><span class="home-card-icon" aria-hidden="true">♟</span><span class="home-card-copy"><b>بازی با هوش مصنوعی</b><small>بازی تک‌نفره · موتور Stockfish</small></span><span class="home-card-arrow" aria-hidden="true">‹</span></button>
-        <button class="home-card royal-action" id="openProfile"><span class="home-card-icon">♜</span><span class="home-card-copy"><b>تالار افتخارات</b></span><span class="home-card-arrow">‹</span></button>
-        <button class="home-card royal-action" id="settingsOpenTile"><span class="home-card-icon">✿</span><span class="home-card-copy"><b>استودیوی تم</b></span><span class="home-card-arrow">‹</span></button>
-      </div>
-      <details class="royal-extra-menu">
-        <summary>بخش‌های بیشتر</summary>
-        <div class="royal-extra-actions">
-          <button type="button" class="home-card" id="openOnline">بازی آنلاین</button>
-          <button type="button" class="home-card" id="openBluetooth">دوئل بلوتوث</button>
-          <button type="button" class="home-card" id="openTournament">تورنمنت</button>
-          <button type="button" class="home-card" id="openHistory">سوابق و تحلیل بازی‌ها</button>
-        </div>
-      </details>
+      <div class="home-menu royal-main-menu" aria-label="منوی اصلی">
+<button type="button" class="home-card royal-action home-card-primary" id="enterArena"><span class="home-card-icon">♟</span><span class="home-card-copy"><b>بازی با هوش مصنوعی</b><small>بازی آفلاین با Stockfish</small></span><span class="home-card-arrow">‹</span></button>
+<button type="button" class="home-card royal-action" id="openBluetooth"><span class="home-card-icon">♞</span><span class="home-card-copy"><b>دوئل بلوتوث</b><small>بازی دونفره روی دو گوشی</small></span><span class="home-card-arrow">‹</span></button>
+<button type="button" class="home-card royal-action" id="openAcademy"><span class="home-card-icon">♗</span><span class="home-card-copy"><b>آکادمی شطرنج</b><small>یادگیری و تمرین تاکتیک‌ها</small></span><span class="home-card-arrow">‹</span></button>
+<button type="button" class="home-card royal-action" id="openProfile"><span class="home-card-icon">♜</span><span class="home-card-copy"><b>تالار مشاهیر</b><small>زندگی و میراث بزرگان شطرنج</small></span><span class="home-card-arrow">‹</span></button>
+<button type="button" class="home-card royal-action" id="settingsOpenTile"><span class="home-card-icon">⚙</span><span class="home-card-copy"><b>تنظیمات</b><small>قدرت ربات، صفحه، مهره و موسیقی</small></span><span class="home-card-arrow">‹</span></button>
+<button type="button" class="home-card royal-action" id="openHistory"><span class="home-card-icon">♛</span><span class="home-card-copy"><b>تاریخچه و درباره بازی</b><small>سوابق و مسیر پیشرفت شما</small></span><span class="home-card-arrow">‹</span></button>
+</div>
       <div class="home-footer-note"><span>♛</span> بدون تبلیغات · تجربه‌ای برای عاشقان شطرنج</div>
     </div>
   </section>
@@ -90,6 +86,14 @@
 </main>
 
 
+<main id="academyScreen" class="academy-screen" hidden><div class="academy-shell">
+<header class="academy-header"><button type="button" class="academy-back" id="academyHome">‹ خانه</button><div><span class="academy-kicker">ROYAL CHESS · ACADEMY</span><h1>آکادمی شطرنج</h1><p>یادگیری، تمرین و سنجش مهارت</p></div><span class="academy-crown">♛</span></header>
+<section id="academyMap" class="academy-map"><div class="academy-path-heading"><div><h2>مسیر آموزش</h2><p id="academyProgress">در حال آماده‌سازی درس‌ها…</p></div><button type="button" class="academy-secondary" id="academyMapBack">بازگشت</button></div><div id="academyGrid" class="academy-grid"></div></section>
+<section id="academyLesson" class="academy-lesson" hidden><div class="academy-lesson-top"><button type="button" class="academy-secondary" id="academyLessonBack">‹ فهرست درس‌ها</button><div><span id="academyChapter"></span><h2 id="academyStageTitle"></h2><p id="academyLessonSubtitle"></p></div></div>
+<div id="academyStepTrack" class="academy-step-track"></div><div id="academyPhaseLabel" class="academy-phase-label"></div>
+<div class="academy-learning-layout"><article class="academy-teaching-card"><h3 id="academyQuestion"></h3><p id="academyExplanation"></p><div id="academyFeedback" class="academy-feedback"></div>
+<div id="academyComprehension" class="academy-comprehension"><div><button type="button" id="academyUnderstood">متوجه شدم</button><button type="button" id="academyNotYet">دوباره توضیح بده</button></div></div><div id="academyHintArea" class="academy-hint-area" hidden></div><button type="button" id="academyHint" class="academy-secondary" hidden>راهنمایی</button><button type="button" id="academyNext" class="primary-btn" hidden>ادامه</button><div id="academyResult" class="academy-result" hidden></div></article>
+<article class="academy-board-card"><div class="academy-board-heading"><b id="academyBoardTitle">صفحه تمرین</b><span id="academyBoardTurn"></span></div><div id="academyBoard" class="academy-board" role="grid" aria-label="صفحه تمرین شطرنج"></div><p id="academyBoardLegend"></p></article></div></section></div></main>
 <!-- Dedicated full-screen chess arena -->
 <main id="gameScreen" class="game-screen" hidden>
   <header class="arena-topbar">
@@ -185,6 +189,7 @@
 <script src="./assets/royal-chess/classic-staunton.js"></script>
 <script src="./app.js"></script>
 <script src="./royal-enhancements.js"></script>
+<script src="./academy.js"></script>
 <script src="./hall-of-fame.js"></script>
 </body>
 </html>

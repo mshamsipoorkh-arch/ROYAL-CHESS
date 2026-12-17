@@ -7,7 +7,7 @@ const out = join(root, 'www');
 // Always rebuild from a clean output directory so removed engine versions cannot survive in stale bundles.
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'app.js', 'royal-enhancements.js', 'hall-of-fame.js', 'hall-of-fame.css', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md']) {
+for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'mobile-shell.css', 'app.js', 'royal-enhancements.js', 'hall-of-fame.js', 'hall-of-fame.css', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md']) {
   await cp(join(root, file), join(out, file));
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
@@ -94,7 +94,7 @@ if (sw.includes(precacheNeedle)) {
   throw new Error('Service worker does not precache both local Stockfish Lite files');
 }
 // Verify that the exact source files—not stale or previously generated variants—land in www.
-const mirroredFiles = ['index.html','styles.css','royal-emerald-reference.css','app.js','royal-enhancements.js','academy.js'];
+const mirroredFiles = ['index.html','styles.css','royal-emerald-reference.css','mobile-shell.css','app.js','royal-enhancements.js','academy.js'];
 for (const file of mirroredFiles) {
   const source = await readFile(join(root, file));
   const bundled = await readFile(join(out, file));
@@ -103,10 +103,10 @@ for (const file of mirroredFiles) {
 const bundledHtml = await readFile(join(out, 'index.html'), 'utf8');
 const bundledSw = await readFile(join(out, 'sw.js'), 'utf8');
 const cssVersion = bundledHtml.match(/royal-emerald-reference\.css\?v=([^"'&]+)/)?.[1];
-if (!cssVersion || !bundledSw.includes('royal-emerald-reference.css?v=' + cssVersion)) {
+if (!cssVersion || !bundledSw.includes('royal-emerald-reference.css?v=' + cssVersion) || !bundledSw.includes('mobile-shell.css?v=1')) {
   throw new Error('HTML and service-worker stylesheet versions do not match');
 }
-if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"')) {
+if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"') || !bundledHtml.includes('id="academyScreen"')) {
   throw new Error('Required home navigation controls are missing from the built bundle');
 }
 console.log('Verified Android/web source copies and matching stylesheet cache version.');
