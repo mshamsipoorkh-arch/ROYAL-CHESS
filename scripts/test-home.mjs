@@ -64,8 +64,8 @@ assert.ok(app.includes("else fresh();});") && app.includes("if(gameScreen.hidden
 assert.ok(app.includes("closeUnfinishedMatch") && app.includes("fresh();leaveArena()"), 'Saving a new level closes an unfinished match and returns home');
 const fa = enhancements.slice(enhancements.indexOf('const homeFa ='), enhancements.indexOf('const homeEn ='));
 const en = enhancements.slice(enhancements.indexOf('const homeEn ='), enhancements.indexOf('function applyLanguage'));
-assert.equal((fa.match(/\['/g) || []).length, 6, 'Persian home translations match six home cards');
-assert.equal((en.match(/\['/g) || []).length, 6, 'English home translations match six home cards');
+assert.equal((fa.match(/\['/g) || []).length, 7, 'Persian home translations match seven home cards');
+assert.equal((en.match(/\['/g) || []).length, 7, 'English home translations match seven home cards');
 assert.ok(fa.includes('تالار مشاهیر') && fa.includes('آکادمی شطرنج') && fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels map to history and settings');
 assert.ok(fa.indexOf("['بازی با هوش مصنوعی'") < fa.indexOf("['دوئل بلوتوث'") && fa.indexOf("['دوئل بلوتوث'") < fa.indexOf("['آکادمی شطرنج'"), 'Persian labels follow AI, Bluetooth, then Academy order');
 assert.ok(en.includes('Hall of Champions') && en.includes('Chess Academy') && en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels map to history and settings');
@@ -117,3 +117,12 @@ assert.ok(html.includes('royal-ux-polish.css?v=1'), 'unified UX polish styleshee
 assert.ok(build.includes("'royal-ux-polish.css'"), 'unified UX polish stylesheet is copied into the offline web and Android bundle');
 assert.ok(sw.includes('./royal-ux-polish.css?v=1') && /royal-chess-shell-v\d+/.test(sw), 'new visual layer is precached and invalidates the previous offline shell');
 assert.ok(uxCss.includes('prefers-reduced-motion') && uxCss.includes('focus-visible') && uxCss.includes('max-height:700px'), 'UX polish covers accessibility, reduced motion and short-screen layouts');
+
+const aboutCard=menu.indexOf('id="openAbout"'),settingsCard=menu.indexOf('id="settingsOpenTile"');
+assert.ok(aboutCard>settingsCard && menu.includes('دربارهٔ بازی'), 'About the Game is the final card in the home menu');
+assert.ok(html.includes('id="aboutModal"') && html.includes('id="aboutContentFa"') && html.includes('id="aboutContentEn"'), 'About dialog provides Persian and English content');
+assert.ok(app.includes("$('openAbout').addEventListener('click',openAbout)") && app.includes("$('aboutClose').addEventListener('click',closeAbout)"), 'About dialog opens and closes from working controls');
+assert.ok(app.includes("aboutModal:()=>document.getElementById('aboutClose')?.click()"), 'Android back closes the About dialog before leaving the screen');
+assert.ok(['chess.js 0.10.3','Stockfish.js 19.0.2','Stockfish.js 18.0.8','Armando Hernández Marroquín','Lichess','manoletre/chess-puzzles-1k'].every(v=>html.includes(v)), 'About dialog identifies the implemented third-party engines, rules, artwork and puzzle sources');
+assert.ok(build.includes("'CREDITS_AND_LICENSES.md'"), 'Credits and licences document is included in the offline web and Android bundle');
+assert.ok(/royal-chess-shell-v\d+/.test(sw) && sw.includes('royal-chess-shell-v85'), 'About screen changes invalidate the previous offline shell cache');
