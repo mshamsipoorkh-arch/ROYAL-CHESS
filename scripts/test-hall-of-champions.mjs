@@ -40,7 +40,7 @@ assert.ok(app.includes('window.RoyalChessStartLegend')&&app.includes('activeLege
 assert.ok(html.includes('legend-personality.js')&&html.includes('legend-personality.css'),'personality layer must load in the application');
 assert.ok(personality.includes('value \'+(active?5:1)')&&personality.includes('chooseMove')&&personality.includes('styleBonus'),'grandmaster profiles use MultiPV style selection and restore normal search outside the Hall');
 assert.ok(personality.includes('legendCompanion')&&personality.includes('MutationObserver'),'a live portrait companion must join matches and react to moves');
-assert.ok(personalityCss.includes("assets/legend-portraits.webp")&&personalityCss.includes('portrait-kasparov')&&personalityCss.includes('portrait-angry-robot'),'offline WebP portrait sprite must map all opponents');
+assert.ok(personalityCss.includes("assets/legend-portraits.webp")&&personalityCss.includes('portrait-kasparov')&&personalityCss.includes('portrait-angry-robot')&&personalityCss.includes('background-size:cover,500% 200%'),'independent portraits layer over the offline WebP atlas in all portrait components');
 assert.doesNotThrow(()=>new Function(personality),'grandmaster personality script must parse');
 assert.ok(sw.includes('legend-personality.js')&&sw.includes('./assets/legend-portraits.webp'),'personality layer and actual WebP portrait sprite must be cached offline');
 assert.ok(builder.includes('legend-personality.js')&&builder.includes('legend-personality.css')&&builder.includes("join(root, 'assets')"),'web build must package personality and portrait assets');
