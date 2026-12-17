@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const css=await readFile(new URL('../hall-of-champions.css',import.meta.url),'utf8');
 const referenceCss=await readFile(new URL('../hall-reference.css',import.meta.url),'utf8');
+const referenceJs=await readFile(new URL('../hall-reference.js',import.meta.url),'utf8');
 const js=await readFile(new URL('../hall-of-champions.js',import.meta.url),'utf8');
 const builder=await readFile(new URL('../scripts/build-web.mjs',import.meta.url),'utf8');
 const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');
@@ -25,7 +26,7 @@ assert.ok(js.includes('function renderGrid()')&&js.includes('function renderDeta
 assert.ok(js.includes('window.RoyalChessCloseChampions')&&js.includes('window.RoyalChessHandleBack'),'hall must support Android back');
 assert.ok(js.includes('data-intro-champion')&&js.includes("$('championsIntro')?.addEventListener('click'"),'entry portraits must be real selectable controls that open the selected master profile');
 assert.ok(html.includes('data-intro-champion="angry-robot"'),'the central robot must also be selectable from the entry screen');
-assert.ok(referenceCss.includes('touch-action:manipulation')&&referenceCss.includes('min-width:900px'),'touch devices must support card selection and horizontal browsing without shrinking ten portraits into unusable targets');
+assert.ok(referenceCss.includes('touch-action:manipulation')&&referenceCss.includes('scroll-snap-type:x proximity'),'touch devices must support native touch selection and snap scrolling');
 assert.ok(css.includes('.champions-grid')&&css.includes('.legend-robot-card')&&css.includes('@media(max-width:520px)'),'arena must be responsive and distinguish the robot');
 assert.ok(html.includes('id="championsIntro"')&&html.includes('id="enterChampionsHall"')&&html.includes('id="introGrandmastersLeft"')&&html.includes('id="introGrandmastersRight"'),'reference entry screen must exist and lead into the hall');
 assert.ok(js.includes("let selected=champions[0]")&&js.includes("champions.map((p,i)=>card(p,i)),card(robot,9,true)"),'inner hall opens on Fischer and renders all nine grandmasters followed by the tenth robot');
@@ -44,12 +45,15 @@ assert.ok(builder.includes('legend-personality.js')&&builder.includes('legend-pe
 const intro=html.slice(html.indexOf('<main id="championsIntro"'),html.indexOf('<main id="championsHall"'));
 assert.ok(intro.indexOf('introGrandmastersLeft')<intro.indexOf('class="intro-robot"')&&intro.indexOf('class="intro-robot"')<intro.indexOf('introGrandmastersRight'),'entry lineup must place the Angry Robot between left and right master groups');
 assert.ok(js.includes('champions.slice(0,5)')&&js.includes('champions.slice(5,9)'),'entry reference must show five masters left and four masters right');
-assert.ok(referenceCss.includes('grid-template-areas:"left robot right"')&&referenceCss.includes('.intro-left{grid-area:left;display:flex')&&referenceCss.includes('.intro-right{grid-area:right;display:flex'),'wide entry layout must preserve the one-row left/robot/right composition');
-assert.ok(referenceCss.includes('grid-template-areas:"robot" "left" "right"'),'phone layout must keep every master and the robot accessible without clipping');
+assert.ok(referenceCss.includes('grid-template-columns:repeat(5,minmax(0,1fr))')&&referenceCss.includes('grid-template-columns:repeat(4,minmax(0,1fr))'),'phone entry layout must preserve five masters and four masters in readable groups');
+assert.ok(referenceCss.includes('grid-template-columns:repeat(10,minmax(116px,1fr))')&&referenceCss.includes('min-width:1160px'),'phone interior uses a readable swipeable ten-pedestal strip');
+assert.ok(html.includes('hall-reference.js')&&builder.includes("'hall-reference.js'")&&sw.includes('./hall-reference.js'),'reference interaction adapter is loaded, bundled and precached');
+assert.ok(referenceJs.includes('window.RoyalChessHallReference={ready:true')&&referenceJs.includes('.legend-start-btn')===false,'reference adapter initializes without inventing parallel actions');
+assert.ok(referenceJs.includes('ArrowLeft')&&referenceJs.includes('ArrowRight')&&referenceJs.includes('data-reference-hotspot'),'reference controls support keyboard navigation and accessible hotspot labels');
 assert.ok(!portraitSheet.toString('utf8').includes('[object Object]'),'portrait atlas must not contain invalid generated SVG path data');
 
-for(const [id,position] of Object.entries({fischer:'0% 0%',kasparov:'25% 0%',tal:'50% 0%',karpov:'75% 0%',capablanca:'100% 0%',alekhine:'0% 100%',anand:'25% 100%',carlsen:'50% 100%',polgar:'75% 100%'})){
-  assert.ok(referenceCss.includes('.champions-intro .intro-portrait.portrait-'+id+'{background-position:'+position+'}'),'entry screen must map '+id+' to its own portrait atlas cell');
+for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','anand','carlsen','polgar']){
+  assert.ok(referenceCss.includes('portrait-'+id+'{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/'),'reference interaction stylesheet must map an independent image for '+id);
 }
 
 console.log('PASS Hall of Champions: two reference-matched screens, nine grandmasters, tenth robot, ten-card row, responsive layout, offline assets and launch integration.');
