@@ -312,6 +312,8 @@
     $('historyModal').hidden=false;
   }
   function closeHistory(){$('historyModal').hidden=true;}
+  function openAbout(){$('aboutContentFa').hidden=isEnglish();$('aboutContentEn').hidden=!isEnglish();$('aboutModal').hidden=false;}
+  function closeAbout(){$('aboutModal').hidden=true;}
   function persistGame(){if(!game)return;if(savePrefs&&game.history().length)localStorage.setItem('royal.pgn',game.pgn());else localStorage.removeItem('royal.pgn');}
   function playEngineMove(uci){
     engineThinking=false;engineDepth.textContent='حرکت انجام شد';
@@ -475,6 +477,8 @@
   $('featureClose').addEventListener('click',closeFeature);$('featureOk').addEventListener('click',closeFeature);
   $('featureModal').addEventListener('click',e=>{if(e.target===$('featureModal'))closeFeature();});
   $('historyClose').addEventListener('click',closeHistory);
+  $('openAbout').addEventListener('click',openAbout);
+  $('aboutClose').addEventListener('click',closeAbout);
   $('historyModal').addEventListener('click',e=>{if(e.target===$('historyModal'))closeHistory();});
   const boardThemeIds=['classic','emerald','midnight','walnut','marble','sapphire','ruby','amethyst','obsidian'];
   const pieceThemeIds=['classic-staunton','neo-classic','royal-ornate','unicode','royal-gold','ivory-marble','obsidian','neon','glass'];
@@ -543,7 +547,7 @@
     if(shouldRestore&&history.state?.royalChessArena)history.back();
   }
   function closeArenaOverlay(){
-    const actions={promotionModal:()=>window.RoyalChessCancelPromotion?.(),settingsModal:()=>closeSettings(),analysisModal:()=>document.getElementById('analysisClose')?.click(),puzzleModal:()=>document.getElementById('puzzleClose')?.click(),featureModal:()=>document.getElementById('featureClose')?.click(),profileModal:()=>document.getElementById('profileClose')?.click(),historyModal:()=>document.getElementById('historyClose')?.click()};
+    const actions={promotionModal:()=>window.RoyalChessCancelPromotion?.(),settingsModal:()=>closeSettings(),analysisModal:()=>document.getElementById('analysisClose')?.click(),puzzleModal:()=>document.getElementById('puzzleClose')?.click(),featureModal:()=>document.getElementById('featureClose')?.click(),profileModal:()=>document.getElementById('profileClose')?.click(),historyModal:()=>document.getElementById('historyClose')?.click(),aboutModal:()=>document.getElementById('aboutClose')?.click()};
     for(const id of Object.keys(actions)){const node=document.getElementById(id);if(node&&!node.hidden){actions[id]();return true;}}
     return false;
   }
