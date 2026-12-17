@@ -246,3 +246,5 @@
   .champions-intro .intro-legend:before{height:22%}
   .champions-hall .legend-champion-card,.champions-hall .legend-robot-card{padding-bottom:14px}
 }
+
+.champions-hall .legend-detail-portrait{background-size:500% 200%!important;background-position:var(--portrait-position,0% 0%)!important}
