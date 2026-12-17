@@ -1,4 +1,5 @@
 /* ROYAL CHESS — Hall of Fame: independent emerald & gold museum */
+body.hof-open{overflow:hidden}
 #hallOfFame{position:fixed;inset:0;z-index:1000;overflow:auto;background:radial-gradient(ellipse at 50% 25%,#214d36 0,#071b12 56%,#020906 100%);color:#f7e8bd;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #hallOfFame[hidden],#hallOfFame [hidden]{display:none!important}
 .hof-shell{position:relative;min-height:100%;width:min(1440px,100%);margin:auto;padding:clamp(16px,3vw,42px);isolation:isolate}
