@@ -52,5 +52,6 @@ for (const [id,url] of Object.entries(portraits)) {
     results.push({id,ok:false,error:lastError.message});
   }
 }
+if (downloaded !== Object.keys(portraits).length) throw new Error('Production bundle requires all 10 offline Hall portraits; received ' + downloaded + '/10.');
 console.log('Bundled all ' + downloaded + ' Hall of Fame portraits for offline use.');
 await writeFile(join(out, 'portrait-build-report.json'), JSON.stringify(results,null,2) + '\n');
