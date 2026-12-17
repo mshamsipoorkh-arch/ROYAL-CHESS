@@ -56,6 +56,7 @@ function renderDetail(){
  detail.querySelector('.legend-challenge-btn').addEventListener('click',()=>showLegendDialog('چالش اختصاصی · '+selected.fa,selected.challenge+'\\n\\nقدرت پیشنهادی این حریف: '+selected.level+' از ۱۰۰', [{label:'شروع چالش',run:()=>launchSelected(true)},{label:'بازگشت',run:()=>{}}]));
 }
 function openHall(){
+  window.RoyalChessNative?.setLandscape?.(true);
   const intro=$('championsIntro');intro.hidden=false;intro.setAttribute('aria-hidden','false');
   hall.hidden=true;hall.setAttribute('aria-hidden','true');document.body.classList.add('champions-active');
   renderIntro();$('enterChampionsHall')?.focus();
@@ -73,6 +74,7 @@ function enterHall(){
   $('championsHome')?.focus();
 }
 function closeHall(){
+  window.RoyalChessNative?.setLandscape?.(false);
   const intro=$('championsIntro');intro.hidden=true;intro.setAttribute('aria-hidden','true');
   hall.hidden=true;hall.setAttribute('aria-hidden','true');document.body.classList.remove('champions-active');
   $('openChampionsHall')?.focus();
