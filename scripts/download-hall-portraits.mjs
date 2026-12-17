@@ -9,10 +9,10 @@ const portraits = {
   "tal": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Mikhail_Tal_1962.jpg",
   "capablanca": "https://img.europapress.es/fotoweb/fotonoticia_20170428084538_1200.jpg",
   "alekhine": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Alexandre_Alekhine_01.jpg",
-  "botvinnik": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Mikhail_Botvinnik_1962.jpg/1200px-Mikhail_Botvinnik_1962.jpg",
+  "botvinnik": "https://commons.wikimedia.org/wiki/Special:FilePath/Botvinnik_1936.jpg?width=960",
   "karpov": "https://upload.wikimedia.org/wikipedia/commons/9/91/Anatoly_Karpov_2018.jpg",
-  "anand": "https://tamilchess.com/wp-content/uploads/2022/12/Vishy-anand.jpg",
-  "carlsen": "https://upload.wikimedia.org/wikipedia/commons/9/99/Magnus_Carlsen_%282012%29_cropped.jpg",
+  "anand": "https://commons.wikimedia.org/wiki/Special:FilePath/Viswanathan_Anand.jpg?width=683",
+  "carlsen": "https://commons.wikimedia.org/wiki/Special:FilePath/CarlsenMagnus.jpg?width=960",
   "polgar": "https://print-static.hvg.hu/20261018portre1-web-resources/image/10-074-01.jpg"
 };
 let downloaded = 0;
@@ -35,5 +35,6 @@ const results = await Promise.all(Object.entries(portraits).map(async ([id,url])
     return {id,ok:false};
   }
 }));
-console.log('Bundled ' + downloaded + '/' + Object.keys(portraits).length + ' Hall of Fame portraits for offline use.');
+if (downloaded !== Object.keys(portraits).length) throw new Error('Production bundle requires all 10 offline Hall portraits; received ' + downloaded + '/10.');
+console.log('Bundled all ' + downloaded + ' Hall of Fame portraits for offline use.');
 await writeFile(join(out, 'portrait-build-report.json'), JSON.stringify(results,null,2) + '\n');
