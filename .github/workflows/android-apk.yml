@@ -59,7 +59,7 @@ jobs:
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           source = manifest.read_text()
           screens = '<supports-screens android:smallScreens="true" android:normalScreens="true" android:largeScreens="false" android:xlargeScreens="false" android:anyDensity="true" />'
-          source = source.replace("<application", screens + "\\n    <application", 1)
+          source = source.replace("<application", screens + chr(10) + "    <application", 1)
           source = source.replace("<activity ", '<activity android:screenOrientation="portrait" android:resizeableActivity="false" ', 1)
           manifest.write_text(source)
           PY
