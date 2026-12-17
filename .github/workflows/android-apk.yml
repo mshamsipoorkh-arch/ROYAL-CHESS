@@ -6,6 +6,8 @@ on:
     paths:
       - 'app.js'
       - 'royal-enhancements.js'
+      - 'hall-of-fame.js'
+      - 'hall-of-fame.css'
       - 'academy.js'
       - 'academy/**'
       - 'sw.js'
@@ -98,6 +100,8 @@ jobs:
           cmp www/index.html android/app/src/main/assets/public/index.html
           cmp www/app.js android/app/src/main/assets/public/app.js
           cmp www/royal-enhancements.js android/app/src/main/assets/public/royal-enhancements.js
+          cmp www/hall-of-fame.js android/app/src/main/assets/public/hall-of-fame.js
+          cmp www/hall-of-fame.css android/app/src/main/assets/public/hall-of-fame.css
           cmp www/academy.js android/app/src/main/assets/public/academy.js
           cmp www/royal-emerald-reference.css android/app/src/main/assets/public/royal-emerald-reference.css
           cmp www/sw.js android/app/src/main/assets/public/sw.js
