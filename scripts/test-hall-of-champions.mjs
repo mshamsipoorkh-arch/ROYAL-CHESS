@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const css=await readFile(new URL('../hall-of-champions.css',import.meta.url),'utf8');
+const referenceCss=await readFile(new URL('../hall-reference.css',import.meta.url),'utf8');
 const js=await readFile(new URL('../hall-of-champions.js',import.meta.url),'utf8');
 const builder=await readFile(new URL('../scripts/build-web.mjs',import.meta.url),'utf8');
 const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');
@@ -36,7 +37,7 @@ assert.ok(builder.includes('legend-personality.js')&&builder.includes('legend-pe
 const intro=html.slice(html.indexOf('<main id="championsIntro"'),html.indexOf('<main id="championsHall"'));
 assert.ok(intro.indexOf('introGrandmastersLeft')<intro.indexOf('class="intro-robot"')&&intro.indexOf('class="intro-robot"')<intro.indexOf('introGrandmastersRight'),'entry lineup must place the Angry Robot between left and right master groups');
 assert.ok(js.includes('champions.slice(0,5)')&&js.includes('champions.slice(5,9)'),'entry reference must show five masters left and four masters right');
-assert.ok(css.includes('grid-template-areas:"left robot right"')&&css.includes('.intro-left{grid-area:left;display:flex')&&css.includes('.intro-right{grid-area:right;display:flex'),'wide entry layout must preserve the one-row left/robot/right composition');
-assert.ok(css.includes('grid-template-areas:"robot" "left" "right"'),'phone layout must keep every master and the robot accessible without clipping');
+assert.ok(referenceCss.includes('grid-template-areas:"left robot right"')&&referenceCss.includes('.intro-left{grid-area:left;display:flex')&&referenceCss.includes('.intro-right{grid-area:right;display:flex'),'wide entry layout must preserve the one-row left/robot/right composition');
+assert.ok(referenceCss.includes('grid-template-areas:"robot" "left" "right"'),'phone layout must keep every master and the robot accessible without clipping');
 assert.ok(!portraitSheet.toString('utf8').includes('[object Object]'),'portrait atlas must not contain invalid generated SVG path data');
 console.log('PASS Hall of Champions: two reference-matched screens, nine grandmasters, tenth robot, ten-card row, responsive layout, offline assets and launch integration.');
