@@ -14,6 +14,7 @@ on:
       - 'hall-of-champions.js'
       - 'hall-reference.css'
       - 'hall-reference.js'
+      - 'hall-responsive.css'
       - 'legend-personality.js'
       - 'legend-personality.css'
       - 'sw.js'
