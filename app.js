@@ -127,14 +127,7 @@
   }
   function showFeature(title,description){$('featureTitle').textContent=title;$('featureText').textContent=description;$('featureModal').hidden=false;}
   function closeFeature(){$('featureModal').hidden=true;}
-  function showProfile(){
-    const records=readGameRecords(),wins=records.filter(x=>x.outcome==='win').length,losses=records.filter(x=>x.outcome==='loss').length,draws=records.filter(x=>x.outcome==='draw').length,total=records.length;
-    $('profileStats').innerHTML=[[''+total,'کل بازی‌ها'],[''+wins,'پیروزی'],[''+losses,'شکست'],[''+draws,'مساوی'],[(total?Math.round(wins/total*100):0)+'٪','درصد پیروزی'],[''+(records.reduce((m,x)=>Math.max(m,x.moves||0),0)),'بیشترین تعداد حرکت']].map(x=>'<div class="profile-stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
-    const badges=[['♛','اولین پیروزی',wins>=1],['⚔','ده پیروزی',wins>=10],['🔥','سه برد پیاپی',false],['🧠','استاد معماها',false],['🏆','قهرمان تورنمنت',false],['♜','صد بازی',total>=100]];
-    $('achievementGrid').innerHTML=badges.map(x=>'<div class="achievement '+(x[2]?'':'locked')+'"><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
-    $('profileRecent').innerHTML=records.slice(0,8).map(x=>'<div class="recent-game"><span>'+({win:'پیروزی',loss:'شکست',draw:'مساوی'}[x.outcome])+' · سطح '+x.level+'</span><span>'+new Date(x.date).toLocaleDateString('fa-IR')+'</span></div>').join('')||'<p class="muted">هنوز بازی پایان‌یافته‌ای ثبت نشده است.</p>';
-    $('profileModal').hidden=false;
-  }
+  function showProfile(){window.RoyalHallOfFame?.open?.();}
   function showHistory(){
     const records=readGameRecords(),list=$('historyList'),summary=$('historySummary');
     list.replaceChildren();
