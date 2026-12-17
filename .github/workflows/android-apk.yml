@@ -51,6 +51,8 @@ jobs:
         run: npm run build:web
       - name: Generate Android project
         run: npx cap add android
+      - name: Lock the production Android activity to portrait phone mode
+        run: sed -i 's/<activity /<activity android:screenOrientation="portrait" android:resizeableActivity="false" /' android/app/src/main/AndroidManifest.xml
       - name: Install native Android back gesture bridge
         run: |
           cat > android/app/src/main/java/com/royalchess/app/MainActivity.java <<'JAVA'
