@@ -10,9 +10,9 @@
 | آناتولی کارپف | https://commons.wikimedia.org/wiki/File:Anatoly_Karpov_2017.jpg | Veni Markovski | CC BY-SA 4.0 | اصل 6000×4000؛ هنگام استفاده برش پرتره لازم است |
 | خوزه رائول کاپابلانکا | https://commons.wikimedia.org/wiki/Category:José_Raúl_Capablanca | چند عکاس/مجموعه؛ از جمله Library of Congress | مجوز باید برای فایل منتخب جداگانه بررسی شود | گزینهٔ پر وضوح Library of Congress در دسته موجود است؛ تا انتخاب فایل نهایی، استفاده/توزیع نشود |
 | الکساندر آلخین | https://commons.wikimedia.org/wiki/File:Alexander_Alekhine.jpg | عکاس نامشخص | Public domain طبق صفحهٔ Commons | نسخهٔ یافت‌شده فقط 250×350 است؛ برای نسخهٔ نهایی باید تصویر با وضوح بالاتر انتخاب شود |
-| ویسواناتان آناند | https://commons.wikimedia.org/wiki/File:Viswanathan_Anand.jpg | Georgios Souleidis | CC BY 2.0 | 683×1024؛ Chess World Championship Bonn 2008 |
-| مگنوس کارلسن | https://commons.wikimedia.org/wiki/File:MagnusCarlsen.jpg | Sergey Rassokha | CC BY-SA 3.0 | 2349×2415؛ عکس مسابقات قهرمانی برق‌آسا 2009 |
-| یودیت پولگار | https://commons.wikimedia.org/wiki/File:Judit_Polgar.jpg | Stefan64 | CC BY-SA 3.0 (همچنین مجوزهای دیگر در صفحه) | 1420×1285؛ Chess Classic Mainz 2008 |
+| ویسواناتان آناند | https://commons.wikimedia.org/wiki/File:Viswanathan Anand (2016) (cropped).jpeg | Georgios Souleidis | CC BY 2.0 | 683×1024؛ Chess World Championship Bonn 2008 |
+| مگنوس کارلسن | https://commons.wikimedia.org/wiki/File:Magnus Carlsen in 2025.jpg | Sergey Rassokha | CC BY-SA 3.0 | 2349×2415؛ عکس مسابقات قهرمانی برق‌آسا 2009 |
+| یودیت پولگار | https://commons.wikimedia.org/wiki/File:Judit Polgar.jpg | Stefan64 | CC BY-SA 3.0 (همچنین مجوزهای دیگر در صفحه) | 1420×1285؛ Chess Classic Mainz 2008 |
 | ربات خشمگین | دارایی اختصاصی پروژه | ROYAL CHESS | اختصاصی پروژه؛ وضعیت حقوقی مطابق دارایی‌های ارسالی/تولیدشدهٔ پروژه | تصویر مستقل و باکیفیت باید از بستهٔ هنری پروژه انتخاب یا تولید شود |
 
 ## قواعد انتساب و استفاده
@@ -48,9 +48,9 @@
 | میخائیل تال | [Mikhail Tal 1962](https://commons.wikimedia.org/wiki/File:Mikhail_Tal_1962.jpg) | Harry Pot / Anefo؛ CC BY-SA 3.0 NL |
 | آناتولی کارپف | [Anatoly Karpov 2017](https://commons.wikimedia.org/wiki/File:Anatoly_Karpov_2017.jpg) | Veni Markovski؛ CC BY-SA 4.0 |
 | خوزه رائول کاپابلانکا | [José Raúl Capablanca 1931](https://commons.wikimedia.org/wiki/File:José_Raúl_Capablanca_1931.jpg) | Anonymous / Keystone-France؛ Public domain |
-| الکساندر آلخین | [Alekhine Bain portrait](https://commons.wikimedia.org/wiki/File:Alekhine-Bain-portrait.jpg) | George Grantham Bain Collection / Library of Congress؛ Public domain |
-| ویسواناتان آناند | [Viswanathan Anand](https://commons.wikimedia.org/wiki/File:Viswanathan_Anand.jpg) | Wolfgang Jekel؛ CC BY 2.0 |
-| مگنوس کارلسن | [MagnusCarlsen](https://commons.wikimedia.org/wiki/File:MagnusCarlsen.jpg) | Sergey Rassokha؛ CC BY-SA 3.0 |
-| یودیت پولگار | [Judit Polgar](https://commons.wikimedia.org/wiki/File:Judit_Polgar.jpg) | Stefan64؛ CC BY-SA 3.0 |
+| الکساندر آلخین | [Alekhine Bain portrait](https://commons.wikimedia.org/wiki/File:Alexandre Alekhine 01.jpg) | George Grantham Bain Collection / Library of Congress؛ Public domain |
+| ویسواناتان آناند | [Viswanathan Anand](https://commons.wikimedia.org/wiki/File:Viswanathan Anand (2016) (cropped).jpeg) | Wolfgang Jekel؛ CC BY 2.0 |
+| مگنوس کارلسن | [MagnusCarlsen](https://commons.wikimedia.org/wiki/File:Magnus Carlsen in 2025.jpg) | Sergey Rassokha؛ CC BY-SA 3.0 |
+| یودیت پولگار | [Judit Polgar](https://commons.wikimedia.org/wiki/File:Judit Polgar.jpg) | Stefan64؛ CC BY-SA 3.0 |
 
 تصاویر در کارت‌های ورودی، کارت‌های تالار و پنل جزئیات به‌کار می‌روند. ربات خشمگین همچنان از دارایی تصویری اختصاصی بازی استفاده می‌کند. تصاویر تاریخی فقط موقت‌اند و پس از تولید پرتره‌های اختصاصی جایگزین خواهند شد.
