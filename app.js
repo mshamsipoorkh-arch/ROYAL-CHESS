@@ -8,7 +8,7 @@
   let game=null,selected=null,legal=[],flipped=false,lastMove=null;
   let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1,engineJobKind='idle';
   let reviewPosition=null,reviewMoves=[],reviewIndex=0,analysisQueue=[],analysisRunning=false,analysisCurrent=null,analysisResults=[],analysisTimer=null;
-  let skill=Number(localStorage.getItem('royal.level')||(localStorage.getItem('royal.skill')?((Number(localStorage.getItem('royal.skill'))-1)*5+1):1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';
+  let skill=Number(localStorage.getItem('royal.level')||(localStorage.getItem('royal.skill')?((Number(localStorage.getItem('royal.skill'))-1)*5+1):1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';let playerColor=localStorage.getItem('royal.playerColor')==='b'?'b':'w';
   let deferredInstall=null;
   const difficultyName={1:'تازه‌کار',2:'مبتدی',3:'مبتدی',4:'آموزشی',5:'آموزشی',6:'نوآموز',7:'نوآموز',8:'متوسط',9:'متوسط',10:'متوسط',11:'باتجربه',12:'باتجربه',13:'پیشرفته',14:'پیشرفته',15:'حرفه‌ای',16:'حرفه‌ای',17:'استاد',18:'استاد',19:'بزرگ‌استاد',20:'بزرگ‌استاد'};
   // Keep all 100 selector values meaningful; the labels form 20 named bands.
@@ -154,7 +154,7 @@
     else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';
   }
   function requestEngineMove(){
-    if(!game||game.turn()!=='b'||game.game_over())return;
+    if(!game||game.turn()===playerColor||game.game_over())return;
     if(engineJobKind!=='idle'){enginePending=true;status('در انتظار پایان درخواست قبلی موتور…');return;}
     searchEpoch=gameEpoch;
     // Beginner tiers deliberately make legal but imperfect moves. This prevents
@@ -169,7 +169,7 @@
     engineThinking=true;engineJobKind='move';status('Stockfish 18 · در حال فکرکردن',true);
     engine.postMessage('position fen '+game.fen());engine.postMessage('go movetime '+engineThinkTime());
   }
-  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to,color:last.color,san:last.san};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();initEngine();}
+  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to,color:last.color,san:last.san};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('playerColor').value=playerColor;$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();initEngine();if(playerColor==='b')requestEngineMove();}
   function squareName(r,c){return files[c]+(8-r);}
   function renderMoveHistory(){
     if(!moveHistoryEl||!game)return;
@@ -240,18 +240,18 @@
     });
   }
   async function onSquare(sq){
-    if(game.game_over())return;if(engineThinking&&game.turn()==='b'){message.textContent='حریف در حال محاسبه حرکت است.';return;}
+    if(game.game_over())return;if(engineThinking&&game.turn()!==playerColor){message.textContent='حریف در حال محاسبه حرکت است.';return;}
     if(selected&&legal.some(m=>m.to===sq)){
       const piece=game.get(selected);let promotion='q';
       if(piece&&piece.type==='p'&&(sq.endsWith('8')||sq.endsWith('1'))){const choice=await choosePromotionPiece();if(!choice)return;promotion=choice;}
       const result=game.move({from:selected,to:sq,promotion});if(result){lastMove={from:result.from,to:result.to,color:result.color,san:result.san};bestLine.textContent='در انتظار ارزیابی موقعیت…';engineDepth.textContent='در حال تحلیل';persistGame();saveFinishedGame();selected=null;legal=[];render();if(!game.game_over())requestEngineMove();return;}
     }
-    const p=game.get(sq);if(p&&p.color===game.turn()&&game.turn()==='w'){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
-    else{selected=null;legal=[];message.textContent=game.turn()==='b'?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.';}render();
+    const p=game.get(sq);if(p&&p.color===playerColor&&game.turn()===playerColor){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
+    else{selected=null;legal=[];message.textContent=game.turn()!==playerColor?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.';}render();
   }
-  function fresh(){engineDepth.textContent='آماده‌به‌کار';evaluationText.textContent='۰٫۰';evaluationFill.style.width='50%';bestLine.textContent='پس از آغاز بازی نمایش داده می‌شود';gameEpoch++;enginePending=false;engineThinking=false;analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engine&&engineJobKind!=='idle'){engineJobKind='cancelled';engine.postMessage('stop');}else engineJobKind='idle';if(engine){engine.postMessage('ucinewgame');applyEngineDifficulty();}game.reset();selected=null;legal=[];lastMove=null;persistGame();render();message.textContent='بازی تازه آغاز شد؛ شما با مهره سفید بازی می‌کنید.';}
+  function fresh(){engineDepth.textContent='آماده‌به‌کار';evaluationText.textContent='۰٫۰';evaluationFill.style.width='50%';bestLine.textContent='پس از آغاز بازی نمایش داده می‌شود';gameEpoch++;enginePending=false;engineThinking=false;analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engine&&engineJobKind!=='idle'){engineJobKind='cancelled';engine.postMessage('stop');}else engineJobKind='idle';if(engine){engine.postMessage('ucinewgame');applyEngineDifficulty();}game.reset();selected=null;legal=[];lastMove=null;flipped=playerColor==='b';persistGame();render();message.textContent=playerColor==='w'?'بازی تازه آغاز شد؛ شما با مهره‌های سفید بازی می‌کنید.':'بازی تازه آغاز شد؛ شما با مهره‌های سیاه بازی می‌کنید.';if(playerColor==='b')requestEngineMove();}
   $('newGame').addEventListener('click',fresh);
-  $('undoMove').addEventListener('click',()=>{if(engineThinking&&engine){engine.postMessage('stop');engineThinking=false;engineJobKind='cancelled';}let undone=game.undo();if(undone&&game.turn()==='b')game.undo();if(undone){gameEpoch++;enginePending=false;selected=null;legal=[];lastMove=null;if(engine)engine.postMessage('ucinewgame');persistGame();render();message.textContent='آخرین نوبت بازگردانده شد.';}else message.textContent='حرکتی برای بازگشت وجود ندارد.';});
+  $('undoMove').addEventListener('click',()=>{if(engineThinking&&engine){engine.postMessage('stop');engineThinking=false;engineJobKind='cancelled';}let undone=game.undo();if(undone&&game.history().length&&game.turn()!==playerColor)game.undo();if(undone){gameEpoch++;enginePending=false;selected=null;legal=[];lastMove=null;if(engine)engine.postMessage('ucinewgame');persistGame();render();message.textContent='آخرین نوبت بازگردانده شد.';if(game.turn()!==playerColor)requestEngineMove();}else message.textContent='حرکتی برای بازگشت وجود ندارد.';});
   $('flipBoard').addEventListener('click',()=>{flipped=!flipped;render();});
   // The journey/map button is not part of this build; do not bind to a missing DOM node.
   const modal=$('settingsModal');
@@ -266,7 +266,7 @@
   $('settingsClose').addEventListener('click',closeSettings);
   modal.addEventListener('click',e=>{if(e.target===modal)closeSettings();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSettings();});
-  $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.level');localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(engine&&engineReady)applyEngineDifficulty();closeSettings();fresh();message.textContent='تنظیمات ذخیره شد و بازی تازه با قدرت جدید آغاز شد.';});
+  $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);playerColor=$('playerColor').value==='b'?'b':'w';savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.playerColor',playerColor);localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.level');localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.removeItem('royal.playerColor');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(engine&&engineReady)applyEngineDifficulty();closeSettings();fresh();message.textContent='تنظیمات ذخیره شد و بازی تازه با قدرت جدید آغاز شد.';});
   $('settingsOpenTile').addEventListener('click',openSettings);
   const openOnline=$('openOnline');if(openOnline)openOnline.addEventListener('click',()=>showFeature('بازی آنلاین','بخش بازی آنلاین در طراحی قرار گرفته است؛ اتصال سرور و ساخت اتاق مسابقه در مرحلهٔ بعد پیاده‌سازی می‌شود.'));
   $('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث','ارتباط واقعی دو گوشی هنوز پیاده‌سازی نشده است؛ تا تکمیل کشف دستگاه، جفت‌سازی و تبادل حرکت‌ها، این بخش آمادهٔ بازی نیست.'));
@@ -304,7 +304,7 @@
   async function enterArena(){
     landingScreen.hidden=true;gameScreen.hidden=false;document.body.classList.add('arena-active');
     window.scrollTo({top:0,behavior:'instant'});
-    message.textContent='میدان آماده است؛ شما با مهره‌های سفید بازی می‌کنید.';
+    message.textContent=playerColor==='w'?'میدان آماده است؛ شما با مهره‌های سفید بازی می‌کنید.':'میدان آماده است؛ شما با مهره‌های سیاه بازی می‌کنید.';
     if(!history.state?.royalChessArena){history.pushState({royalChessArena:true},'',location.pathname+location.search+'#arena');arenaHistoryActive=true;}
     try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});}catch(_){/* Fullscreen is optional; all overlays remain inside the document root. */}
   }

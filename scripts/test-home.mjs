@@ -10,6 +10,7 @@ assert.ok(hall.includes('data-hof-person') && hallCss.includes('.hof-entrance-st
 assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"));
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"));
 assert.ok(app.includes("$('openBluetooth').addEventListener('click'"));
+assert.ok(html.includes('id="playerColor"') && app.includes("playerColor=$('playerColor').value==='b'?'b':'w'") && app.includes("if(playerColor==='b')requestEngineMove()"));
 assert.ok(app.includes("fresh();message.textContent='تنظیمات ذخیره شد و بازی تازه با قدرت جدید آغاز شد.'"));
 assert.ok(css.includes('overflow-y:auto') && mobileCss.includes('touch-action:manipulation'));
 assert.ok(css.includes('royal-emerald-scene.svg') && css.includes('max-width:520px'));
