@@ -11,6 +11,7 @@ for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', '
   await cp(join(root, file), join(out, file));
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
+await import('./download-hall-portraits.mjs');
 await cp(join(root, 'puzzles'), join(out, 'puzzles'), { recursive: true });
 await cp(join(root, 'academy'), join(out, 'academy'), { recursive: true });
 // Bundle the balanced CC0 puzzle selection when the public source is reachable.
@@ -83,6 +84,13 @@ if (existsSync(balancedPuzzlePath)) {
   }
 }
 const sw = await readFile(swPath, 'utf8');
+const portraitIds = ['fischer','kasparov','tal','capablanca','alekhine','botvinnik','karpov','anand','carlsen','polgar'];
+const portraitEntries = portraitIds.filter(id => existsSync(join(out, 'assets/hall-of-fame/' + id + '.jpg'))).map(id => "'./assets/hall-of-fame/" + id + ".jpg'");
+if (portraitEntries.length) {
+  const currentSw = await readFile(swPath, 'utf8');
+  const marker = "'./assets/icon.svg'";
+  if (currentSw.includes(marker)) await writeFile(swPath, currentSw.replace(marker, marker + ',' + portraitEntries.join(',')), 'utf8');
+}
 const precacheNeedle = "'./engine/stockfish-loader.js','./vendor/chess.js'";
 const localEngineFiles = [
   "'./engine/vendor/stockfish-18-lite-single.js'",

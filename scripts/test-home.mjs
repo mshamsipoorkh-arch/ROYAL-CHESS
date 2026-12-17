@@ -1,12 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html,app,academy,css,boardCss,build,sw,workflow,hall,hallCss,mobileCss,manifest] = await Promise.all(['index.html','app.js','academy.js','royal-emerald-reference.css','royal-premium-board.css','scripts/build-web.mjs','sw.js','.github/workflows/android-apk.yml','hall-of-fame.js','hall-of-fame.css','mobile-shell.css','manifest.json'].map(read));
+const [html,app,academy,css,boardCss,build,sw,workflow,hall,hallCss,mobileCss,manifest] = await Promise.all(['index.html','app.js','academy.js','royal-emerald-reference.css','royal-premium-board.css','scripts/build-web.mjs','scripts/download-hall-portraits.mjs','sw.js','.github/workflows/android-apk.yml','hall-of-fame.js','hall-of-fame.css','mobile-shell.css','manifest.json'].map(read));
 for (const id of ['enterArena','openBluetooth','openAcademy','openProfile','settingsOpenTile','openHistory']) assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,'missing or duplicate '+id);
 assert.ok(html.includes('id="academyScreen"') && html.includes('./academy.js'));
 assert.ok(academy.includes('window.RoyalChessAcademy=Object.freeze({open,home})'));
 assert.ok(html.includes('id="hallOfFame"') && html.includes('id="hofEntrance"') && html.includes('id="hofMuseum"'));
 assert.ok(hall.includes('data-hof-person') && hallCss.includes('.hof-entrance-stage'));
+assert.ok(hall.includes('./assets/hall-of-fame/fischer.jpg') && !hall.includes('https://upload.wikimedia.org'));
+assert.ok(build.includes("download-hall-portraits.mjs") && build.includes("portraitEntries"));
 assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"));
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"));
 assert.ok(app.includes("$('openBluetooth').addEventListener('click'"));

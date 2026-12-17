@@ -24,6 +24,7 @@ jobs:
           node --check academy.js
           node --check scripts/test-academy.mjs
           node --check scripts/build-web.mjs
+          node --check scripts/download-hall-portraits.mjs
           node --check scripts/test-home.mjs
       - name: Validate required app files
         run: |
