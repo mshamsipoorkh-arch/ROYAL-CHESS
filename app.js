@@ -268,9 +268,9 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSettings();});
   $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.level');localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(engine&&engineReady)applyEngineDifficulty();closeSettings();fresh();message.textContent='تنظیمات ذخیره شد و بازی تازه با قدرت جدید آغاز شد.';});
   $('settingsOpenTile').addEventListener('click',openSettings);
-  $('openOnline').addEventListener('click',()=>showFeature('بازی آنلاین','بخش بازی آنلاین در طراحی قرار گرفته است؛ اتصال سرور و ساخت اتاق مسابقه در مرحلهٔ بعد پیاده‌سازی می‌شود.'));
+  const openOnline=$('openOnline');if(openOnline)openOnline.addEventListener('click',()=>showFeature('بازی آنلاین','بخش بازی آنلاین در طراحی قرار گرفته است؛ اتصال سرور و ساخت اتاق مسابقه در مرحلهٔ بعد پیاده‌سازی می‌شود.'));
   $('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث','ارتباط واقعی دو گوشی هنوز پیاده‌سازی نشده است؛ تا تکمیل کشف دستگاه، جفت‌سازی و تبادل حرکت‌ها، این بخش آمادهٔ بازی نیست.'));
-  $('openTournament').addEventListener('click',()=>showFeature('تورنمنت','زیرساخت مسابقات و سرور در مرحلهٔ بعد اضافه می‌شود. هیچ مسابقهٔ آنلاین فعالی در این نسخه ادعا نمی‌شود.'));
+  const openTournament=$('openTournament');if(openTournament)openTournament.addEventListener('click',()=>showFeature('تورنمنت','زیرساخت مسابقات و سرور در مرحلهٔ بعد اضافه می‌شود. هیچ مسابقهٔ آنلاین فعالی در این نسخه ادعا نمی‌شود.'));
   const openPuzzles=$('openPuzzles');if(openPuzzles)openPuzzles.addEventListener('click',()=>showFeature('۱۰۰۰ معمای شطرنجی','بخش معما در این نسخه از صفحهٔ اصلی فعال نیست.'));
   $('openHistory').addEventListener('click',showHistory);
   $('openProfile').addEventListener('click',showProfile);
