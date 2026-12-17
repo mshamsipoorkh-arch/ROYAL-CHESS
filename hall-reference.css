@@ -280,3 +280,15 @@ body.champions-active{overflow:hidden}
 @media(max-width:560px){
   .champions-intro:after,.champions-hall:after{height:25%;bottom:-12%;background-size:62px 62px}
 }
+
+/* Keep each entry-screen grandmaster tile on its own cell in the 5x2 portrait atlas.
+   These selectors intentionally outrank the generic .intro-portrait background-position:center. */
+.champions-intro .intro-portrait.portrait-fischer{background-position:0% 0%}
+.champions-intro .intro-portrait.portrait-kasparov{background-position:25% 0%}
+.champions-intro .intro-portrait.portrait-tal{background-position:50% 0%}
+.champions-intro .intro-portrait.portrait-karpov{background-position:75% 0%}
+.champions-intro .intro-portrait.portrait-capablanca{background-position:100% 0%}
+.champions-intro .intro-portrait.portrait-alekhine{background-position:0% 100%}
+.champions-intro .intro-portrait.portrait-anand{background-position:25% 100%}
+.champions-intro .intro-portrait.portrait-carlsen{background-position:50% 100%}
+.champions-intro .intro-portrait.portrait-polgar{background-position:75% 100%}
