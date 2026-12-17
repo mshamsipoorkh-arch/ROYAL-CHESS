@@ -8,7 +8,7 @@ assert.ok(academy.includes('window.RoyalChessAcademy=Object.freeze({open,home})'
 assert.ok(html.includes('id="hallOfFame"') && html.includes('id="hofEntrance"') && html.includes('id="hofMuseum"'));
 assert.ok(hall.includes('data-hof-person') && hallCss.includes('.hof-entrance-stage'));
 assert.ok(hall.includes('./assets/hall-of-fame/fischer.jpg') && !hall.includes('https://upload.wikimedia.org'));
-assert.ok(build.includes("download-hall-portraits.mjs") && build.includes("portraitEntries") && portraitBuild.includes("Promise.all"));
+assert.ok(build.includes("download-hall-portraits.mjs") && build.includes("portraitEntries") && portraitBuild.includes("for (const [id,url] of Object.entries(portraits))") && portraitBuild.includes("downloaded !== Object.keys(portraits).length"));
 assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"));
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"));
 assert.ok(app.includes("$('openBluetooth').addEventListener('click'"));
