@@ -63,7 +63,7 @@ function openHall(){
 function renderIntro(){
   const left=$('introGrandmastersLeft'),right=$('introGrandmastersRight');if(!left||!right)return;
   const flags={fischer:'🇺🇸',kasparov:'🇷🇺',tal:'🇱🇻',karpov:'🇷🇺',capablanca:'🇨🇺',alekhine:'🇫🇷',anand:'🇮🇳',carlsen:'🇳🇴',polgar:'🇭🇺'};
-  const tile=p=>'<div class="intro-legend"><span class="intro-portrait portrait-'+p.id+'" role="img" aria-label="'+safe(p.fa)+'"></span><b>'+safe(p.fa)+'</b><small><span class="intro-flag">'+(flags[p.id]||'♟')+'</span> '+safe(p.country)+'</small></div>';
+  const tile=p=>'<button type="button" class="intro-legend" data-intro-champion="'+p.id+'" aria-label="انتخاب '+safe(p.fa)+'"><span class="intro-portrait portrait-'+p.id+'" role="img" aria-label="'+safe(p.fa)+'"></span><b>'+safe(p.fa)+'</b><small><span class="intro-flag">'+(flags[p.id]||'♟')+'</span> '+safe(p.country)+'</small></button>';
   left.innerHTML=champions.slice(0,5).map(tile).join('');
   right.innerHTML=champions.slice(5,9).map(tile).join('');
 }
@@ -90,6 +90,7 @@ $('championsHome')?.addEventListener('click',closeHall);
 $('championsSettings')?.addEventListener('click',()=>$('settingsOpen')?.click());
 $('introSettingsOpen')?.addEventListener('click',()=>$('settingsOpen')?.click());
 $('enterChampionsHall')?.addEventListener('click',enterHall);
+$('championsIntro')?.addEventListener('click',e=>{const card=e.target.closest('[data-intro-champion]');if(!card)return;selected=card.dataset.introChampion===robot.id?robot:(champions.find(p=>p.id===card.dataset.introChampion)||champions[0]);enterHall();});
 hall.addEventListener('click',e=>{if(e.target===hall)backToIntro();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const intro=$('championsIntro');if(!hall.hidden)backToIntro();else if(intro&&!intro.hidden)closeHall();}});
 renderGrid();renderDetail();
