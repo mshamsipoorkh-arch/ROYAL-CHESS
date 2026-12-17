@@ -312,7 +312,7 @@
     $('historyModal').hidden=false;
   }
   function closeHistory(){$('historyModal').hidden=true;}
-  function openAbout(){$('aboutContentFa').hidden=isEnglish();$('aboutContentEn').hidden=!isEnglish();$('aboutModal').hidden=false;}
+  function openAbout(){const english=document.documentElement.lang==='en';$('aboutContentFa').hidden=english;$('aboutContentEn').hidden=!english;$('aboutModal').hidden=false;}
   function closeAbout(){$('aboutModal').hidden=true;}
   function persistGame(){if(!game)return;if(savePrefs&&game.history().length)localStorage.setItem('royal.pgn',game.pgn());else localStorage.removeItem('royal.pgn');}
   function playEngineMove(uci){
