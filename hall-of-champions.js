@@ -62,8 +62,10 @@ function openHall(){
 }
 function renderIntro(){
   const left=$('introGrandmastersLeft'),right=$('introGrandmastersRight');if(!left||!right)return;
-  const tile=p=>'<div class="intro-legend"><span class="intro-portrait portrait-'+p.id+'"></span><b>'+safe(p.fa)+'</b><small>'+safe(p.country)+'</small></div>';
-  left.innerHTML=champions.slice(0,4).map(tile).join('');right.innerHTML=champions.filter(p=>p.id!=='angry-robot').slice(4,9).map(tile).join('');
+  const flags={fischer:'🇺🇸',kasparov:'🇷🇺',tal:'🇱🇻',karpov:'🇷🇺',capablanca:'🇨🇺',alekhine:'🇫🇷',anand:'🇮🇳',carlsen:'🇳🇴',polgar:'🇭🇺'};
+  const tile=p=>'<div class="intro-legend"><span class="intro-portrait portrait-'+p.id+'" role="img" aria-label="'+safe(p.fa)+'"></span><b>'+safe(p.fa)+'</b><small><span class="intro-flag">'+(flags[p.id]||'♟')+'</span> '+safe(p.country)+'</small></div>';
+  left.innerHTML=champions.slice(0,5).map(tile).join('');
+  right.innerHTML=champions.slice(5,9).map(tile).join('');
 }
 function enterHall(){
   const intro=$('championsIntro');intro.hidden=true;intro.setAttribute('aria-hidden','true');
