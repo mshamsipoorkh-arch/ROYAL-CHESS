@@ -226,7 +226,7 @@
 .champions-hall .legend-portrait{
   border:2px solid #e0c274;border-radius:9px 9px 3px 3px;
   background-size:500% 200%!important;
-  background-position:var(--portrait-position,0% 0%)!important;
+  background-position:center 20%,var(--portrait-position,0% 0%)!important;
 }
 .champions-hall .legend-card-name,.champions-hall .legend-card-en,.champions-hall .legend-card-style{
   position:relative;z-index:1;text-shadow:0 2px 5px #000;
