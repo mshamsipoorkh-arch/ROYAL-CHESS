@@ -2,9 +2,9 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [html, app, academy, css, build, sw, workflow] = await Promise.all([
+const [html, app, academy, css, build, sw, workflow, hall, hallCss] = await Promise.all([
   read('index.html'), read('app.js'), read('academy.js'), read('royal-emerald-reference.css'),
-  read('scripts/build-web.mjs'), read('sw.js'), read('.github/workflows/android-apk.yml')
+  read('scripts/build-web.mjs'), read('sw.js'), read('.github/workflows/android-apk.yml'), read('hall-of-fame.js'), read('hall-of-fame.css')
 ]);
 
 assert.equal((html.match(/id="openAcademy"/g) || []).length, 0, 'Tactical Academy must be removed from the current app');
@@ -16,6 +16,10 @@ assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)")
 assert.ok(app.includes("$('historyClose').addEventListener('click',closeHistory)"), 'History modal must have a working close action');
 assert.ok(app.includes("$('openOnline').addEventListener('click',()=>showFeature('بازی آنلاین'"), 'Online entry must open its own honest status, not another section');
 assert.ok(app.includes("$('openTournament').addEventListener('click',()=>showFeature('تورنمنت'"), 'Tournament entry must open its own status, not Settings');
+assert.ok(html.includes('id="hallOfFame"') && html.includes('id="hofEntrance"') && html.includes('id="hofMuseum"'), 'Hall of Fame must have independent entrance and museum screens');
+assert.ok(app.includes('window.RoyalHallOfFame?.open?.()') && hall.includes('data-hof-person') && hallCss.includes('.hof-entrance-stage'), 'Hall navigation, interactive legend cards and responsive royal layout must be wired');
+assert.ok(build.includes("'hall-of-fame.js', 'hall-of-fame.css'"), 'Android/web build must copy Hall of Fame assets');
+assert.ok(sw.includes("'./hall-of-fame.js'"), 'Hall of Fame must be cached for offline use');
 assert.equal((html.match(/id="openOnline"/g)||[]).length,1,'Online button must not be duplicated');
 assert.equal((html.match(/id="openBluetooth"/g)||[]).length,1,'Bluetooth button must not be duplicated');
 assert.equal((html.match(/id="openTournament"/g)||[]).length,1,'Tournament button must not be duplicated');
