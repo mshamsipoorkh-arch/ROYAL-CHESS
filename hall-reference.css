@@ -190,3 +190,55 @@ body.champions-active{overflow:hidden}
 }
 
 .intro-enter{font-family:inherit;font-size:clamp(14px,1.5vw,19px);font-weight:900}
+
+
+/* Reference alignment correction: five masters left, the robot centered, four masters right. */
+.champions-intro .intro-lineup{
+  grid-template-columns:minmax(0,5fr) minmax(118px,17%) minmax(0,4fr);
+  grid-template-areas:"left robot right";
+  align-items:end;
+  gap:clamp(5px,.8vw,14px);
+}
+.champions-intro .intro-left{grid-area:left;display:flex;direction:ltr;align-items:flex-end;justify-content:space-between;gap:clamp(3px,.45vw,8px)}
+.champions-intro .intro-right{grid-area:right;display:flex;direction:ltr;align-items:flex-end;justify-content:space-between;gap:clamp(3px,.45vw,8px)}
+.champions-intro .intro-legend{flex:1 1 0;min-width:0;padding:7px 4px 8px;gap:5px;border-color:#e0bb68;background:linear-gradient(180deg,#244b36 0%,#0b2118 72%,#080f0d 100%)}
+.champions-intro .intro-portrait{width:100%;height:clamp(112px,21vh,218px);border:2px solid #e1bf72;border-radius:9px;background-size:500% 200%;background-repeat:no-repeat;box-shadow:0 0 0 2px #d9b66b22,0 5px 15px #000a}
+.champions-intro .intro-legend b{font-size:clamp(8px,.95vw,13px);line-height:1.35;white-space:nowrap}
+.champions-intro .intro-legend small{display:flex;align-items:center;justify-content:center;gap:4px;font-size:clamp(7px,.75vw,10px);white-space:nowrap}
+.champions-intro .intro-flag{font-size:clamp(10px,1vw,14px)}
+.champions-intro .intro-robot{grid-area:robot;position:relative;align-self:center;justify-self:stretch;min-width:0;padding:13px 6px;border-width:2px}
+.champions-intro .intro-robot-glow{top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.champions-intro .intro-robot-portrait{width:clamp(90px,11vw,168px);height:clamp(90px,11vw,168px);z-index:1}
+.champions-intro .intro-robot b,.champions-intro .intro-robot small{z-index:1}
+@media(max-width:900px) and (min-width:561px){
+  .champions-intro .intro-lineup{grid-template-columns:minmax(0,5fr) minmax(88px,16%) minmax(0,4fr);gap:4px;padding-inline:1%}
+  .champions-intro .intro-left,.champions-intro .intro-right{gap:2px}
+  .champions-intro .intro-legend{padding:4px 2px 5px}
+  .champions-intro .intro-portrait{height:clamp(76px,15vh,132px);border-width:1px}
+  .champions-intro .intro-legend b{font-size:clamp(7px,1vw,10px)}
+  .champions-intro .intro-legend small{font-size:clamp(6px,.75vw,8px)}
+  .champions-intro .intro-robot{padding:7px 3px}
+  .champions-intro .intro-robot-portrait{width:clamp(62px,10vw,90px);height:clamp(62px,10vw,90px)}
+}
+@media(max-width:560px){
+  .champions-intro .intro-frame{gap:5px;padding:8px 7px 12px}
+  .champions-intro .intro-lineup{grid-template-columns:minmax(0,1fr);grid-template-areas:"robot" "left" "right";gap:6px;padding:3px 4px 0;flex:1}
+  .champions-intro .intro-left{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+  .champions-intro .intro-right{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+  .champions-intro .intro-legend{padding:3px 2px 4px;gap:2px;border-radius:7px 7px 3px 3px}
+  .champions-intro .intro-portrait{height:clamp(54px,17vw,78px);border-width:1px;border-radius:5px}
+  .champions-intro .intro-legend b{font-size:clamp(6px,1.9vw,8px);white-space:normal;line-height:1.2}
+  .champions-intro .intro-legend small{font-size:7px}
+  .champions-intro .intro-robot{justify-self:center;width:min(145px,44vw);padding:5px 4px;gap:3px;border-radius:10px}
+  .champions-intro .intro-robot-portrait{width:clamp(42px,12vw,58px);height:clamp(42px,12vw,58px)}
+  .champions-intro .intro-robot b{font-size:9px}
+  .champions-intro .intro-robot small{font-size:8px}
+  .champions-intro .intro-title{margin:0 auto;padding:0 6px}
+  .champions-intro .intro-crown{font-size:25px}
+  .champions-intro .intro-title h1{font-size:clamp(23px,6vw,30px)}
+  .champions-intro .intro-title strong{font-size:9px;letter-spacing:3px}
+  .champions-intro .intro-title p{font-size:9px;margin:2px 0}
+  .champions-intro .intro-footer{grid-template-columns:1fr;margin-top:0;padding:4px 5px}
+  .champions-intro .intro-plaque{display:none}
+  .champions-intro .intro-enter{min-height:42px}
+}
