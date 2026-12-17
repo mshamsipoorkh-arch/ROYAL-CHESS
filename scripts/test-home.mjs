@@ -126,4 +126,5 @@ assert.ok(app.includes("const english=document.documentElement.lang==='en'"), 'A
 assert.ok(app.includes("aboutModal:()=>document.getElementById('aboutClose')?.click()"), 'Android back closes the About dialog before leaving the screen');
 assert.ok(['chess.js 0.10.3','Stockfish.js 19.0.2','Stockfish.js 18.0.8','Armando Hernández Marroquín','Lichess','manoletre/chess-puzzles-1k'].every(v=>html.includes(v)), 'About dialog identifies the implemented third-party engines, rules, artwork and puzzle sources');
 assert.ok(build.includes("'CREDITS_AND_LICENSES.md'"), 'Credits and licences document is included in the offline web and Android bundle');
-assert.ok(/royal-chess-shell-v\d+/.test(sw) && sw.includes('royal-chess-shell-v89'), 'About screen changes invalidate the previous offline shell cache');
+const shellCacheVersion=Number(sw.match(/royal-chess-shell-v(\d+)/)?.[1]||0);
+assert.ok(shellCacheVersion>89, 'About and Hall screen changes invalidate the previous offline shell cache');
