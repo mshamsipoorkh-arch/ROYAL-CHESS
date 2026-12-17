@@ -11,6 +11,9 @@ const personality=await readFile(new URL('../legend-personality.js',import.meta.
 const personalityCss=await readFile(new URL('../legend-personality.css',import.meta.url),'utf8');
 const portraitSheet=await readFile(new URL('../assets/legend-portraits.svg',import.meta.url));
 assert.ok(portraitSheet.length>5000&&portraitSheet.toString('utf8',0,4)==='<svg','the ten-character scalable SVG portrait atlas must be present');
+for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','anand','carlsen','polgar']){
+  assert.ok(css.includes('.portrait-'+id+'{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/'),'Hall of Fame must load a credited independent Commons portrait for '+id);
+}
 assert.ok(html.includes('id="openChampionsHall"'),'home screen must expose Hall of Champions');
 assert.ok(html.indexOf('id="openBluetoothDuel"')<html.indexOf('id="openChampionsHall"')&&html.indexOf('id="openChampionsHall"')<html.indexOf('id="openAcademy"'),'Hall card must sit between Bluetooth duel and Academy');
 assert.ok((html.match(/hall-of-champions\.css/g)||[]).length===1,'Hall stylesheet must be linked once');
