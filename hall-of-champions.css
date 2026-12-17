@@ -302,3 +302,27 @@ body.champions-active{overflow:hidden}
   .champions-intro .intro-legend b{font-size:clamp(6px,1.8vw,8px)}
   .champions-intro .intro-legend small{font-size:clamp(5px,1.35vw,7px)}
 }
+
+
+/* Temporary Wikimedia Commons portraits for the nine historical grandmasters.
+   Images are loaded from their original Commons file pages and cached by the service worker
+   after the first successful online load. Replace with locally bundled commissioned art later. */
+.portrait-fischer{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Bobby_Fischer_1966_portrait.jpg")!important;background-size:cover!important;background-position:center 22%!important;background-repeat:no-repeat!important;}
+.champions-intro .intro-portrait.portrait-fischer{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Bobby_Fischer_1966_portrait.jpg")!important;background-size:cover!important;background-position:center 20%!important;background-repeat:no-repeat!important;}
+.portrait-kasparov{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Garry_Kasparov_European_Union_2023_(cropped).jpg")!important;background-size:cover!important;background-position:center 22%!important;background-repeat:no-repeat!important;}
+.champions-intro .intro-portrait.portrait-kasparov{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Garry_Kasparov_European_Union_2023_(cropped).jpg")!important;background-size:cover!important;background-position:center 20%!important;background-repeat:no-repeat!important;}
+.portrait-tal{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Mikhail_Tal_1962.jpg")!important;background-size:cover!important;background-position:center 22%!important;background-repeat:no-repeat!important;}
+.champions-intro .intro-portrait.portrait-tal{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Mikhail_Tal_1962.jpg")!important;background-size:cover!important;background-position:center 20%!important;background-repeat:no-repeat!important;}
+.portrait-karpov{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Anatoly_Karpov_2017.jpg")!important;background-size:cover!important;background-position:center 22%!important;background-repeat:no-repeat!important;}
+.champions-intro .intro-portrait.portrait-karpov{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Anatoly_Karpov_2017.jpg")!important;background-size:cover!important;background-position:center 20%!important;background-repeat:no-repeat!important;}
+.portrait-capablanca{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Jos%C3%A9_Ra%C3%BAl_Capablanca_1931.jpg")!important;background-size:cover!important;background-position:center 22%!important;background-repeat:no-repeat!important;}
+.champions-intro .intro-portrait.portrait-capablanca{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Jos%C3%A9_Ra%C3%BAl_Capablanca_1931.jpg")!important;background-size:cover!important;background-position:center 20%!important;background-repeat:no-repeat!important;}
+.portrait-alekhine{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Alekhine-Bain-portrait.jpg")!important;background-size:cover!important;background-position:center 22%!important;background-repeat:no-repeat!important;}
+.champions-intro .intro-portrait.portrait-alekhine{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Alekhine-Bain-portrait.jpg")!important;background-size:cover!important;background-position:center 20%!important;background-repeat:no-repeat!important;}
+.portrait-anand{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Viswanathan_Anand.jpg")!important;background-size:cover!important;background-position:center 22%!important;background-repeat:no-repeat!important;}
+.champions-intro .intro-portrait.portrait-anand{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Viswanathan_Anand.jpg")!important;background-size:cover!important;background-position:center 20%!important;background-repeat:no-repeat!important;}
+.portrait-carlsen{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/MagnusCarlsen.jpg")!important;background-size:cover!important;background-position:center 22%!important;background-repeat:no-repeat!important;}
+.champions-intro .intro-portrait.portrait-carlsen{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/MagnusCarlsen.jpg")!important;background-size:cover!important;background-position:center 20%!important;background-repeat:no-repeat!important;}
+.portrait-polgar{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Judit_Polgar.jpg")!important;background-size:cover!important;background-position:center 22%!important;background-repeat:no-repeat!important;}
+.champions-intro .intro-portrait.portrait-polgar{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Judit_Polgar.jpg")!important;background-size:cover!important;background-position:center 20%!important;background-repeat:no-repeat!important;}
+.champions-hall .legend-portrait[class*="portrait-"],.champions-hall .legend-detail-portrait[class*="portrait-"],.champions-intro .intro-portrait[class*="portrait-"]{background-color:#172c21!important;filter:saturate(.9) contrast(1.04);}
