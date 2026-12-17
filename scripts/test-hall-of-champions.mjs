@@ -28,6 +28,7 @@ assert.ok(html.includes('id="championsIntro"')&&html.includes('id="enterChampion
 assert.ok(js.includes("let selected=champions[0]")&&js.includes("champions.map((p,i)=>card(p,i)),card(robot,9,true)"),'inner hall opens on Fischer and renders all nine grandmasters followed by the tenth robot');
 assert.ok(css.includes('.intro-lineup')&&css.includes('.intro-right')&&css.includes('grid-template-columns:repeat(10,minmax(0,1fr))'),'both reference screens and the ten-card one-row inner hall must be styled');
 assert.ok(builder.includes("'hall-of-champions.css'")&&builder.includes("'hall-of-champions.js'"),'web build must bundle both hall assets');
+assert.ok(builder.includes("'hall-reference.css'")&&builder.includes("'hall-responsive.css'"),'Android/web bundle must include both linked reference and responsive Hall stylesheets');
 assert.ok(sw.includes('./hall-of-champions.css')&&sw.includes('./hall-of-champions.js'),'offline service worker must precache hall assets');
 assert.ok(app.includes('window.RoyalChessStartLegend')&&app.includes('activeLegendProfile'),'selected legend must launch the existing chess arena with profile context');
 assert.ok(html.includes('legend-personality.js')&&html.includes('legend-personality.css'),'personality layer must load in the application');
