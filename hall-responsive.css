@@ -140,3 +140,109 @@
  .champions-intro .intro-footer .intro-plaque{min-height:32px}
  .champions-intro .intro-enter{min-height:34px}
 }
+
+/* GRAND GALLERY — replace flat cards with portrait pedestals and architectural depth. */
+.champions-intro .intro-lineup{
+  position:relative;isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 70%,#d9b45b18,transparent 55%),
+    linear-gradient(180deg,transparent 0 68%,#d6b15b12 68.2%,transparent 69%),
+    linear-gradient(90deg,transparent 0 3%,#d5b66b18 3.2% 3.6%,transparent 3.8% 96%,#d5b66b18 96.2% 96.6%,transparent 96.8%);
+}
+.champions-intro .intro-lineup:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 0%,#e5c77722,transparent 48%),
+    repeating-linear-gradient(90deg,transparent 0 9.5%,#d9b96d14 9.7% 10%,transparent 10.2% 19.5%);
+  border-top:1px solid #d9b96d55;
+}
+.champions-intro .intro-legend{
+  position:relative;isolation:isolate;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  padding:5px 3px 17px;overflow:visible;
+}
+.champions-intro .intro-legend:before{
+  content:"";position:absolute;z-index:-1;left:7%;right:7%;bottom:0;height:25%;
+  border:1px solid #d9b66b;border-top:3px solid #f0d58b;
+  background:linear-gradient(180deg,#d9bd7a 0%,#80602f 12%,#2c291c 25%,#8c6b36 72%,#d8b66c 100%);
+  clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);
+  box-shadow:0 10px 18px #000b;
+}
+.champions-intro .intro-portrait{
+  height:clamp(78px,20vh,205px);border:2px solid #e0c274;
+  border-radius:9px 9px 3px 3px;
+  background-size:500% 200%!important;
+  background-position:var(--portrait-position,0% 0%)!important;
+  box-shadow:0 0 0 3px #d9b96b20,0 8px 18px #000b;
+}
+.champions-intro .intro-legend b{position:relative;z-index:1;text-shadow:0 2px 6px #000}
+.champions-intro .intro-legend small{position:relative;z-index:1;text-shadow:0 2px 5px #000}
+.champions-intro .intro-robot{
+  border:2px solid #d95a45;border-radius:18px 18px 7px 7px;
+  background:
+    radial-gradient(ellipse at 50% 25%,#a63b31 0,transparent 54%),
+    linear-gradient(180deg,#321819,#120d0e 85%);
+  box-shadow:0 0 0 4px #d94d3d22,0 0 36px #e33e3155,0 16px 30px #000b;
+}
+.champions-intro .intro-robot-portrait{
+  background-size:500% 200%!important;
+  background-position:var(--portrait-position,100% 100%)!important;
+  background-repeat:no-repeat!important;
+  border:1px solid #ed7965;border-radius:10px;
+}
+.champions-hall .champions-arena{
+  position:relative;isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 15%,#f1d58b20,transparent 45%),
+    linear-gradient(90deg,transparent 0 3%,#d6b66b18 3.2% 3.8%,transparent 4% 96%,#d6b66b18 96.2% 96.8%,transparent 97%),
+    linear-gradient(180deg,#0b291d 0%,#17422d 58%,#07140e 100%);
+}
+.champions-hall .legend-champion-card,
+.champions-hall .legend-robot-card{
+  position:relative;isolation:isolate;
+  border:0;border-radius:0;background:transparent;
+  box-shadow:none;overflow:visible;
+  padding:5px 3px 17px;
+  transition:transform .2s,filter .2s;
+}
+.champions-hall .legend-champion-card:before{
+  content:"";position:absolute;z-index:-1;left:5%;right:5%;bottom:0;height:24%;
+  border:1px solid #d8b66b;border-top:3px solid #f1d68c;
+  border-radius:5px 5px 2px 2px;
+  background:linear-gradient(180deg,#e1c47d 0%,#98713a 12%,#35301f 25%,#8a6935 76%,#d9b66b 100%);
+  box-shadow:0 9px 16px #000a,inset 0 0 0 2px #f7e4a522;
+}
+.champions-hall .legend-champion-card:after{
+  content:"";position:absolute;z-index:-1;left:10%;right:10%;bottom:24%;height:2px;
+  background:linear-gradient(90deg,transparent,#f3d88e 18%,#f3d88e 82%,transparent);
+}
+.champions-hall .legend-champion-card[aria-pressed=true]{
+  border:0;background:transparent;box-shadow:none;filter:brightness(1.13);
+  transform:translateY(-5px);
+}
+.champions-hall .legend-champion-card[aria-pressed=true] .legend-portrait{
+  box-shadow:0 0 0 3px #f4d98a44,0 0 24px #e6c46a77,0 7px 18px #000b;
+}
+.champions-hall .legend-portrait{
+  border:2px solid #e0c274;border-radius:9px 9px 3px 3px;
+  background-size:500% 200%!important;
+  background-position:var(--portrait-position,0% 0%)!important;
+}
+.champions-hall .legend-card-name,.champions-hall .legend-card-en,.champions-hall .legend-card-style{
+  position:relative;z-index:1;text-shadow:0 2px 5px #000;
+}
+.champions-hall .legend-robot-card:before{
+  border-color:#ed7965;border-top-color:#ff9a7e;
+  background:linear-gradient(180deg,#f18b72 0%,#8c3029 15%,#2a1718 32%,#792c27 76%,#e86d57 100%);
+  box-shadow:0 0 20px #e7463b55,0 9px 18px #000b;
+}
+.champions-hall .legend-robot-card .legend-portrait{
+  border-color:#f0806b;
+  box-shadow:0 0 0 3px #df473522,0 0 26px #f0443566;
+}
+.champions-hall .legend-robot-card[aria-pressed=true]{filter:brightness(1.16);transform:translateY(-5px)}
+@media(max-width:700px){
+  .champions-intro .intro-legend{padding-bottom:13px}
+  .champions-intro .intro-legend:before{height:22%}
+  .champions-hall .legend-champion-card,.champions-hall .legend-robot-card{padding-bottom:14px}
+}
