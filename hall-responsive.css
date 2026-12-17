@@ -248,3 +248,63 @@
 }
 
 .champions-hall .legend-detail-portrait{background-size:cover,500% 200%!important;background-position:center 20%,var(--portrait-position,0% 0%)!important}
+
+/* PHONE-FIRST HALL REFINEMENT — portrait assets are local and never swapped after paint. */
+.champions-intro,.champions-hall{touch-action:pan-y}
+.champions-intro .intro-portrait,.champions-intro .intro-robot-portrait,
+.champions-hall .legend-portrait,.champions-hall .legend-detail-portrait{
+  background-image:var(--legend-portrait-sheet)!important;
+  background-repeat:no-repeat!important;
+  background-size:500% 200%!important;
+  background-position:var(--portrait-position,0% 0%)!important;
+}
+@media(max-width:700px) and (orientation:landscape){
+ .champions-intro .intro-frame{height:100dvh;min-height:0;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden;padding:4px 8px max(5px,env(safe-area-inset-bottom));gap:4px}
+ .champions-intro .intro-header{min-height:26px}
+ .champions-intro .intro-settings{width:30px;height:30px}
+ .champions-intro .intro-title{padding:3px 12px;width:min(390px,72%)}
+ .champions-intro .intro-title h1{font-size:clamp(17px,3.2vh,24px)}
+ .champions-intro .intro-title p{font-size:8px;margin:0}
+ .champions-intro .intro-lineup{grid-template-columns:minmax(0,5fr) minmax(76px,1fr) minmax(0,4fr);grid-template-rows:minmax(0,1fr);gap:4px}
+ .champions-intro .intro-left,.champions-intro .intro-right{display:grid;align-items:end;gap:3px}
+ .champions-intro .intro-portrait{height:clamp(42px,12vh,76px)}
+ .champions-intro .intro-legend{padding:2px 1px 3px;gap:2px}
+ .champions-intro .intro-legend b{font-size:clamp(6px,1.35vh,9px)}
+ .champions-intro .intro-robot{min-height:0;padding:4px 2px 5px;gap:2px}
+ .champions-intro .intro-robot-portrait{height:clamp(54px,18vh,110px);width:100%}
+ .champions-intro .intro-robot b{font-size:9px}
+ .champions-intro .intro-robot small{font-size:7px}
+ .champions-intro .intro-footer{grid-template-columns:minmax(80px,1fr) minmax(150px,1.4fr) minmax(80px,1fr);gap:4px}
+ .champions-intro .intro-plaque{min-height:34px;padding:2px 4px;border-radius:6px}
+ .champions-intro .intro-plaque b{font-size:7px}
+ .champions-intro .intro-enter{min-height:38px;font-size:12px;border-radius:7px}
+ .champions-hall .champions-shell{height:100dvh;min-height:0;padding:4px 7px max(5px,env(safe-area-inset-bottom));grid-template-rows:auto auto minmax(0,1fr);gap:4px}
+ .champions-hall .champions-topbar{min-height:28px;padding:0 2px 3px}
+ .champions-hall .champions-hero h1{font-size:18px}
+ .champions-hall .champions-ribbon{font-size:8px}
+ .champions-hall .champions-layout{grid-template-rows:minmax(0,1fr) auto;gap:5px}
+ .champions-hall .champions-arena{padding:5px;overflow-x:auto;overflow-y:hidden}
+ .champions-hall .champions-grid{display:flex!important;align-items:stretch;width:max-content!important;min-width:100%;height:100%;gap:5px!important;padding:2px 3px}
+ .champions-hall .legend-champion-card,.champions-hall .legend-robot-card{flex:0 0 clamp(66px,10.5vw,88px);height:100%;min-height:0;padding:3px 2px 4px;gap:2px}
+ .champions-hall .legend-portrait{height:clamp(50px,14vh,76px)!important;width:100%;max-width:none}
+ .champions-hall .legend-card-name{font-size:clamp(7px,1.3vh,9px)}
+ .champions-hall .legend-card-en,.champions-hall .legend-card-style{display:none}
+ .champions-hall .champion-detail{min-height:84px;max-height:22vh;grid-template-columns:64px minmax(0,1fr);gap:6px;padding:4px}
+ .champions-hall .legend-detail-portrait{height:70px!important;min-height:70px;width:64px;margin:0}
+ .champions-hall .legend-detail-copy{padding:1px 3px}
+ .champions-hall .legend-detail-copy h2{font-size:13px;margin:0}
+ .champions-hall .legend-detail-bio{font-size:8px;line-height:1.35;margin:2px 0}
+ .champions-hall .legend-detail-highlights{display:none}
+ .champions-hall .legend-detail-actions{display:flex;gap:4px;flex-wrap:nowrap}
+ .champions-hall .legend-detail-actions button{min-height:27px;padding:3px 7px;font-size:8px}
+}
+@media(max-width:700px) and (orientation:portrait){
+ .champions-intro .intro-frame{grid-template-rows:auto auto auto auto}
+ .champions-intro .intro-robot{order:0}
+ .champions-intro .intro-left{order:1}
+ .champions-intro .intro-right{order:2}
+ .champions-hall .champions-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(125px,auto))!important;display:grid!important;width:100%!important;min-width:0!important;height:auto;gap:6px!important}
+ .champions-hall .champions-arena{overflow:auto}
+ .champions-hall .legend-champion-card{min-height:125px}
+ .champions-hall .legend-portrait{height:72px!important}
+}
