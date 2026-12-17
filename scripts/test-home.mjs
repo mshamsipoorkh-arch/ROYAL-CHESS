@@ -122,6 +122,7 @@ const aboutCard=menu.indexOf('id="openAbout"'),settingsCard=menu.indexOf('id="se
 assert.ok(aboutCard>settingsCard && menu.includes('دربارهٔ بازی'), 'About the Game is the final card in the home menu');
 assert.ok(html.includes('id="aboutModal"') && html.includes('id="aboutContentFa"') && html.includes('id="aboutContentEn"'), 'About dialog provides Persian and English content');
 assert.ok(app.includes("$('openAbout').addEventListener('click',openAbout)") && app.includes("$('aboutClose').addEventListener('click',closeAbout)"), 'About dialog opens and closes from working controls');
+assert.ok(app.includes("const english=document.documentElement.lang==='en'"), 'About dialog selects its language from the active app language without an undeclared helper');
 assert.ok(app.includes("aboutModal:()=>document.getElementById('aboutClose')?.click()"), 'Android back closes the About dialog before leaving the screen');
 assert.ok(['chess.js 0.10.3','Stockfish.js 19.0.2','Stockfish.js 18.0.8','Armando Hernández Marroquín','Lichess','manoletre/chess-puzzles-1k'].every(v=>html.includes(v)), 'About dialog identifies the implemented third-party engines, rules, artwork and puzzle sources');
 assert.ok(build.includes("'CREDITS_AND_LICENSES.md'"), 'Credits and licences document is included in the offline web and Android bundle');
