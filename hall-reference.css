@@ -10,9 +10,9 @@
 .champions-hall .legend-portrait,
 .champions-hall .legend-detail-portrait,
 .champions-intro .intro-portrait{
-  background-image:var(--legend-portrait-sheet)!important;
-  background-size:500% 200%!important;
-  background-repeat:no-repeat!important;
+  background-image:var(--legend-portrait-image,var(--legend-portrait-sheet))!important;
+  background-size:cover,500% 200%!important;
+  background-repeat:no-repeat,no-repeat!important;
 }
 .champions-hall .legend-portrait i{display:none!important}
 @media(max-width:700px){
