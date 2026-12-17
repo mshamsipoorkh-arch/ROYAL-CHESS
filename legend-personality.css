@@ -1,6 +1,6 @@
 /* Grandmaster personality portrait companion */
 :root{--legend-portrait-sheet:url('./assets/legend-portraits.webp')}
-.legend-portrait,.legend-detail-portrait,.legend-companion-portrait{background-image:var(--legend-portrait-sheet);background-repeat:no-repeat;background-size:500% 200%;background-position:var(--portrait-position,0% 0%)}
+.legend-portrait,.legend-detail-portrait,.legend-companion-portrait{background-image:var(--legend-portrait-image,var(--legend-portrait-sheet));background-repeat:no-repeat;background-size:500% 200%;background-position:var(--portrait-position,0% 0%)}
 .legend-portrait i,.legend-detail-portrait>span{display:grid;place-items:center}.legend-portraits-ready .legend-portrait i,.legend-portraits-ready .legend-detail-portrait>span{display:none!important}
 .portrait-fischer{--portrait-position:0% 0%}.portrait-kasparov{--portrait-position:25% 0%}.portrait-tal{--portrait-position:50% 0%}.portrait-karpov{--portrait-position:75% 0%}.portrait-capablanca{--portrait-position:100% 0%}
 .portrait-alekhine{--portrait-position:0% 100%}.portrait-anand{--portrait-position:25% 100%}.portrait-carlsen{--portrait-position:50% 100%}.portrait-polgar{--portrait-position:75% 100%}.portrait-angry-robot{--portrait-position:100% 100%}
@@ -15,3 +15,15 @@
 .legend-companion.is-speaking{border-color:#e6c978;box-shadow:0 0 0 2px #d5b66b20,0 8px 24px #0004}
 .legend-companion.portrait-ready .legend-companion-portrait{background-color:transparent}
 @media(max-width:520px){.legend-companion{gap:9px;padding:8px 9px;margin-bottom:9px}.legend-companion-portrait{flex-basis:64px;width:64px;height:64px}.legend-companion-copy p{font-size:10px}}
+
+/* Independent historical portraits first; bundled atlas remains the guaranteed offline fallback. */
+.portrait-fischer{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Bobby_Fischer_1966_portrait.jpg"),var(--legend-portrait-sheet)}
+.portrait-kasparov{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Garry_Kasparov_European_Union_2023_(cropped).jpg"),var(--legend-portrait-sheet)}
+.portrait-tal{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Mikhail_Tal_1962.jpg"),var(--legend-portrait-sheet)}
+.portrait-karpov{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Anatoly_Karpov_2017.jpg"),var(--legend-portrait-sheet)}
+.portrait-capablanca{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Jos%C3%A9_Ra%C3%BAl_Capablanca_1931.jpg"),var(--legend-portrait-sheet)}
+.portrait-alekhine{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Alexandre_Alekhine_01.jpg"),var(--legend-portrait-sheet)}
+.portrait-anand{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Viswanathan_Anand_(2016)_(cropped).jpeg"),var(--legend-portrait-sheet)}
+.portrait-carlsen{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Magnus_Carlsen_in_2025.jpg"),var(--legend-portrait-sheet)}
+.portrait-polgar{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Judit_Polgar.jpg"),var(--legend-portrait-sheet)}
+.portrait-angry-robot{--legend-portrait-image:linear-gradient(transparent,transparent),var(--legend-portrait-sheet)}
