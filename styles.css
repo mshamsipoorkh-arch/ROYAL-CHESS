@@ -1161,3 +1161,16 @@ body.royal-emerald .home-card:focus-visible,body.royal-emerald .landing-header .
 .profile-skill-section-title{margin:14px 0 2px;color:#526357;font-size:12px;font-weight:800}
 .profile-skill-evidence{background:#f8f8f3}
 .profile-skill-evidence .profile-skill-track i{background:linear-gradient(90deg,#9a7441,#c8a75e)}
+
+.about-dialog{width:min(760px,100%);max-height:88dvh;text-align:right}
+.about-dialog h2{margin:8px 0 16px;color:#b18a43;font-size:23px}
+.about-dialog h3{margin:24px 0 10px;padding-bottom:8px;border-bottom:1px solid #d9c99e;color:#765c2c;font-size:15px}
+.about-dialog p{font-size:13px;line-height:2.15;text-align:justify;color:#435348}
+.about-dialog .about-sources{margin:0;padding-inline-start:22px;text-align:right;color:#536456;font-size:12px;line-height:2.1}
+.about-dialog .about-sources li{margin:0 0 10px;padding-inline-start:3px}
+.about-dialog .about-sources a{color:#8b692d;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.about-dialog .about-note{margin-top:20px;padding:13px 15px;border:1px solid #c9b57d66;border-radius:12px;background:#f5f0e2;color:#685936;font-size:11px}
+.about-home-card .home-card-icon{font:24px Georgia}
+html[lang="en"] .about-dialog{text-align:left}
+html[lang="en"] .about-dialog .about-sources{text-align:left}
+html[lang="en"] .about-dialog p{text-align:left}
