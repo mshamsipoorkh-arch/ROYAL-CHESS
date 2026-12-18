@@ -15,7 +15,7 @@ const personalityCss=await readFile(new URL('../legend-personality.css',import.m
 const portraitSheet=await readFile(new URL('../assets/legend-portraits.webp',import.meta.url));
 assert.ok(portraitSheet.length>5000&&portraitSheet.subarray(0,4).toString('ascii')==='RIFF'&&portraitSheet.subarray(8,12).toString('ascii')==='WEBP','the ten-character offline WebP portrait atlas must be present');
 for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','anand','carlsen','polgar']){
-  assert.ok(personalityCss.includes('.portrait-'+id+'{--portrait-position:')&&personalityCss.includes('.portrait-'+id+'{--legend-portrait-image:url('),'each grandmaster must have an independent Wikimedia portrait plus an offline atlas fallback: '+id);
+  assert.ok(personalityCss.includes('.portrait-'+id+'{--portrait-position:')&&personalityCss.includes('legend-remote-'+id+'-ready')&&personality.includes('portraitSources'),'each grandmaster portrait must wait for full remote image load and retain an offline atlas fallback: '+id);
 }
 assert.ok(html.includes('id="openChampionsHall"'),'home screen must expose Hall of Champions');
 assert.ok(html.indexOf('id="openBluetoothDuel"')<html.indexOf('id="openChampionsHall"')&&html.indexOf('id="openChampionsHall"')<html.indexOf('id="openAcademy"'),'Hall card must sit between Bluetooth duel and Academy');
@@ -62,7 +62,7 @@ assert.ok(referenceJs.includes('ArrowLeft')&&referenceJs.includes('ArrowRight')&
 assert.ok(portraitSheet.subarray(0,4).toString('ascii')==='RIFF'&&portraitSheet.subarray(8,12).toString('ascii')==='WEBP','offline portrait atlas must be a valid WebP asset');
 
 for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','anand','carlsen','polgar']){
-  assert.ok(personalityCss.includes('.portrait-'+id+'{--portrait-position:')&&personalityCss.includes('.portrait-'+id+'{--legend-portrait-image:url('),'detail portrait maps both its source image and offline crop: '+id);
+  assert.ok(personalityCss.includes('.portrait-'+id+'{--portrait-position:')&&personalityCss.includes('legend-remote-'+id+'-ready'),'detail portrait has a fully-loaded remote image gate and offline fallback: '+id);
 }
 
 
