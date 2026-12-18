@@ -15,6 +15,9 @@ for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', '
   await cp(join(root, file), join(out, file));
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
+const legendPolicy=join(root,'training/models/legend-policy.json');
+if(!existsSync(legendPolicy))throw new Error('Nine-grandmaster imitation model missing; run npm run prepare:legend-training before packaging.');
+await mkdir(join(out,'training/models'),{recursive:true});await cp(legendPolicy,join(out,'training/models/legend-policy.json'));
 await cp(join(root, 'puzzles'), join(out, 'puzzles'), { recursive: true });
 await cp(join(root, 'academy'), join(out, 'academy'), { recursive: true });
 await cp(join(root, 'academy-standalone'), join(out, 'academy-standalone'), { recursive: true });
