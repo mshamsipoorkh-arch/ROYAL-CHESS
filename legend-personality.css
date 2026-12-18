@@ -16,14 +16,18 @@
 .legend-companion.portrait-ready .legend-companion-portrait{background-color:transparent}
 @media(max-width:520px){.legend-companion{gap:9px;padding:8px 9px;margin-bottom:9px}.legend-companion-portrait{flex-basis:64px;width:64px;height:64px}.legend-companion-copy p{font-size:10px}}
 
-/* Independent historical portraits first; bundled atlas remains the guaranteed offline fallback. */
-.portrait-fischer{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Bobby_Fischer_1966_portrait.jpg"),var(--legend-portrait-sheet)}
-.portrait-kasparov{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Garry_Kasparov_European_Union_2023_(cropped).jpg"),var(--legend-portrait-sheet)}
-.portrait-tal{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Mikhail_Tal_1962.jpg"),var(--legend-portrait-sheet)}
-.portrait-karpov{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Anatoly_Karpov_2017.jpg"),var(--legend-portrait-sheet)}
-.portrait-capablanca{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Jos%C3%A9_Ra%C3%BAl_Capablanca_1931.jpg"),var(--legend-portrait-sheet)}
-.portrait-alekhine{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Alexandre_Alekhine_01.jpg"),var(--legend-portrait-sheet)}
-.portrait-anand{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Viswanathan_Anand_(2016)_(cropped).jpeg"),var(--legend-portrait-sheet)}
-.portrait-carlsen{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Magnus_Carlsen_in_2025.jpg"),var(--legend-portrait-sheet)}
-.portrait-polgar{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Judit_Polgar.jpg"),var(--legend-portrait-sheet)}
-.portrait-angry-robot{--legend-portrait-image:linear-gradient(transparent,transparent),var(--legend-portrait-sheet)}
+/* Portraits remain on the bundled atlas until each remote file has fully decoded.
+   This prevents late-loading or failed Wikimedia images from flashing into the frames. */
+.portrait-fischer,.portrait-kasparov,.portrait-tal,.portrait-karpov,.portrait-capablanca,
+.portrait-alekhine,.portrait-anand,.portrait-carlsen,.portrait-polgar,.portrait-angry-robot{
+  --legend-portrait-image:var(--legend-portrait-sheet);
+}
+html.legend-remote-fischer-ready .portrait-fischer{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Bobby_Fischer_1966_portrait.jpg"),var(--legend-portrait-sheet)}
+html.legend-remote-kasparov-ready .portrait-kasparov{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Garry_Kasparov_European_Union_2023_(cropped).jpg"),var(--legend-portrait-sheet)}
+html.legend-remote-tal-ready .portrait-tal{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Mikhail_Tal_1962.jpg"),var(--legend-portrait-sheet)}
+html.legend-remote-karpov-ready .portrait-karpov{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Anatoly_Karpov_2017.jpg"),var(--legend-portrait-sheet)}
+html.legend-remote-capablanca-ready .portrait-capablanca{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Jos%C3%A9_Ra%C3%BAl_Capablanca_1931.jpg"),var(--legend-portrait-sheet)}
+html.legend-remote-alekhine-ready .portrait-alekhine{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Alexandre_Alekhine_01.jpg"),var(--legend-portrait-sheet)}
+html.legend-remote-anand-ready .portrait-anand{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Viswanathan_Anand_(2016)_(cropped).jpeg"),var(--legend-portrait-sheet)}
+html.legend-remote-carlsen-ready .portrait-carlsen{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Magnus_Carlsen_in_2025.jpg"),var(--legend-portrait-sheet)}
+html.legend-remote-polgar-ready .portrait-polgar{--legend-portrait-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Judit_Polgar.jpg"),var(--legend-portrait-sheet)}
