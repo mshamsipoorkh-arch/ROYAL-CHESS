@@ -17,25 +17,6 @@
   const $=id=>document.getElementById(id);
   const pieceValue={p:1,n:3,b:3,r:5,q:9,k:0};
   function loadPortraitSheet(){if(portraitUrl)return Promise.resolve(true);return new Promise(resolve=>{const img=new Image();img.onload=()=>{portraitUrl='./assets/legend-portraits.svg';document.documentElement.classList.add('legend-portraits-ready');resolve(true);};img.onerror=()=>resolve(false);img.src='./assets/legend-portraits.svg';});}
-  const portraitSources={
-    fischer:'https://commons.wikimedia.org/wiki/Special:FilePath/Bobby_Fischer_1966_portrait.jpg',
-    kasparov:'https://commons.wikimedia.org/wiki/Special:FilePath/Garry_Kasparov_European_Union_2023_(cropped).jpg',
-    tal:'https://commons.wikimedia.org/wiki/Special:FilePath/Mikhail_Tal_1962.jpg',
-    karpov:'https://commons.wikimedia.org/wiki/Special:FilePath/Anatoly_Karpov_2017.jpg',
-    capablanca:'https://commons.wikimedia.org/wiki/Special:FilePath/Jos%C3%A9_Ra%C3%BAl_Capablanca_1931.jpg',
-    alekhine:'https://commons.wikimedia.org/wiki/Special:FilePath/Alexandre_Alekhine_01.jpg',
-    anand:'https://commons.wikimedia.org/wiki/Special:FilePath/Viswanathan_Anand_(2016)_(cropped).jpeg',
-    carlsen:'https://commons.wikimedia.org/wiki/Special:FilePath/Magnus_Carlsen_in_2025.jpg',
-    polgar:'https://commons.wikimedia.org/wiki/Special:FilePath/Judit_Polgar.jpg'
-  };
-  function preloadPortraits(){
-    for(const [id,src] of Object.entries(portraitSources)){
-      const img=new Image();
-      img.onload=()=>document.documentElement.classList.add('legend-remote-'+id+'-ready');
-      img.onerror=()=>{};
-      img.src=src;
-    }
-  }
   function material(chess,color){
     return chess.board().flat().reduce((sum,p)=>sum+(p&&p.color===color?(pieceValue[p.type]||0):0),0);
   }
@@ -203,6 +184,5 @@
   }
   window.addEventListener('popstate',()=>{if(!document.body.classList.contains('arena-active')&&active)clearCompanion();});
   loadPortraitSheet();
-  preloadPortraits();
   window.RoyalChessLegendPersonality={setProfile,clear:clearCompanion};
 })();
