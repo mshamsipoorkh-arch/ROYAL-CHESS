@@ -46,6 +46,8 @@ jobs:
           test -s sw.js
           test -s engine/stockfish-loader.js
           test -s assets/icon.svg
+      - name: Fetch and train all nine grandmaster imitation profiles
+        run: npm run prepare:legend-training
       - name: Build offline web bundle
         run: npm run build:web
       - name: Verify bundled offline assets
