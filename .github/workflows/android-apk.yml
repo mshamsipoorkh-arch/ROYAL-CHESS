@@ -48,6 +48,11 @@ jobs:
         run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Run project regression checks
+        run: |
+          npm run test:home
+          npm run test:academy
+          npm run test:engine
       - name: Build local-first web bundle
         run: npm run build:web
       - name: Generate Android project
@@ -123,6 +128,15 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
+      - name: Verify APK signature, package metadata and Android compatibility
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | tee /tmp/apk-badging.txt
+          grep -q "package: name='com.royalchess.app'" /tmp/apk-badging.txt
+          grep -q "sdkVersion:" /tmp/apk-badging.txt
+          sha256sum "$APK"
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
