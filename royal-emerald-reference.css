@@ -449,3 +449,12 @@ body.royal-emerald .academy-result{padding:12px;border:1px solid #d6b66c;border-
   }
   body.royal-emerald .home-menu.royal-main-menu .royal-action:before{border-color:#e4c47766!important}
 }
+
+
+/* Mobile palace artwork: preserve its portrait composition without stretching. */
+@media (orientation:portrait){
+  body.royal-emerald .royal-home-stage{
+    background-position:center center,center center!important;
+    background-size:cover!important;
+  }
+}
