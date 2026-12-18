@@ -13,7 +13,8 @@
     polgar:{style:'attack',voice:['با جسارت بازی کن، اما محاسبه را فراموش نکن.','شاه حریف را وادار به پاسخ‌گویی کن.','ابتکار عمل را با حرکت‌های فعال حفظ کن.']},
     'angry-robot':{style:'perfect',voice:['محاسبه کامل شد. خطای بعدی را پیدا می‌کنم.','هیچ حرکت بی‌دلیلی از صفحه عبور نمی‌کند.','تحلیل ادامه دارد؛ تسلیم نمی‌شوم.']}
   };
-  let active=null, portraitUrl='', pendingOpponentReaction=false, observer=null, lastHistory='';
+  let active=null, portraitUrl='', pendingOpponentReaction=false, observer=null, lastHistory='', imitationModel=null, imitationLoad=null;
+const portraitSources={fischer:'https://commons.wikimedia.org/wiki/Special:FilePath/Bobby_Fischer_1966_portrait.jpg',kasparov:'https://commons.wikimedia.org/wiki/Special:FilePath/Garry_Kasparov_European_Union_2023_(cropped).jpg',tal:'https://commons.wikimedia.org/wiki/Special:FilePath/Mikhail_Tal_1962.jpg',karpov:'https://commons.wikimedia.org/wiki/Special:FilePath/Anatoly_Karpov_2017.jpg',capablanca:'https://commons.wikimedia.org/wiki/Special:FilePath/Jos%C3%A9_Ra%C3%BAl_Capablanca_1931.jpg',alekhine:'https://commons.wikimedia.org/wiki/Special:FilePath/Alexandre_Alekhine_01.jpg',anand:'https://commons.wikimedia.org/wiki/Special:FilePath/Viswanathan_Anand_(2016)_(cropped).jpeg',carlsen:'https://commons.wikimedia.org/wiki/Special:FilePath/Magnus_Carlsen_in_2025.jpg',polgar:'https://commons.wikimedia.org/wiki/Special:FilePath/Judit_Polgar.jpg'};
   const $=id=>document.getElementById(id);
   const pieceValue={p:1,n:3,b:3,r:5,q:9,k:0};
   let portraitLoadPromise=null;
@@ -75,13 +76,15 @@
       default: return 0;
     }
   }
-  function chooseMove(fen,candidates,style){
+  function imitationBonus(fen,uci,id){const data=imitationModel?.profiles?.[id];if(!data)return 0;const key=String(fen||'').split(' ').slice(0,4).join(' '),moves=data.positions?.[key],count=Number(moves?.[uci]||0);if(!count)return 0;const total=Object.values(moves).reduce((s,n)=>s+Number(n||0),0)||1;return .35+Math.min(.9,Math.log1p(count)*.22)+Math.min(.25,count/total);}
+async function loadImitationModel(){if(imitationModel)return imitationModel;if(imitationLoad)return imitationLoad;imitationLoad=fetch('./training/models/legend-policy.json',{cache:'force-cache'}).then(r=>r.ok?r.json():null).then(d=>(imitationModel=d,d)).catch(()=>null);return imitationLoad;}
+function chooseMove(fen,candidates,style,profileId){
     if(!candidates.length)return '';
     const valid=candidates.filter(c=>c.uci&&c.uci!=='(none)'&&Number.isFinite(c.score));
     if(valid.length<2||style==='perfect')return (valid.sort((a,b)=>b.score-a.score)[0]||candidates[0]).uci;
     const best=Math.max(...valid.map(c=>c.score));
     const pool=valid.filter(c=>c.score>=best-95);
-    return pool.map(c=>({uci:c.uci,rank:c.score/100+styleBonus(style,moveFeatures(fen,c.uci))}))
+    return pool.map(c=>({uci:c.uci,rank:c.score/100+styleBonus(style,moveFeatures(fen,c.uci))+imitationBonus(fen,c.uci,profileId)}))
       .sort((a,b)=>b.rank-a.rank)[0]?.uci||valid[0].uci;
   }
   const NativeWorker=window.Worker;
@@ -121,7 +124,7 @@
           if(data.startsWith('bestmove ')&&active){
             const original=(data.match(/^bestmove (\S+)/)||[])[1];
             const profile=profiles[active.id];
-            const selected=chooseMove(fen,[...candidates.values()],profile?.style||'precision')||original;
+            const selected=chooseMove(fen,[...candidates.values()],profile?.style||'precision',active.id)||original;
             if(selected&&selected!==original)data=data.replace(/^bestmove \S+/, 'bestmove '+selected);
             pendingOpponentReaction=true;
             window.setTimeout(()=>{if(active&&pendingOpponentReaction)showComment(active,'opponent');},220);
@@ -189,6 +192,7 @@
   if(typeof originalStart==='function'){
     window.RoyalChessStartLegend=async profile=>{
       setProfile(profile);
+      await loadImitationModel();
       await originalStart(profile);
       mountCompanion(profile);
     };
@@ -206,3 +210,5 @@
   loadPortraitSheet();
   window.RoyalChessLegendPersonality={setProfile,clear:clearCompanion};
 })();
+
+window.RoyalChessLegendPersonalityStatus=()=>({active:active?.id||null,imitationModelLoaded:!!imitationModel,trainedProfiles:Object.keys(imitationModel?.profiles||{})});
