@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "objective": "maximum_competitive_strength_with_historical_style",
+  "objective": "supervised imitation of each grandmaster's recorded moves, constrained by Stockfish 19 legal candidate set",
   "policy": {
     "engine": "Stockfish 19",
     "candidate_source": "legal Stockfish MultiPV candidates",
-    "selection": "engine-score-first with learned-policy reranking",
+    "selection": "historical-position move-frequency policy plus engine-score constrained reranking",
     "max_allowed_centipawn_loss": 35,
     "style_strength_default": 0.25,
     "style_strength_range": [
@@ -25,7 +25,13 @@
         "Fischer, Robert J.",
         "Fischer, Bobby"
       ],
-      "status": "pilot"
+      "status": "source-configured",
+      "source": {
+        "provider": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/files/players/Fischer.zip",
+        "archive": "Fischer.zip",
+        "listed_games": 827
+      }
     },
     {
       "id": "kasparov",
@@ -36,7 +42,13 @@
         "Kasparov, Garry",
         "Kasparov, Garry Kimovich"
       ],
-      "status": "planned"
+      "status": "source-configured",
+      "source": {
+        "provider": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/files/players/Kasparov.zip",
+        "archive": "Kasparov.zip",
+        "listed_games": 2128
+      }
     },
     {
       "id": "tal",
@@ -47,7 +59,13 @@
         "Tal, Mikhail",
         "Tal, Mihail"
       ],
-      "status": "planned"
+      "status": "source-configured",
+      "source": {
+        "provider": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/files/players/Tal.zip",
+        "archive": "Tal.zip",
+        "listed_games": 2431
+      }
     },
     {
       "id": "karpov",
@@ -58,7 +76,13 @@
         "Karpov, Anatoly",
         "Karpov, Anatoli"
       ],
-      "status": "planned"
+      "status": "source-configured",
+      "source": {
+        "provider": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/files/players/Karpov.zip",
+        "archive": "Karpov.zip",
+        "listed_games": 3529
+      }
     },
     {
       "id": "capablanca",
@@ -70,7 +94,13 @@
         "Capablanca, José Raúl",
         "Capablanca, Jose Raul"
       ],
-      "status": "planned"
+      "status": "source-configured",
+      "source": {
+        "provider": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/files/players/Capablanca.zip",
+        "archive": "Capablanca.zip",
+        "listed_games": 597
+      }
     },
     {
       "id": "alekhine",
@@ -81,7 +111,13 @@
         "Alekhine, Alexander",
         "Alekhine, Aleksandr"
       ],
-      "status": "planned"
+      "status": "source-configured",
+      "source": {
+        "provider": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/files/players/Alekhine.zip",
+        "archive": "Alekhine.zip",
+        "listed_games": 1661
+      }
     },
     {
       "id": "anand",
@@ -92,7 +128,13 @@
         "Anand, Viswanathan",
         "Anand, Vishy"
       ],
-      "status": "planned"
+      "status": "source-configured",
+      "source": {
+        "provider": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/files/players/Anand.zip",
+        "archive": "Anand.zip",
+        "listed_games": 4204
+      }
     },
     {
       "id": "carlsen",
@@ -101,7 +143,13 @@
         "Magnus Carlsen",
         "Carlsen, Magnus"
       ],
-      "status": "planned"
+      "status": "source-configured",
+      "source": {
+        "provider": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/files/players/Carlsen.zip",
+        "archive": "Carlsen.zip",
+        "listed_games": 6615
+      }
     },
     {
       "id": "polgar",
@@ -112,7 +160,13 @@
         "Polgar, Judit",
         "Polgár, Judit"
       ],
-      "status": "planned"
+      "status": "source-configured",
+      "source": {
+        "provider": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/files/players/PolgarJ.zip",
+        "archive": "PolgarJ.zip",
+        "listed_games": 1825
+      }
     }
   ]
 }
