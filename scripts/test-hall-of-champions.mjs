@@ -16,7 +16,7 @@ for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','an
  assert.ok(personality.includes('.portrait-'+id+'{--portrait-position:'),'missing designed portrait '+id);
  assert.ok(js.includes("id:'"+id+"'"),'missing champion '+id);
 }
-assert.ok(personality.includes("url('./assets/legend-portraits.svg')")&&!/https?:\\/\\//i.test(personality));
+assert.ok(personality.includes("url('./assets/legend-portraits.svg')")&&!personality.includes('https://')&&!personality.includes('http://'));
 assert.ok(portraits.includes('<svg')&&portraits.includes('FISCHER')&&portraits.includes('ANGRY ROBOT'));
 assert.equal(manifest.orientation,'portrait');
 assert.ok(workflow.includes('SCREEN_ORIENTATION_PORTRAIT')&&!workflow.includes('setLandscape'));
