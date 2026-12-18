@@ -1,0 +1,33 @@
+name: Academy Chromium Stockfish Worker Smoke Test
+
+on:
+  push:
+    branches: ['fix/**', 'feature/**']
+  pull_request:
+    branches: [main, 'feature/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Validate Academy assets and curriculum
+        run: npm run test:academy-standalone
+      - name: Build exact offline browser bundle
+        run: npm run build:web
+      - name: Install virtual display
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+      - name: Test Stockfish 18 inside real Chromium Web Worker
+        run: npm run test:academy-browser

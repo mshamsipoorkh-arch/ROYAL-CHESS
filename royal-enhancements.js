@@ -18,17 +18,24 @@
     const node = document.querySelector(selector);
     if (node) html ? node.innerHTML = value : node.textContent = value;
   };
+  // Keep localization aligned with the five home cards in index.html.
   const homeFa = [
-    ['بازی با هوش مصنوعی','حریف هوشمند · قدرت ۱ تا ۱۰۰'],['بازی آنلاین','رقابت با بازیکنان سراسر جهان'],
-    ['دوئل بلوتوث','بازی دونفره، بدون اینترنت'],['تورنمنت','مسابقات و رقابت‌های رسمی'],
-    ['معماهای شطرنجی','معماهای تاکتیکی منتخب و معتبر'],['سوابق و تحلیل بازی‌ها','مرور مسابقات و گزارش عملکرد'],
-    ['پروفایل و دستاوردها','کارنامه، پیروزی‌ها و نشان‌ها'],['تنظیمات','صفحه، مهره‌ها، پوسته، موسیقی و زبان']
+    ['بازی با هوش مصنوعی','حریف هوشمند · قدرت ۱ تا ۱۰۰'],
+    ['دوئل بلوتوث','بازی دونفرهٔ آفلاین با دو گوشی'],
+    ['تالار مشاهیر','۹ استاد بزرگ جهان · ربات خشمگین'],
+    ['آکادمی شطرنج','آموزش تاکتیک‌ها · معماهای واقعی · پیشرفت شخصی'],
+    ['سوابق بازی‌ها و تحلیل','مرور بازی‌های ذخیره‌شده و تحلیل حرکت‌ها'],
+    ['تنظیمات','قدرت حریف، صفحه، مهره‌ها، صدا و زبان'],
+    ['دربارهٔ بازی','داستان شکل‌گیری، سپاسگزاری و منابع']
   ];
   const homeEn = [
-    ['Play against AI','Smart opponent · strength 1–100'],['Online play','Compete with players worldwide'],
-    ['Bluetooth duel','Two players · no internet'],['Tournaments','Official competitions and events'],
-    ['Chess puzzles','Curated, high-quality tactical puzzles'],['Game history & analysis','Review games and performance'],
-    ['Profile & achievements','Your record, victories and awards'],['Settings','Board, pieces, theme, music and language']
+    ['Play against AI','Smart opponent · strength 1–100'],
+    ['Bluetooth duel','Offline two-player match between phones'],
+    ['Hall of Champions','Nine grandmasters · the Angry Robot'],
+    ['Chess Academy','Tactical lessons · real puzzles · personal progress'],
+    ['Game history & analysis','Review saved games and move analysis'],
+    ['Settings','Opponent strength, board, pieces, sound and language'],
+    ['About the Game','The story, acknowledgements and sources']
   ];
   function applyLanguage(lang) {
     currentLanguage=lang==='en'?'en':'fa';
@@ -36,6 +43,8 @@
     document.documentElement.lang=currentLanguage;
     document.documentElement.dir=isEnglish()?'ltr':'rtl';
     document.body.dir=isEnglish()?'ltr':'rtl';
+    if($('aboutContentFa'))$('aboutContentFa').hidden=isEnglish();
+    if($('aboutContentEn'))$('aboutContentEn').hidden=!isEnglish();
     if($('languageSelect'))$('languageSelect').value=currentLanguage;
     document.querySelectorAll('.home-card-copy').forEach((node,i)=>{
       const pair=(isEnglish()?homeEn:homeFa)[i];if(!pair)return;
@@ -57,7 +66,7 @@
       const dl=$('darkMode')?.closest('label');if(dl){dl.querySelector('b').textContent='Dark mode';dl.querySelector('small').textContent='A darker arena theme';}
       const sl=$('saveSettings')?.closest('label');if(sl){sl.querySelector('b').textContent='Save preferences';sl.querySelector('small').textContent='Keep settings on this device';}
       const vl=$('musicVolume')?.closest('label');if(vl){vl.querySelector('span').textContent='Music volume';vl.querySelector('small').textContent='Tap once to start playback.';}
-      if($('musicTrack')?.previousElementSibling)$('musicTrack').previousElementSibling.textContent='Choose a piece';
+      if($('musicTrack')?.previousElementSibling)$('musicTrack').previousElementSibling.textContent='Music source';
       const turnText=$('turnLabel')?.textContent||'';setNodeText('#turnLabel',turnText.includes('سیاه')?'Black to move':'White to move');
       setNodeText('#newGame','↻ New game',true);setNodeText('#undoMove','↶ Undo');setNodeText('#flipBoard','⇅ Flip board');setNodeText('#openAnalysis','✦ Analyze game');
       setNodeText('#backToHome','‹ <span>Home</span>',true);setNodeText('#analysisTitle','Game analysis');
@@ -67,8 +76,8 @@
       setNodeText('.arena-bottom-note','✦ Every move is checked against the rules of chess. <b class="creator-credit">Game created by Meysam Shamsipoor</b>',true);
       if($('puzzleDifficulty'))[...$('puzzleDifficulty').options].forEach((o,i)=>o.textContent=['Curated','Under 1600','1600–1999','2000+','All puzzles'][i]||o.textContent);
       if($('musicTrack'))[...$('musicTrack').options].forEach(o=>{const names={user:'My own music',moonlight:'Moonlight Sonata · Beethoven',bach:'Prelude in C · Bach',mozart:'Eine kleine Nachtmusik · Mozart',pachelbel:'Canon in D · Pachelbel'};if(names[o.value])o.textContent=names[o.value];});
-      if($('boardStyle'))[...$('boardStyle').options].forEach((o,i)=>o.textContent=['Marble & ivory','Royal emerald','Royal midnight'][i]||o.textContent);
-      if($('pieceStyle'))[...$('pieceStyle').options].forEach((o,i)=>o.textContent=['Classic','Soft & light','Dramatic contrast'][i]||o.textContent);
+      if($('boardStyle')){const names={classic:'Ivory & dark wood',emerald:'Royal emerald',midnight:'Royal midnight',walnut:'Classic walnut',marble:'White marble',sapphire:'Sapphire blue',ruby:'Ruby red',amethyst:'Amethyst violet',obsidian:'Obsidian & gold'};[...$('boardStyle').options].forEach(o=>{if(names[o.value])o.textContent=names[o.value];});}
+      if($('pieceStyle')){const names={'classic-staunton':'Classic Staunton','royal-gold':'Royal gold','ivory-marble':'Ivory marble',obsidian:'Obsidian',neon:'Futuristic neon',glass:'Crystal glass',unicode:'Minimal symbols'};[...$('pieceStyle').options].forEach(o=>{if(names[o.value])o.textContent=names[o.value];});}
       if($('difficulty'))[...$('difficulty').options].forEach(o=>{const m=o.textContent.match(/(\d+)/);if(m)o.textContent='Level '+m[1]+' · '+(Number(m[1])<=10?'Beginner':Number(m[1])<=30?'Novice':Number(m[1])<=50?'Intermediate':Number(m[1])<=70?'Advanced':Number(m[1])<=90?'Expert':'Grandmaster');});
     }else{
       setNodeText('.home-intro h1','به تالار <em>سلطنتی</em> خوش آمدید',true);setNodeText('.home-intro p','هر حرکت، آغاز یک افسانه است.');
@@ -85,7 +94,7 @@
       const dl=$('darkMode')?.closest('label');if(dl){dl.querySelector('b').textContent='حالت تاریک';dl.querySelector('small').textContent='پوستهٔ تیره برای محیط بازی';}
       const sl=$('saveSettings')?.closest('label');if(sl){sl.querySelector('b').textContent='ذخیره تنظیمات';sl.querySelector('small').textContent='تنظیمات روی همین دستگاه نگهداری می‌شود.';}
       const vl=$('musicVolume')?.closest('label');if(vl){vl.querySelector('span').textContent='بلندی موسیقی';vl.querySelector('small').textContent='برای شروع پخش، یک بار لمس کنید.';}
-      if($('musicTrack')?.previousElementSibling)$('musicTrack').previousElementSibling.textContent='انتخاب قطعه';
+      if($('musicTrack')?.previousElementSibling)$('musicTrack').previousElementSibling.textContent='منبع موسیقی';
       const turnText=$('turnLabel')?.textContent||'';setNodeText('#turnLabel',turnText.includes('سیاه')?'نوبت سیاه':'نوبت سفید');
       setNodeText('#newGame','<span>↻</span> بازی تازه',true);setNodeText('#undoMove','<span>↶</span> بازگشت',true);
       setNodeText('#flipBoard','<span>⇅</span> چرخش',true);setNodeText('#openAnalysis','<span>✦</span> تحلیل بازی',true);
@@ -97,8 +106,9 @@
       setNodeText('.arena-bottom-note','✦ هر حرکت با قوانین کامل شطرنج بررسی می‌شود. <b class="creator-credit">سازنده‌ی بازی: میثم شمسی‌پور</b>',true);
       if($('puzzleDifficulty'))[...$('puzzleDifficulty').options].forEach((o,i)=>o.textContent=['منتخب و معتبر','زیر ۱۶۰۰','۱۶۰۰ تا ۱۹۹۹','۲۰۰۰ به بالا','همه معماها'][i]||o.textContent);
       if($('musicTrack'))[...$('musicTrack').options].forEach(o=>{const names={user:'موسیقی دلخواه من',moonlight:'سونات مهتاب · بتهوون',bach:'پیش‌درآمد دو ماژور · باخ',mozart:'یک موسیقی کوچک شبانه · موتسارت',pachelbel:'کانن در ر ماژور · پاخلبل'};if(names[o.value])o.textContent=names[o.value];});
-      if($('boardStyle'))[...$('boardStyle').options].forEach((o,i)=>o.textContent=['مرمر و عاج','زمردی سلطنتی','شبِ سلطنتی'][i]||o.textContent);
-      if($('pieceStyle'))[...$('pieceStyle').options].forEach((o,i)=>o.textContent=['کلاسیک','نرم و روشن','کنتراست دراماتیک'][i]||o.textContent);
+      if($('boardStyle')){const names={classic:'کلاسیک · عاج و چوب تیره',emerald:'زمردی سلطنتی',midnight:'شبِ سلطنتی',walnut:'گردویی کلاسیک',marble:'مرمر سفید و خاکستری',sapphire:'یاقوت کبود',ruby:'یاقوت سرخ',amethyst:'آمتیست بنفش',obsidian:'ابسیدین و طلایی'};[...$('boardStyle').options].forEach(o=>{if(names[o.value])o.textContent=names[o.value];});}
+      if($('pieceStyle')){const names={'classic-staunton':'استاونتون کلاسیک','royal-gold':'طلایی سلطنتی','ivory-marble':'مرمر و عاج',obsidian:'ابسیدین تیره',neon:'نئون آینده‌گرا',glass:'کریستال شیشه‌ای',unicode:'نمادهای مینیمال'};[...$('pieceStyle').options].forEach(o=>{if(names[o.value])o.textContent=names[o.value];});}
+      setNodeText('.customization-preview-heading','پیش‌نمایش زندهٔ انتخاب‌ها');setNodeText('#customizationPreviewLabel','پیش‌نمایش زنده · انتخاب شما بلافاصله روی صفحهٔ بازی اعمال می‌شود.');
       if($('difficulty'))[...$('difficulty').options].forEach(o=>{const m=o.textContent.match(/(\d+)/);if(m)o.textContent='سطح '+m[1]+' · '+(Number(m[1])<=10?'تازه‌کار':Number(m[1])<=20?'مبتدی':Number(m[1])<=30?'آموزشی':Number(m[1])<=40?'نوآموز':Number(m[1])<=50?'متوسط':Number(m[1])<=60?'باتجربه':Number(m[1])<=70?'پیشرفته':Number(m[1])<=80?'حرفه‌ای':Number(m[1])<=90?'استاد':'بزرگ‌استاد');});
     }
     updateMusicMeta();updatePuzzleMeta();
@@ -222,131 +232,7 @@
   updateMusicMeta();
   document.addEventListener('pointerdown',function firstMusicGesture(){if(musicToggle?.checked)startMusic();document.removeEventListener('pointerdown',firstMusicGesture,true);},true);
 
-  /* -------------------- Analysis: dedicated Stockfish worker -------------------- */
-  const analysisModal = $('analysisModal');
-  let review = [], reviewAt = 0, reviewWorker = null, reviewQueue = [], reviewBusy = false, reviewAuto = null;
-  let currentEval = null, currentBest = null, workerReady = false;
-  function reviewMovesFromPGN(pgn) {
-    const cursor = new Chess(), out = [];
-    try {
-      const loaded = new Chess();
-      if (!loaded.load_pgn(pgn)) return out;
-      const history = loaded.history({verbose:true});
-      history.forEach((m, i) => {
-        const before = cursor.fen();
-        const played = cursor.move({from:m.from,to:m.to,promotion:m.promotion});
-        if (played) out.push({before,after:cursor.fen(),from:m.from,to:m.to,san:played.san,color:played.color,uci:m.from+m.to+(m.promotion||''),number:Math.floor(i/2)+1});
-      });
-    } catch (_) { return []; }
-    return out;
-  }
-  function paintReviewBoard(fen) {
-    const board = $('analysisBoard'), snapshot = new Chess(fen), matrix = snapshot.board();
-    board.innerHTML = '';
-    matrix.forEach((rank, r) => rank.forEach((p, c) => {
-      const sq = document.createElement('div');
-      sq.className = 'square ' + ((r+c)%2 ? 'dark' : 'light');
-      if (p) { const piece = document.createElement('span'); piece.className = 'piece ' + (p.color === 'w' ? 'white' : 'black'); piece.textContent = glyph[p.color+p.type]; sq.appendChild(piece); }
-      board.appendChild(sq);
-    }));
-  }
-  function paintReview() {
-    if (!review.length) return;
-    const item = review[reviewAt], result = item.result || null;
-    paintReviewBoard(item.after);
-    safeText($('analysisTitle'), 'تحلیل حرکت ' + item.number + ' · ' + (item.color === 'w' ? 'سفید' : 'سیاه'));
-    safeText($('analysisMoveMeta'), 'حرکت ' + item.san + ' · ' + (reviewAt+1) + ' از ' + review.length);
-    safeText($('analysisComment'), result ? (result.best === item.uci ? 'حرکت شما با انتخاب اول Stockfish مطابقت دارد.' : 'حرکت شما با انتخاب اول موتور متفاوت است؛ بهترین حرکت با فلش مشخص شده است.') : 'موتور در حال ارزیابی این موقعیت است.');
-    safeText($('analysisBest'), result ? 'بهترین حرکت: ' + (result.best || '—') + (result.score == null ? '' : ' · ارزیابی: ' + (result.score > 0 ? '+' : '') + result.score.toFixed(2)) : 'در انتظار پاسخ Stockfish…');
-    safeText($('analysisStatus'), reviewBusy ? 'تحلیل مستقل Stockfish 18 در حال اجراست…' : 'مرور بازی با موتور مستقل؛ بازی اصلی متوقف نمی‌شود.');
-    const arrows = $('analysisArrows');
-    if (arrows) {
-      let svg = '<defs><marker id="ra" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z"/></marker></defs>';
-      const xy = s => ({x:((s.charCodeAt(0)-97)+.5)*100,y:(8-Number(s[1])+.5)*100});
-      const a=xy(item.from), b=xy(item.to);
-      svg += '<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" marker-end="url(#ra)"/>';
-      if (result?.best && result.best.length >= 4) {
-        const c=xy(result.best.slice(0,2)), d=xy(result.best.slice(2,4));
-        svg += '<line class="best-arrow" x1="'+c.x+'" y1="'+c.y+'" x2="'+d.x+'" y2="'+d.y+'" marker-end="url(#ra)"/>';
-      }
-      arrows.innerHTML = svg;
-    }
-  }
-  function finishReviewPosition() {
-    if (!reviewWorker || !reviewQueue.length) {
-      reviewBusy = false; reviewWorker?.terminate(); reviewWorker = null; workerReady = false;
-      paintReview(); safeText($('analysisStatus'), 'تحلیل همهٔ موقعیت‌ها تکمیل شد.'); return;
-    }
-    const item = reviewQueue.shift();
-    currentEval = null; currentBest = null;
-    reviewWorker.postMessage('position fen ' + item.before);
-    reviewWorker.postMessage('go depth 12');
-    reviewBusy = true;
-  }
-  function beginReview() {
-    if (!review.length) { safeText($('analysisStatus'), 'این بازی هنوز حرکتی ندارد؛ چند حرکت انجام دهید و دوباره تحلیل را بزنید.'); return; }
-    if (reviewWorker) reviewWorker.terminate();
-    reviewQueue = review.map((m,i) => ({...m,index:i}));
-    review.forEach(m => { delete m.result; });
-    reviewBusy = true; workerReady = false;
-    safeText($('analysisStatus'), 'در حال راه‌اندازی موتور تحلیل مستقل…');
-    try {
-      reviewWorker = new Worker(new URL('./engine/vendor/stockfish-18-lite-single.js', document.baseURI), {type:'classic'});
-      reviewWorker.onmessage = e => {
-        const line = String(e.data || '').trim();
-        if (line === 'uciok') { reviewWorker.postMessage('setoption name Threads value 1'); reviewWorker.postMessage('setoption name Hash value 32'); reviewWorker.postMessage('isready'); return; }
-        if (line === 'readyok') { workerReady = true; finishReviewPosition(); return; }
-        if (!reviewBusy) return;
-        const cp = line.match(/\bscore cp (-?\d+)/), mate = line.match(/\bscore mate (-?\d+)/);
-        if (cp) currentEval = Number(cp[1]) / 100;
-        if (mate) currentEval = Number(mate[1]) > 0 ? 99 : -99;
-        const best = line.match(/^bestmove\s+(\S+)/);
-        if (best) {
-          const active = review.find(x => !x.result && x.before === activeFen);
-          if (active) { active.result = {best:best[1] === '(none)' ? '' : best[1], score:currentEval}; }
-          reviewAt = Math.min(reviewAt, review.length-1);
-          paintReview();
-          reviewBusy = false;
-          setTimeout(finishReviewPosition, 30);
-        }
-      };
-      reviewWorker.onerror = () => { reviewBusy=false; safeText($('analysisStatus'), 'بارگذاری موتور تحلیل ناموفق بود؛ مسیر فایل Stockfish را بررسی کنید.'); reviewWorker?.terminate(); reviewWorker=null; };
-      reviewWorker.postMessage('uci');
-    } catch (err) { reviewBusy=false; safeText($('analysisStatus'), 'خطا در ساخت موتور تحلیل: ' + err.message); }
-  }
-  let activeFen = '';
-  const originalFinish = finishReviewPosition;
-  finishReviewPosition = function() {
-    if (!reviewWorker || !reviewQueue.length) return originalFinish();
-    const item = reviewQueue.shift(); activeFen = item.before;
-    currentEval = null; reviewBusy = true;
-    reviewWorker.postMessage('position fen ' + item.before);
-    reviewWorker.postMessage('go depth 12');
-  };
-  function openAnalysis() {
-    const pgn = window.RoyalChess?.getPGN?.();
-    if (!pgn) { safeText($('analysisStatus'), 'برای تحلیل، ابتدا چند حرکت روی صفحه انجام دهید.'); analysisModal.hidden = false; return; }
-    review = reviewMovesFromPGN(pgn); reviewAt = 0;
-    analysisModal.hidden = false; paintReview(); beginReview();
-  }
-  function closeAnalysis() {
-    analysisModal.hidden = true;
-    if (reviewAuto) clearInterval(reviewAuto); reviewAuto = null;
-    if (reviewWorker) reviewWorker.terminate(); reviewWorker = null; reviewBusy=false; workerReady=false;
-    safeText($('analysisPlay'), '▶ پخش خودکار');
-  }
-  document.addEventListener('click', e => {
-    const trigger = e.target.closest('#openAnalysis');
-    if (trigger) { e.preventDefault(); e.stopImmediatePropagation(); openAnalysis(); }
-    if (e.target.closest('#analysisClose')) { e.preventDefault(); e.stopImmediatePropagation(); closeAnalysis(); }
-    if (e.target.closest('#analysisPrev')) { e.preventDefault(); e.stopImmediatePropagation(); reviewAt=Math.max(0,reviewAt-1); paintReview(); }
-    if (e.target.closest('#analysisNext')) { e.preventDefault(); e.stopImmediatePropagation(); reviewAt=Math.min(review.length-1,reviewAt+1); paintReview(); }
-    if (e.target.closest('#analysisPlay')) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      if (reviewAuto) { clearInterval(reviewAuto); reviewAuto=null; safeText($('analysisPlay'),'▶ پخش خودکار'); }
-      else { safeText($('analysisPlay'),'Ⅱ توقف'); reviewAuto=setInterval(()=>{if(reviewAt>=review.length-1){clearInterval(reviewAuto);reviewAuto=null;safeText($('analysisPlay'),'▶ پخش خودکار');return;}reviewAt++;paintReview();},1400); }
-    }
-  }, true);
+  /* Game analysis is owned by app.js and uses the bundled offline AI. */
 
   /* -------------------- Puzzles: curated Lichess CC0 tactics -------------------- */
   const puzzleModal=$('puzzleModal');

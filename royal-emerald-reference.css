@@ -387,74 +387,52 @@ body.royal-emerald .academy-primary-action .home-card-copy b{color:#fff2c8}
   .academy-lesson[data-phase="exercise"] .academy-board-card{order:-1;width:100%}
 }
 
-/* Mobile production visual layer v1 */
-body.royal-emerald .landing-screen{background:#06150e url('./assets/royal-emerald-scene.svg') center/cover fixed no-repeat}
-body.royal-emerald .landing-screen:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#03110bc9,#071b12a8 38%,#020906e8)}
-body.royal-emerald .royal-home-stage{background:linear-gradient(180deg,#06170c20,#020805a8),url('./assets/royal-emerald-scene.svg') center/cover no-repeat;border:1px solid #d6b66c66;border-radius:24px;box-shadow:0 20px 60px #0008,inset 0 0 60px #0007}
-body.royal-emerald .home-menu.royal-main-menu{display:grid;grid-template-columns:1fr;gap:10px;width:min(100%,520px);margin-inline:auto}
-body.royal-emerald .home-menu.royal-main-menu .home-card{min-height:68px;background:linear-gradient(105deg,#102d20ed,#06150fee);border:1px solid #d7b86c99;border-radius:14px;box-shadow:0 8px 22px #0008,inset 0 1px #fff2;backdrop-filter:blur(8px)}
-body.royal-emerald .home-menu.royal-main-menu .home-card-primary{min-height:76px;border-width:2px;background:linear-gradient(110deg,#765522ed,#183c29f5 60%,#07170ff5)}
-body.royal-emerald .royal-extra-menu{display:none!important}
-body.royal-emerald .academy-screen{min-height:100svh;color:#f8efd5;background:#07170f url('./assets/royal-emerald-scene.svg') center/cover fixed no-repeat;padding:calc(18px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
-body.royal-emerald .academy-shell{width:min(100%,720px);margin:auto;padding:16px;border:1px solid #d4b56c88;border-radius:20px;background:linear-gradient(145deg,#0c2419ed,#041009f5);box-shadow:0 18px 55px #0009}
-body.royal-emerald .academy-header,.academy-lesson-top,.academy-path-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-body.royal-emerald .academy-header h1{margin:4px 0;color:#f5d98e;font-size:clamp(22px,6vw,30px)}
-body.royal-emerald .academy-header p,.academy-path-heading p{margin:0;color:#c8d2c3;font-size:12px}
-body.royal-emerald .academy-kicker{color:#d7b86c;font-size:10px;letter-spacing:1.5px}
-body.royal-emerald .academy-crown{font-size:48px;color:#e2c477}
-body.royal-emerald .academy-back,body.royal-emerald .academy-secondary{border:1px solid #d6b66c88;border-radius:11px;background:#163323;color:#f4e4b9;padding:10px 12px;font:inherit}
-body.royal-emerald .academy-map,.academy-lesson{margin-top:22px}
-body.royal-emerald .academy-path-heading h2{margin:0 0 6px;color:#f5dda0}
-body.royal-emerald .academy-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
-body.royal-emerald .academy-lesson-card{width:100%;min-height:84px;text-align:right;padding:14px;border:1px solid #c6a65b77;border-radius:13px;background:linear-gradient(110deg,#193b29,#0b1e14);color:#f5ebd1}
-body.royal-emerald .academy-lesson-card span,body.royal-emerald .academy-lesson-card small{display:block;color:#c4d0c2;font-size:11px;line-height:1.8}
-body.royal-emerald .academy-lesson-card b{display:block;margin:5px 0;color:#f3d88d}
-body.royal-emerald .academy-lesson-top h2{margin:5px 0;color:#f3d88d}
-body.royal-emerald .academy-step-track{display:flex;justify-content:space-around;gap:8px;margin:16px 0;padding:10px;border-block:1px solid #d0ad5c55;color:#c4d0c2;font-size:12px}
-body.royal-emerald .academy-step-track .active{color:#f7d98c;font-weight:800}
-body.royal-emerald .academy-learning-layout{display:grid;grid-template-columns:1fr;gap:14px}
-body.royal-emerald .academy-teaching-card,body.royal-emerald .academy-board-card{min-width:0;padding:14px;border:1px solid #c9a95d77;border-radius:15px;background:#0c2117;color:#f1ead5}
-body.royal-emerald .academy-teaching-card h3{color:#f3d88d}
-body.royal-emerald .academy-feedback,body.royal-emerald .academy-board-card p{color:#c7d2c4;line-height:1.9;font-size:12px}
-body.royal-emerald .academy-board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));overflow:hidden;border:3px solid #c9a85e;border-radius:8px}
-body.royal-emerald .academy-square{min-width:0;aspect-ratio:1;display:grid;place-items:center;border:0;padding:0}
-body.royal-emerald .academy-square.light{background:#eadcb9}body.royal-emerald .academy-square.dark{background:#62836a}
-body.royal-emerald .academy-piece{font-size:clamp(22px,7vw,38px);line-height:1}
-body.royal-emerald .academy-piece.white{color:#fff;text-shadow:0 1px 3px #222}body.royal-emerald .academy-piece.black{color:#17221b}
-body.royal-emerald .academy-comprehension>div{display:flex;gap:8px;margin:14px 0}
-body.royal-emerald .academy-comprehension button{flex:1;padding:10px;border:1px solid #d6b66c;border-radius:10px;background:#173a28;color:#f8e7bb}
-body.royal-emerald .academy-result{padding:12px;border:1px solid #d6b66c;border-radius:12px;background:#132f20}
-@media(min-width:700px){body.royal-emerald .landing-screen,body.royal-emerald .academy-screen{max-width:520px;margin-inline:auto;box-shadow:0 0 0 100vmax #020805}}
-@media(max-width:360px){body.royal-emerald .academy-shell{padding:10px}body.royal-emerald .academy-header{align-items:flex-start}}
 
-
-/* FINAL MOBILE PALACE BACKGROUND — reference artwork, native menu remains interactive. */
+/* PHONE HOME BACKGROUND — palace artwork under live, accessible controls. */
 @media (orientation:portrait){
   body.royal-emerald .royal-home-stage{
     background-color:#04150d!important;
-    background-image:linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(0,10,6,.08) 30%,rgba(0,10,6,.42) 58%,rgba(0,8,5,.82) 100%),url("./assets/home-palace-mobile.webp")!important;
+    background-image:
+      linear-gradient(180deg,rgba(0,0,0,.06) 0%,rgba(0,10,6,.18) 34%,rgba(0,10,6,.48) 64%,rgba(0,8,5,.82) 100%),
+      url("./assets/home-palace-mobile.webp")!important;
     background-position:center top,center top!important;
-    background-size:100% 100%,100% 100%!important;
+    background-size:cover!important;
     background-repeat:no-repeat!important;
   }
-  body.royal-emerald .home-intro,
+  body.royal-emerald .royal-home-stage:after{
+    background:linear-gradient(180deg,transparent 35%,rgba(2,9,6,.14) 58%,rgba(2,8,5,.58) 100%)!important;
+  }
+  body.royal-emerald .home-intro{
+    position:relative!important;z-index:4!important;
+    width:min(92%,520px)!important;margin:0 auto 12px!important;
+    padding:7px 12px 9px!important;
+    border:1px solid rgba(232,199,116,.76)!important;
+    border-radius:18px 18px 7px 7px!important;
+    background:linear-gradient(110deg,rgba(3,19,12,.82),rgba(14,55,34,.76),rgba(3,19,12,.86))!important;
+    box-shadow:0 10px 24px #0008,inset 0 1px #fff3!important;
+    backdrop-filter:blur(5px);
+  }
+  body.royal-emerald .home-intro h1{
+    font-size:clamp(25px,7vw,34px)!important;
+    letter-spacing:1px!important;
+  }
+  body.royal-emerald .home-intro p{font-size:9px!important;letter-spacing:2px!important}
   body.royal-emerald .royal-chess-king{display:none!important}
   body.royal-emerald .home-menu.royal-main-menu{
-    margin-top:clamp(218px,64vw,270px)!important;
+    position:relative!important;z-index:5!important;
+    width:min(100%,520px)!important;margin:0 auto!important;
+    grid-template-columns:1fr!important;
+    gap:clamp(5px,1vh,8px)!important;
   }
   body.royal-emerald .home-menu.royal-main-menu .royal-action{
-    background:linear-gradient(110deg,rgba(25,75,47,.97),rgba(3,19,11,.98))!important;
+    min-height:clamp(48px,6.6vh,58px)!important;
+    padding:6px 12px!important;
     border:1.5px solid #e4c477!important;
+    border-radius:9px 18px 9px 18px!important;
+    background:linear-gradient(105deg,rgba(20,65,41,.96),rgba(3,19,11,.97))!important;
     box-shadow:0 7px 18px #000b,inset 0 1px #fff3,0 0 0 2px #c79e4a22!important;
+    backdrop-filter:blur(5px);
   }
-  body.royal-emerald .home-menu.royal-main-menu .royal-action:before{border-color:#e4c47766!important}
-}
-
-
-/* Mobile palace artwork: preserve its portrait composition without stretching. */
-@media (orientation:portrait){
-  body.royal-emerald .royal-home-stage{
-    background-position:center center,center center!important;
-    background-size:cover!important;
-  }
+  body.royal-emerald .home-menu.royal-main-menu .home-card-copy b{font-size:clamp(12px,3.3vw,15px)!important}
+  body.royal-emerald .home-menu.royal-main-menu .home-card-copy small{font-size:clamp(8px,2.25vw,10px)!important}
 }

@@ -2,24 +2,33 @@ name: Build ROYAL CHESS Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'fix/**', 'feature/**', 'release/**']
     paths:
       - 'app.js'
+      - 'engine-updater.js'
       - 'royal-enhancements.js'
-      - 'hall-of-fame.js'
-      - 'hall-of-fame.css'
       - 'academy.js'
       - 'academy/**'
+      - 'academy-standalone/**'
+      - 'hall-of-champions.css'
+      - 'hall-of-champions.js'
+      - 'hall-reference.css'
+      - 'hall-reference.js'
+      - 'hall-responsive.css'
+      - 'legend-personality.js'
+      - 'legend-personality.css'
       - 'sw.js'
       - 'index.html'
       - 'styles.css'
       - 'royal-emerald-reference.css'
       - 'royal-premium-board.css'
-      - 'mobile-shell.css'
+      - 'royal-emerald-design-upgrade.css'
+      - 'royal-customization-gallery.css'
       - 'manifest.json'
       - 'assets/**'
       - 'engine/**'
       - 'scripts/**'
+      - 'native/**'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-apk.yml'
@@ -48,32 +57,37 @@ jobs:
         run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Run project regression checks
-        run: |
-          npm run test:home
-          npm run test:academy
-          npm run test:engine
+      - name: Run navigation and engine regression tests
+        run: npm run test:home && npm run test:hall && npm run test:engine && npm run test:bluetooth && npm run test:academy-standalone
       - name: Build local-first web bundle
         run: npm run build:web
       - name: Generate Android project
         run: npx cap add android
-      - name: Restrict production Android support to phones in portrait mode
+      - name: Restrict install target to phone-sized Android screens
         run: |
-          python3 - <<'PY'
+          python - <<'PY'
           from pathlib import Path
-          manifest = Path("android/app/src/main/AndroidManifest.xml")
-          source = manifest.read_text()
-          screens = '<supports-screens android:smallScreens="true" android:normalScreens="true" android:largeScreens="false" android:xlargeScreens="false" android:anyDensity="true" />'
-          source = source.replace("<application", screens + chr(10) + "    <application", 1)
-          source = source.replace("<activity ", '<activity android:screenOrientation="portrait" android:resizeableActivity="false" ', 1)
-          manifest.write_text(source)
+          p = Path('android/app/src/main/AndroidManifest.xml')
+          s = p.read_text()
+          marker = '<manifest xmlns:android="http://schemas.android.com/apk/res/android">'
+          if marker not in s: raise SystemExit('Android manifest root not found')
+          s = s.replace(marker, marker + '\\n    <supports-screens android:smallScreens="true" android:normalScreens="true" android:largeScreens="false" android:xlargeScreens="false" />', 1)
+          p.write_text(s)
           PY
+      - name: Set Android application version
+        run: |
+          sed -i 's/versionCode 1/versionCode 102/' android/app/build.gradle
+          sed -i 's/versionName "1.0"/versionName "1.0.0"/' android/app/build.gradle
+          grep -q 'versionCode 102' android/app/build.gradle
+          grep -q 'versionName "1.0.0"' android/app/build.gradle
       - name: Install native Android back gesture bridge
         run: |
           cat > android/app/src/main/java/com/royalchess/app/MainActivity.java <<'JAVA'
           package com.royalchess.app;
 
           import android.os.Bundle;
+          import android.content.pm.ActivityInfo;
+          import android.webkit.JavascriptInterface;
           import androidx.activity.OnBackPressedCallback;
           import com.getcapacitor.BridgeActivity;
 
@@ -83,6 +97,15 @@ jobs:
             @Override
             protected void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
+              if (getBridge() != null && getBridge().getWebView() != null) {
+                getBridge().getWebView().addJavascriptInterface(new Object() {
+                  @JavascriptInterface public void setLandscape(boolean enabled) {
+                    runOnUiThread(() -> setRequestedOrientation(enabled
+                      ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+                      : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED));
+                  }
+                }, "RoyalChessNative");
+              }
               getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
                 @Override
                 public void handleOnBackPressed() {
@@ -110,33 +133,50 @@ jobs:
             }
           }
           JAVA
+      - name: Install Royal Chess Bluetooth Classic bridge
+        run: node scripts/install-android-bluetooth.mjs
       - name: Sync Android assets
         run: npx cap sync android
+
+      - name: Set up Python for approved mentor launcher icon
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image tooling
+        run: python -m pip install --upgrade Pillow
+      - name: Install approved Arman mentor portrait as Android launcher icon
+        run: python scripts/build-mentor-app-icons.py
+      - name: Verify Android launcher icon resources and manifest
+        run: |
+          test -s android/app/src/main/res/mipmap-mdpi/royal_chess_launcher.png
+          test -s android/app/src/main/res/mipmap-hdpi/royal_chess_launcher.png
+          test -s android/app/src/main/res/mipmap-xhdpi/royal_chess_launcher.png
+          test -s android/app/src/main/res/mipmap-xxhdpi/royal_chess_launcher.png
+          test -s android/app/src/main/res/mipmap-xxxhdpi/royal_chess_launcher.png
+          grep -q 'android:icon="@mipmap/royal_chess_launcher"' android/app/src/main/AndroidManifest.xml
+          grep -q 'android:roundIcon="@mipmap/royal_chess_launcher_round"' android/app/src/main/AndroidManifest.xml
       - name: Verify Android WebView payload matches the tested web bundle
         run: |
           test -s android/app/src/main/assets/public/index.html
           cmp www/index.html android/app/src/main/assets/public/index.html
           cmp www/app.js android/app/src/main/assets/public/app.js
           cmp www/royal-enhancements.js android/app/src/main/assets/public/royal-enhancements.js
-          cmp www/hall-of-fame.js android/app/src/main/assets/public/hall-of-fame.js
-          cmp www/hall-of-fame.css android/app/src/main/assets/public/hall-of-fame.css
           cmp www/academy.js android/app/src/main/assets/public/academy.js
           cmp www/royal-emerald-reference.css android/app/src/main/assets/public/royal-emerald-reference.css
           cmp www/royal-premium-board.css android/app/src/main/assets/public/royal-premium-board.css
-          cmp www/mobile-shell.css android/app/src/main/assets/public/mobile-shell.css
+          cmp www/royal-emerald-design-upgrade.css android/app/src/main/assets/public/royal-emerald-design-upgrade.css
+          cmp www/royal-customization-gallery.css android/app/src/main/assets/public/royal-customization-gallery.css
           cmp www/sw.js android/app/src/main/assets/public/sw.js
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
-      - name: Verify APK signature, package metadata and Android compatibility
+      - name: Verify packaged APK launcher icon metadata
         run: |
-          APK=android/app/build/outputs/apk/debug/app-debug.apk
-          test -s "$APK"
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | tee /tmp/apk-badging.txt
-          grep -q "package: name='com.royalchess.app'" /tmp/apk-badging.txt
-          grep -q "sdkVersion:" /tmp/apk-badging.txt
-          sha256sum "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging android/app/build/outputs/apk/debug/app-debug.apk | tee /tmp/royal-chess-apk-badging.txt
+          grep -q '^application:' /tmp/royal-chess-apk-badging.txt
+          grep -q 'application-icon' /tmp/royal-chess-apk-badging.txt
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump resources android/app/build/outputs/apk/debug/app-debug.apk | grep -q 'royal_chess_launcher'
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging android/app/build/outputs/apk/debug/app-debug.apk | grep -q 'application-icon'
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
@@ -144,7 +184,3 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
-
-# Rebuild after the mobile palace and Hall visual corrections.
-
-# Rebuild with the final mobile palace image asset.

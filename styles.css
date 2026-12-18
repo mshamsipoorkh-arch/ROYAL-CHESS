@@ -1124,3 +1124,53 @@ body.royal-emerald .home-card:focus-visible,body.royal-emerald .landing-header .
 .academy-understood{border:1px solid #c6a65f;background:#d7b96e;color:#1b2a1d;font-weight:800}
 .academy-not-yet{border:1px solid #82977d;background:#15291c;color:#d8e1d1}
 @media(max-width:480px){.academy-comprehension>div{flex-direction:column}.academy-comprehension button{width:100%}}
+
+
+/* Screen isolation: the welcome page and chess arena are separate views. */
+#landingScreen[hidden],
+#gameScreen[hidden]{display:none!important}
+#landingScreen:not([hidden]){display:flex}
+#gameScreen:not([hidden]){display:flex}
+
+
+.analysis-summary{margin:12px 0;padding:12px;border:1px solid #c9b477;border-radius:12px;background:linear-gradient(135deg,#f8f1dd,#fffdf7);color:#344235;font-size:12px;line-height:1.9;text-align:right}
+.analysis-summary-counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.analysis-summary-counts span{padding:3px 8px;border-radius:20px;background:#e8dfc6;color:#304637;font-weight:700}
+
+/* Royal AI warrior portrait */
+.ai-emblem{overflow:hidden;padding:0;background:radial-gradient(circle at 50% 35%,#244b3c,#07130f 72%);border-color:#b99a4d;box-shadow:0 0 0 2px #173b2b,0 0 16px #087c4d55}
+.ai-emblem img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+
+.bluetooth-dialog{max-width:480px}.bluetooth-device-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:16px 0}.bluetooth-device-row label{grid-column:1/-1;color:#d9c99c;font-size:13px}.bluetooth-device-row select{min-width:0;width:100%;padding:12px;border-radius:10px;border:1px solid #9a895c;background:#10251b;color:#f5ecd4;font:inherit}.bluetooth-actions{display:grid;gap:9px;margin:12px 0}.bluetooth-dialog button{min-height:44px}.bluetooth-note{display:block;margin-top:12px;color:#b8c5b7;line-height:1.8}.bluetooth-dialog #bluetoothCancel{width:100%;margin-top:5px}
+
+
+/* Evidence-based player profile and Academy progress */
+.profile-academy{display:grid;gap:9px;margin:10px 0 4px}
+.profile-skill{padding:12px;border:1px solid #dfd1ad;border-radius:12px;background:#fff}
+.profile-skill-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#31483d;font-size:12px}
+.profile-skill-head span{color:#7b8791;font-size:10px;white-space:nowrap}
+.profile-skill-track{height:7px;margin:9px 0 6px;border-radius:99px;background:#e8e8df;overflow:hidden}
+.profile-skill-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#397451,#c5a45d)}
+.profile-skill small{color:#7b8791;font-size:10px}
+.profile-academy-note{padding:10px 12px;border-radius:10px;background:#edf3ed;color:#47604e;font-size:11px;line-height:1.9}
+
+
+.profile-coach-note{padding:12px;border:1px solid #d8c99f;border-radius:11px;background:#fff;color:#526357;font-size:11px;line-height:2;text-align:right}
+
+
+.profile-skill-section-title{margin:14px 0 2px;color:#526357;font-size:12px;font-weight:800}
+.profile-skill-evidence{background:#f8f8f3}
+.profile-skill-evidence .profile-skill-track i{background:linear-gradient(90deg,#9a7441,#c8a75e)}
+
+.about-dialog{width:min(760px,100%);max-height:88dvh;text-align:right}
+.about-dialog h2{margin:8px 0 16px;color:#b18a43;font-size:23px}
+.about-dialog h3{margin:24px 0 10px;padding-bottom:8px;border-bottom:1px solid #d9c99e;color:#765c2c;font-size:15px}
+.about-dialog p{font-size:13px;line-height:2.15;text-align:justify;color:#435348}
+.about-dialog .about-sources{margin:0;padding-inline-start:22px;text-align:right;color:#536456;font-size:12px;line-height:2.1}
+.about-dialog .about-sources li{margin:0 0 10px;padding-inline-start:3px}
+.about-dialog .about-sources a{color:#8b692d;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.about-dialog .about-note{margin-top:20px;padding:13px 15px;border:1px solid #c9b57d66;border-radius:12px;background:#f5f0e2;color:#685936;font-size:11px}
+.about-home-card .home-card-icon{font:24px Georgia}
+html[lang="en"] .about-dialog{text-align:left}
+html[lang="en"] .about-dialog .about-sources{text-align:left}
+html[lang="en"] .about-dialog p{text-align:left}

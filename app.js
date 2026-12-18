@@ -6,10 +6,12 @@
   const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
   const files='abcdefgh';
   let game=null,selected=null,legal=[],flipped=false,lastMove=null;
-  let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1,engineJobKind='idle';
+  let playerColor=localStorage.getItem('royal.color')==='b'?'b':'w';
+  let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1,engineJobKind='idle',engineSearchTimer=null,engineInitTimer=null,engineRecoveryAttempts=0,engineAwaitingSearchReady=false,queuedEngineFen=null,configuredEngineSkill=null,engineOptionsDirty=false;
   let reviewPosition=null,reviewMoves=[],reviewIndex=0,analysisQueue=[],analysisRunning=false,analysisCurrent=null,analysisResults=[],analysisTimer=null;
-  let skill=Number(localStorage.getItem('royal.level')||(localStorage.getItem('royal.skill')?((Number(localStorage.getItem('royal.skill'))-1)*5+1):1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';let playerColor=localStorage.getItem('royal.playerColor')==='b'?'b':'w';
-  let deferredInstall=null;
+  let skill=Number(localStorage.getItem('royal.level')||(localStorage.getItem('royal.skill')?((Number(localStorage.getItem('royal.skill'))-1)*5+1):1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';
+  function readSavedSkill(){const value=Number(localStorage.getItem('royal.level'));return Number.isInteger(value)&&value>=1&&value<=100?value:null;}
+  let deferredInstall=null,activeLegendProfile=null;
   const difficultyName={1:'تازه‌کار',2:'مبتدی',3:'مبتدی',4:'آموزشی',5:'آموزشی',6:'نوآموز',7:'نوآموز',8:'متوسط',9:'متوسط',10:'متوسط',11:'باتجربه',12:'باتجربه',13:'پیشرفته',14:'پیشرفته',15:'حرفه‌ای',16:'حرفه‌ای',17:'استاد',18:'استاد',19:'بزرگ‌استاد',20:'بزرگ‌استاد'};
   // Keep all 100 selector values meaningful; the labels form 20 named bands.
   function difficultyTier(value=skill){return Math.max(1,Math.min(20,Math.ceil(Math.max(1,Math.min(100,value))/5)));}
@@ -18,48 +20,66 @@
   function weakMoveChance(){return skill>=41?0:Math.max(.04,.88-((skill-1)/39)*.84);}
   function engineThinkTime(){return Math.round(220+skill*14);}
   function applyEngineDifficulty(){
-    if(!engine)return;
+    if(!engine||configuredEngineSkill===skill)return;
     engine.postMessage('setoption name Skill Level value '+engineSkill());
     engine.postMessage('setoption name UCI_LimitStrength value '+(skill>=41?'true':'false'));
     if(skill>=41)engine.postMessage('setoption name UCI_Elo value '+engineElo());
     engine.postMessage('setoption name MultiPV value 1');
+    configuredEngineSkill=skill;
+    engineOptionsDirty=true;
   }
   function levelTitle(n){const band=Math.min(20,Math.ceil(n/5));return difficultyName[band]||'پیشرفته';}
   function status(text,ok=false){engineStatus.textContent=text;engineStatus.dataset.ready=ok?'true':'false';}
   function initEngine(){
-    if(!('Worker'in window)){status('مرورگر از موتور پشتیبانی نمی‌کند');return;}
+    if(!('Worker'in window)){status('این دستگاه امکان اجرای هوش مصنوعی شطرنج را ندارد');return;}
     try{
-      engine=new Worker(new URL('./engine/vendor/stockfish-18-lite-single.js',document.baseURI),{type:'classic'});
+      if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}
+      const initializingEngine=engine=new Worker(new URL('./engine/runtime/stockfish.js',document.baseURI),{type:'classic'});
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
-        if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');applyEngineDifficulty();engine.postMessage('isready');return;}
-        if(line==='readyok'){engineReady=true;status('Stockfish 18 · آماده',true);if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
+        if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');configuredEngineSkill=null;applyEngineDifficulty();engine.postMessage('isready');return;}
+        if(line==='readyok'){engineOptionsDirty=false;if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}engineReady=true;status('هوش مصنوعی آماده است',true);if(engineAwaitingSearchReady){engineAwaitingSearchReady=false;startQueuedEngineSearch();return;}if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
         if(line.startsWith('info ')){
           const depth=line.match(/\bdepth (\d+)/),cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/);
-          if(depth&&engineThinking){status('Stockfish 18 · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
-          if(cp||mate){const numeric=cp?Number(cp[1])/100*(game.turn()==='w'?-1:1):(Number(mate[1])>0?-10:10);evaluationText.textContent=mate?'#'+mate[1]:(numeric>0?'+':'')+numeric.toFixed(2);evaluationFill.style.width=(Math.max(3,Math.min(97,50+numeric*5)))+'%';}
-          if(analysisRunning&&analysisCurrent&&(cp||mate)){analysisCurrent.score=cp?Number(cp[1])/100:Number(mate[1])>0?99:-99;}
+          if(depth&&engineThinking){status('هوش مصنوعی در حال فکر · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
+          if(cp||mate){const scoreSign=game.turn()==='w'?1:-1;const numeric=cp?Number(cp[1])/100*scoreSign:(Number(mate[1])>0?10*scoreSign:-10*scoreSign);evaluationText.textContent=mate?'#'+mate[1]:(numeric>0?'+':'')+numeric.toFixed(2);evaluationFill.style.width=(Math.max(3,Math.min(97,50+numeric*5)))+'%';}
+          if(analysisRunning&&analysisCurrent&&(cp||mate)){analysisCurrent.phaseScore=cp?Number(cp[1])/100:(Number(mate[1])>0?20:-20);}
           const pvMatch=line.match(/\bpv (.*)$/);
-          if(pvMatch){const probe=new Chess(game.fen()),moves=[];for(const u of pvMatch[1].split(/\s+/).slice(0,5)){const m=probe.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;moves.push(m.san);}if(moves.length)bestLine.textContent=moves.join(' · ');}
+          if(pvMatch){if(analysisRunning&&analysisCurrent&&analysisCurrent.phase==='before')analysisCurrent.pv=pvMatch[1].split(/\s+/).slice(0,8);const pvFen=analysisCurrent&&analysisRunning?analysisCurrent.before:game.fen();const probe=new Chess(pvFen),moves=[];for(const u of pvMatch[1].split(/\s+/).slice(0,5)){const m=probe.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;moves.push(m.san);}if(moves.length)bestLine.textContent=moves.join(' · ');}
           return;
         }
         if(line.startsWith('bestmove ')){
           const uci=line.split(/\s+/)[1],completedJob=engineJobKind;
-          engineJobKind='idle';
-          if(completedJob==='cancelled'){if(enginePending&&engineReady){enginePending=false;requestEngineMove();}return;}
+          clearEngineSearchTimer();engineRecoveryAttempts=0;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';
+          if(completedJob==='cancelled'){applyEngineDifficulty();if(enginePending&&engineReady){enginePending=false;requestEngineMove();}return;}
           if(completedJob==='analysis'){
-            if(analysisRunning&&analysisCurrent){analysisCurrent.best=uci&&uci!=='(none)'?uci:'';analysisResults.push(analysisCurrent);analysisCurrent=null;}
+            if(!analysisRunning||!analysisCurrent){runNextAnalysisPosition();return;}
+            if(analysisCurrent.phase==='before'){
+              analysisCurrent.best=uci&&uci!=='(none)'?uci:'';
+              analysisCurrent.beforeScore=analysisCurrent.phaseScore;
+              analysisCurrent.phase='after';analysisCurrent.phaseScore=null;
+              engineJobKind='analysis';
+              engine.postMessage('position fen '+analysisCurrent.after);
+              engine.postMessage('go depth 11');
+              return;
+            }
+            analysisCurrent.afterScore=analysisCurrent.phaseScore;
+            const before=analysisCurrent.beforeScore,after=analysisCurrent.afterScore;
+            const loss=Number.isFinite(before)&&Number.isFinite(after)?Math.max(0,before+after):null;
+            analysisCurrent.loss=loss;
+            analysisCurrent.grade=loss===null?'بررسی‌شده':(loss<=0.25?'عالی':loss<=0.55?'خوب':loss<=1.1?'قابل‌قبول':loss<=2.2?'نادقیق':loss<=4?'اشتباه':'اشتباه فاحش');
+            analysisResults.push(analysisCurrent);analysisCurrent=null;
             runNextAnalysisPosition();return;
           }
           if(completedJob!=='move'||searchEpoch!==gameEpoch)return;
           playEngineMove(uci);
         }
       };
-      engine.onerror=e=>{engineReady=false;engineThinking=false;enginePending=false;engineJobKind='idle';status('خطا در اجرای Stockfish');message.textContent='بارگذاری موتور ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
-      engine.onmessageerror=()=>{engineReady=false;engineThinking=false;enginePending=false;engineJobKind='idle';status('پاسخ موتور قابل خواندن نیست');message.textContent='ارتباط با موتور شطرنج قطع شد.';};
-      engine.postMessage('uci');status('در حال بارگذاری مستقیم Stockfish 18…');
-      window.setTimeout(()=>{if(!engineReady){status('موتور پاسخ نمی‌دهد');message.textContent='Stockfish در مهلت مقرر آماده نشد؛ فایل موتور یا WASM بارگذاری نشده است.';}},20000);
-    }catch(e){status('موتور در دسترس نیست');}
+      engine.onerror=e=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('در اجرای هوش مصنوعی خطایی رخ داد');message.textContent='آماده‌سازی هوش مصنوعی ناموفق بود: '+(e&&e.message?e.message:'خطای Worker یا WASM');};
+      engine.onmessageerror=()=>{if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}clearEngineSearchTimer();engineReady=false;engineThinking=false;enginePending=false;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';status('پاسخ هوش مصنوعی قابل خواندن نیست');message.textContent='ارتباط با هوش مصنوعی شطرنج قطع شد.';};
+      engine.postMessage('uci');status('در حال آماده‌سازی هوش مصنوعی…');
+      engineInitTimer=window.setTimeout(()=>{if(engine===initializingEngine&&!engineReady){status('هوش مصنوعی پاسخ نمی‌دهد');message.textContent='هوش مصنوعی آماده نشد؛ لطفاً بازی را ببند و دوباره باز کن.';}},45000);
+    }catch(e){status('هوش مصنوعی در دسترس نیست');}
   }
   function buildReviewMoves(pgn){
     const replay=new Chess();if(!replay.load_pgn(pgn))return [];
@@ -74,46 +94,104 @@
     if(bestFrom&&bestTo&&(bestFrom!==from||bestTo!==to))lines+='<line class="best-arrow" x1="'+cx(bestFrom)+'" y1="'+cy(bestFrom)+'" x2="'+cx(bestTo)+'" y2="'+cy(bestTo)+'" marker-end="url(#bestArrowHead)"/>';
     $('analysisArrows').innerHTML=lines;
   }
+  function analysisSummary(){
+    const done=analysisResults.length,total=reviewMoves.length;
+    const counts={'عالی':0,'خوب':0,'قابل‌قبول':0,'نادقیق':0,'اشتباه':0,'اشتباه فاحش':0};
+    analysisResults.forEach(r=>{if(counts[r.grade]!==undefined)counts[r.grade]++;});
+    const loss=analysisResults.filter(r=>Number.isFinite(r.loss)).map(r=>r.loss);
+    const avg=loss.length?loss.reduce((a,b)=>a+b,0)/loss.length:null;
+    let node=$('analysisSummary');
+    if(!node){node=document.createElement('section');node.id='analysisSummary';node.className='analysis-summary';$('analysisStatus').insertAdjacentElement('afterend',node);}
+    node.textContent=done+' از '+total+' حرکت بررسی شد'+(avg===null?'':' · میانگین افت ارزیابی: '+avg.toFixed(2)+' پیاده');
+    const details=document.createElement('div');details.className='analysis-summary-counts';
+    Object.entries(counts).forEach(([label,count])=>{if(!count)return;const chip=document.createElement('span');chip.textContent=label+' '+count;details.appendChild(chip);});
+    node.appendChild(details);
+  }
   function showReviewPosition(){
     if(!reviewMoves.length)return;
     const item=reviewMoves[reviewIndex],snapshot=new Chess(item.after),board=$('analysisBoard');
     const matrix=snapshot.board();board.innerHTML='';
     for(let r=0;r<8;r++)for(let c=0;c<8;c++){const sq=document.createElement('div');sq.className='square '+((r+c)%2?'dark':'light');const p=matrix[r][c];if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white':'black');span.textContent=glyph[p.color+p.type];sq.appendChild(span);}board.appendChild(sq);}
-    const result=analysisResults.find(x=>x.index===reviewIndex);$('analysisArrows').innerHTML='';drawAnalysisArrow(item.from,item.to,result&&result.best?result.best.slice(0,2):'',result&&result.best?result.best.slice(2,4):'');
+    const result=analysisResults.find(x=>x.index===reviewIndex);
+    $('analysisArrows').innerHTML='';
+    drawAnalysisArrow(item.from,item.to,result&&result.best?result.best.slice(0,2):'',result&&result.best?result.best.slice(2,4):'');
     const who=item.color==='w'?'سفید':'سیاه';
-    const good=result&&result.best===item.uci;
-    $('analysisTitle').textContent='تحلیل حرکت '+item.number+' · '+who;
-    $('analysisComment').textContent=result&&result.best?(good?'آفرین! این حرکت با انتخاب اول Stockfish 18 مطابقت دارد.':'این حرکت با انتخاب اول موتور تفاوت دارد؛ فلش سبز مسیر حرکت انجام‌شده را نشان می‌دهد.'):'حرکت ثبت‌شده در حال مرور است؛ موتور پیشنهاد خود را محاسبه می‌کند.';
-    $('analysisMoveMeta').textContent='حرکت '+item.san+' · '+(good?'انتخاب اول موتور':'مرور حرکت')+' · '+(reviewIndex+1)+' از '+reviewMoves.length;
-    $('analysisBest').textContent=result&&result.best?'پیشنهاد Stockfish 18: '+result.best.slice(0,2)+' به '+result.best.slice(2,4)+(result.score!=null?' · ارزیابی: '+(result.score>0?'+':'')+result.score.toFixed(2):''):'پیشنهاد موتور در حال محاسبه است.';
-    $('analysisStatus').textContent='بازبینی گام‌به‌گام بازی؛ فلش سبز حرکت واقعی را نشان می‌دهد.';
+    const ready=!!(result&&result.best);
+    const chosen=result&&result.best===item.uci;
+    const grade=result&&result.grade?result.grade:'در صف بررسی';
+    $('analysisTitle').textContent='حرکت '+item.number+' · '+who;
+    const baseComment=!ready?'دارم این حرکت را بررسی می‌کنم؛ کمی صبر کن تا نتیجه دقیق‌تر آماده شود.':
+      (chosen?'آفرین! این حرکت بهترین انتخابِ بررسی‌شده‌ی هوش مصنوعی بوده است. ':
+      (grade==='اشتباه فاحش'?'این حرکت برتری مهمی را از دست داده یا خطر جدی ایجاد کرده است.':
+      grade==='اشتباه'?'اینجا انتخاب بهتری وجود داشته؛ با هم آن را مرور کنیم.':
+      grade==='نادقیق'?'حرکت قابل‌بازی بود، اما گزینه دقیق‌تری هم وجود داشت.':
+      grade==='عالی'?'حرکت بسیار دقیقی بود؛ موقعیت را خوب خواندی.':
+      grade==='خوب'?'حرکت خوبی بود و وضعیت را تا حد زیادی حفظ کرد.':'حرکت قابل‌قبولی بود.'));
+    const pvProbe=new Chess(item.before),pvSan=[];
+    for(const uci of (result&&Array.isArray(result.pv)?result.pv:[]).slice(0,6)){const move=pvProbe.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(!move)break;pvSan.push(move.san);}
+    $('analysisComment').textContent=baseComment+(pvSan.length?' خط محاسبه‌شدهٔ هوش مصنوعی: '+pvSan.join('، ')+'.':'');
+    $('analysisMoveMeta').textContent='حرکت '+item.san+' · '+grade+' · '+(reviewIndex+1)+' از '+reviewMoves.length;
+    $('analysisBest').textContent=ready?'پیشنهاد هوش مصنوعی: '+result.best.slice(0,2)+' به '+result.best.slice(2,4)+
+      (result.loss!=null?' · تغییر ارزیابی: '+result.loss.toFixed(2)+' پیاده':'')+
+      (chosen?' · همان حرکت برتر را انتخاب کردی.':''):'پیشنهاد هوش مصنوعی پس از بررسی این موقعیت نمایش داده می‌شود.';
+    $('analysisStatus').textContent=analysisRunning?'هوش مصنوعی در حال بررسی حرکت‌هاست؛ نتیجه‌ها به‌تدریج کامل می‌شوند.':'بررسی این بازی کامل شد. برای دیدن هر حرکت از دکمه‌های قبلی و بعدی استفاده کن.';
+    analysisSummary();
+  }
+  function readAnalysisReports(){try{const reports=JSON.parse(localStorage.getItem('royal.analysis.reports')||'[]');return Array.isArray(reports)?reports:[];}catch(_){return[];}}
+  function saveAnalysisReport(){
+    if(!game||!analysisResults.length||analysisResults.length!==reviewMoves.length)return;
+    const pgn=game.pgn(),results=analysisResults.map(r=>{
+      const best=r.best||'',same=!!best&&best===r.uci,grade=r.grade||'بررسی‌شده';
+      const bestSquares=best?best.slice(0,2)+' به '+best.slice(2,4):'';
+      const probe=new Chess(r.before),pvSan=[];
+      for(const uci of (Array.isArray(r.pv)?r.pv:[]).slice(0,6)){const move=probe.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(!move)break;pvSan.push(move.san);}
+      const lineNote=pvSan.length?' خط محاسبه‌شده: '+pvSan.join('، ')+'.':'';
+      const note=same?'حرکت انتخابی با بهترین حرکت بررسی‌شدهٔ هوش مصنوعی یکسان است.'+lineNote:
+        (best?'هوش مصنوعی ادامهٔ دقیق‌تری را پیشنهاد می‌دهد: '+bestSquares+'. این پیشنهاد بر پایهٔ تحلیل محلی همین موقعیت است.'+lineNote:'برای این حرکت هنوز پیشنهاد قطعی ثبت نشده است.');
+      return{index:r.index,san:r.san,uci:r.uci,color:r.color,best,pv:Array.isArray(r.pv)?r.pv.slice(0,8):[],pvSan,grade,loss:Number.isFinite(r.loss)?r.loss:null,beforeScore:Number.isFinite(r.beforeScore)?r.beforeScore:null,afterScore:Number.isFinite(r.afterScore)?r.afterScore:null,coachNote:note};
+    });
+    const report={pgn,playerColor,updatedAt:new Date().toISOString(),moveCount:reviewMoves.length,results};
+    const reports=readAnalysisReports().filter(item=>item.pgn!==pgn);
+    reports.unshift(report);
+    try{localStorage.setItem('royal.analysis.reports',JSON.stringify(reports.slice(0,100)));}catch(error){console.warn('Analysis report could not be saved',error);}
   }
   function runNextAnalysisPosition(){
     if(!analysisRunning)return;
-    if(!analysisQueue.length){analysisRunning=false;analysisCurrent=null;showReviewPosition();$('analysisStatus').textContent='تحلیل موقعیت‌ها تکمیل شد.';if(enginePending&&engineReady){enginePending=false;requestEngineMove();}return;}
+    if(!analysisQueue.length){
+      saveAnalysisReport();
+      analysisRunning=false;analysisCurrent=null;showReviewPosition();
+      $('analysisStatus').textContent='بررسی بازی کامل شد؛ همه حرکت‌ها ارزیابی شدند.';
+      if(enginePending&&engineReady){enginePending=false;requestEngineMove();}
+      return;
+    }
     if(engineJobKind!=='idle')return;
-    analysisCurrent=analysisQueue.shift();analysisCurrent.score=null;
+    analysisCurrent=analysisQueue.shift();
+    analysisCurrent.phase='before';analysisCurrent.phaseScore=null;analysisCurrent.beforeScore=null;
     engineJobKind='analysis';
-    engine.postMessage('position fen '+analysisCurrent.before);engine.postMessage('go depth 9');
+    engine.postMessage('position fen '+analysisCurrent.before);
+    engine.postMessage('go depth 11');
+    showReviewPosition();
   }
   function startEngineReview(){
-    if(!engine||!engineReady){$('analysisStatus').textContent='موتور هنوز آماده نیست؛ مرور حرکات در دسترس است و تحلیل موتور پس از آماده‌شدن اجرا می‌شود.';return;}
+    if(!engine||!engineReady){$('analysisStatus').textContent='هوش مصنوعی هنوز آماده نیست؛ به‌محض آماده‌شدن، بررسی بازی را آغاز می‌کند.';return;}
     if(analysisRunning)return;
-    analysisResults=[];analysisQueue=reviewMoves.map((m,i)=>({...m,index:i}));analysisRunning=true;runNextAnalysisPosition();
+    analysisResults=[];analysisQueue=reviewMoves.map((m,i)=>({...m,index:i}));analysisRunning=true;
+    engine.postMessage('setoption name UCI_LimitStrength value false');engine.postMessage('setoption name Skill Level value 20');engine.postMessage('setoption name MultiPV value 1');
+    analysisSummary();runNextAnalysisPosition();
   }
   function openPostGameAnalysis(){
     if(!game)return;
     if(engineThinking){message.textContent='ابتدا منتظر پایان محاسبه حرکت هوش مصنوعی بمانید.';return;}
-    reviewMoves=buildReviewMoves(game.pgn());reviewIndex=Math.max(0,reviewMoves.length-1);$('analysisModal').hidden=false;
+    reviewMoves=buildReviewMoves(game.pgn());reviewIndex=0;$('analysisModal').hidden=false;
     $('analysisTitle').textContent=game.game_over()?'تحلیل بازی پایان‌یافته':'تحلیل زنده بازی';
     if(!reviewMoves.length){$('analysisComment').textContent='هنوز حرکتی برای مرور ثبت نشده است.';$('analysisStatus').textContent='پس از انجام چند حرکت، تحلیل در دسترس خواهد بود.';return;}
     showReviewPosition();startEngineReview();
   }
   $('openAnalysis').addEventListener('click',openPostGameAnalysis);
-  $('analysisClose').addEventListener('click',()=>{$('analysisModal').hidden=true;if(analysisTimer){clearInterval(analysisTimer);analysisTimer=null;}if(analysisRunning){analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engineJobKind==='analysis'&&engine){engineJobKind='cancelled';engine.postMessage('stop');}}});
+  $('analysisClose').addEventListener('click',()=>{$('analysisModal').hidden=true;if(analysisTimer){clearInterval(analysisTimer);analysisTimer=null;}if(analysisRunning){analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engineJobKind==='analysis'&&engine){engineJobKind='cancelled';engine.postMessage('stop');}if(engine&&engineReady)applyEngineDifficulty();}});
   $('analysisPrev').addEventListener('click',()=>{reviewIndex=Math.max(0,reviewIndex-1);showReviewPosition();});
   $('analysisNext').addEventListener('click',()=>{reviewIndex=Math.min(reviewMoves.length-1,reviewIndex+1);showReviewPosition();});
-  $('analysisPlay').addEventListener('click',()=>{if(analysisTimer){clearInterval(analysisTimer);analysisTimer=null;$('analysisPlay').textContent='▶ پخش خودکار';return;}$('analysisPlay').textContent='Ⅱ توقف';analysisTimer=setInterval(()=>{if(reviewIndex>=reviewMoves.length-1){clearInterval(analysisTimer);analysisTimer=null;$('analysisPlay').textContent='▶ پخش خودکار';return;}reviewIndex++;showReviewPosition();},1400);});
+  $('analysisPlay').addEventListener('click',()=>{if(analysisTimer){clearInterval(analysisTimer);analysisTimer=null;$('analysisPlay').textContent='▶ پخش خودکار';return;}if(reviewIndex>=reviewMoves.length-1){reviewIndex=0;showReviewPosition();}$('analysisPlay').textContent='Ⅱ توقف';analysisTimer=setInterval(()=>{if(reviewIndex>=reviewMoves.length-1){clearInterval(analysisTimer);analysisTimer=null;$('analysisPlay').textContent='▶ پخش خودکار';return;}reviewIndex++;showReviewPosition();},1400);});
   function readGameRecords(){try{return JSON.parse(localStorage.getItem('royal.records')||'[]');}catch(_){return[];}}
   let recordedEpoch=-1;
   function saveFinishedGame(){
@@ -127,7 +205,96 @@
   }
   function showFeature(title,description){$('featureTitle').textContent=title;$('featureText').textContent=description;$('featureModal').hidden=false;}
   function closeFeature(){$('featureModal').hidden=true;}
-  function showProfile(){window.RoyalHallOfFame?.open?.();}
+  function readAcademyProgress(){
+    let progress={};
+    try{progress=JSON.parse(localStorage.getItem('royal.academy.standalone.v2')||localStorage.getItem('royal.academy.standalone.v1')||'{}');}catch(_){progress={};}
+    const solved=new Set(Array.isArray(progress.solved)?progress.solved:[]);
+    const cleanSolved=new Set(Array.isArray(progress.cleanSolved)?progress.cleanSolved:[]);
+    let events=[];try{const stored=JSON.parse(localStorage.getItem('royal.academy.attempts.v1')||'[]');if(Array.isArray(stored))events=stored;}catch(_){}
+    const skillNames={fork:'چنگال',pin:'آچمزی',skewer:'سیخ‌کشی',deflection:'منحرف‌سازی',attraction:'کشاندن مهره',clearance:'تخلیه خانه یا مسیر',discoveredAttack:'حملهٔ کشف‌شده',discoveredCheck:'کیش کشف‌شده',doubleCheck:'کیش دوگانه',sacrifice:'فداکاری',interference:'اخلال در ارتباط مهره‌ها',hangingPiece:'مهرهٔ بدون دفاع',trappedPiece:'مهرهٔ محبوس',overloadedPiece:'مهرهٔ بیش‌بار',xRayAttack:'حملهٔ اشعه ایکس',underPromotion:'ترفیع ویژه',capturingDefender:'حذف مدافع',intermezzo:'حرکت بینابینی',backRankMate:'مات عرض آخر',mate:'الگوهای مات'};
+    const skills=Object.keys(skillNames).map(tag=>{
+      const related=events.filter(e=>Array.isArray(e.themes)&&e.themes.includes(tag));
+      const attempts=new Set(related.filter(e=>e.event==='started').map(e=>e.attemptId).filter(Boolean));
+      const completedEvents=related.filter(e=>e.event==='completed'&&e.attemptId);
+      const completed=[...new Map(completedEvents.map(e=>[e.attemptId,e])).values()];
+      const clean=completed.filter(e=>e.clean===true).length;
+      const errors=related.filter(e=>e.event==='wrong_move'||e.event==='illegal_move').length;
+      const hints=related.filter(e=>e.event==='hint_used').length;
+      const reveals=related.filter(e=>e.event==='solution_revealed').length;
+      return{id:tag,title:skillNames[tag],attempts:attempts.size,completed:completed.length,clean,errors,hints,reveals,confidence:completed.length>=3?'شواهد اولیه کافی':'شواهد در حال جمع‌آوری',rate:completed.length?clean/completed.length:null};
+    }).filter(s=>s.attempts>0).sort((a,b)=>(a.rate??-1)-(b.rate??-1));
+    let data=null;
+    try{const frame=$('academyFrame');data=frame&&frame.contentWindow&&frame.contentWindow.ROYAL_ACADEMY_DATA||null;}catch(_){data=null;}
+    if(!data||!Array.isArray(data.packs)||!Array.isArray(data.puzzles))return{available:false,solved:solved.size,clean:cleanSolved.size,packs:[],skills,events:events.length};
+    const packs=data.packs.map(pack=>{
+      const items=data.puzzles.filter(p=>p.pack===pack.id);
+      const ids=new Set(items.map(p=>p.id));
+      const solvedCount=[...solved].filter(id=>ids.has(id)).length;
+      const cleanCount=[...cleanSolved].filter(id=>ids.has(id)).length;
+      return{id:pack.id,title:pack.title,total:items.length,solved:solvedCount,clean:cleanCount,required:Math.ceil(items.length*.8)};
+    });
+    if(Array.isArray(data.legendPuzzles)&&data.legendPuzzles.length){
+      const ids=new Set(data.legendPuzzles.map(p=>p.id));
+      packs.push({id:'legend',title:'آکادمی لجند',total:ids.size,solved:[...solved].filter(id=>ids.has(id)).length,clean:[...cleanSolved].filter(id=>ids.has(id)).length,required:Math.ceil(ids.size*.8)});
+    }
+    return{available:true,solved:packs.reduce((n,p)=>n+p.solved,0),clean:packs.reduce((n,p)=>n+p.clean,0),packs,skills,events:events.length};
+  }
+  function showProfile(){
+    const records=readGameRecords(),wins=records.filter(x=>x.outcome==='win').length,losses=records.filter(x=>x.outcome==='loss').length,draws=records.filter(x=>x.outcome==='draw').length,total=records.length;
+    const academy=readAcademyProgress(),reports=readAnalysisReports();
+    const reviewedMoves=reports.reduce((sum,report)=>sum+(Array.isArray(report.results)?report.results.length:0),0);
+    const reviewFlags=reports.reduce((sum,report)=>sum+(Array.isArray(report.results)?report.results.filter(item=>item.color===report.playerColor&&['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0),0);
+    $('profileStats').innerHTML=[[''+total,'کل بازی‌ها'],[''+wins,'پیروزی'],[''+losses,'شکست'],[''+draws,'مساوی'],[(total?Math.round(wins/total*100):0)+'٪','درصد پیروزی'],[''+academy.solved,'معمای حل‌شده'],[''+academy.clean,'حل مستقل بدون راهنما'],[''+reports.length,'گزارش تحلیل ذخیره‌شده'],[''+reviewFlags,'حرکت نیازمند بازبینی'],[''+(records.reduce((m,x)=>Math.max(m,x.moves||0),0)),'بیشترین تعداد حرکت']].map(x=>'<div class="profile-stat"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
+    const core=academy.packs.filter(p=>['fork','pin','skewer'].includes(p.id));
+    const badgeRows=[
+      ['♛','اولین پیروزی',wins>=1],
+      ['⚔','ده پیروزی',wins>=10],
+      ['♞','نخستین معمای تاکتیکی',academy.solved>=1],
+      ['♝','آچمزی بی‌راهنما',!!core.find(p=>p.id==='pin'&&p.total>0&&p.clean>=p.required)],
+      ['👑','سه‌گانه تاکتیکی',core.length===3&&core.every(p=>p.total>0&&p.clean>=p.required)],
+      ['♜','صد بازی',total>=100]
+    ];
+    $('achievementGrid').innerHTML=badgeRows.map(x=>'<div class="achievement '+(x[2]?'':'locked')+'"><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
+    const academyHost=$('profileAcademy');academyHost.replaceChildren();
+    if(!academy.available){
+      const unavailable=document.createElement('p');unavailable.className='muted';unavailable.textContent='برای نمایش جزئیات فصل‌ها، یک‌بار آکادمی را باز کن تا داده‌های آموزشی بارگذاری شوند.';academyHost.appendChild(unavailable);
+      $('profileAcademyNote').textContent='پیشرفت ذخیره‌شده حفظ شده است؛ جزئیات فصل‌ها هنوز در دسترس نیست.';
+    }else{
+      academy.packs.forEach(pack=>{
+        const card=document.createElement('div');card.className='profile-skill';
+        const top=document.createElement('div');top.className='profile-skill-head';
+        const title=document.createElement('b');title.textContent=pack.title;
+        const count=document.createElement('span');count.textContent=pack.solved+' از '+pack.total+' · مستقل: '+pack.clean;
+        top.append(title,count);
+        const track=document.createElement('div');track.className='profile-skill-track';
+        const fill=document.createElement('i');fill.style.width=(pack.total?Math.min(100,Math.round(pack.solved/pack.total*100)):0)+'%';track.appendChild(fill);
+        const foot=document.createElement('small');foot.textContent='برای احراز تسلط مستقل: '+pack.required+' حل بدون راهنما و خطا';
+        card.append(top,track,foot);academyHost.appendChild(card);
+      });
+      const skillTitle=document.createElement('h4');skillTitle.className='profile-skill-section-title';skillTitle.textContent='مهارت‌های تاکتیکی بر اساس تلاش‌های ثبت‌شده';academyHost.appendChild(skillTitle);
+      if(academy.skills.length){
+        academy.skills.forEach(skill=>{
+          const card=document.createElement('div');card.className='profile-skill profile-skill-evidence';
+          const top=document.createElement('div');top.className='profile-skill-head';
+          const title=document.createElement('b');title.textContent=skill.title;
+          const count=document.createElement('span');count.textContent=skill.completed+' تکمیل · '+skill.clean+' مستقل';
+          top.append(title,count);
+          const track=document.createElement('div');track.className='profile-skill-track';
+          const fill=document.createElement('i');fill.style.width=(skill.rate===null?0:Math.round(skill.rate*100))+'%';track.appendChild(fill);
+          const foot=document.createElement('small');foot.textContent=skill.confidence+' · خطا: '+skill.errors+' · راهنما: '+skill.hints+' · نمایش پاسخ: '+skill.reveals;
+          card.append(top,track,foot);academyHost.appendChild(card);
+        });
+      }else{
+        const empty=document.createElement('p');empty.className='muted';empty.textContent='پس از ثبت چند تلاش در معماها، نقشهٔ مهارت‌ها با شواهد واقعی شکل می‌گیرد.';academyHost.appendChild(empty);
+      }
+      const focus=academy.skills.find(s=>s.completed>=3);
+      $('profileAcademyNote').textContent=focus?'اولویت تمرین پیشنهادی: «'+focus.title+'»؛ نسبت حل مستقل در '+focus.completed+' تلاش تکمیل‌شده، '+Math.round(focus.rate*100)+'٪ است. این شاخص آموزشی است و رتبه قدرت بازی محسوب نمی‌شود.':'هنوز برای پیشنهاد ضعف تاکتیکی، نمونهٔ کافی نداریم. دست‌کم سه تلاش تکمیل‌شده در یک مهارت لازم است؛ راهنما و نمایش پاسخ نیز به‌عنوان شواهد مستقل شمرده نمی‌شوند.';
+    }
+    const latest=reports[0],latestFlags=latest&&Array.isArray(latest.results)?latest.results.filter(item=>item.color===latest.playerColor&&['نادقیق','اشتباه','اشتباه فاحش'].includes(item.grade)).length:0;
+    $('profileCoachNote').textContent=latest?'آخرین گزارش مربی: '+latest.moveCount+' حرکت بررسی شده و '+latestFlags+' حرکت برای بازبینی آموزشی علامت‌گذاری شده است. این گزارش از تحلیل محلی ذخیره‌شده می‌آید؛ برای دیدن شاخه‌ها و توضیح هر حرکت، تحلیل همان بازی را باز کن.':'هنوز گزارش تحلیل کاملی ذخیره نشده است. پس از پایان یک بازی، از بخش «تحلیل بازی» بررسی همه حرکت‌ها را تا پایان اجرا کن تا گزارش مربی در اینجا ثبت شود.';
+    $('profileRecent').innerHTML=records.slice(0,8).map(x=>'<div class="recent-game"><span>'+({win:'پیروزی',loss:'شکست',draw:'مساوی'}[x.outcome])+' · سطح '+x.level+'</span><span>'+new Date(x.date).toLocaleDateString('fa-IR')+'</span></div>').join('')||'<p class="muted">هنوز بازی پایان‌یافته‌ای ثبت نشده است.</p>';
+    $('profileModal').hidden=false;
+  }
   function showHistory(){
     const records=readGameRecords(),list=$('historyList'),summary=$('historySummary');
     list.replaceChildren();
@@ -145,31 +312,65 @@
     $('historyModal').hidden=false;
   }
   function closeHistory(){$('historyModal').hidden=true;}
+  function openAbout(){const english=document.documentElement.lang==='en';$('aboutContentFa').hidden=english;$('aboutContentEn').hidden=!english;$('aboutModal').hidden=false;}
+  function closeAbout(){$('aboutModal').hidden=true;}
   function persistGame(){if(!game)return;if(savePrefs&&game.history().length)localStorage.setItem('royal.pgn',game.pgn());else localStorage.removeItem('royal.pgn');}
   function playEngineMove(uci){
     engineThinking=false;engineDepth.textContent='حرکت انجام شد';
     if(!uci||uci==='(none)'){render();return;}
     const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});
     if(result){lastMove={from:result.from,to:result.to,color:result.color,san:result.san};persistGame();saveFinishedGame();selected=null;legal=[];render();announcePosition(result.san);}
-    else message.textContent='موتور حرکتی معتبر برنگرداند؛ بازی را تازه کنید.';
+    else message.textContent='ربات خشمگین نتوانست حرکت معتبری پیدا کند؛ یک بار بازی را تازه کن.';
+  }
+  function clearEngineSearchTimer(){
+    if(engineSearchTimer){clearTimeout(engineSearchTimer);engineSearchTimer=null;}
+  }
+  function armEngineSearchWatchdog(expectedEpoch){
+    clearEngineSearchTimer();
+    engineSearchTimer=window.setTimeout(()=>{
+      if(engineJobKind!=='move'||searchEpoch!==expectedEpoch)return;
+      clearEngineSearchTimer();engineThinking=false;engineAwaitingSearchReady=false;
+      if(engineRecoveryAttempts>=1){
+        enginePending=false;engineJobKind='idle';
+        const unresponsiveEngine=engine;engine=null;engineReady=false;
+        try{unresponsiveEngine&&unresponsiveEngine.terminate();}catch(_){}
+        status('ربات خشمگین پاسخ نداد؛ بازی متوقف شد');
+        message.textContent='ربات خشمگین پس از تلاش دوباره هم پاسخ نداد. برای جلوگیری از قفل‌شدن بازی، فعلاً متوقفش کردم.';
+        return;
+      }
+      engineRecoveryAttempts++;enginePending=true;engineJobKind='idle';
+      const failedEngine=engine;engine=null;engineReady=false;
+      try{failedEngine&&failedEngine.terminate();}catch(_){}
+      status('پاسخ ربات خشمگین کمی طول کشید؛ دوباره آماده‌اش می‌کنم…');
+      initEngine();
+    },12000);
+  }
+  function startQueuedEngineSearch(){
+    if(!engine||!queuedEngineFen||engineJobKind!=='move')return;
+    const fen=queuedEngineFen;queuedEngineFen=null;
+    engine.postMessage('position fen '+fen);
+    engine.postMessage('go movetime '+engineThinkTime());
+    armEngineSearchWatchdog(searchEpoch);
   }
   function requestEngineMove(){
-    if(!game||game.turn()===playerColor||game.game_over())return;
-    if(engineJobKind!=='idle'){enginePending=true;status('در انتظار پایان درخواست قبلی موتور…');return;}
+    if(duelActive||!game||game.turn()===playerColor||game.game_over())return;
+    if(engineJobKind!=='idle'){enginePending=true;status('در انتظار پایان فکر قبلی هوش مصنوعی…');return;}
     searchEpoch=gameEpoch;
-    // Beginner tiers deliberately make legal but imperfect moves. This prevents
-    // the Stockfish floor Elo (1320) from making the first levels feel expert.
     const chance=weakMoveChance();
     if(chance>0&&Math.random()<chance){
       const candidates=game.moves({verbose:true});
-      if(candidates.length){const chosen=candidates[Math.floor(Math.random()*candidates.length)];playEngineMove(chosen.from+chosen.to+(chosen.promotion||''));status('حریف آموزشی · سطح '+difficultyTier(),true);return;}
+      if(candidates.length){const chosen=candidates[Math.floor(Math.random()*candidates.length)];playEngineMove(chosen.from+chosen.to+(chosen.promotion||''));status('حریف آموزشی · سطح '+skill+' از ۱۰۰',true);return;}
     }
-    if(!engine||!engineReady){enginePending=true;status('در انتظار آماده‌شدن موتور…');return;}
+    if(!engine||!engineReady){enginePending=true;status('در انتظار آماده‌شدن هوش مصنوعی…');return;}
     applyEngineDifficulty();
-    engineThinking=true;engineJobKind='move';status('Stockfish 18 · در حال فکرکردن',true);
-    engine.postMessage('position fen '+game.fen());engine.postMessage('go movetime '+engineThinkTime());
+    engineThinking=true;engineJobKind='move';queuedEngineFen=game.fen();
+    status('ربات خشمگین در حال فکرکردن',true);
+    // UCI options need a readiness barrier only when the selected difficulty changes.
+    // Reusing the already-configured worker avoids an unnecessary round trip on every turn.
+    if(engineOptionsDirty){engineAwaitingSearchReady=true;engine.postMessage('isready');armEngineSearchWatchdog(searchEpoch);}
+    else{engineAwaitingSearchReady=false;startQueuedEngineSearch();}
   }
-  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to,color:last.color,san:last.san};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('playerColor').value=playerColor;const userColorLabel=$('userColorLabel');if(userColorLabel)userColorLabel.textContent=playerColor==='w'?'بازیکن سفید':'بازیکن سیاه';$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();initEngine();if(playerColor==='b')requestEngineMove();}
+  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to,color:last.color,san:last.san};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();}
   function squareName(r,c){return files[c]+(8-r);}
   function renderMoveHistory(){
     if(!moveHistoryEl||!game)return;
@@ -214,7 +415,7 @@
       if(lastMove&&(lastMove.from===name||lastMove.to===name)){sq.classList.add('last-move','last-move-'+(lastMove.color==='w'?'white':'black'));sq.classList.add(lastMove.from===name?'last-move-from':'last-move-to');}
       if(selected===name)sq.classList.add('selected');
       if(legal.some(m=>m.to===name))sq.classList.add(game.get(name)?'capture':'legal');
-      const p=matrix[r][c];if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white':'black');span.setAttribute('aria-hidden','true');const set=window.ChessmenPieceSets&&window.ChessmenPieceSets['classic-staunton'];const art=set&&set.pieces[(p.color==='w'?'w':'b')+p.type.toUpperCase()];if(art){span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+art.viewBox+'" role="presentation" focusable="false">'+art.body+'</svg>';}else{span.textContent=glyph[p.color+p.type];}sq.appendChild(span);}
+      const p=matrix[r][c];if(p){const span=document.createElement('span');const activePieceStyle=$('pieceStyle')?.value||localStorage.getItem('royal.pieceStyle')||'classic-staunton';span.className='piece '+(p.color==='w'?'white':'black')+' style-'+activePieceStyle;span.setAttribute('aria-hidden','true');const set=window.ChessmenPieceSets&&(window.ChessmenPieceSets[activePieceStyle]||window.ChessmenPieceSets['classic-staunton']);const art=set&&set.pieces[(p.color==='w'?'w':'b')+p.type.toUpperCase()];if(activePieceStyle!=='unicode'&&art){span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+art.viewBox+'" role="presentation" focusable="false">'+art.body+'</svg>';}else{span.textContent=glyph[p.color+p.type];}sq.appendChild(span);}
       sq.addEventListener('click',()=>onSquare(name));boardEl.appendChild(sq);
     }));
     turnLabel.textContent=displayGame.turn()==='w'?'نوبت سفید':'نوبت سیاه';document.querySelector('.turn-indicator').style.background=displayGame.turn()==='w'?'#eee8d8':'#7b9b89';
@@ -240,52 +441,58 @@
     });
   }
   async function onSquare(sq){
-    if(game.game_over())return;if(engineThinking&&game.turn()!==playerColor){message.textContent='حریف در حال محاسبه حرکت است.';return;}
+    if(game.game_over())return;if(engineThinking&&game.turn()==='b'&&!duelActive){message.textContent='حریف در حال محاسبه حرکت است.';return;}
+    if(duelActive&&game.turn()!==duelColor){message.textContent='در انتظار حرکت بازیکن مقابل هستیم.';return;}
     if(selected&&legal.some(m=>m.to===sq)){
       const piece=game.get(selected);let promotion='q';
       if(piece&&piece.type==='p'&&(sq.endsWith('8')||sq.endsWith('1'))){const choice=await choosePromotionPiece();if(!choice)return;promotion=choice;}
-      const result=game.move({from:selected,to:sq,promotion});if(result){lastMove={from:result.from,to:result.to,color:result.color,san:result.san};bestLine.textContent='در انتظار ارزیابی موقعیت…';engineDepth.textContent='در حال تحلیل';persistGame();saveFinishedGame();selected=null;legal=[];render();if(!game.game_over())requestEngineMove();return;}
+      const before=game.fen();const result=game.move({from:selected,to:sq,promotion});if(result){
+        if(duelActive){try{const seq=duelSeq+1;await duelSend({type:'move',session:duelSession,seq,uci:result.from+result.to+(result.promotion||''),before,after:game.fen()});duelSeq=seq;}catch(e){game.undo();message.textContent='حرکت ارسال نشد؛ آن را برگرداندم تا دو صفحه ناهماهنگ نشوند. '+e.message;selected=null;legal=[];render();return;}}
+        lastMove={from:result.from,to:result.to,color:result.color,san:result.san};bestLine.textContent=duelActive?'بازی دونفرهٔ آفلاین':'در انتظار ارزیابی موقعیت…';engineDepth.textContent=duelActive?'بلوتوث متصل':'در حال تحلیل';persistGame();saveFinishedGame();selected=null;legal=[];render();if(!duelActive&&!game.game_over())requestEngineMove();return;}
     }
-    const p=game.get(sq);if(p&&p.color===playerColor&&game.turn()===playerColor){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
-    else{selected=null;legal=[];message.textContent=game.turn()!==playerColor?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.';}render();
+    const p=game.get(sq);if(p&&p.color===game.turn()&&(duelActive?p.color===duelColor:p.color===playerColor)){selected=sq;legal=game.moves({square:sq,verbose:true});message.textContent=legal.length?'حرکت‌های مجاز روشن شدند.':'برای این مهره حرکت مجازی وجود ندارد.';}
+    else{selected=null;legal=[];message.textContent=duelActive?'در انتظار نوبت شماست.':(game.turn()!==playerColor?'نوبت حریف هوشمند است.':'مهره‌ای از رنگ نوبت را انتخاب کنید.');}render();
   }
-  function fresh(){engineDepth.textContent='آماده‌به‌کار';evaluationText.textContent='۰٫۰';evaluationFill.style.width='50%';bestLine.textContent='پس از آغاز بازی نمایش داده می‌شود';gameEpoch++;enginePending=false;engineThinking=false;analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engine&&engineJobKind!=='idle'){engineJobKind='cancelled';engine.postMessage('stop');}else engineJobKind='idle';if(engine){engine.postMessage('ucinewgame');applyEngineDifficulty();}game.reset();selected=null;legal=[];lastMove=null;flipped=playerColor==='b';persistGame();render();const userColorLabel=$('userColorLabel');if(userColorLabel)userColorLabel.textContent=playerColor==='w'?'بازیکن سفید':'بازیکن سیاه';message.textContent=playerColor==='w'?'بازی تازه آغاز شد؛ شما با مهره‌های سفید بازی می‌کنید.':'بازی تازه آغاز شد؛ شما با مهره‌های سیاه بازی می‌کنید.';if(playerColor==='b')requestEngineMove();}
+  function fresh(){if(duelActive){message.textContent='برای شروع بازی تازه، ابتدا دوئل بلوتوث را قطع کنید.';return;}const wasAwaitingSearchReady=engineAwaitingSearchReady;clearEngineSearchTimer();engineAwaitingSearchReady=false;queuedEngineFen=null;engineDepth.textContent='آماده‌به‌کار';evaluationText.textContent='۰٫۰';evaluationFill.style.width='50%';bestLine.textContent='پس از آغاز بازی نمایش داده می‌شود';gameEpoch++;enginePending=false;engineThinking=false;analysisRunning=false;analysisQueue=[];analysisCurrent=null;if(engine&&engineJobKind!=='idle'){if(wasAwaitingSearchReady){engineJobKind='idle';}else{engineJobKind='cancelled';engine.postMessage('stop');}}else engineJobKind='idle';if(engine){engine.postMessage('ucinewgame');applyEngineDifficulty();}game.reset();selected=null;legal=[];lastMove=null;$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);persistGame();flipped=playerColor==='b';render();const colorName=playerColor==='w'?'سفید':'سیاه';message.textContent=activeLegendProfile?.challengeMode?('چالش اختصاصی مقابل '+activeLegendProfile.fa+' آغاز شد؛ شما '+colorName+' هستید · سطح '+skill+' از ۱۰۰.'):'بازی تازه آغاز شد؛ شما '+colorName+' هستید · سطح '+skill+' از ۱۰۰.';const userName=$('.user-strip .player-info b'),opponentName=$('.opponent-strip .player-info b');if(userName)userName.textContent='شما · '+colorName;if(opponentName)opponentName.textContent=(activeLegendProfile?'حریف · '+activeLegendProfile.fa:'هوش مصنوعی رویال')+' · '+(playerColor==='w'?'سیاه':'سفید');if(playerColor==='b')requestEngineMove();}
   $('newGame').addEventListener('click',fresh);
-  $('undoMove').addEventListener('click',()=>{if(engineThinking&&engine){engine.postMessage('stop');engineThinking=false;engineJobKind='cancelled';}let undone=game.undo();if(undone&&game.history().length&&game.turn()!==playerColor)game.undo();if(undone){gameEpoch++;enginePending=false;selected=null;legal=[];lastMove=null;if(engine)engine.postMessage('ucinewgame');persistGame();render();message.textContent='آخرین نوبت بازگردانده شد.';if(game.turn()!==playerColor)requestEngineMove();}else message.textContent='حرکتی برای بازگشت وجود ندارد.';});
+  $('undoMove').addEventListener('click',()=>{if(duelActive){message.textContent='بازگشت حرکت در دوئل غیرفعال است تا صفحه‌ها هماهنگ بمانند.';return;}if(engineThinking&&engine){engine.postMessage('stop');engineThinking=false;engineJobKind='cancelled';}let undone=game.undo();if(undone&&game.turn()!==playerColor)game.undo();if(undone){gameEpoch++;enginePending=false;selected=null;legal=[];lastMove=null;if(engine)engine.postMessage('ucinewgame');persistGame();render();message.textContent='آخرین نوبت بازگردانده شد.';}else message.textContent='حرکتی برای بازگشت وجود ندارد.';});
   $('flipBoard').addEventListener('click',()=>{flipped=!flipped;render();});
   // The journey/map button is not part of this build; do not bind to a missing DOM node.
   const modal=$('settingsModal');
-  function openSettings(){modal.hidden=false;modal.setAttribute('aria-hidden','false');$('difficulty').value=String(skill);$('saveSettings').checked=savePrefs;requestAnimationFrame(()=>$('difficulty').focus());}
+  function openSettings(){modal.hidden=false;modal.setAttribute('aria-hidden','false');$('difficulty').value=String(skill);$('playerColor').value=playerColor;$('saveSettings').checked=savePrefs;requestAnimationFrame(()=>$('difficulty').focus());}
   function closeSettings(){modal.hidden=true;modal.setAttribute('aria-hidden','true');}
   $('settingsOpen').addEventListener('click',openSettings);
   $('languageFa').addEventListener('click',()=>{localStorage.setItem('royal.language','fa');$('languageSelect').value='fa';window.RoyalChessI18n?.apply?.('fa');$('languageFa').classList.add('is-active');$('languageEn').classList.remove('is-active');});
   $('languageEn').addEventListener('click',()=>{localStorage.setItem('royal.language','en');$('languageSelect').value='en';window.RoyalChessI18n?.apply?.('en');$('languageEn').classList.add('is-active');$('languageFa').classList.remove('is-active');});
-  $('musicToggle').addEventListener('click',()=>{const enabled=!$('musicEnabled').checked;$('musicEnabled').checked=enabled;localStorage.setItem('royal.music',String(enabled));$('musicToggle').setAttribute('aria-pressed',String(enabled));$('musicToggle').style.opacity=enabled?'1':'.65';});
+  $('musicToggle').addEventListener('click',()=>{const enabled=!$('musicEnabled').checked;$('musicEnabled').checked=enabled;$('musicEnabled').dispatchEvent(new Event('change',{bubbles:true}));localStorage.setItem('royal.music',String(enabled));$('musicToggle').setAttribute('aria-pressed',String(enabled));$('musicToggle').style.opacity=enabled?'1':'.65';});
 
   $('arenaSettings').addEventListener('click',openSettings);
   $('settingsClose').addEventListener('click',closeSettings);
   modal.addEventListener('click',e=>{if(e.target===modal)closeSettings();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSettings();});
-  $('settingsSave').addEventListener('click',()=>{skill=Number($('difficulty').value);playerColor=$('playerColor').value==='b'?'b':'w';savePrefs=$('saveSettings').checked;if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.playerColor',playerColor);localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.level');localStorage.removeItem('royal.skill');localStorage.removeItem('royal.pgn');localStorage.removeItem('royal.playerColor');localStorage.setItem('royal.save','false');} $('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);if(engine&&engineReady)applyEngineDifficulty();closeSettings();fresh();message.textContent='تنظیمات ذخیره شد و بازی تازه با قدرت جدید آغاز شد.';});
   $('settingsOpenTile').addEventListener('click',openSettings);
-  const openOnline=$('openOnline');if(openOnline)openOnline.addEventListener('click',()=>showFeature('بازی آنلاین','بخش بازی آنلاین در طراحی قرار گرفته است؛ اتصال سرور و ساخت اتاق مسابقه در مرحلهٔ بعد پیاده‌سازی می‌شود.'));
-  $('openBluetooth').addEventListener('click',()=>showFeature('دوئل بلوتوث','ارتباط واقعی دو گوشی هنوز پیاده‌سازی نشده است؛ تا تکمیل کشف دستگاه، جفت‌سازی و تبادل حرکت‌ها، این بخش آمادهٔ بازی نیست.'));
-  const openTournament=$('openTournament');if(openTournament)openTournament.addEventListener('click',()=>showFeature('تورنمنت','زیرساخت مسابقات و سرور در مرحلهٔ بعد اضافه می‌شود. هیچ مسابقهٔ آنلاین فعالی در این نسخه ادعا نمی‌شود.'));
-  const openPuzzles=$('openPuzzles');if(openPuzzles)openPuzzles.addEventListener('click',()=>showFeature('۱۰۰۰ معمای شطرنجی','بخش معما در این نسخه از صفحهٔ اصلی فعال نیست.'));
+  $('difficulty').addEventListener('change',()=>{const chosen=Number($('difficulty').value);if(!Number.isInteger(chosen)||chosen<1||chosen>100)return;skill=chosen;savePrefs=$('saveSettings').checked;playerColor=$('playerColor').value==='b'?'b':'w';localStorage.setItem('royal.color',playerColor);if(savePrefs){localStorage.setItem('royal.level',String(skill));localStorage.setItem('royal.save','true');}else{localStorage.removeItem('royal.level');localStorage.removeItem('royal.skill');localStorage.setItem('royal.save','false');}$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);closeSettings();if(gameScreen.hidden)enterArena();else fresh();});
+  $('playerColor').addEventListener('change',()=>{playerColor=$('playerColor').value==='b'?'b':'w';localStorage.setItem('royal.color',playerColor);});
   $('openHistory').addEventListener('click',showHistory);
-  $('openProfile').addEventListener('click',showProfile);
   $('featureClose').addEventListener('click',closeFeature);$('featureOk').addEventListener('click',closeFeature);
   $('featureModal').addEventListener('click',e=>{if(e.target===$('featureModal'))closeFeature();});
-  $('profileClose').addEventListener('click',()=>$('profileModal').hidden=true);
-  $('profileModal').addEventListener('click',e=>{if(e.target===$('profileModal'))$('profileModal').hidden=true;});
   $('historyClose').addEventListener('click',closeHistory);
+  $('openAbout').addEventListener('click',openAbout);
+  $('aboutClose').addEventListener('click',closeAbout);
   $('historyModal').addEventListener('click',e=>{if(e.target===$('historyModal'))closeHistory();});
-  $('boardStyle').value=localStorage.getItem('royal.boardStyle')||'classic';$('pieceStyle').value=localStorage.getItem('royal.pieceStyle')||'classic';$('darkMode').checked=localStorage.getItem('royal.dark')==='true';$('musicEnabled').checked=localStorage.getItem('royal.music')==='true';$('languageSelect').value=localStorage.getItem('royal.language')||'fa';
+  const boardThemeIds=['classic','emerald','midnight','walnut','marble','sapphire','ruby','amethyst','obsidian'];
+  const pieceThemeIds=['classic-staunton','neo-classic','royal-ornate','unicode','royal-gold','ivory-marble','obsidian','neon','glass'];
+  $('boardStyle').value=boardThemeIds.includes(localStorage.getItem('royal.boardStyle'))?(localStorage.getItem('royal.boardStyle')||'classic'):'classic';
+  const storedPieceStyle=localStorage.getItem('royal.pieceStyle')||'classic-staunton';
+  const pieceStyleAliases={classic:'classic-staunton',soft:'classic-staunton',dramatic:'classic-staunton','royal-gold':'classic-staunton','ivory-marble':'classic-staunton',obsidian:'classic-staunton',neon:'classic-staunton',glass:'classic-staunton'};
+  $('pieceStyle').value=pieceThemeIds.includes(storedPieceStyle)?storedPieceStyle:(pieceStyleAliases[storedPieceStyle]||'classic-staunton');
+  $('darkMode').checked=localStorage.getItem('royal.dark')==='true';$('musicEnabled').checked=localStorage.getItem('royal.music')==='true';$('languageSelect').value=localStorage.getItem('royal.language')||'fa';
   document.body.classList.toggle('royal-dark',$('darkMode').checked);
   function applyVisualPrefs(){
-    const board=$('board');if(board){board.classList.remove('theme-emerald','theme-midnight');if($('boardStyle').value!=='classic')board.classList.add('theme-'+$('boardStyle').value);}
+    const board=$('board'),boardStyle=$('boardStyle').value,pieceStyle=$('pieceStyle').value;
+    if(board){boardThemeIds.forEach(theme=>board.classList.remove('theme-'+theme));board.classList.add('theme-'+boardStyle);board.dataset.pieceStyle=pieceStyle;}
     document.body.classList.toggle('royal-dark',$('darkMode').checked);
-    document.querySelectorAll('.piece').forEach(p=>{p.classList.remove('style-soft','style-dramatic');if($('pieceStyle').value!=='classic')p.classList.add('style-'+$('pieceStyle').value);});
+    document.querySelectorAll('#board .piece').forEach(p=>{pieceThemeIds.forEach(style=>p.classList.remove('style-'+style));p.classList.add('style-'+pieceStyle);const square=p.parentElement?.dataset.square,piece=square&&game?.get(square),set=window.ChessmenPieceSets&&(window.ChessmenPieceSets[pieceStyle]||window.ChessmenPieceSets['classic-staunton']),art=piece&&set&&set.pieces[(piece.color==='w'?'w':'b')+piece.type.toUpperCase()];if(pieceStyle!=='unicode'&&art){p.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+art.viewBox+'" role="presentation" focusable="false">'+art.body+'</svg>';}else if(piece){p.textContent=glyph[piece.color+piece.type];}});
   }
   $('boardStyle').addEventListener('change',()=>{localStorage.setItem('royal.boardStyle',$('boardStyle').value);applyVisualPrefs();});
   $('pieceStyle').addEventListener('change',()=>{localStorage.setItem('royal.pieceStyle',$('pieceStyle').value);applyVisualPrefs();});
@@ -299,52 +506,159 @@
   }
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   // Independent welcome screen and dedicated arena navigation.
-  const landingScreen=$('landingScreen'),gameScreen=$('gameScreen');
+  const landingScreen=$('landingScreen'),gameScreen=$('gameScreen'),academyScreen=$('academyScreen');
+  function openAcademy(){
+    if(!academyScreen)return;
+    landingScreen.hidden=true;landingScreen.style.display='none';landingScreen.setAttribute('aria-hidden','true');
+    gameScreen.hidden=true;gameScreen.style.display='none';gameScreen.setAttribute('aria-hidden','true');
+    academyScreen.hidden=false;academyScreen.style.display='flex';academyScreen.setAttribute('aria-hidden','false');
+    document.body.classList.add('academy-active');window.scrollTo({top:0,behavior:'instant'});
+  }
+  function closeAcademy(){
+    if(!academyScreen||academyScreen.hidden)return;
+    academyScreen.hidden=true;academyScreen.style.display='none';academyScreen.setAttribute('aria-hidden','true');
+    landingScreen.hidden=false;landingScreen.style.display='flex';landingScreen.setAttribute('aria-hidden','false');
+    document.body.classList.remove('academy-active');window.scrollTo({top:0,behavior:'instant'});
+  }
   let arenaHistoryActive=false;
   async function enterArena(){
-    landingScreen.hidden=true;gameScreen.hidden=false;document.body.classList.add('arena-active');
+    // Phone game sessions use forced landscape for a full-width chessboard.
+    window.RoyalChessNative?.setLandscape?.(true);
+    // Explicitly switch between two independent application screens.
+    landingScreen.hidden=true;landingScreen.style.display='none';landingScreen.setAttribute('aria-hidden','true');
+    gameScreen.hidden=false;gameScreen.style.display='flex';gameScreen.setAttribute('aria-hidden','false');
+    if(savePrefs){const storedSkill=readSavedSkill();if(storedSkill!==null&&!activeLegendProfile)skill=storedSkill;}if(activeLegendProfile)skill=Math.max(1,Math.min(100,Number(activeLegendProfile.level)||100));
+    $('difficulty').value=String(skill);$('playerColor').value=playerColor;$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);
+    if(engine&&engineReady)applyEngineDifficulty();
+    else if(!engine&&!engineInitTimer)initEngine();
+    document.body.classList.add('arena-active');
     window.scrollTo({top:0,behavior:'instant'});
-    message.textContent=playerColor==='w'?'میدان آماده است؛ شما با مهره‌های سفید بازی می‌کنید.':'میدان آماده است؛ شما با مهره‌های سیاه بازی می‌کنید.';
+    fresh();
     if(!history.state?.royalChessArena){history.pushState({royalChessArena:true},'',location.pathname+location.search+'#arena');arenaHistoryActive=true;}
     try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});}catch(_){/* Fullscreen is optional; all overlays remain inside the document root. */}
   }
+  window.RoyalChessStartLegend=async profile=>{if(!profile||!profile.id)return;activeLegendProfile={id:String(profile.id),fa:String(profile.fa||'قهرمان'),level:Math.max(1,Math.min(100,Number(profile.level)||100)),challengeMode:!!profile.challengeMode,challenge:String(profile.challenge||'')};skill=activeLegendProfile.level;await enterArena();};
   async function leaveArena(fromPop=false){
     if(gameScreen.hidden)return;
-    gameScreen.hidden=true;landingScreen.hidden=false;document.body.classList.remove('arena-active');
+    window.RoyalChessNative?.setLandscape?.(false);
+    if(duelActive)await duelDisconnect(false);
+    gameScreen.hidden=true;gameScreen.style.display='none';gameScreen.setAttribute('aria-hidden','true');
+    landingScreen.hidden=false;landingScreen.style.display='flex';landingScreen.setAttribute('aria-hidden','false');document.body.classList.remove('arena-active');
     if(document.fullscreenElement&&document.exitFullscreen){try{await document.exitFullscreen();}catch(_){}}
     window.scrollTo({top:0,behavior:'instant'});
     const shouldRestore=arenaHistoryActive&&!fromPop;arenaHistoryActive=false;
     if(shouldRestore&&history.state?.royalChessArena)history.back();
   }
   function closeArenaOverlay(){
-    const actions={promotionModal:()=>window.RoyalChessCancelPromotion?.(),settingsModal:()=>closeSettings(),analysisModal:()=>document.getElementById('analysisClose')?.click(),puzzleModal:()=>document.getElementById('puzzleClose')?.click(),featureModal:()=>document.getElementById('featureClose')?.click(),profileModal:()=>document.getElementById('profileClose')?.click(),historyModal:()=>document.getElementById('historyClose')?.click()};
+    const actions={promotionModal:()=>window.RoyalChessCancelPromotion?.(),settingsModal:()=>closeSettings(),analysisModal:()=>document.getElementById('analysisClose')?.click(),puzzleModal:()=>document.getElementById('puzzleClose')?.click(),featureModal:()=>document.getElementById('featureClose')?.click(),profileModal:()=>document.getElementById('profileClose')?.click(),historyModal:()=>document.getElementById('historyClose')?.click(),aboutModal:()=>document.getElementById('aboutClose')?.click()};
     for(const id of Object.keys(actions)){const node=document.getElementById(id);if(node&&!node.hidden){actions[id]();return true;}}
     return false;
   }
-  window.RoyalChessHandleBack=()=>{if(closeArenaOverlay())return true;if(!gameScreen.hidden){leaveArena();return true;}return false;};
-  window.addEventListener('popstate',()=>{
-    if(gameScreen.hidden)return;
-    if(closeArenaOverlay()){history.pushState({royalChessArena:true},'',location.pathname+location.search+'#arena');arenaHistoryActive=true;return;}
-    leaveArena(true);
-  });
-  let edgeTouch=null;
-  document.addEventListener('touchstart',e=>{
-    if(gameScreen.hidden||!e.touches?.length)return;
-    const t=e.touches[0],x=t.clientX;
-    if(x<=26||x>=window.innerWidth-26)edgeTouch={x,y:t.clientY,side:x<=26?'left':'right'};
-  },{passive:true});
-  document.addEventListener('touchend',e=>{
-    if(!edgeTouch||gameScreen.hidden||!e.changedTouches?.length){edgeTouch=null;return;}
-    const t=e.changedTouches[0],dx=t.clientX-edgeTouch.x,dy=t.clientY-edgeTouch.y,side=edgeTouch.side;
-    edgeTouch=null;
-    if(Math.abs(dx)>95&&Math.abs(dy)<Math.abs(dx)*.75&&((side==='left'&&dx>0)||(side==='right'&&dx<0))){
-      if(!closeArenaOverlay())leaveArena();
+  let lastBackDispatchAt=0;
+  window.RoyalChessHandleBack=()=>{
+    // Native Android and Capacitor can report the same completed edge gesture.
+    // Debounce duplicate delivery so one physical gesture can never navigate twice.
+    const now=Date.now();
+    if(now-lastBackDispatchAt<500)return true;
+    lastBackDispatchAt=now;
+    if(closeArenaOverlay())return true;
+    if(!gameScreen.hidden){leaveArena();return true;}
+    if(academyScreen&&!academyScreen.hidden){
+      try{if($('academyFrame')?.contentWindow?.RoyalAcademyHandleBack?.()===true)return true;}catch(_){}
+      closeAcademy();return true;
     }
-  },{passive:true});
+    const homeActions=[
+      ['bluetoothModal',()=>$('bluetoothCancel')?.click()],
+      ['settingsModal',closeSettings],
+      ['historyModal',closeHistory],
+      ['featureModal',closeFeature],
+      ['profileModal',()=> $('profileClose')?.click()]
+    ];
+    for(const [id,action] of homeActions){const node=$(id);if(node&&!node.hidden){action();return true;}}
+    return false;
+  };
+  window.addEventListener('popstate',()=>{
+    if(!gameScreen.hidden){
+      if(closeArenaOverlay()){history.pushState({royalChessArena:true},'',location.pathname+location.search+'#arena');arenaHistoryActive=true;return;}
+      leaveArena(true);
+    }
+  });
+  // Side-edge navigation is owned only by Android's native back dispatcher.
+  // Do not synthesize a second back action from WebView touch events.
   const capacitorApp=window.Capacitor?.Plugins?.App;
-  capacitorApp?.addListener?.('backButton',()=>{if(!closeArenaOverlay())leaveArena();});
+  capacitorApp?.addListener?.('backButton',()=>window.RoyalChessHandleBack());
 
-  $('enterArena').addEventListener('click',enterArena);
+  // Navigation is intentionally limited to AI play, settings and game history.
+
+  // Save the exact selected level at the document capture phase, before any
+  // legacy or translated button handler can reset or redirect the click.
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('#settingsSave');
+    if(!button)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const chosen=Number($('difficulty').value);
+    if(!Number.isInteger(chosen)||chosen<1||chosen>100){message.textContent='سطح انتخاب‌شده معتبر نیست.';return;}
+    const closeUnfinishedMatch=!!(game&&!game.game_over()&&game.history().length>0);
+    skill=chosen;
+    savePrefs=$('saveSettings').checked;
+    if(savePrefs){
+      localStorage.setItem('royal.level',String(skill));
+      localStorage.setItem('royal.save','true');
+    }else{
+      localStorage.removeItem('royal.level');
+      localStorage.removeItem('royal.skill');
+      localStorage.setItem('royal.save','false');
+    }
+    $('difficulty').value=String(skill);
+    $('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);
+    if(engine&&!closeUnfinishedMatch){
+      applyEngineDifficulty();
+      engine.postMessage('isready');
+    }
+    closeSettings();
+    if(closeUnfinishedMatch){fresh();leaveArena();message.textContent='سطح جدید ذخیره شد؛ بازی نیمه‌تمام بسته شد. برای شروع، بازی با هوش مصنوعی را انتخاب کنید.';}
+    else message.textContent='تنظیمات ذخیره شد؛ سطح '+skill+' از ۱۰۰ برای بازی بعدی اعمال می‌شود.';
+  },true);
+
+
+  // Bluetooth Classic duel: all moves are validated locally before being applied.
+  let duelActive=false,duelRole='none',duelColor='w',duelSession='',duelSeq=0,duelPlugin=null,duelListeners=[];
+  const duelSend=async payload=>{if(!duelPlugin)throw new Error('بلوتوث اندروید در دسترس نیست');await duelPlugin.send({data:JSON.stringify(payload)});};
+  function duelStatus(text){const n=$('bluetoothStatus');if(n)n.textContent=text;}
+  function duelOpen(){ $('bluetoothModal').hidden=false;duelStatus('دو گوشی را از تنظیمات اندروید با بلوتوث جفت کنید؛ سپس یکی میزبان شود.'); }
+  async function duelDisconnect(close=true){try{if(duelPlugin)await duelPlugin.disconnect();}catch(_){}duelActive=false;$('newGame').disabled=false;$('undoMove').disabled=false;const opponent=$('.opponent-strip .player-info b'),you=$('.user-strip .player-info b');if(opponent)opponent.textContent='هوش مصنوعی رویال';if(you)you.textContent='بازیکن سفید';duelRole='none';duelSession='';duelSeq=0;duelColor='w';if(close)$('bluetoothModal').hidden=true;}
+  function duelStart(color,fen){game=new Chess(fen||undefined);duelActive=true;$('newGame').disabled=true;$('undoMove').disabled=true;const opponent=$('.opponent-strip .player-info b'),you=$('.user-strip .player-info b');if(opponent)opponent.textContent='بازیکن مقابل';if(you)you.textContent='شما · '+(color==='w'?'سفید':'سیاه');duelColor=color;duelSeq=0;gameEpoch++;selected=null;legal=[];lastMove=null;engineThinking=false;enginePending=false;engineDepth.textContent='بازی دونفره';bestLine.textContent='بازی آفلاین با بلوتوث کلاسیک';$('openAnalysis').disabled=true;flipped=color==='b';persistGame();render();$('bluetoothModal').hidden=true;status('دوئل بلوتوث · '+(color==='w'?'مهره سفید':'مهره سیاه'),true);message.textContent='اتصال امن برقرار شد؛ نوبت شما با رنگ '+(color==='w'?'سفید':'سیاه')+' است.';enterArena();}
+  async function duelOnData(raw){let m;try{m=JSON.parse(raw);}catch(_){return;}if(!m||typeof m.type!=='string')return;
+    if(m.type==='hello'&&duelRole==='guest'&&m.v===1&&typeof m.session==='string'){duelSession=m.session;await duelSend({type:'welcome',v:1,session:duelSession});return;}
+    if(m.type==='welcome'&&duelRole==='host'&&m.v===1&&m.session===duelSession){await duelSend({type:'start',v:1,session:duelSession,fen:new Chess().fen()});duelStart('w');return;}
+    if(m.type==='start'&&duelRole==='guest'&&m.v===1&&m.session===duelSession&&typeof m.fen==='string'){const probe=new Chess();if(!probe.load(m.fen)||probe.history().length!==0)return;duelStart('b',m.fen);return;}
+    if(m.session!==duelSession||!duelActive)return;
+    if(m.type==='move'){
+      if(!Number.isInteger(m.seq)||m.seq!==duelSeq+1||typeof m.uci!=='string'||m.uci.length<4||m.uci.length>5||m.before!==game.fen())return;
+      const color=game.turn();if(color===duelColor)return;
+      const move=game.move({from:m.uci.slice(0,2),to:m.uci.slice(2,4),promotion:m.uci[4]||'q'});if(!move){duelStatus('حرکت نامعتبر از دستگاه مقابل دریافت شد؛ بازی متوقف شد.');return;}
+      if(game.fen()!==m.after){game.undo();duelStatus('وضعیت دو صفحه یکسان نیست؛ برای جلوگیری از اختلاف، حرکت رد شد.');return;}
+      duelSeq=m.seq;lastMove={from:move.from,to:move.to,color:move.color,san:move.san};selected=null;legal=[];persistGame();saveFinishedGame();render();message.textContent='حرکت حریف: '+move.san;return;
+    }
+    if(m.type==='resign'){message.textContent='بازیکن مقابل تسلیم شد.';duelActive=false;return;}
+  }
+  async function duelInit(){
+    duelPlugin=window.Capacitor?.Plugins?.RoyalBluetooth||window.Capacitor?.registerPlugin?.('RoyalBluetooth');
+    if(!duelPlugin){duelStatus('این نسخهٔ برنامه روی اندروید با پشتیبانی بلوتوث نصب شود.');return false;}
+    try{if(!duelListeners.length){duelListeners.push(await duelPlugin.addListener('connection',async e=>{if(e.state==='connected'){duelStatus('اتصال برقرار شد؛ در حال هماهنگ‌سازی بازی…');if(duelRole==='host'){duelSession=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));await duelSend({type:'hello',v:1,session:duelSession});}}else if(e.state==='disconnected'||e.state==='error'){duelActive=false;duelStatus('ارتباط بلوتوث قطع شد. بازی متوقف ماند؛ صفحه‌ها را دوباره هماهنگ کنید.');message.textContent='ارتباط بلوتوث قطع شد؛ برای جلوگیری از اختلاف صفحه، بازی ادامه پیدا نمی‌کند.';}}));duelListeners.push(await duelPlugin.addListener('data',e=>{duelOnData(e.data).catch(err=>duelStatus('خطا در پیام بلوتوث: '+err.message));}));}return true;}catch(e){duelStatus('راه‌اندازی بلوتوث ناموفق بود: '+e.message);return false;}
+  }
+  $('openBluetoothDuel')?.addEventListener('click',async()=>{duelOpen();await duelInit();});
+  $('bluetoothClose')?.addEventListener('click',()=>duelDisconnect(true));
+  $('bluetoothCancel')?.addEventListener('click',()=>duelDisconnect(true));
+  $('bluetoothModal')?.addEventListener('click',e=>{if(e.target===$('bluetoothModal'))duelDisconnect(true);});
+  $('bluetoothRefresh')?.addEventListener('click',async()=>{if(!await duelInit())return;try{const r=await duelPlugin.listPairedDevices();const select=$('bluetoothDevices');select.replaceChildren();(r.devices||[]).forEach(d=>{const o=document.createElement('option');o.value=d.address;o.textContent=d.name+' · '+d.address;select.appendChild(o);});if(!select.options.length){const o=document.createElement('option');o.value='';o.textContent='هیچ گوشی جفت‌شده‌ای پیدا نشد';select.appendChild(o);}duelStatus('فهرست دستگاه‌های جفت‌شده به‌روز شد.');}catch(e){duelStatus('دریافت فهرست دستگاه‌ها ناموفق بود: '+e.message);}});
+  $('bluetoothHost')?.addEventListener('click',async()=>{if(!await duelInit())return;duelRole='host';duelStatus('درخواست قابل‌مشاهده‌شدن گوشی را تأیید کنید؛ منتظر اتصال بازیکن دوم هستیم…');try{await duelPlugin.startServer();}catch(e){duelRole='none';duelStatus('میزبانی شروع نشد: '+e.message);}});
+  $('bluetoothJoin')?.addEventListener('click',async()=>{if(!await duelInit())return;const address=$('bluetoothDevices').value;if(!address){duelStatus('ابتدا دو گوشی را در تنظیمات اندروید جفت و فهرست را تازه‌سازی کنید.');return;}duelRole='guest';duelStatus('در حال اتصال به گوشی انتخاب‌شده…');try{await duelPlugin.connect({address});}catch(e){duelRole='none';duelStatus('اتصال برقرار نشد: '+e.message);}});
+
+  $('enterArena').addEventListener('click',()=>{activeLegendProfile=null;enterArena();});
+  $('openAcademy')?.addEventListener('click',openAcademy);
+  $('academyBack')?.addEventListener('click',closeAcademy);
   $('backToHome').addEventListener('click',leaveArena);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement){/* Settings and arena remain inside the document fullscreen root. */}});
   // Public read-only hook for the independent review module.
