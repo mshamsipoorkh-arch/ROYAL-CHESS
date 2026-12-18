@@ -19,10 +19,8 @@
   <link rel="stylesheet" href="./royal-ux-polish.css?v=1">
   <link rel="stylesheet" href="./hall-of-champions.css?v=independent-portraits-06">
   <link rel="stylesheet" href="./legend-personality.css?v=offline-portrait-atlas-02">
-  <link rel="stylesheet" href="./hall-reference.css?v=offline-portrait-reference-03">
-  <link rel="stylesheet" href="./hall-responsive.css?v=responsive-v3">
   <link rel="stylesheet" href="./royal-mobile-interface.css?v=palace-scene-03">
-  <link rel="stylesheet" href="./hall-mobile-final.css?v=phone-final-01">
+  <link rel="stylesheet" href="./hall-sovereign-mobile.css?v=sovereign-01">
   <title>ROYAL CHESS | شطرنج سلطنتی</title>
 <style>
 .academy-screen{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:#071914;min-height:100dvh}
@@ -114,35 +112,6 @@ body.academy-active{overflow:hidden}
 </main>
 
 
-
-<!-- Reference-matched Hall of Champions entry screen -->
-<main id="championsIntro" class="champions-intro" hidden aria-hidden="true">
-  <div class="intro-frame">
-    <header class="intro-header">
-      <div class="intro-brand">♛ <span>ROYAL CHESS</span></div>
-      <div class="intro-player"><span class="intro-player-avatar">♙</span><span>بازیکن گرامی<br><b>سطح ۱۲ ⭐</b></span></div>
-      <button type="button" id="introSettingsOpen" class="intro-settings" aria-label="تنظیمات">⚙</button>
-    </header>
-    <section class="intro-title">
-      <div class="intro-crown">♛</div>
-      <h1>تالار مشاهیر</h1><strong>CHESS LEGENDS</strong>
-      <p>با بزرگان شطرنج جهان روبه‌رو شو</p>
-    </section>
-    <section class="intro-lineup" aria-label="نه استاد بزرگ و ربات خشمگین">
-      <div id="introGrandmastersLeft" class="intro-grandmasters intro-left"></div>
-      <button type="button" class="intro-robot" data-intro-champion="angry-robot" aria-label="انتخاب ربات خشمگین">
-        <span class="intro-robot-glow"></span><span class="intro-robot-portrait portrait-angry-robot" role="img" aria-label="ربات خشمگین، حریف نهایی تالار"></span>
-        <b>ربات خشمگین</b><small>چالش نهایی · انتخاب حریف</small>
-      </button>
-      <div id="introGrandmastersRight" class="intro-grandmasters intro-right"></div>
-    </section>
-    <footer class="intro-footer">
-      <div class="intro-plaque"><span>🏆</span><b>۹ استاد بزرگ جهان<br>+ ربات خشمگین</b></div>
-      <button type="button" id="enterChampionsHall" class="intro-enter">ورود به تالار مشاهیر <span>❯</span></button>
-      <div class="intro-plaque"><span>♟</span><b>شطرنج، سفری به دنیای<br>اندیشه و شجاعت</b></div>
-    </footer>
-  </div>
-</main>
 
 <!-- Arena of Legends: independent Hall of Champions -->
 <main id="championsHall" class="champions-hall" hidden aria-hidden="true">
