@@ -17,9 +17,9 @@
   ],
   "icons": [
     {
-      "src": "./assets/app-icon.png",
-      "sizes": "any",
-      "type": "image/png",
+      "src": "./assets/app-icon.jpg",
+      "sizes": "160x160",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {

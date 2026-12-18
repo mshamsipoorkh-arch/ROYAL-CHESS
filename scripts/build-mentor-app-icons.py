@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Generate ROYAL CHESS launcher icons from the approved Arman mentor portrait."""
+"""Generate ROYAL CHESS launcher icons from the royal queen artwork."""
 from pathlib import Path
 import shutil
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
-APPROVED_SOURCE = ROOT / "academy-standalone" / "assets" / "mentors" / "approved-pack" / "arman" / "portrait.png"
+APPROVED_SOURCE = ROOT / "assets" / "royal-chess-queen-icon.jpg"
 SOURCE = ROOT / "www" / "assets" / "app-icon.png"
 if not APPROVED_SOURCE.is_file():
-    raise SystemExit(f"Approved Arman portrait is missing: {APPROVED_SOURCE}")
+    raise SystemExit(f"Royal Queen app artwork is missing: {APPROVED_SOURCE}")
 SOURCE.parent.mkdir(parents=True, exist_ok=True)
 
-portrait = Image.open(APPROVED_SOURCE).convert("RGBA")
-square = ImageOps.fit(portrait, (512, 512), method=Image.Resampling.LANCZOS, centering=(0.5, 0.38))
+artwork = Image.open(APPROVED_SOURCE).convert("RGBA")
+square = ImageOps.fit(artwork, (512, 512), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
 # Flatten transparency so Android launchers never fall back to a generic system icon.
 opaque = Image.new("RGBA", (512, 512), (8, 43, 37, 255))
 opaque.alpha_composite(square)
@@ -22,11 +22,6 @@ square.save(SOURCE, format="PNG", optimize=True)
 android_web_icon = ROOT / "android" / "app" / "src" / "main" / "assets" / "public" / "assets" / "app-icon.png"
 if android_web_icon.parent.exists():
     shutil.copy2(SOURCE, android_web_icon)
-
-# Windows executable icon: retain the actual approved painted face at multiple sizes.
-desktop_icon = ROOT / "desktop" / "app-icon.ico"
-desktop_icon.parent.mkdir(parents=True, exist_ok=True)
-square.save(desktop_icon, format="ICO", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
 
 android_res = ROOT / "android" / "app" / "src" / "main" / "res"
 if android_res.exists():
@@ -106,6 +101,6 @@ if android_res.exists():
         if not (adaptive_dir / "royal_chess_launcher.xml").is_file() or not (foreground_dir / "royal_chess_launcher_foreground.png").is_file():
             raise SystemExit("Android adaptive launcher icon resources were not generated")
 
-print(f"Generated Windows ICO from approved Arman portrait: {desktop_icon}")
+print(f"Generated ROYAL CHESS queen launcher artwork: {SOURCE}")
 if android_res.exists():
     print(f"Generated Android adaptive and legacy launcher icons: {android_res}")

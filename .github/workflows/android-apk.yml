@@ -136,7 +136,7 @@ jobs:
           python-version: '3.12'
       - name: Install image tooling
         run: python -m pip install --upgrade Pillow
-      - name: Install approved Arman mentor portrait as Android launcher icon
+      - name: Generate royal queen artwork as Android launcher icon
         run: python scripts/build-mentor-app-icons.py
       - name: Verify Android launcher icon resources and manifest
         run: |

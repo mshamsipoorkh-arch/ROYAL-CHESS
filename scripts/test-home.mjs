@@ -11,6 +11,8 @@ assert.equal(pieceRegistry.ChessmenPieceSets['classic-staunton'].marker,'preserv
 for(const family of ['neo-classic','royal-ornate'])assert.equal(Object.keys(pieceRegistry.ChessmenPieceSets[family].pieces).length,12,family+' supplies six pieces for both colors');
 assert.ok(pkg.includes('"version": "1.0.0"'), 'package metadata is promoted to stable 1.0.0');
 assert.ok(manifest.includes('./assets/icon.svg') && icon.includes('viewBox="0 0 512 512"'), 'stable app manifest points to the custom square launcher icon');
+assert.ok(build.includes('assets/royal-chess-queen-icon.jpg') && build.includes('assets/app-icon.jpg') && !build.includes('approved-pack/arman/portrait.png'), 'web app icon uses the royal queen artwork, not a mentor portrait');
+assert.ok(sw.includes('./assets/app-icon.jpg') && /royal-chess-shell-v\\d+/.test(sw), 'royal queen app icon is cached offline');
 assert.ok(html.includes('class="top-brand-mark"') && html.includes('application-name'), 'home screen carries the stable Royal Chess brand identity');
 const menu = html.slice(html.indexOf('<div class="home-menu royal-main-menu">'), html.indexOf('<div class="home-footer-note">'));
 assert.ok(menu.includes('id="openAcademy"') && menu.indexOf('id="openBluetoothDuel"') < menu.indexOf('id="openAcademy"') && menu.indexOf('id="openAcademy"') < menu.indexOf('id="settingsOpenTile"'), 'Academy card sits after Bluetooth duel and before Settings');

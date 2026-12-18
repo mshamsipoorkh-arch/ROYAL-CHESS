@@ -18,13 +18,13 @@ await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 await cp(join(root, 'puzzles'), join(out, 'puzzles'), { recursive: true });
 await cp(join(root, 'academy'), join(out, 'academy'), { recursive: true });
 await cp(join(root, 'academy-standalone'), join(out, 'academy-standalone'), { recursive: true });
-const approvedMentorIcon = join(out, 'academy-standalone/assets/mentors/approved-pack/arman/portrait.png');
-if (!existsSync(approvedMentorIcon)) throw new Error('Approved Arman portrait is required for the application icon.');
-await cp(approvedMentorIcon, join(out, 'assets/app-icon.png'));
+const queenAppIcon = join(root, 'assets/royal-chess-queen-icon.jpg');
+if (!existsSync(queenAppIcon)) throw new Error('Royal Queen app artwork is required for the application icon.');
+await cp(queenAppIcon, join(out, 'assets/app-icon.jpg'));
 const webManifestPath = join(out, 'manifest.json');
 const webManifest = JSON.parse(await readFile(webManifestPath, 'utf8'));
 webManifest.icons = [
-  { src: './assets/app-icon.png', sizes: 'any', type: 'image/png', purpose: 'any' },
+  { src: './assets/app-icon.jpg', sizes: '160x160', type: 'image/jpeg', purpose: 'any maskable' },
   { src: './assets/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
 ];
 await writeFile(webManifestPath, JSON.stringify(webManifest, null, 2) + '\n', 'utf8');
@@ -98,8 +98,8 @@ if (existsSync(balancedPuzzlePath)) {
   }
 }
 let sw = await readFile(swPath, 'utf8');
-if (!sw.includes("'./assets/app-icon.png'")) {
-  sw = sw.replace("'./assets/icon.svg'", "'./assets/icon.svg','./assets/app-icon.png'");
+if (!sw.includes("'./assets/app-icon.jpg'")) {
+  sw = sw.replace("'./assets/icon.svg'", "'./assets/icon.svg','./assets/app-icon.jpg'");
   await writeFile(swPath, sw, 'utf8');
 }
 
