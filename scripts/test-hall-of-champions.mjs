@@ -4,6 +4,7 @@ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const css=await readFile(new URL('../hall-of-champions.css',import.meta.url),'utf8');
 const referenceCss=await readFile(new URL('../hall-reference.css',import.meta.url),'utf8');
 const responsiveCss=await readFile(new URL('../hall-responsive.css',import.meta.url),'utf8');
+const mobileInterfaceCss=await readFile(new URL('../royal-mobile-interface.css',import.meta.url),'utf8');
 const referenceJs=await readFile(new URL('../hall-reference.js',import.meta.url),'utf8');
 const js=await readFile(new URL('../hall-of-champions.js',import.meta.url),'utf8');
 const builder=await readFile(new URL('../scripts/build-web.mjs',import.meta.url),'utf8');
@@ -64,6 +65,9 @@ for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','an
   assert.ok(personalityCss.includes('.portrait-'+id+'{--portrait-position:')&&personalityCss.includes('.portrait-'+id+'{--legend-portrait-image:url('),'detail portrait maps both its source image and offline crop: '+id);
 }
 
-console.log('PASS Hall of Champions: two reference-matched screens, nine grandmasters, tenth robot, ten-card row, responsive layout, offline assets and launch integration.');
+
 assert.ok(mobileInterfaceCss.includes('home-palace-mobile.webp')&&mobileInterfaceCss.includes('hall-interior-mobile.webp'),'the Hall entrance and inner museum use the two bundled palace views');
 assert.ok(mobileInterfaceCss.includes('.champions-hall:before')&&mobileInterfaceCss.includes('filter:blur(18px)'),'inner Hall background is treated as a dimmed atmospheric texture beneath interactive content');
+
+console.log('PASS Hall of Champions: two reference-matched screens, nine grandmasters, tenth robot, ten-card row, responsive layout, offline assets and launch integration.');
+
