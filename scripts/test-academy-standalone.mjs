@@ -29,9 +29,9 @@ for(const p of data.legendPuzzles){
 }
 
 const appManifest=JSON.parse(await readFile(new URL('../manifest.json',import.meta.url),'utf8'));
-assert.ok(appManifest.icons.some(icon=>icon.src==='./assets/app-icon.png'&&icon.type==='image/png'),'PWA app icon must use the approved mentor portrait');
+assert.ok(appManifest.icons.some(icon=>icon.src==='assets/app-icon.jpg'&&icon.type==='image/jpeg'),'PWA app icon must use the royal queen artwork');
 const webBuilder=await readFile(new URL('../scripts/build-web.mjs',import.meta.url),'utf8');
-assert.ok(webBuilder.includes('approvedMentorIcon')&&webBuilder.includes("join(out, 'assets/app-icon.png')"),'offline web bundle must derive app icon from the approved Arman portrait');
+assert.ok(webBuilder.includes('royal-chess-queen-icon.jpg')&&webBuilder.includes("join(out, 'assets/app-icon.jpg')")&&!webBuilder.includes('approvedMentorIcon'),'offline web bundle must derive app icon from the royal queen artwork, not a mentor portrait');
 const academyHtml=await readFile(new URL('../academy-standalone/index.html',import.meta.url),'utf8');
 const academyCss=await readFile(new URL('../academy-standalone/academy.css',import.meta.url),'utf8');
 const academyController=await readFile(new URL('../academy-standalone/academy.js',import.meta.url),'utf8');
