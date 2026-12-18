@@ -13,7 +13,8 @@
     "test:hall": "node --check hall-of-champions.js && node scripts/test-hall-of-champions.mjs",
     "test:bluetooth": "node --check scripts/install-android-bluetooth.mjs && node scripts/test-bluetooth-installer.mjs",
     "test:academy-browser": "node scripts/test-academy-worker-browser.mjs",
-    "test:legend-training": "node scripts/test-legend-training-data.mjs"
+    "test:legend-training": "node scripts/test-legend-training-data.mjs",
+    "prepare:legend-training": "node scripts/fetch-legend-pgn.mjs && node scripts/prepare-all-legend-training.mjs && node scripts/train-legend-policy.mjs"
   },
   "dependencies": {},
   "devDependencies": {
