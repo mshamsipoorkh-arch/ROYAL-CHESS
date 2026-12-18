@@ -128,3 +128,7 @@ assert.ok(['chess.js 0.10.3','Stockfish.js 19.0.2','Stockfish.js 18.0.8','Armand
 assert.ok(build.includes("'CREDITS_AND_LICENSES.md'"), 'Credits and licences document is included in the offline web and Android bundle');
 const shellCacheVersion=Number(sw.match(/royal-chess-shell-v(\d+)/)?.[1]||0);
 assert.ok(shellCacheVersion>89, 'About and Hall screen changes invalidate the previous offline shell cache');
+
+const homeVisualCss=await read('royal-emerald-reference.css');
+assert.ok(homeVisualCss.includes('home-palace-mobile.webp')&&sw.includes('./assets/home-palace-mobile.webp'),'the portrait palace artwork is bundled and precached beneath the live home controls');
+assert.ok(html.includes('royal-emerald-reference.css?v=emerald-layout-09')&&sw.includes('royal-emerald-reference.css?v=emerald-layout-09'),'home background stylesheet and offline cache versions match');
