@@ -49,7 +49,7 @@ const intro=html.slice(html.indexOf('<main id="championsIntro"'),html.indexOf('<
 assert.ok(intro.indexOf('introGrandmastersLeft')<intro.indexOf('class="intro-robot"')&&intro.indexOf('class="intro-robot"')<intro.indexOf('introGrandmastersRight'),'entry lineup must place the Angry Robot between left and right master groups');
 assert.ok(js.includes('champions.slice(0,5)')&&js.includes('champions.slice(5,9)'),'entry reference must show five masters left and four masters right');
 assert.ok(referenceCss.includes('grid-template-columns:repeat(5,minmax(0,1fr))')&&referenceCss.includes('grid-template-columns:repeat(4,minmax(0,1fr))'),'phone entry layout must preserve five masters and four masters in readable groups');
-assert.ok(referenceCss.includes('grid-template-columns:repeat(10,minmax(116px,1fr))')&&referenceCss.includes('min-width:1160px'),'phone interior uses a readable swipeable ten-pedestal strip');
+assert.ok(referenceCss.includes('grid-template-columns:repeat(3,minmax(0,1fr))')&&referenceCss.includes('Mobile Hall repair v1'),'phone interior shows the full gallery in three pedestal columns without horizontal scrolling');
 assert.ok(html.includes('hall-reference.js')&&builder.includes("'hall-reference.js'")&&sw.includes('./hall-reference.js'),'reference interaction adapter is loaded, bundled and precached');
 assert.ok(html.indexOf('hall-reference.css')<html.indexOf('hall-responsive.css'),'authoritative responsive Hall layout must load after all other Hall styles');
 assert.ok(responsiveCss.includes('grid-template-columns:minmax(0,5fr) minmax(95px,1fr) minmax(0,4fr)'),'tablet landscape preserves five masters, central robot and four masters');
@@ -70,7 +70,7 @@ for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','an
 
 assert.ok(mobileInterfaceCss.includes('home-palace-mobile.webp')&&mobileInterfaceCss.includes('hall-interior-mobile.webp'),'the Hall entrance and inner museum use the two bundled palace views');
 assert.ok(mobileInterfaceCss.includes('.champions-hall:before')&&mobileInterfaceCss.includes('filter:blur(18px)'),'inner Hall background is treated as a dimmed atmospheric texture beneath interactive content');
-console.log('PASS Hall of Champions: two reference-matched screens, nine grandmasters, tenth robot, ten-card row, responsive layout, offline assets and launch integration.');
+console.log('PASS Hall of Champions: two reference-matched screens, nine grandmasters, tenth robot, ten-pedestal gallery, responsive layout, offline assets and launch integration.');
 
 
 assert.ok(referenceCss.includes('Mobile Hall repair v1')&&referenceCss.includes('grid-template-columns:repeat(3,minmax(0,1fr))'),'phone gallery must show all ten pedestal portraits in a vertical 3-column gallery, not require horizontal card scrolling');
