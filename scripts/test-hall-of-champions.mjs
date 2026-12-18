@@ -73,7 +73,7 @@ assert.ok(mobileInterfaceCss.includes('.champions-hall:before')&&mobileInterface
 console.log('PASS Hall of Champions: two reference-matched screens, nine grandmasters, tenth robot, ten-pedestal gallery, responsive layout, offline assets and launch integration.');
 
 
-assert.ok(referenceCss.includes('Mobile Hall repair v1')&&referenceCss.includes('grid-template-columns:repeat(3,minmax(0,1fr))'),'phone gallery must show all ten pedestal portraits in a vertical 3-column gallery, not require horizontal card scrolling');
+assert.ok(mobileInterfaceCss.includes('Mobile Hall repair v2')&&mobileInterfaceCss.includes('flex-flow:row nowrap!important')&&mobileInterfaceCss.includes('flex:0 0 94px!important'),'last-loaded phone stylesheet enforces the reference single-row ten-pedestal gallery');
 assert.ok(referenceCss.includes('overflow-y:auto!important')&&referenceCss.includes('champions-grid{')&&referenceCss.includes('champion-detail{')&&referenceCss.includes('scroll-snap-align:center!important'),'phone Hall must keep page details vertically scrollable while the pedestal row scrolls horizontally');
 assert.ok(js.includes('async function launchSelected')&&js.includes('await window.RoyalChessStartLegend(profile)')&&js.includes("document.body.classList.contains('arena-active')")&&js.includes('catch(error)'),'Hall launch must await a real arena activation and preserve the Hall if launch fails');
 console.log('PASS mobile Hall regression: reference single-row pedestal gallery and guarded async match launch.');
