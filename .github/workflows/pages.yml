@@ -25,6 +25,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Fetch and train all nine grandmaster imitation profiles
+        run: npm run prepare:legend-training
       - name: Build offline web bundle
         run: npm run build:web
       - name: Configure Pages
