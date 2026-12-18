@@ -426,3 +426,26 @@ body.royal-emerald .academy-comprehension button{flex:1;padding:10px;border:1px 
 body.royal-emerald .academy-result{padding:12px;border:1px solid #d6b66c;border-radius:12px;background:#132f20}
 @media(min-width:700px){body.royal-emerald .landing-screen,body.royal-emerald .academy-screen{max-width:520px;margin-inline:auto;box-shadow:0 0 0 100vmax #020805}}
 @media(max-width:360px){body.royal-emerald .academy-shell{padding:10px}body.royal-emerald .academy-header{align-items:flex-start}}
+
+
+/* FINAL MOBILE PALACE BACKGROUND — reference artwork, native menu remains interactive. */
+@media (orientation:portrait){
+  body.royal-emerald .royal-home-stage{
+    background-color:#04150d!important;
+    background-image:linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(0,10,6,.08) 30%,rgba(0,10,6,.42) 58%,rgba(0,8,5,.82) 100%),url("./assets/home-palace-mobile.webp")!important;
+    background-position:center top,center top!important;
+    background-size:100% 100%,100% 100%!important;
+    background-repeat:no-repeat!important;
+  }
+  body.royal-emerald .home-intro,
+  body.royal-emerald .royal-chess-king{display:none!important}
+  body.royal-emerald .home-menu.royal-main-menu{
+    margin-top:clamp(218px,64vw,270px)!important;
+  }
+  body.royal-emerald .home-menu.royal-main-menu .royal-action{
+    background:linear-gradient(110deg,rgba(25,75,47,.97),rgba(3,19,11,.98))!important;
+    border:1.5px solid #e4c477!important;
+    box-shadow:0 7px 18px #000b,inset 0 1px #fff3,0 0 0 2px #c79e4a22!important;
+  }
+  body.royal-emerald .home-menu.royal-main-menu .royal-action:before{border-color:#e4c47766!important}
+}
