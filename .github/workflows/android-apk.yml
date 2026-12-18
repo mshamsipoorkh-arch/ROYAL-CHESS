@@ -97,15 +97,7 @@ jobs:
             @Override
             protected void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
-              if (getBridge() != null && getBridge().getWebView() != null) {
-                getBridge().getWebView().addJavascriptInterface(new Object() {
-                  @JavascriptInterface public void setLandscape(boolean enabled) {
-                    runOnUiThread(() -> setRequestedOrientation(enabled
-                      ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-                      : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED));
-                  }
-                }, "RoyalChessNative");
-              }
+              setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
               getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
                 @Override
                 public void handleOnBackPressed() {
