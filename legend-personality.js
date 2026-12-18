@@ -16,7 +16,27 @@
   let active=null, portraitUrl='', pendingOpponentReaction=false, observer=null, lastHistory='';
   const $=id=>document.getElementById(id);
   const pieceValue={p:1,n:3,b:3,r:5,q:9,k:0};
-  function loadPortraitSheet(){if(portraitUrl)return Promise.resolve(true);return new Promise(resolve=>{const img=new Image();img.onload=()=>{portraitUrl='./assets/legend-portraits.svg';document.documentElement.classList.add('legend-portraits-ready');resolve(true);};img.onerror=()=>resolve(false);img.src='./assets/legend-portraits.svg';});}
+  let portraitLoadPromise=null;
+  function loadPortraitSheet(){
+    if(portraitLoadPromise)return portraitLoadPromise;
+    portraitLoadPromise=new Promise(resolve=>{
+      const atlas=new Image();
+      atlas.onload=async()=>{
+        portraitUrl='./assets/legend-portraits.svg';
+        await Promise.all(Object.entries(portraitSources).map(([id,url])=>new Promise(done=>{
+          const photo=new Image();
+          photo.onload=()=>{document.documentElement.style.setProperty('--legend-photo-'+id,'url("'+url+'")');done(true);};
+          photo.onerror=()=>done(false);
+          photo.src=url;
+        })));
+        document.documentElement.classList.add('legend-portraits-ready');
+        resolve(true);
+      };
+      atlas.onerror=()=>resolve(false);
+      atlas.src='./assets/legend-portraits.svg';
+    });
+    return portraitLoadPromise;
+  }
   function material(chess,color){
     return chess.board().flat().reduce((sum,p)=>sum+(p&&p.color===color?(pieceValue[p.type]||0):0),0);
   }
