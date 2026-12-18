@@ -19,7 +19,7 @@ let selected=champions[0];
 const safe=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function card(p,i,isRobot=false){
 const n=isRobot?'X':String(i+1).padStart(2,'0');
-return '<button type="button" class="legend-champion-card '+(isRobot?'legend-robot-card':'')+' tone-'+p.tone+'" data-champion="'+p.id+'" aria-pressed="'+(p.id===selected.id)+'"><span class="legend-card-number">'+n+'</span><span class="legend-portrait portrait-'+p.id+'" aria-hidden="true"><i>'+p.mark+'</i></span><span class="legend-card-name">'+safe(p.fa)+'</span><span class="legend-card-en">'+safe(p.en)+'</span><span class="legend-card-style">'+safe(p.style)+'</span></button>';
+return '<button type="button" class="legend-champion-card legend-pedestal '+(isRobot?'legend-robot-card':'')+' tone-'+p.tone+'" data-champion="'+p.id+'" aria-pressed="'+(p.id===selected.id)+'"><span class="legend-card-number">'+n+'</span><span class="legend-portrait portrait-'+p.id+'" aria-hidden="true"><i>'+p.mark+'</i></span><span class="legend-card-name">'+safe(p.fa)+'</span><span class="legend-card-en">'+safe(p.en)+'</span><span class="legend-card-style">'+safe(p.style)+'</span></button>';
 }
 function renderGrid(){
 grid.innerHTML=[...champions.map((p,i)=>card(p,i)),card(robot,9,true)].join('');
@@ -40,12 +40,7 @@ function showLegendDialog(title,body,actions=[]){
  actions.forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a.label;b.addEventListener('click',()=>{modal.hidden=true;a.run();});area.appendChild(b);});
  modal.hidden=false;modal.querySelector('.legend-info-close').focus();
 }
-function launchSelected(challengeMode){
- const profile={...selected,challengeMode:!!challengeMode};
- closeHall();
- if(typeof window.RoyalChessStartLegend==='function')window.RoyalChessStartLegend(profile);
- else showLegendDialog('مسابقه آماده نیست','اتصال شروع مسابقهٔ تالار مشاهیر در نسخهٔ فعلی بازی فعال نشده است. انتخاب قهرمان و اطلاعات او همچنان در دسترس است.');
-}
+async function launchSelected(challengeMode){const profile={...selected,challengeMode:!!challengeMode};if(typeof window.RoyalChessStartLegend!=='function'){showLegendDialog('مسابقه آماده نیست','اتصال شروع مسابقه در دسترس نیست. تالار باز می‌ماند.');return;}closeHall();try{await window.RoyalChessStartLegend(profile);}catch(error){openHall();selected=profile.id===robot.id?robot:(champions.find(p=>p.id===profile.id)||champions[0]);enterHall();renderDetail();showLegendDialog('شروع مسابقه ناموفق بود','بازی نتوانست صفحهٔ مسابقه را باز کند. تالار و انتخاب استاد حفظ شده‌اند. لطفاً دوباره تلاش کن.');console.error('ROYAL CHESS legend launch failed',error);}}
 function renderDetail(){
  const isRobot=selected.id===robot.id;
  const flag=({fischer:'🇺🇸',kasparov:'🇷🇺',tal:'🇱🇻',karpov:'🇷🇺',capablanca:'🇨🇺',alekhine:'🇫🇷',anand:'🇮🇳',carlsen:'🇳🇴',polgar:'🇭🇺'})[selected.id]||'♟';

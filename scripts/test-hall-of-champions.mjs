@@ -24,6 +24,8 @@ assert.ok(html.includes('id="championsHall"')&&html.includes('id="championsGrid"
 assert.ok(html.includes('hall-of-champions.css')&&html.includes('hall-of-champions.js'),'hall assets must be linked');
 for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','anand','carlsen','polgar'])assert.ok(js.includes("id:'"+id+"'"),'missing grandmaster '+id);
 assert.ok(js.includes("id:'angry-robot'")&&js.includes("fa:'ربات خشمگین'"),'tenth opponent must be Angry Robot');
+assert.ok(js.includes('legend-pedestal')&&responsiveCss.includes('pedestal architecture')&&responsiveCss.includes('scroll-snap-type:x proximity'),'gallery uses swipeable pedestals, not flat cards');
+assert.ok(js.includes('async function launchSelected')&&js.includes('legend launch failed'),'failed launch restores the Hall');
 assert.ok(js.includes('function renderGrid()')&&js.includes('function renderDetail()')&&js.includes('function openHall()')&&js.includes('function enterHall()')&&js.includes('function backToIntro()'),'two-stage entry and hall selection/profile details must be interactive');
 assert.ok(js.includes('window.RoyalChessCloseChampions')&&js.includes('window.RoyalChessHandleBack'),'hall must support Android back');
 assert.ok(js.includes('data-intro-champion')&&js.includes("$('championsIntro')?.addEventListener('click'"),'entry portraits must be real selectable controls that open the selected master profile');
