@@ -1,0 +1,1 @@
+import{readFile}from'node:fs/promises';import{spawnSync}from'node:child_process';const m=JSON.parse(await readFile('training/legend-training-profiles.json','utf8'));for(const p of m.profiles){const r=spawnSync(process.execPath,['scripts/prepare-legend-training-data.mjs','--profile',p.id],{stdio:'inherit'});if(r.status!==0)throw new Error('Training preparation failed for '+p.id);}
