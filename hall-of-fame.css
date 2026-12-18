@@ -133,3 +133,21 @@ body.hof-open{overflow:hidden}
   .hof-detail-panel{background:linear-gradient(145deg,#173e2a,#06150e)!important;border-color:#d4b366!important}
 }
 @media(max-width:360px){.hof-entrance-stage{grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr)!important}.hof-entrance-stage .hof-robot{max-width:88px!important}}
+
+
+/* Hall entrance and museum typography/layout refinement for the phone reference. */
+#hofEntrance .hof-heading{display:block!important;position:relative;z-index:2;margin:0 auto 10px;padding:8px 0 2px;text-align:center}
+#hofEntrance .hof-heading .crest{font-size:clamp(34px,9vw,48px);line-height:1;color:#f0d58b;text-shadow:0 0 20px #d5ad58aa}
+#hofEntrance .hof-heading h1{margin:2px 0 4px;color:#ffedc1;font-size:clamp(23px,6.5vw,30px);text-shadow:0 3px 12px #000}
+#hofEntrance .hof-heading p{margin:0;color:#e3c77f;font-size:10px;line-height:1.7}
+#hofEntrance .hof-entrance-stage{min-height:min(65svh,590px)!important}
+#hofMuseum .hof-heading{margin:2px auto 14px;padding:8px 4px 10px;border-bottom:1px solid #d5b66b55}
+#hofMuseum .hof-heading .crest{font-size:42px;color:#f0d58b}
+#hofMuseum .hof-heading h1{margin:3px 0 5px;color:#ffedc1;font-size:clamp(25px,7vw,34px)}
+#hofMuseum .hof-heading p{margin:0;color:#e2c783;font-size:10px;line-height:1.8}
+@media(max-width:760px){
+ #hofEntrance .hof-heading{margin-bottom:8px}
+ #hofEntrance .hof-entrance-stage{min-height:min(64svh,570px)!important;padding-top:12px!important}
+ #hofMuseum .hof-heading{margin-bottom:10px}
+ #hofMuseum .hof-grid .hof-card{min-height:178px!important}
+}
