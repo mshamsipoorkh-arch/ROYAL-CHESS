@@ -50,48 +50,26 @@ function renderDetail(){
  const isRobot=selected.id===robot.id;
  const flag=({fischer:'🇺🇸',kasparov:'🇷🇺',tal:'🇱🇻',karpov:'🇷🇺',capablanca:'🇨🇺',alekhine:'🇫🇷',anand:'🇮🇳',carlsen:'🇳🇴',polgar:'🇭🇺'})[selected.id]||'♟';
  detail.innerHTML='<div class="legend-detail-panel"><div class="legend-detail-portrait portrait-'+selected.id+'"><small>'+(isRobot?'FINAL OPPONENT':'WORLD CHESS LEGEND')+'</small></div><div class="legend-detail-copy"><div class="legend-detail-kicker">'+safe(selected.en)+'</div><h2>'+safe(selected.fa)+' <span class="legend-detail-flag">'+flag+'</span></h2><p class="legend-detail-title">'+safe(selected.title)+'</p><div class="legend-detail-facts"><span>'+safe(selected.years)+'</span><span>'+safe(selected.country)+'</span></div><p class="legend-detail-bio">'+safe(selected.bio)+'</p><div class="legend-detail-highlights"><div><b>🏆</b><span>قهرمان جهان</span></div><div><b>♞</b><span>'+safe(selected.style)+'</span></div><div><b>⭐</b><span>سطح پیشنهادی: '+selected.level+'/۱۰۰</span></div></div></div></div><div class="legend-detail-actions"><button type="button" class="legend-back-btn">بازگشت</button><button type="button" class="legend-bio-btn">زندگی‌نامه و افتخارات</button><button type="button" class="legend-start-btn">⚔ شروع مسابقه</button><button type="button" class="legend-challenge-btn">چالش اختصاصی</button></div>';
- detail.querySelector('.legend-back-btn').addEventListener('click',backToIntro);
+ detail.querySelector('.legend-back-btn').addEventListener('click',closeHall);
  detail.querySelector('.legend-bio-btn').addEventListener('click',()=>showLegendDialog(selected.fa+' · زندگی‌نامه و افتخارات',selected.bio+'\\n\\n'+selected.title+'\\n'+selected.years+'\\n'+selected.country+'\\nسبک بازی: '+selected.style));
  detail.querySelector('.legend-start-btn').addEventListener('click',()=>launchSelected(false));
  detail.querySelector('.legend-challenge-btn').addEventListener('click',()=>showLegendDialog('چالش اختصاصی · '+selected.fa,selected.challenge+'\\n\\nقدرت پیشنهادی این حریف: '+selected.level+' از ۱۰۰', [{label:'شروع چالش',run:()=>launchSelected(true)},{label:'بازگشت',run:()=>{}}]));
 }
 function openHall(){
-  const intro=$('championsIntro');intro.hidden=false;intro.setAttribute('aria-hidden','false');
-  hall.hidden=true;hall.setAttribute('aria-hidden','true');document.body.classList.add('champions-active');
-  renderIntro();$('enterChampionsHall')?.focus();
-}
-function renderIntro(){
-  const left=$('introGrandmastersLeft'),right=$('introGrandmastersRight');if(!left||!right)return;
-  const flags={fischer:'🇺🇸',kasparov:'🇷🇺',tal:'🇱🇻',karpov:'🇷🇺',capablanca:'🇨🇺',alekhine:'🇫🇷',anand:'🇮🇳',carlsen:'🇳🇴',polgar:'🇭🇺'};
-  const tile=p=>'<button type="button" class="intro-legend" data-intro-champion="'+p.id+'" aria-label="انتخاب '+safe(p.fa)+'"><span class="intro-portrait portrait-'+p.id+'" role="img" aria-label="'+safe(p.fa)+'"></span><b>'+safe(p.fa)+'</b><small><span class="intro-flag">'+(flags[p.id]||'♟')+'</span> '+safe(p.country)+'</small></button>';
-  left.innerHTML=champions.slice(0,5).map(tile).join('');
-  right.innerHTML=champions.slice(5,9).map(tile).join('');
-}
-function enterHall(){
-  const intro=$('championsIntro');intro.hidden=true;intro.setAttribute('aria-hidden','true');
-  hall.hidden=false;hall.setAttribute('aria-hidden','false');renderGrid();renderDetail();grid.scrollLeft=0;
-  $('championsHome')?.focus();
+ hall.hidden=false;hall.setAttribute('aria-hidden','false');document.body.classList.add('champions-active');
+ renderGrid();renderDetail();grid.scrollLeft=0;$('championsHome')?.focus();
 }
 function closeHall(){
-  const intro=$('championsIntro');intro.hidden=true;intro.setAttribute('aria-hidden','true');
-  hall.hidden=true;hall.setAttribute('aria-hidden','true');document.body.classList.remove('champions-active');
-  $('openChampionsHall')?.focus();
+ hall.hidden=true;hall.setAttribute('aria-hidden','true');document.body.classList.remove('champions-active');$('openChampionsHall')?.focus();
 }
-function backToIntro(){
-  hall.hidden=true;hall.setAttribute('aria-hidden','true');
-  const intro=$('championsIntro');intro.hidden=false;intro.setAttribute('aria-hidden','false');
-  $('enterChampionsHall')?.focus();
-}
+function backToIntro(){closeHall();}
 window.RoyalChessCloseChampions=closeHall;
 const previousBack=window.RoyalChessHandleBack;
-window.RoyalChessHandleBack=()=>{const intro=$('championsIntro');if(!hall.hidden){backToIntro();return true;}if(intro&&!intro.hidden){closeHall();return true;}return previousBack?previousBack():false;};
+window.RoyalChessHandleBack=()=>{if(!hall.hidden){closeHall();return true;}return previousBack?previousBack():false;};
 $('openChampionsHall')?.addEventListener('click',openHall);
 $('championsHome')?.addEventListener('click',closeHall);
 $('championsSettings')?.addEventListener('click',()=>$('settingsOpen')?.click());
-$('introSettingsOpen')?.addEventListener('click',()=>$('settingsOpen')?.click());
-$('enterChampionsHall')?.addEventListener('click',enterHall);
-$('championsIntro')?.addEventListener('click',e=>{const card=e.target.closest('[data-intro-champion]');if(!card)return;selected=card.dataset.introChampion===robot.id?robot:(champions.find(p=>p.id===card.dataset.introChampion)||champions[0]);enterHall();});
-hall.addEventListener('click',e=>{if(e.target===hall)backToIntro();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const intro=$('championsIntro');if(!hall.hidden)backToIntro();else if(intro&&!intro.hidden)closeHall();}});
+hall.addEventListener('click',e=>{if(e.target===hall)closeHall();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!hall.hidden)closeHall();});
 renderGrid();renderDetail();
 })();
