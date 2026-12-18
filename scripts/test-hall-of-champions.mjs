@@ -66,8 +66,9 @@ for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','an
 }
 
 
+
+
 assert.ok(mobileInterfaceCss.includes('home-palace-mobile.webp')&&mobileInterfaceCss.includes('hall-interior-mobile.webp'),'the Hall entrance and inner museum use the two bundled palace views');
 assert.ok(mobileInterfaceCss.includes('.champions-hall:before')&&mobileInterfaceCss.includes('filter:blur(18px)'),'inner Hall background is treated as a dimmed atmospheric texture beneath interactive content');
-
 console.log('PASS Hall of Champions: two reference-matched screens, nine grandmasters, tenth robot, ten-card row, responsive layout, offline assets and launch integration.');
 
