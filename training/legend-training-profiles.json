@@ -32,7 +32,9 @@
       "display_name": "Garry Kasparov",
       "aliases": [
         "Garry Kasparov",
-        "Garry Kimovich Kasparov"
+        "Garry Kimovich Kasparov",
+        "Kasparov, Garry",
+        "Kasparov, Garry Kimovich"
       ],
       "status": "planned"
     },
@@ -41,7 +43,9 @@
       "display_name": "Mikhail Tal",
       "aliases": [
         "Mikhail Tal",
-        "Mihail Tal"
+        "Mihail Tal",
+        "Tal, Mikhail",
+        "Tal, Mihail"
       ],
       "status": "planned"
     },
@@ -50,7 +54,9 @@
       "display_name": "Anatoly Karpov",
       "aliases": [
         "Anatoly Karpov",
-        "Anatoli Karpov"
+        "Anatoli Karpov",
+        "Karpov, Anatoly",
+        "Karpov, Anatoli"
       ],
       "status": "planned"
     },
@@ -60,7 +66,9 @@
       "aliases": [
         "José Raúl Capablanca",
         "Jose Raul Capablanca",
-        "José Capablanca"
+        "José Capablanca",
+        "Capablanca, José Raúl",
+        "Capablanca, Jose Raul"
       ],
       "status": "planned"
     },
@@ -69,7 +77,9 @@
       "display_name": "Alexander Alekhine",
       "aliases": [
         "Alexander Alekhine",
-        "Aleksandr Alekhine"
+        "Aleksandr Alekhine",
+        "Alekhine, Alexander",
+        "Alekhine, Aleksandr"
       ],
       "status": "planned"
     },
@@ -78,7 +88,9 @@
       "display_name": "Viswanathan Anand",
       "aliases": [
         "Viswanathan Anand",
-        "Vishy Anand"
+        "Vishy Anand",
+        "Anand, Viswanathan",
+        "Anand, Vishy"
       ],
       "status": "planned"
     },
@@ -86,7 +98,8 @@
       "id": "carlsen",
       "display_name": "Magnus Carlsen",
       "aliases": [
-        "Magnus Carlsen"
+        "Magnus Carlsen",
+        "Carlsen, Magnus"
       ],
       "status": "planned"
     },
@@ -95,7 +108,9 @@
       "display_name": "Judit Polgár",
       "aliases": [
         "Judit Polgár",
-        "Judit Polgar"
+        "Judit Polgar",
+        "Polgar, Judit",
+        "Polgár, Judit"
       ],
       "status": "planned"
     }
