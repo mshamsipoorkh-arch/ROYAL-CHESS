@@ -21,6 +21,6 @@ assert.ok(portraits.includes('<svg')&&portraits.includes('FISCHER')&&portraits.i
 assert.equal(manifest.orientation,'portrait');
 assert.ok(workflow.includes('SCREEN_ORIENTATION_PORTRAIT')&&!workflow.includes('setLandscape'));
 assert.ok(js.includes('window.RoyalChessStartLegend')&&js.includes('function renderGrid()')&&js.includes('function renderDetail()'));
-assert.ok(sw.includes('hall-sovereign-mobile.css')&&sw.includes('royal-chess-shell-v96')&&!sw.includes('legend-portraits.webp'));
+assert.ok(sw.includes('hall-sovereign-mobile.css')&&sw.includes('royal-chess-shell-v97')&&!sw.includes('legend-portraits.webp'));
 assert.ok(builder.includes('hall-sovereign-mobile.css'));
 console.log('Premium portrait Hall, local vector portraits, navigation, and fixed portrait orientation verified.');
