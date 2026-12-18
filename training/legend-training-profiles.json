@@ -28,7 +28,7 @@
       "status": "source-configured",
       "source": {
         "provider": "PGN Mentor",
-        "url": "https://www.pgnmentor.com/files/players/Fischer.zip",
+        "url": "https://www.pgnmentor.com/players/Fischer.zip",
         "archive": "Fischer.zip",
         "listed_games": 827
       }
@@ -45,7 +45,7 @@
       "status": "source-configured",
       "source": {
         "provider": "PGN Mentor",
-        "url": "https://www.pgnmentor.com/files/players/Kasparov.zip",
+        "url": "https://www.pgnmentor.com/players/Kasparov.zip",
         "archive": "Kasparov.zip",
         "listed_games": 2128
       }
@@ -62,7 +62,7 @@
       "status": "source-configured",
       "source": {
         "provider": "PGN Mentor",
-        "url": "https://www.pgnmentor.com/files/players/Tal.zip",
+        "url": "https://www.pgnmentor.com/players/Tal.zip",
         "archive": "Tal.zip",
         "listed_games": 2431
       }
@@ -79,7 +79,7 @@
       "status": "source-configured",
       "source": {
         "provider": "PGN Mentor",
-        "url": "https://www.pgnmentor.com/files/players/Karpov.zip",
+        "url": "https://www.pgnmentor.com/players/Karpov.zip",
         "archive": "Karpov.zip",
         "listed_games": 3529
       }
@@ -97,7 +97,7 @@
       "status": "source-configured",
       "source": {
         "provider": "PGN Mentor",
-        "url": "https://www.pgnmentor.com/files/players/Capablanca.zip",
+        "url": "https://www.pgnmentor.com/players/Capablanca.zip",
         "archive": "Capablanca.zip",
         "listed_games": 597
       }
@@ -114,7 +114,7 @@
       "status": "source-configured",
       "source": {
         "provider": "PGN Mentor",
-        "url": "https://www.pgnmentor.com/files/players/Alekhine.zip",
+        "url": "https://www.pgnmentor.com/players/Alekhine.zip",
         "archive": "Alekhine.zip",
         "listed_games": 1661
       }
@@ -131,7 +131,7 @@
       "status": "source-configured",
       "source": {
         "provider": "PGN Mentor",
-        "url": "https://www.pgnmentor.com/files/players/Anand.zip",
+        "url": "https://www.pgnmentor.com/players/Anand.zip",
         "archive": "Anand.zip",
         "listed_games": 4204
       }
@@ -146,7 +146,7 @@
       "status": "source-configured",
       "source": {
         "provider": "PGN Mentor",
-        "url": "https://www.pgnmentor.com/files/players/Carlsen.zip",
+        "url": "https://www.pgnmentor.com/players/Carlsen.zip",
         "archive": "Carlsen.zip",
         "listed_games": 6615
       }
@@ -163,7 +163,7 @@
       "status": "source-configured",
       "source": {
         "provider": "PGN Mentor",
-        "url": "https://www.pgnmentor.com/files/players/PolgarJ.zip",
+        "url": "https://www.pgnmentor.com/players/PolgarJ.zip",
         "archive": "PolgarJ.zip",
         "listed_games": 1825
       }
