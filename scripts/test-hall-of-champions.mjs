@@ -62,7 +62,7 @@ assert.ok(referenceJs.includes('ArrowLeft')&&referenceJs.includes('ArrowRight')&
 assert.ok(portraitSheet.subarray(0,4).toString('ascii')==='RIFF'&&portraitSheet.subarray(8,12).toString('ascii')==='WEBP','offline portrait atlas must be a valid WebP asset');
 
 for(const id of ['fischer','kasparov','tal','karpov','capablanca','alekhine','anand','carlsen','polgar']){
-  assert.ok(personalityCss.includes('.portrait-'+id+'{--portrait-position:')&&personalityCss.includes('legend-remote-'+id+'-ready'),'detail portrait has a fully-loaded remote image gate and offline fallback: '+id);
+  assert.ok(personalityCss.includes('.portrait-'+id+'{--portrait-position:')&&personalityCss.includes('legend-remote-'+id+'-ready'),'detail portrait has a stable offline portrait atlas: '+id);
 }
 
 
