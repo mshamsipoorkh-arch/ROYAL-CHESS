@@ -46,6 +46,8 @@ jobs:
       - name: Test home navigation and difficulty persistence
         run: npm run test:home
 
+      - name: Fetch and train all nine grandmaster imitation profiles
+        run: npm run prepare:legend-training
       - name: Build offline web bundle
         run: npm run build:web
 
