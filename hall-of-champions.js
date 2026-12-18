@@ -40,11 +40,25 @@ function showLegendDialog(title,body,actions=[]){
  actions.forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a.label;b.addEventListener('click',()=>{modal.hidden=true;a.run();});area.appendChild(b);});
  modal.hidden=false;modal.querySelector('.legend-info-close').focus();
 }
-function launchSelected(challengeMode){
+async function launchSelected(challengeMode){
  const profile={...selected,challengeMode:!!challengeMode};
- closeHall();
- if(typeof window.RoyalChessStartLegend==='function')window.RoyalChessStartLegend(profile);
- else showLegendDialog('مسابقه آماده نیست','اتصال شروع مسابقهٔ تالار مشاهیر در نسخهٔ فعلی بازی فعال نشده است. انتخاب قهرمان و اطلاعات او همچنان در دسترس است.');
+ if(typeof window.RoyalChessStartLegend!=='function'){
+   showLegendDialog('مسابقه آماده نیست','اتصال شروع مسابقهٔ تالار مشاهیر در نسخهٔ فعلی بازی فعال نشده است. انتخاب قهرمان و اطلاعات او همچنان در دسترس است.');
+   return;
+ }
+ const buttons=[...detail.querySelectorAll('.legend-start-btn,.legend-challenge-btn')];
+ buttons.forEach(button=>{button.disabled=true;button.setAttribute('aria-busy','true');});
+ try{
+   await window.RoyalChessStartLegend(profile);
+   if(!document.body.classList.contains('arena-active')){
+     throw new Error('Arena did not become active after the launch request.');
+   }
+   closeHall();
+ }catch(error){
+   showLegendDialog('شروع مسابقه ناموفق بود','بازی باز نشد. تالار و انتخاب استاد را حفظ کردم؛ می‌توانی دوباره تلاش کنی.');
+ }finally{
+   buttons.forEach(button=>{button.disabled=false;button.removeAttribute('aria-busy');});
+ }
 }
 function renderDetail(){
  const isRobot=selected.id===robot.id;
