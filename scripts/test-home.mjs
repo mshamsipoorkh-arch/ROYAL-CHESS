@@ -20,7 +20,7 @@ assert.ok(css.includes('royal-emerald-scene.svg') && css.includes('max-width:520
 assert.ok(manifest.includes('"orientation":"portrait"'));
 assert.ok(build.includes("'royal-premium-board.css'") && boardCss.length>0);
 assert.ok(build.includes("'mobile-shell.css'") && build.includes('Verified Android/web source copies'));
-assert.ok(sw.includes('royal-chess-shell-v50') && sw.includes('royal-emerald-reference.css?v=emerald-layout-09') && sw.includes('mobile-shell.css?v=1') && sw.includes('home-palace-mobile.webp') && sw.includes('hall-interior-mobile.webp'));
+assert.ok(sw.includes('royal-chess-shell-v51') && sw.includes('royal-emerald-reference.css?v=emerald-layout-09') && sw.includes('mobile-shell.css?v=1') && sw.includes('home-palace-mobile.webp') && sw.includes('hall-interior-mobile.webp'));
 assert.ok(workflow.includes('supports-screens') && workflow.includes('screenOrientation="portrait"'));
 assert.ok(workflow.includes("'mobile-shell.css'") && workflow.includes('cmp www/mobile-shell.css'));
 const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]));
