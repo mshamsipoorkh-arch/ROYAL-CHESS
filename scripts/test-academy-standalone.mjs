@@ -29,7 +29,7 @@ for(const p of data.legendPuzzles){
 }
 
 const appManifest=JSON.parse(await readFile(new URL('../manifest.json',import.meta.url),'utf8'));
-assert.ok(appManifest.icons.some(icon=>icon.src==='assets/app-icon.jpg'&&icon.type==='image/jpeg'),'PWA app icon must use the royal queen artwork');
+assert.ok(appManifest.icons.some(icon=>(icon.src==='assets/app-icon.jpg'||icon.src==='\\u002e/assets/app-icon.jpg')&&icon.type==='image/jpeg'),'PWA app icon must use the royal queen artwork');
 const webBuilder=await readFile(new URL('../scripts/build-web.mjs',import.meta.url),'utf8');
 assert.ok(webBuilder.includes('royal-chess-queen-icon.jpg')&&webBuilder.includes("join(out, 'assets/app-icon.jpg')")&&!webBuilder.includes('approvedMentorIcon'),'offline web bundle must derive app icon from the royal queen artwork, not a mentor portrait');
 const academyHtml=await readFile(new URL('../academy-standalone/index.html',import.meta.url),'utf8');
