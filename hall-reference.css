@@ -45,3 +45,88 @@
  .champions-intro .intro-robot-portrait{width:42px;height:42px}
  .champions-intro .intro-enter{min-height:36px}
 }
+
+/* Mobile Hall repair v1 — show the complete gallery without horizontal card scrolling.
+   Portrait pedestals remain architectural; the page itself owns vertical scrolling. */
+@media(max-width:700px){
+  .champions-hall{
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  .champions-hall .champions-shell{
+    display:flex!important;
+    flex-direction:column!important;
+    height:auto!important;
+    min-height:100dvh!important;
+    overflow:visible!important;
+    padding:8px 10px max(18px,env(safe-area-inset-bottom))!important;
+  }
+  .champions-hall .champions-layout{
+    display:flex!important;
+    flex-direction:column!important;
+    flex:1 0 auto!important;
+    min-height:0!important;
+    gap:14px!important;
+  }
+  .champions-hall .champions-arena{
+    overflow:visible!important;
+    padding:12px 8px 16px!important;
+  }
+  .champions-hall .champions-grid{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    grid-auto-columns:auto!important;
+    grid-template-rows:none!important;
+    width:100%!important;
+    min-width:0!important;
+    gap:9px 7px!important;
+    align-items:end!important;
+    padding:8px 2px 2px!important;
+  }
+  .champions-hall .legend-champion-card,
+  .champions-hall .legend-robot-card{
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    min-height:0!important;
+    height:auto!important;
+    padding:5px 3px 15px!important;
+    transform:none!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+  }
+  .champions-hall .legend-champion-card:before{
+    left:5%!important;right:5%!important;bottom:0!important;height:20%!important;
+    border-radius:3px!important;
+  }
+  .champions-hall .legend-champion-card:after{bottom:20%!important}
+  .champions-hall .legend-champion-card[aria-pressed=true],
+  .champions-hall .legend-robot-card[aria-pressed=true]{
+    transform:translateY(-3px)!important;
+    filter:brightness(1.16)!important;
+  }
+  .champions-hall .legend-portrait{
+    width:100%!important;
+    height:clamp(92px,29vw,142px)!important;
+    max-width:none!important;
+    margin:0 auto 4px!important;
+    border-radius:8px 8px 2px 2px!important;
+  }
+  .champions-hall .legend-card-name{font-size:clamp(9px,2.7vw,12px)!important}
+  .champions-hall .legend-card-en{font-size:8px!important}
+  .champions-hall .legend-card-style{font-size:8px!important;min-height:2.4em!important}
+  .champions-hall .champion-detail{
+    width:100%!important;
+    max-width:none!important;
+    grid-template-columns:82px minmax(0,1fr)!important;
+    gap:9px!important;
+    min-height:0!important;
+  }
+  .champions-hall .legend-detail-portrait{width:74px!important;height:100px!important;min-height:100px!important}
+  .champions-hall .legend-detail-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
