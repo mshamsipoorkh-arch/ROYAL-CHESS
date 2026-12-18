@@ -10,6 +10,7 @@ on:
       - 'academy.js'
       - 'academy/**'
       - 'academy-standalone/**'
+      - 'hall-sovereign-mobile.css'
       - 'hall-of-champions.css'
       - 'hall-of-champions.js'
       - 'hall-reference.css'
