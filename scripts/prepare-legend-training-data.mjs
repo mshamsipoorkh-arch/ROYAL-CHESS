@@ -18,6 +18,14 @@ if (!profile) throw new Error('Unknown grandmaster profile: ' + profileId);
 const inputPath = resolve(arg('input', 'training/data/incoming/' + profileId));
 const outputPath = resolve(arg('output', 'training/data/processed/' + profileId + '.jsonl'));
 const aliases = new Set(profile.aliases.map(normalizeName));
+const nameParts=normalizeName(profile.display_name).split(' ');
+const firstName=nameParts[0]||'',lastName=nameParts.at(-1)||'';
+function matchesPlayer(value){
+  const normalized=normalizeName(value);
+  if(aliases.has(normalized)||[...aliases].some(alias=>normalized.startsWith(alias+' ')))return true;
+  const tokens=normalized.split(' ');
+  return !!lastName&&tokens.includes(lastName)&&!!firstName&&tokens.some(token=>token===firstName||token===firstName[0]);
+}
 
 function normalizeName(value) {
   return String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -73,7 +81,7 @@ for (const file of files) {
     seenGames.add(gameHash);
     const white = header(pgn, 'White');
     const black = header(pgn, 'Black');
-    const targetColor = aliases.has(normalizeName(white)) ? 'w' : aliases.has(normalizeName(black)) ? 'b' : null;
+    const targetColor = matchesPlayer(white) ? 'w' : matchesPlayer(black) ? 'b' : null;
     if (!targetColor) continue;
 
     const parsed = new Chess();
