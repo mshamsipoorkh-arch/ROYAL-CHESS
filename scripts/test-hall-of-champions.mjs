@@ -49,7 +49,7 @@ const intro=html.slice(html.indexOf('<main id="championsIntro"'),html.indexOf('<
 assert.ok(intro.indexOf('introGrandmastersLeft')<intro.indexOf('class="intro-robot"')&&intro.indexOf('class="intro-robot"')<intro.indexOf('introGrandmastersRight'),'entry lineup must place the Angry Robot between left and right master groups');
 assert.ok(js.includes('champions.slice(0,5)')&&js.includes('champions.slice(5,9)'),'entry reference must show five masters left and four masters right');
 assert.ok(referenceCss.includes('grid-template-columns:repeat(5,minmax(0,1fr))')&&referenceCss.includes('grid-template-columns:repeat(4,minmax(0,1fr))'),'phone entry layout must preserve five masters and four masters in readable groups');
-assert.ok(referenceCss.includes('grid-template-columns:repeat(3,minmax(0,1fr))')&&referenceCss.includes('Mobile Hall repair v1'),'phone interior shows the full gallery in three pedestal columns without horizontal scrolling');
+assert.ok(referenceCss.includes('Mobile Hall repair v2')&&referenceCss.includes('flex-flow:row nowrap!important')&&referenceCss.includes('scroll-snap-type:x mandatory!important')&&referenceCss.includes('flex:0 0 94px!important'),'phone interior preserves the reference single-row horizontal pedestal gallery');
 assert.ok(html.includes('hall-reference.js')&&builder.includes("'hall-reference.js'")&&sw.includes('./hall-reference.js'),'reference interaction adapter is loaded, bundled and precached');
 assert.ok(html.indexOf('hall-reference.css')<html.indexOf('hall-responsive.css'),'authoritative responsive Hall layout must load after all other Hall styles');
 assert.ok(responsiveCss.includes('grid-template-columns:minmax(0,5fr) minmax(95px,1fr) minmax(0,4fr)'),'tablet landscape preserves five masters, central robot and four masters');
@@ -74,6 +74,6 @@ console.log('PASS Hall of Champions: two reference-matched screens, nine grandma
 
 
 assert.ok(referenceCss.includes('Mobile Hall repair v1')&&referenceCss.includes('grid-template-columns:repeat(3,minmax(0,1fr))'),'phone gallery must show all ten pedestal portraits in a vertical 3-column gallery, not require horizontal card scrolling');
-assert.ok(referenceCss.includes('overflow-y:auto!important')&&referenceCss.includes('champions-grid{')&&referenceCss.includes('min-width:0!important'),'phone Hall must scroll vertically and keep the complete portrait gallery in viewport width');
+assert.ok(referenceCss.includes('overflow-y:auto!important')&&referenceCss.includes('champions-grid{')&&referenceCss.includes('champion-detail{')&&referenceCss.includes('scroll-snap-align:center!important'),'phone Hall must keep page details vertically scrollable while the pedestal row scrolls horizontally');
 assert.ok(js.includes('async function launchSelected')&&js.includes('await window.RoyalChessStartLegend(profile)')&&js.includes("document.body.classList.contains('arena-active')")&&js.includes('catch(error)'),'Hall launch must await a real arena activation and preserve the Hall if launch fails');
-console.log('PASS mobile Hall regression: complete 3-column portrait gallery and guarded async match launch.');
+console.log('PASS mobile Hall regression: reference single-row pedestal gallery and guarded async match launch.');
