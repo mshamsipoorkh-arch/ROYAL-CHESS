@@ -57,8 +57,10 @@ jobs:
         run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Fetch and train all nine grandmaster imitation profiles
+        run: npm run prepare:legend-training
       - name: Run navigation and engine regression tests
-        run: npm run test:home && npm run test:hall && npm run test:engine && npm run test:bluetooth && npm run test:academy-standalone
+        run: npm run test:home && npm run test:hall && npm run test:engine && npm run test:bluetooth && npm run test:academy-standalone && npm run test:legend-training
       - name: Build local-first web bundle
         run: npm run build:web
       - name: Generate Android project
