@@ -37,3 +37,13 @@
 .portrait-anand{--legend-portrait-image:var(--legend-photo-anand,var(--legend-portrait-sheet))}
 .portrait-carlsen{--legend-portrait-image:var(--legend-photo-carlsen,var(--legend-portrait-sheet))}
 .portrait-polgar{--legend-portrait-image:var(--legend-photo-polgar,var(--legend-portrait-sheet))}
+
+.portrait-fischer{--legend-portrait-image:var(--legend-photo-fischer,var(--legend-portrait-sheet))}
+.portrait-kasparov{--legend-portrait-image:var(--legend-photo-kasparov,var(--legend-portrait-sheet))}
+.portrait-tal{--legend-portrait-image:var(--legend-photo-tal,var(--legend-portrait-sheet))}
+.portrait-karpov{--legend-portrait-image:var(--legend-photo-karpov,var(--legend-portrait-sheet))}
+.portrait-capablanca{--legend-portrait-image:var(--legend-photo-capablanca,var(--legend-portrait-sheet))}
+.portrait-alekhine{--legend-portrait-image:var(--legend-photo-alekhine,var(--legend-portrait-sheet))}
+.portrait-anand{--legend-portrait-image:var(--legend-photo-anand,var(--legend-portrait-sheet))}
+.portrait-carlsen{--legend-portrait-image:var(--legend-photo-carlsen,var(--legend-portrait-sheet))}
+.portrait-polgar{--legend-portrait-image:var(--legend-photo-polgar,var(--legend-portrait-sheet))}
