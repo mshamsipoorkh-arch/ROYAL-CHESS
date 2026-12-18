@@ -102,11 +102,12 @@
   .champions-hall .legend-robot-card{border-color:#e66a57!important;background:linear-gradient(180deg,#552322,#160f10)!important}
   .champions-hall .legend-robot-card .legend-portrait{border-color:#f0806b!important}
   .champions-hall .champion-detail{
-    width:100%;max-width:none;min-height:0;display:grid;grid-template-columns:88px minmax(0,1fr);
+    width:100%;max-width:none;min-height:0;display:flex;flex-direction:column;gap:8px;
     gap:8px;padding:9px;border:1px solid #d8b66d!important;border-radius:15px!important;
     background:linear-gradient(110deg,#200d16f5,#47202cf5 48%,#071b12f5)!important;
     box-shadow:0 9px 22px #0008!important;
   }
+  .champions-hall .legend-detail-panel{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:start;gap:8px;min-width:0}
   .champions-hall .legend-detail-portrait{
     width:100%!important;height:116px!important;min-height:0;margin:0;border-radius:10px;
     background-size:cover,500% 200%!important;background-position:center 18%,var(--portrait-position,0% 0%)!important;
@@ -131,7 +132,7 @@
   .champions-intro .intro-portrait{height:56px}
   .champions-intro .intro-legend b{font-size:7px}
   .champions-hall .legend-champion-card,.champions-hall .legend-robot-card{flex-basis:108px!important;width:108px!important;min-width:108px!important}
-  .champions-hall .champion-detail{grid-template-columns:74px minmax(0,1fr);gap:6px}
+  .champions-hall .legend-detail-panel{grid-template-columns:74px minmax(0,1fr);gap:6px}
   .champions-hall .legend-detail-portrait{height:102px!important}
 }
 @media(orientation:landscape) and (max-height:520px) and (max-width:700px){
