@@ -101,6 +101,43 @@ jobs:
           $proc.StandardInput.WriteLine('quit')
           [void]$proc.WaitForExit(5000)
           if (-not $bestMove) { throw 'Stockfish did not return a legal UCI bestmove' }
+      - name: Fetch and verify licensed chess portraits
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path (Get-Location) 'src/assets/portraits'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          $portraits = @(
+            @{ name='tal'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Mikhail_Tal_1962.jpg/960px-Mikhail_Tal_1962.jpg' },
+            @{ name='karpov'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Anatoly_Karpov_in_1993.jpg/500px-Anatoly_Karpov_in_1993.jpg' },
+            @{ name='capablanca'; url='https://upload.wikimedia.org/wikipedia/commons/2/24/Jos%C3%A9_Ra%C3%BAl_Capablanca_1931.jpg' },
+            @{ name='anand'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Viswanathan_Anand.jpg/683px-Viswanathan_Anand.jpg' },
+            @{ name='polgar'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Judit_Polgar.jpg/960px-Judit_Polgar.jpg' },
+            @{ name='fischer'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Bobby_Fischer_1972.jpg/960px-Bobby_Fischer_1972.jpg' },
+            @{ name='kasparov'; url='https://upload.wikimedia.org/wikipedia/commons/8/8d/Garry_Kasparov.jpg' },
+            @{ name='alekhine'; url='https://upload.wikimedia.org/wikipedia/commons/7/71/Alexander_Alekhine.jpg' },
+            @{ name='carlsen'; url='https://upload.wikimedia.org/wikipedia/commons/0/0d/Carlsen_Magnus.jpg' },
+            @{ name='yifan'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/HouYifan.jpg/675px-HouYifan.jpg' }
+          )
+          foreach ($p in $portraits) {
+            $target = Join-Path $dir ($p.name + '.jpg')
+            Invoke-WebRequest -Uri $p.url -OutFile $target -Headers @{ 'User-Agent'='Shatranj-e-Masahir/1.0' }
+            $bytes = [System.IO.File]::ReadAllBytes($target)
+            if ($bytes.Length -lt 5000 -or $bytes[0] -ne 0xFF -or $bytes[1] -ne 0xD8) { throw "Invalid JPEG portrait: $($p.name)" }
+          }
+          @'
+          Portrait photo credits and licenses (Wikimedia Commons):
+          Mikhail Tal — Harry Pot for Anefo, CC BY-SA 3.0 Netherlands: https://commons.wikimedia.org/wiki/File:Mikhail_Tal_1962.jpg
+          Anatoly Karpov — Stefan64, CC BY-SA 3.0 / GFDL 1.2+: https://commons.wikimedia.org/wiki/File:Anatoly_Karpov_in_1993.jpg
+          José Raúl Capablanca — Keystone-France, public domain: https://commons.wikimedia.org/wiki/File:José_Raúl_Capablanca_1931.jpg
+          Viswanathan Anand — Georgios Souleidis, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Viswanathan_Anand.jpg
+          Judit Polgar — Stefan64, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Judit_Polgar.jpg
+          Bobby Fischer — Bert Verhoeff / Anefo, CC0 1.0: https://commons.wikimedia.org/wiki/File:Bobby_Fischer_1972.jpg
+          Garry Kasparov — author-released public domain: https://commons.wikimedia.org/wiki/File:Garry_Kasparov.jpg
+          Alexander Alekhine — public domain: https://commons.wikimedia.org/wiki/File:Alexander_Alekhine.jpg
+          Magnus Carlsen — Paweł Suwarski, public domain: https://commons.wikimedia.org/wiki/File:Carlsen_Magnus.jpg
+          Hou Yifan — karpidis, CC BY 2.0: https://commons.wikimedia.org/wiki/File:HouYifan.jpg
+          '@ | Set-Content -Encoding UTF8 (Join-Path $dir 'CREDITS.txt')
       - name: Verify source and chess rules
         run: npm test
       - name: Build Windows installer and portable
