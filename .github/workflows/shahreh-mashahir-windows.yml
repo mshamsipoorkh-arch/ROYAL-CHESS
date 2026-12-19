@@ -43,8 +43,50 @@ jobs:
           $source = Join-Path $env:RUNNER_TEMP 'stockfish-19-source.zip'
           Invoke-WebRequest -Uri 'https://github.com/official-stockfish/Stockfish/archive/refs/tags/sf_19.zip' -OutFile $source
           Copy-Item $source 'licenses/Stockfish-19-Corresponding-Source.zip' -Force
-          $smoke = "uci`nisready`nquit" | & (Join-Path (Get-Location) 'engine/stockfish.exe') 2>&1 | Out-String
-          if ($smoke -notmatch 'uciok' -or $smoke -notmatch 'readyok') { throw "Stockfish UCI smoke test failed: $smoke" }
+          $exe = Join-Path (Get-Location) 'engine/stockfish.exe'
+          $proc = New-Object System.Diagnostics.Process
+          $proc.StartInfo.FileName = $exe
+          $proc.StartInfo.UseShellExecute = $false
+          $proc.StartInfo.RedirectStandardInput = $true
+          $proc.StartInfo.RedirectStandardOutput = $true
+          $proc.StartInfo.RedirectStandardError = $true
+          $proc.StartInfo.CreateNoWindow = $true
+          [void]$proc.Start()
+          $proc.StandardInput.WriteLine('uci')
+          $uciOk = $false
+          $engineName = $false
+          while ($true) {
+            $lineTask = $proc.StandardOutput.ReadLineAsync()
+            if (-not $lineTask.Wait(30000)) { throw 'Stockfish UCI handshake timed out' }
+            $line = $lineTask.Result
+            if ($null -eq $line) { break }
+            if ($line -match 'Stockfish 19') { $engineName = $true }
+            if ($line -eq 'uciok') { $uciOk = $true; break }
+          }
+          if (-not $uciOk -or -not $engineName) { throw 'Stockfish 19 identity/UCI handshake failed' }
+          $proc.StandardInput.WriteLine('isready')
+          $readyOk = $false
+          while ($true) {
+            $lineTask = $proc.StandardOutput.ReadLineAsync()
+            if (-not $lineTask.Wait(30000)) { throw 'Stockfish readiness timed out' }
+            $line = $lineTask.Result
+            if ($null -eq $line) { break }
+            if ($line -eq 'readyok') { $readyOk = $true; break }
+          }
+          if (-not $readyOk) { throw 'Stockfish did not report readyok' }
+          $proc.StandardInput.WriteLine('position startpos')
+          $proc.StandardInput.WriteLine('go depth 1')
+          $bestMove = $false
+          while ($true) {
+            $lineTask = $proc.StandardOutput.ReadLineAsync()
+            if (-not $lineTask.Wait(30000)) { throw 'Stockfish search smoke test timed out' }
+            $line = $lineTask.Result
+            if ($null -eq $line) { break }
+            if ($line -match '^bestmove [a-h][1-8][a-h][1-8]') { $bestMove = $true; break }
+          }
+          $proc.StandardInput.WriteLine('quit')
+          [void]$proc.WaitForExit(5000)
+          if (-not $bestMove) { throw 'Stockfish did not return a legal UCI bestmove' }
       - name: Verify source and chess rules
         run: npm test
       - name: Build Windows installer and portable
