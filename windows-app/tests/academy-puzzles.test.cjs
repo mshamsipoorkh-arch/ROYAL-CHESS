@@ -13,3 +13,10 @@ test('licensed SVG collection contains twelve complete piece sets when packaged'
  const sets=['cburnett','celtic','chessnut','fantasy','firi','flat-cc0','font-awesome','kiwen-suwi','livius','material-design','rhosgfx','spatial'];
  for(const set of sets){const dir=path.join(root,set);assert.ok(fs.existsSync(dir),'missing '+set);const files=fs.readdirSync(dir).filter(x=>x.endsWith('.svg'));assert.equal(files.length,12,set+' should have 12 SVG pieces');}
 });
+
+test('SVG piece source carries attribution and license texts',t=>{
+ const credits=path.resolve(__dirname,'../licenses/CHESS-PIECE-ATTRIBUTION.txt');
+ const licenses=path.resolve(__dirname,'../licenses/CHESS-PIECE-LICENSES');
+ if(!fs.existsSync(credits)||!fs.existsSync(licenses)){t.skip('License payload is copied by the Windows packaging workflow');return;}
+ assert.ok(fs.statSync(credits).size>100);assert.ok(fs.readdirSync(licenses).length>0);
+});
