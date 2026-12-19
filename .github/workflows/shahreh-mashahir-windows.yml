@@ -23,11 +23,33 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Verify source syntax
+      - name: Fetch and verify official Stockfish 19
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path engine, licenses | Out-Null
+          $archive = Join-Path $env:RUNNER_TEMP 'stockfish-19-win-x64.zip'
+          Invoke-WebRequest -Uri 'https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-windows-x86-64-universal.zip' -OutFile $archive
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          $expected = '3c8bf1f9ea66a09350a40df4f632288285ac206d99f33ab5842c408fc30b48a7'
+          if ($actual -ne $expected) { throw "Stockfish archive checksum mismatch: $actual" }
+          $extract = Join-Path $env:RUNNER_TEMP 'stockfish-19'
+          Expand-Archive -Path $archive -DestinationPath $extract -Force
+          $binary = Get-ChildItem -Path $extract -Recurse -Filter '*.exe' | Select-Object -First 1
+          if (-not $binary) { throw 'Stockfish executable missing from official archive' }
+          Copy-Item $binary.FullName (Join-Path (Get-Location) 'engine/stockfish.exe') -Force
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/official-stockfish/Stockfish/sf_19/Copying.txt' -OutFile 'licenses/Stockfish-Copying.txt'
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/official-stockfish/Stockfish/sf_19/AUTHORS' -OutFile 'licenses/Stockfish-AUTHORS'
+          $source = Join-Path $env:RUNNER_TEMP 'stockfish-19-source.zip'
+          Invoke-WebRequest -Uri 'https://github.com/official-stockfish/Stockfish/archive/refs/tags/sf_19.zip' -OutFile $source
+          Copy-Item $source 'licenses/Stockfish-19-Corresponding-Source.zip' -Force
+          & (Join-Path (Get-Location) 'engine/stockfish.exe') --help 2>&1 | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Stockfish binary smoke test failed' }
+      - name: Verify source and chess rules
         run: npm test
       - name: Build Windows installer and portable
         run: npm run dist:win
-      - name: Upload Windows packages
+      - name: Upload Windows packages and notices
         uses: actions/upload-artifact@v4
         with:
           name: SHATRANJ-MASHAHIR-WINDOWS-x64
