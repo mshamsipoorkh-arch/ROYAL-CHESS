@@ -52,6 +52,52 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Install native Android back gesture bridge
+        run: |
+          mkdir -p android/app/src/main/java/com/royalchess/app
+          cat > android/app/src/main/java/com/royalchess/app/MainActivity.java <<'JAVA'
+          package com.royalchess.app;
+
+          import android.os.Bundle;
+          import android.content.pm.ActivityInfo;
+          import androidx.activity.OnBackPressedCallback;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            private boolean backPending = false;
+
+            @Override
+            protected void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
+              getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
+                  if (backPending) return;
+                  if (getBridge() == null || getBridge().getWebView() == null) {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                    setEnabled(true);
+                    return;
+                  }
+                  backPending = true;
+                  getBridge().getWebView().evaluateJavascript(
+                    "window.RoyalChessHandleBack ? window.RoyalChessHandleBack() : false",
+                    value -> {
+                      backPending = false;
+                      if (!"true".equals(value)) {
+                        setEnabled(false);
+                        getOnBackPressedDispatcher().onBackPressed();
+                        setEnabled(true);
+                      }
+                    }
+                  );
+                }
+              });
+            }
+          }
+          JAVA
+
       - name: Sync Android project
         run: npx cap sync android
 
