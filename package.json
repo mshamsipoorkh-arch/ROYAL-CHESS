@@ -2,7 +2,7 @@
   "name": "royal-chess",
   "version": "1.0.0",
   "private": true,
-  "description": "Persian ad-free phone-first ROYAL CHESS Android application",
+  "description": "ROYAL CHESS — offline-first royal chess for Android, web and Windows",
   "scripts": {
     "build:web": "node scripts/build-web.mjs",
     "test:engine": "node scripts/test-engine.mjs",
@@ -13,7 +13,14 @@
     "test:hall": "node --check hall-of-champions.js && node scripts/test-hall-of-champions.mjs",
     "test:bluetooth": "node --check scripts/install-android-bluetooth.mjs && node scripts/test-bluetooth-installer.mjs",
     "test:academy-browser": "node scripts/test-academy-worker-browser.mjs",
-    "test:legend-training": "node scripts/test-legend-training-data.mjs"
+    "test:legend-training": "node scripts/test-legend-training-data.mjs",
+    "desktop:dev": "npm run build:web && electron .",
+    "desktop:dist": "npm run build:web && electron-builder --win nsis portable --x64 --publish never",
+    "test:desktop": "node scripts/test-desktop.mjs",
+    "test:historical-play": "node scripts/test-historical-play.mjs && node --check historical-play.js && node --check app.js && node --check hall-of-champions.js",
+    "test:visual-intelligence": "node scripts/test-visual-intelligence.mjs && node --check royal-intelligence.js && node --check app.js",
+    "test:academy-move-ownership": "node scripts/test-academy-move-ownership.mjs",
+    "test:mind-mirror": "node scripts/test-mind-mirror.mjs && node --check royal-intelligence.js && node --check app.js"
   },
   "dependencies": {},
   "devDependencies": {
@@ -22,6 +29,50 @@
     "@capacitor/core": "7.4.3",
     "chess.js": "0.10.3",
     "stockfish": "19.0.2",
-    "stockfish18": "npm:stockfish@18.0.8"
+    "stockfish18": "npm:stockfish@18.0.8",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.1"
+  },
+  "main": "desktop/main.cjs",
+  "build": {
+    "appId": "com.royalchess.desktop",
+    "productName": "ROYAL CHESS",
+    "directories": {
+      "output": "dist/windows"
+    },
+    "files": [
+      "desktop/**/*",
+      "www/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "ROYAL-CHESS-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ROYAL CHESS"
+    },
+    "portable": {
+      "artifactName": "ROYAL-CHESS-${version}-Portable.${ext}"
+    }
   }
 }

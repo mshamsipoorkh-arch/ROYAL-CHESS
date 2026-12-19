@@ -5,16 +5,20 @@ import { join } from 'node:path';
 // The full multi-motif Legend curriculum is generated and bundled before any app assets are copied.
 await import('./extract-mentor-assets.mjs');
 await import('./build-legend-puzzles.mjs');
+// Fetch the licensed historical champion portraits before copying assets into the offline bundle.
+await import('./download-hall-portraits.mjs');
 
 const root = process.cwd();
 const out = join(root, 'www');
 // Always rebuild from a clean output directory so removed engine versions cannot survive in stale bundles.
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'royal-premium-board.css', 'royal-emerald-design-upgrade.css', 'royal-customization-gallery.css', 'royal-ux-polish.css', 'hall-of-champions.css', 'hall-of-champions.js', 'royal-mobile-interface.css', 'hall-sovereign-mobile.css', 'legend-personality.css', 'legend-personality.js', 'app.js', 'royal-enhancements.js', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md', 'CREDITS_AND_LICENSES.md']) {
+for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'royal-premium-board.css', 'royal-emerald-design-upgrade.css', 'royal-customization-gallery.css', 'royal-ux-polish.css', 'hall-of-champions.css', 'hall-of-champions.js', 'historical-play.css', 'historical-play.js', 'royal-intelligence.css', 'royal-intelligence.js', 'royal-mobile-interface.css', 'hall-sovereign-mobile.css', 'legend-personality.css', 'legend-personality.js', 'app.js', 'royal-enhancements.js', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md', 'CREDITS_AND_LICENSES.md']) {
   await cp(join(root, file), join(out, file));
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
+await mkdir(join(out, 'desktop'), { recursive: true });
+await cp(join(root, 'desktop/windows.css'), join(out, 'desktop/windows.css'));
 await cp(join(root, 'puzzles'), join(out, 'puzzles'), { recursive: true });
 await cp(join(root, 'academy'), join(out, 'academy'), { recursive: true });
 await cp(join(root, 'academy-standalone'), join(out, 'academy-standalone'), { recursive: true });
@@ -108,7 +112,7 @@ if (!localEngineFiles.every(file => sw.includes(file))) {
   throw new Error('Service worker must precache the direct Stockfish worker and matching WASM files');
 }
 // Verify that the exact source files—not stale or previously generated variants—land in www.
-const mirroredFiles = ['index.html','styles.css','hall-sovereign-mobile.css','royal-emerald-reference.css','royal-premium-board.css','royal-emerald-design-upgrade.css','royal-customization-gallery.css','app.js','royal-enhancements.js','academy.js'];
+const mirroredFiles = ['historical-play.js','historical-play.css','index.html','styles.css','hall-sovereign-mobile.css','royal-emerald-reference.css','royal-premium-board.css','royal-emerald-design-upgrade.css','royal-customization-gallery.css','app.js','royal-enhancements.js','academy.js'];
 for (const file of mirroredFiles) {
   const source = await readFile(join(root, file));
   const bundled = await readFile(join(out, file));
@@ -137,5 +141,7 @@ if (!bundledHtml.includes('id="openAcademy"') || !bundledHtml.includes('id="acad
 if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"')) {
   throw new Error('Required home navigation controls are missing from the built bundle');
 }
+if (!bundledHtml.includes('historical-play.js') || !bundledHtml.includes('historical-play.css')) throw new Error('Historical Hall assets are not linked in the offline app shell');
+if (!bundledSw.includes("'./historical-play.js'") || !bundledSw.includes("'./historical-play.css?v=1'")) throw new Error('Historical Hall assets are not precached for offline use');
 console.log('Verified Android/web source copies and matching stylesheet cache version.');
 console.log('Built local-first web bundle in ./www');

@@ -1,20 +1,31 @@
 # ROYAL CHESS for Windows
 
-The desktop package reuses the same local-first web application and bundled Stockfish 19.0.2 single-threaded WebAssembly engine as the Android build.
+The Windows edition is a fully local desktop application. After installation, gameplay, Stockfish, the Academy, the Hall of Fame, themes, music controls and local history work without an internet connection.
 
-## Development
+## Requirements for building (developers only)
 
-- Install dependencies: `npm install`
-- Run the desktop app: `npm run desktop:dev`
-- Build Windows x64 installer and portable package: `npm run desktop:dist`
-- Run desktop packaging/server checks: `npm run test:desktop`
+- Node.js 20 or newer
+- Install the pinned project dependencies with `npm install`
+- Run locally: `npm run desktop:dev`
+- Build Windows x64 installer and portable executable: `npm run desktop:dist`
+- Run packaging checks: `npm run test:desktop`
 
-The desktop shell serves the built `www` directory from a loopback-only HTTP server. This gives the local Stockfish worker and WASM binary a same-origin URL, without requiring an internet connection. Electron renderer Node.js access is disabled and context isolation and sandboxing are enabled.
+The end user does not need Node.js, npm, a browser, or an internet connection. The installer bundles the built application, chess rules library, Stockfish 19 JavaScript/WASM files, Academy assets, puzzles, graphics, fonts and sounds.
 
-## Windows features
+## Local-only runtime
 
-- Windows x64 installer (NSIS) and portable executable.
-- Persian/English interface, local match history, difficulty levels 1–100, and offline Stockfish.
-- Player color selection and existing analysis tools.
+The desktop shell serves the packaged `www` folder through a loopback-only HTTP listener bound to `127.0.0.1:47831`. The port remains stable between launches so local history and preferences stay attached to the same application origin. This is an internal file-serving bridge on the same PC, not an external server, account, cloud service or internet dependency. The app blocks navigation away from its local origin. External HTTPS links are handed to the user's default browser only when deliberately clicked.
 
-Bluetooth Classic duel currently depends on the Android native plugin and is not advertised as a working Windows feature. A dedicated Windows Bluetooth implementation and two-device testing are separate follow-up work.
+## Windows product scope
+
+- Windows x64 NSIS installer and portable executable.
+- Stockfish 19 offline opponent with 100 difficulty steps.
+- Local two-player mode, where available in the shared application.
+- Offline Academy, interactive Hall of Fame, analysis and local match history.
+- Persian/English interface, board and piece themes, custom music.
+- No ads, accounts, matchmaking, online tournaments, Bluetooth duel or runtime update requirement.
+- Internet may be used separately by the user to obtain a future update; updates are not required to play.
+
+## Licensing
+
+Stockfish is distributed under GPL-3.0. The web build copies the upstream license text and third-party notices into the packaged application. The corresponding source is identified in those notices and in `CREDITS_AND_LICENSES.md`; distribution releases must provide the corresponding source or a valid written source offer in accordance with GPL-3.0.

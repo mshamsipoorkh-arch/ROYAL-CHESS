@@ -19,7 +19,8 @@ let selected=champions[0];
 const safe=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function card(p,i,isRobot=false){
 const n=isRobot?'X':String(i+1).padStart(2,'0');
-return '<button type="button" class="legend-champion-card '+(isRobot?'legend-robot-card':'')+' tone-'+p.tone+'" data-champion="'+p.id+'" aria-pressed="'+(p.id===selected.id)+'"><span class="legend-card-number">'+n+'</span><span class="legend-portrait portrait-'+p.id+'" aria-hidden="true"><i>'+p.mark+'</i></span><span class="legend-card-name">'+safe(p.fa)+'</span><span class="legend-card-en">'+safe(p.en)+'</span><span class="legend-card-style">'+safe(p.style)+'</span></button>';
+const photo=isRobot?'':' style="--champion-photo:url(./assets/hall-of-fame/'+p.id+'.jpg)"';
+return '<button type="button" class="legend-champion-card '+(isRobot?'legend-robot-card':'')+' tone-'+p.tone+'" data-champion="'+p.id+'" aria-pressed="'+(p.id===selected.id)+'"><span class="legend-card-number">'+n+'</span><span class="legend-portrait portrait-'+p.id+'"'+photo+' aria-hidden="true"><i>'+p.mark+'</i></span><span class="legend-card-name">'+safe(p.fa)+'</span><span class="legend-card-en">'+safe(p.en)+'</span><span class="legend-card-style">'+safe(p.style)+'</span></button>';
 }
 function renderGrid(){
 grid.innerHTML=[...champions.map((p,i)=>card(p,i)),card(robot,9,true)].join('');
@@ -40,8 +41,8 @@ function showLegendDialog(title,body,actions=[]){
  actions.forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a.label;b.addEventListener('click',()=>{modal.hidden=true;a.run();});area.appendChild(b);});
  modal.hidden=false;modal.querySelector('.legend-info-close').focus();
 }
-function launchSelected(challengeMode){
- const profile={...selected,challengeMode:!!challengeMode};
+function launchSelected(challengeMode,historicalMode=false){
+ const profile={...selected,challengeMode:!!challengeMode,historicalMode:!!historicalMode};
  closeHall();
  if(typeof window.RoyalChessStartLegend==='function')window.RoyalChessStartLegend(profile);
  else showLegendDialog('مسابقه آماده نیست','اتصال شروع مسابقهٔ تالار مشاهیر در نسخهٔ فعلی بازی فعال نشده است. انتخاب قهرمان و اطلاعات او همچنان در دسترس است.');
@@ -49,11 +50,13 @@ function launchSelected(challengeMode){
 function renderDetail(){
  const isRobot=selected.id===robot.id;
  const flag=({fischer:'🇺🇸',kasparov:'🇷🇺',tal:'🇱🇻',karpov:'🇷🇺',capablanca:'🇨🇺',alekhine:'🇫🇷',anand:'🇮🇳',carlsen:'🇳🇴',polgar:'🇭🇺'})[selected.id]||'♟';
- detail.innerHTML='<div class="legend-detail-panel"><div class="legend-detail-portrait portrait-'+selected.id+'"><small>'+(isRobot?'FINAL OPPONENT':'WORLD CHESS LEGEND')+'</small></div><div class="legend-detail-copy"><div class="legend-detail-kicker">'+safe(selected.en)+'</div><h2>'+safe(selected.fa)+' <span class="legend-detail-flag">'+flag+'</span></h2><p class="legend-detail-title">'+safe(selected.title)+'</p><div class="legend-detail-facts"><span>'+safe(selected.years)+'</span><span>'+safe(selected.country)+'</span></div><p class="legend-detail-bio">'+safe(selected.bio)+'</p><div class="legend-detail-highlights"><div><b>🏆</b><span>قهرمان جهان</span></div><div><b>♞</b><span>'+safe(selected.style)+'</span></div><div><b>⭐</b><span>سطح پیشنهادی: '+selected.level+'/۱۰۰</span></div></div></div></div><div class="legend-detail-actions"><button type="button" class="legend-back-btn">بازگشت</button><button type="button" class="legend-bio-btn">زندگی‌نامه و افتخارات</button><button type="button" class="legend-start-btn">⚔ شروع مسابقه</button><button type="button" class="legend-challenge-btn">چالش اختصاصی</button></div>';
+ detail.innerHTML='<div class="legend-detail-panel"><div class="legend-detail-portrait portrait-'+selected.id+'"'+(isRobot?'':' style="--champion-photo:url(./assets/hall-of-fame/'+selected.id+'.jpg)"')+'><small>'+(isRobot?'FINAL OPPONENT':'WORLD CHESS LEGEND')+'</small></div><div class="legend-detail-copy"><div class="legend-detail-kicker">'+safe(selected.en)+'</div><h2>'+safe(selected.fa)+' <span class="legend-detail-flag">'+flag+'</span></h2><p class="legend-detail-title">'+safe(selected.title)+'</p><div class="legend-detail-facts"><span>'+safe(selected.years)+'</span><span>'+safe(selected.country)+'</span></div><p class="legend-detail-bio">'+safe(selected.bio)+'</p><div class="legend-detail-highlights"><div><b>🏆</b><span>قهرمان جهان</span></div><div><b>♞</b><span>'+safe(selected.style)+'</span></div><div><b>⭐</b><span>سطح پیشنهادی: '+selected.level+'/۱۰۰</span></div></div></div></div><div class="legend-detail-actions"><button type="button" class="legend-back-btn">بازگشت</button><button type="button" class="legend-bio-btn">زندگی‌نامه و افتخارات</button><button type="button" class="legend-start-btn">⚔ شروع مسابقه</button><button type="button" class="legend-challenge-btn">چالش اختصاصی</button>'+(isRobot?'':'<button type="button" class="legend-history-btn">بازی‌های تاریخی</button><button type="button" class="legend-imitation-btn">♟ بازی تقلیدی با استاد</button>')+'</div>';
  detail.querySelector('.legend-back-btn').addEventListener('click',closeHall);
  detail.querySelector('.legend-bio-btn').addEventListener('click',()=>showLegendDialog(selected.fa+' · زندگی‌نامه و افتخارات',selected.bio+'\\n\\n'+selected.title+'\\n'+selected.years+'\\n'+selected.country+'\\nسبک بازی: '+selected.style));
  detail.querySelector('.legend-start-btn').addEventListener('click',()=>launchSelected(false));
  detail.querySelector('.legend-challenge-btn').addEventListener('click',()=>showLegendDialog('چالش اختصاصی · '+selected.fa,selected.challenge+'\\n\\nقدرت پیشنهادی این حریف: '+selected.level+' از ۱۰۰', [{label:'شروع چالش',run:()=>launchSelected(true)},{label:'بازگشت',run:()=>{}}]));
+ detail.querySelector('.legend-history-btn')?.addEventListener('click',()=>window.RoyalChessOpenHistoricalArchive?.(selected));
+ detail.querySelector('.legend-imitation-btn')?.addEventListener('click',()=>launchSelected(false,true));
 }
 function openHall(){
  hall.hidden=false;hall.setAttribute('aria-hidden','false');document.body.classList.add('champions-active');

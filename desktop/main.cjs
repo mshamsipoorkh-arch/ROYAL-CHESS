@@ -13,7 +13,7 @@ function startLocalAppServer() {
     const webRoot = path.join(app.getAppPath(), 'www');
     staticServer = createStaticServer(webRoot);
     staticServer.once('error', reject);
-    staticServer.listen(0, '127.0.0.1', () => {
+    staticServer.listen(47831, '127.0.0.1', () => {
       const address = staticServer.address();
       serverOrigin = 'http://127.0.0.1:' + address.port;
       resolve(serverOrigin);
@@ -42,7 +42,17 @@ async function createMainWindow() {
     }
   });
 
-  mainWindow.once('ready-to-show', () => mainWindow && mainWindow.show());
+  // Keep the embedded app strictly local. Deliberately opened HTTPS links are handed to the system browser below.
+  mainWindow.webContents.session.webRequest.onBeforeRequest({ urls: ['<all_urls>'] }, (details, callback) => {
+    const localRequest = details.url.startsWith(origin + '/');
+    const inlineRequest = /^(?:data:|blob:)/i.test(details.url);
+    callback({ cancel: !(localRequest || inlineRequest) });
+  });
+  mainWindow.once('ready-to-show', () => {
+    if (!mainWindow) return;
+    mainWindow.maximize();
+    mainWindow.show();
+  });
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https:\/\//i.test(url)) shell.openExternal(url);
     return { action: 'deny' };
@@ -51,7 +61,7 @@ async function createMainWindow() {
     if (!url.startsWith(origin + '/')) event.preventDefault();
   });
   mainWindow.on('closed', () => { mainWindow = null; });
-  await mainWindow.loadURL(origin + '/index.html');
+  await mainWindow.loadURL(origin + '/index.html?platform=windows');
 }
 
 app.whenReady().then(createMainWindow).catch(error => {

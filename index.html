@@ -8,6 +8,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script>if(new URLSearchParams(location.search).get('platform')==='windows')document.documentElement.dataset.platform='windows';</script>
+  <link rel="stylesheet" href="./desktop/windows.css">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <meta name="application-name" content="ROYAL CHESS">
@@ -18,9 +20,12 @@
   <link rel="stylesheet" href="./royal-customization-gallery.css?v=1">
   <link rel="stylesheet" href="./royal-ux-polish.css?v=1">
   <link rel="stylesheet" href="./hall-of-champions.css?v=independent-portraits-06">
+  <link rel="stylesheet" href="./historical-play.css?v=1">
+  <link rel="stylesheet" href="./royal-intelligence.css?v=1">
   <link rel="stylesheet" href="./legend-personality.css?v=offline-portrait-atlas-02">
   <link rel="stylesheet" href="./royal-mobile-interface.css?v=palace-scene-03">
   <link rel="stylesheet" href="./hall-sovereign-mobile.css?v=sovereign-01">
+  <link rel="stylesheet" href="./desktop/windows-desktop-final.css?v=desktop-layout-01">\n  <link rel="stylesheet" href="./desktop/windows-desktop-shell.css?v=desktop-shell-01">
   <title>ROYAL CHESS | شطرنج سلطنتی</title>
 <style>
 .academy-screen{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:#071914;min-height:100dvh}
@@ -251,5 +256,7 @@ body.academy-active{overflow:hidden}
 <script src="./legend-personality.js"></script>
 <script src="./royal-enhancements.js"></script>
 <script src="./hall-of-champions.js"></script>
+<script src="./historical-play.js"></script>
+<script src="./royal-intelligence.js"></script>
 </body>
 </html>

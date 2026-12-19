@@ -395,7 +395,7 @@ function onEngineLine(raw){
    if(!u||u==='(none)'){finishMatch();continue}
    const move=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});
    if(!move){$('storyMatchStatus').textContent='پاسخ حریف مقابل معتبر نبود؛ مسابقه متوقف شد.';stopEngine();continue}
-   drawBoard();if(game.game_over())finishMatch();else{$('storyMatchStatus').textContent='نوبت توست.';storyCoachReact(game.in_check()?'surprised':'focused',game.in_check()?'حریف کیش داده؛ اول امنیت شاه را بررسی کن.':undefined);}
+   drawBoard();if(game.game_over())finishMatch();else{$('storyMatchStatus').textContent=game.in_check()?'حریف کیش داده؛ پاسخ اجباری شاه را با دقت پیدا کن.':'نوبت توست؛ حرکت حریف ثبت شد. ارزیابی و واکنش مربی فقط به حرکت‌های تو مربوط است.';}
   }
  }
 }
