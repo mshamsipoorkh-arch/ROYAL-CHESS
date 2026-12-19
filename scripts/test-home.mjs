@@ -42,7 +42,7 @@ assert.ok(app.includes("new URL('./engine/runtime/stockfish.js',document.baseURI
 assert.ok(!app.includes("./engine/stockfish-loader.js"), 'No intermediate importScripts worker wrapper is used');
 assert.ok(sw.includes("'./engine/runtime/stockfish.js'") && sw.includes("'./engine/runtime/stockfish.wasm'"), 'Service worker precaches direct Stockfish JS and WASM');
 assert.ok(/royal-chess-shell-v\d+/.test(sw), 'Settings and icon changes invalidate previous shell cache');
-assert.ok(app.includes("$('enterArena').addEventListener('click',()=>{activeLegendProfile=null;enterArena();})"), 'AI entry remains connected and clears the selected legend profile');
+assert.ok(app.includes("$('enterArena').addEventListener('click',enterArena)"), 'AI entry remains connected directly to the standard arena');
 assert.ok(app.includes("$('openHistory').addEventListener('click',showHistory)"), 'History entry remains connected');
 assert.ok(app.includes("$('settingsOpenTile').addEventListener('click',openSettings)"), 'Settings entry remains connected');
 assert.ok(app.includes("localStorage.setItem('royal.level',String(skill))"), 'Difficulty persistence remains');
@@ -66,11 +66,11 @@ assert.ok(app.includes("else fresh();});") && app.includes("if(gameScreen.hidden
 assert.ok(app.includes("closeUnfinishedMatch") && app.includes("fresh();leaveArena()"), 'Saving a new level closes an unfinished match and returns home');
 const fa = enhancements.slice(enhancements.indexOf('const homeFa ='), enhancements.indexOf('const homeEn ='));
 const en = enhancements.slice(enhancements.indexOf('const homeEn ='), enhancements.indexOf('function applyLanguage'));
-assert.equal((fa.match(/\['/g) || []).length, 7, 'Persian home translations match seven home cards');
-assert.equal((en.match(/\['/g) || []).length, 7, 'English home translations match seven home cards');
-assert.ok(fa.includes('تالار مشاهیر') && fa.includes('آکادمی شطرنج') && fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels map to history and settings');
+assert.equal((fa.match(/\['/g) || []).length, 6, 'Persian home translations match six home cards');
+assert.equal((en.match(/\['/g) || []).length, 6, 'English home translations match six home cards');
+assert.ok(!fa.includes('تالار مشاهیر') && fa.includes('آکادمی شطرنج') && fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels retain Academy, history and settings without the removed hall');
 assert.ok(fa.indexOf("['بازی با هوش مصنوعی'") < fa.indexOf("['دوئل بلوتوث'") && fa.indexOf("['دوئل بلوتوث'") < fa.indexOf("['آکادمی شطرنج'"), 'Persian labels follow AI, Bluetooth, then Academy order');
-assert.ok(en.includes('Hall of Champions') && en.includes('Chess Academy') && en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels map to history and settings');
+assert.ok(!en.includes('Hall of Champions') && en.includes('Chess Academy') && en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels retain Academy, history and settings without the removed hall');
 assert.ok(en.indexOf("['Play against AI'") < en.indexOf("['Bluetooth duel'") && en.indexOf("['Bluetooth duel'") < en.indexOf("['Chess Academy'"), 'English labels follow AI, Bluetooth, then Academy card order');
 assert.ok(enhancements.includes('دوئل بلوتوث') && enhancements.includes('Bluetooth duel'), 'Bluetooth duel is localized in both languages');
 
@@ -129,7 +129,8 @@ assert.ok(app.includes("aboutModal:()=>document.getElementById('aboutClose')?.cl
 assert.ok(['chess.js 0.10.3','Stockfish.js 19.0.2','Stockfish.js 18.0.8','Armando Hernández Marroquín','Lichess','manoletre/chess-puzzles-1k'].every(v=>html.includes(v)), 'About dialog identifies the implemented third-party engines, rules, artwork and puzzle sources');
 assert.ok(build.includes("'CREDITS_AND_LICENSES.md'"), 'Credits and licences document is included in the offline web and Android bundle');
 const shellCacheVersion=Number(sw.match(/royal-chess-shell-v(\d+)/)?.[1]||0);
-assert.ok(shellCacheVersion>89, 'About and Hall screen changes invalidate the previous offline shell cache');
+assert.ok(shellCacheVersion>=98, 'Hall removal invalidates the previous offline shell cache');
+assert.ok(!/championsHall|openChampionsHall|hall-of-champions|hall-sovereign-mobile|legend-personality|legend-portraits|تالار مشاهیر|Hall of Champions/.test(html+app+build+sw+enhancements), 'Hall of Champions has no active UI, runtime, build or cache references');
 
 
 
