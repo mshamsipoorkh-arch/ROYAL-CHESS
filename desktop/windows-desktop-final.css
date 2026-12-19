@@ -1,0 +1,70 @@
+/* ROYAL CHESS — desktop-first Windows layout overrides.
+   Loaded last so phone/PWA styles cannot collapse the Windows composition. */
+html[data-platform="windows"],html[data-platform="windows"] body{width:100%;min-width:760px;min-height:100%;background:#06150f;color:#f1e8d1}
+html[data-platform="windows"] body{background:
+ linear-gradient(180deg,rgba(2,10,7,.28),rgba(2,8,6,.72)),
+ url("./assets/royal-emerald-scene.svg") center/cover fixed no-repeat,
+ radial-gradient(ellipse at 50% 12%,#1d563a,#06150f 72%)!important;
+ overflow-x:hidden}
+html[data-platform="windows"] .ambient{opacity:.7;pointer-events:none}
+html[data-platform="windows"] #landingScreen{position:relative;width:100%;min-height:100vh;min-height:100dvh;overflow:auto;background:transparent!important}
+html[data-platform="windows"] .landing-header{width:100%;min-height:72px;padding:10px clamp(24px,4vw,64px);background:linear-gradient(90deg,#06170fe8,#123a29e8,#06170fe8)!important;border-bottom:1px solid #d6b66b66}
+html[data-platform="windows"] .royal-home{width:min(1500px,100%);max-width:none;min-height:calc(100vh - 72px);min-height:calc(100dvh - 72px);margin:0 auto;padding:clamp(28px,4vh,58px) clamp(28px,5vw,84px)}
+html[data-platform="windows"] .royal-home-stage{box-sizing:border-box;width:100%;max-width:1480px;min-height:calc(100dvh - 150px);margin:0 auto;padding:clamp(38px,5vh,68px) clamp(42px,6vw,100px);justify-content:center;gap:clamp(20px,3vh,36px);border:1px solid #d6b66b70;border-radius:30px;background:linear-gradient(145deg,#0b2b1deF,#04150ff2),url("./assets/royal-emerald-scene.svg") center/cover;box-shadow:0 28px 90px #000b,inset 0 0 0 5px #d6b66b12}
+html[data-platform="windows"] .home-intro{max-width:850px;margin:0 auto 18px;padding:20px 46px 24px}
+html[data-platform="windows"] .home-intro h1{font-size:clamp(42px,4.2vw,68px);letter-spacing:.13em}
+html[data-platform="windows"] .home-intro p{font-size:14px;letter-spacing:.55em}
+html[data-platform="windows"] .royal-main-menu{width:min(1060px,100%);grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+html[data-platform="windows"] .royal-main-menu .home-card{box-sizing:border-box;min-height:104px;padding:20px 26px;border:1px solid #d6b66b;border-radius:14px;clip-path:none;background:linear-gradient(110deg,#123d2aF5,#071d14F8)!important;box-shadow:0 12px 28px #0008,inset 0 1px #fff2}
+html[data-platform="windows"] .royal-main-menu .home-card-icon{width:52px;height:52px;font-size:28px}
+html[data-platform="windows"] .royal-main-menu .home-card-copy b{font-size:18px}
+html[data-platform="windows"] .royal-main-menu .home-card-copy small{font-size:12px}
+html[data-platform="windows"] .home-footer-note{font-size:12px;margin-top:22px}
+html[data-platform="windows"] .champions-hall{position:fixed!important;inset:0!important;z-index:120;display:block;overflow-y:auto!important;overflow-x:hidden!important;min-height:100dvh;background:
+ linear-gradient(180deg,rgba(3,10,7,.30),rgba(3,10,7,.72)),
+ url("./assets/royal-emerald-scene.svg") center/cover fixed no-repeat,
+ #06150f!important}
+html[data-platform="windows"] .champions-shell{box-sizing:border-box;width:min(1720px,calc(100% - 72px))!important;max-width:1720px!important;height:auto!important;min-height:100dvh!important;margin:0 auto!important;padding:24px 24px 36px!important;gap:18px;overflow:visible!important;background:linear-gradient(180deg,#071b15c9,#04130de8)!important;border-inline:1px solid #d6b66b55}
+html[data-platform="windows"] .champions-topbar{min-height:54px;padding:4px 0 14px;grid-template-columns:auto 1fr auto;display:flex}
+html[data-platform="windows"] .champions-home,html[data-platform="windows"] .champions-settings{width:auto;min-width:48px;height:44px;padding:0 16px;border-radius:10px;font-size:16px}
+html[data-platform="windows"] .champions-home{font-size:0}
+html[data-platform="windows"] .champions-home:after{content:"بازگشت به خانه";font:700 13px Tahoma,sans-serif}
+html[data-platform="windows"] .champions-hero{padding:16px 0 18px}
+html[data-platform="windows"] .champions-hero h1{font-size:clamp(32px,3vw,48px)}
+html[data-platform="windows"] .champions-hero p{font-size:14px}
+html[data-platform="windows"] .champions-layout{gap:20px}
+html[data-platform="windows"] .champions-arena{box-sizing:border-box;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;overflow:visible!important;padding:30px 28px 34px;border-radius:32px;background:linear-gradient(180deg,#17442feF,#071b13F5)!important}
+html[data-platform="windows"] .champions-grid{box-sizing:border-box;width:100%!important;max-width:1480px;min-width:0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(210px,auto));align-items:stretch;justify-items:stretch;gap:22px 18px;padding:12px 8px;direction:ltr}
+html[data-platform="windows"] .champions-grid .legend-champion-card{box-sizing:border-box;grid-area:auto!important;position:relative;width:100%;max-width:none;min-width:0;min-height:210px;flex:none;transform:none!important;padding:12px 10px 14px;border:2px solid #d6b66b;border-radius:18px;background:linear-gradient(180deg,#1b5038,#071a12);overflow:hidden}
+html[data-platform="windows"] .champions-grid .legend-champion-card:hover{transform:translateY(-4px)!important}
+html[data-platform="windows"] .champions-grid .legend-champion-card[aria-pressed=true]{transform:translateY(-3px)!important}
+html[data-platform="windows"] .champions-grid .legend-champion-card .legend-portrait{width:min(100%,170px);height:clamp(112px,14vh,168px);max-width:170px;border-radius:12px!important}
+html[data-platform="windows"] .champions-grid .legend-robot-card{width:100%;max-width:none;min-height:226px;transform:none!important;border:3px solid #e66a58}
+html[data-platform="windows"] .champions-grid .legend-robot-card .legend-portrait{width:min(100%,182px);height:clamp(122px,15vh,178px)}
+html[data-platform="windows"] .legend-card-name{font-size:clamp(13px,1vw,17px)}
+html[data-platform="windows"] .legend-card-en{font-size:11px}
+html[data-platform="windows"] .legend-card-style{font-size:11px;min-height:2em}
+html[data-platform="windows"] .champion-detail{box-sizing:border-box;width:min(100%,1320px);max-width:1320px;min-height:150px;margin:0 auto;grid-template-columns:180px minmax(0,1fr)}
+html[data-platform="windows"] .champions-footnote{font-size:11px}
+html[data-platform="windows"] .academy-screen{width:100%;height:100dvh;min-height:100dvh}
+html[data-platform="windows"] .academy-appbar{height:68px;min-height:68px;padding-inline:28px}
+html[data-platform="windows"] .academy-screen iframe{height:calc(100dvh - 68px)}
+html[data-platform="windows"] .arena-layout{width:min(1480px,calc(100% - 64px));max-width:1480px}
+html[data-platform="windows"] .arena-back,html[data-platform="windows"] .champions-home,html[data-platform="windows"] .academy-back{min-height:42px}
+@media(max-width:1250px){
+ html[data-platform="windows"] .champions-shell{width:calc(100% - 32px)!important;padding:18px 14px 28px!important}
+ html[data-platform="windows"] .champions-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:auto}
+ html[data-platform="windows"] .champions-arena{padding:22px 16px}
+}
+@media(max-width:900px){
+ html[data-platform="windows"] .royal-home{padding:20px}
+ html[data-platform="windows"] .royal-home-stage{padding:28px 20px}
+ html[data-platform="windows"] .royal-main-menu{grid-template-columns:1fr}
+ html[data-platform="windows"] .champions-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px}
+ html[data-platform="windows"] .champions-grid .legend-champion-card{min-height:180px}
+}
+@media(max-width:620px){
+ html[data-platform="windows"]{min-width:0}
+ html[data-platform="windows"] .champions-shell{width:100%!important;padding:10px!important}
+ html[data-platform="windows"] .champions-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
