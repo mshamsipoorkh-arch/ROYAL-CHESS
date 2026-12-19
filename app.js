@@ -39,7 +39,7 @@
       engine.onmessage=e=>{
         const line=String(e.data||'').trim();
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');configuredEngineSkill=null;applyEngineDifficulty();engine.postMessage('isready');return;}
-        if(line==='readyok'){engineOptionsDirty=false;if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}engineReady=true;status('هوش مصنوعی آماده است',true);if(engineAwaitingSearchReady){engineAwaitingSearchReady=false;startQueuedEngineSearch();return;}if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
+        if(line==='readyok'){engineOptionsDirty=false;if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}engineReady=true;status('هوش مصنوعی آماده است',true);if(engineAwaitingSearchReady){engineAwaitingSearchReady=false;startQueuedEngineSearch();return;}if(enginePending){enginePending=false;requestEngineMove();}else if(game&&game.history().length&&game.turn()!==playerColor&&!game.game_over()){requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
         if(line.startsWith('info ')){
           if(engineJobKind==='mindmirror'&&mindMirrorCurrent){
             const cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/),depth=line.match(/\bdepth (\d+)/);
