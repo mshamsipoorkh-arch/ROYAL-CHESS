@@ -19,6 +19,8 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Verify historical Hall of Fame play
+        run: npm run test:historical-play
       - name: Verify desktop shell
         run: npm run test:desktop
       - name: Build offline application bundle
