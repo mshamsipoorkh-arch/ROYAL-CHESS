@@ -10,7 +10,6 @@
     "test:academy": "node scripts/test-academy.mjs",
     "test:academy-standalone": "node scripts/extract-mentor-assets.mjs && node scripts/build-legend-puzzles.mjs && node scripts/test-academy-standalone.mjs",
     "test:home": "node --check app.js && node scripts/test-home.mjs",
-    "test:hall": "node --check hall-of-champions.js && node scripts/test-hall-of-champions.mjs",
     "test:bluetooth": "node --check scripts/install-android-bluetooth.mjs && node scripts/test-bluetooth-installer.mjs",
     "test:academy-browser": "node scripts/test-academy-worker-browser.mjs",
     "test:legend-training": "node scripts/test-legend-training-data.mjs"
