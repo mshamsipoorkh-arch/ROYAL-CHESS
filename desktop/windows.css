@@ -22,5 +22,5 @@ html[data-platform="windows"] .royal-chess-king{opacity:.18;filter:drop-shadow(0
 html[data-platform="windows"] .home-footer-note{color:#c8b783;margin-top:22px}
 html[data-platform="windows"] .landing-footer{border-top-color:#c5a45b2b;color:#b8c5b7}
 html[data-platform="windows"] .feature-dialog{background:linear-gradient(145deg,#123b2b,#071b13);border:1px solid #c5a45b66;color:#eadbb5;box-shadow:0 24px 70px #000b}
-@media(max-width:850px){html[data-platform="windows"] .royal-home-stage{padding:28px 20px}.html[data-platform="windows"] .royal-main-menu{grid-template-columns:1fr}}
+@media(max-width:850px){html[data-platform="windows"] .royal-home-stage{padding:28px 20px}html[data-platform="windows"] .royal-main-menu{grid-template-columns:1fr}}
 @media(max-width:620px){html[data-platform="windows"] .royal-main-menu{grid-template-columns:1fr}}
