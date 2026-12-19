@@ -5,6 +5,7 @@ The desktop package reuses the same local-first web application and bundled Stoc
 ## Development
 
 - Install dependencies: `npm install`
+- Install Python 3.12+ and Pillow for the native Windows `.ico` launcher asset: `python -m pip install Pillow`
 - Run the desktop app: `npm run desktop:dev`
 - Build Windows x64 installer and portable package: `npm run desktop:dist`
 - Run desktop packaging/server checks: `npm run test:desktop`
