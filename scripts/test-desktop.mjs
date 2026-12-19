@@ -38,6 +38,9 @@ try {
   assert.match(main, /contextIsolation:\s*true/);
   assert.match(main, /sandbox:\s*true/);
   assert.match(main, /127\.0\.0\.1/);
+  assert.match(main, /listen\\(47831, '127\\.0\\.0\\.1'/, 'stable origin preserves local data between launches');
+  assert.match(main, /webRequest\\.onBeforeRequest/);
+  assert.match(main, /cancel: !details\\.url\\.startsWith/);
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(pkg.main, 'desktop/main.cjs');
   assert.ok(pkg.build.win.target.some(x => x.target === 'nsis'));
