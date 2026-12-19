@@ -48,7 +48,7 @@ try {
   assert.ok(iconScript.includes('royal-chess.ico') && iconScript.includes('format="ICO"'), 'Windows app icon is generated from the approved royal queen artwork');
   assert.notEqual(pkg.build.nsis.artifactName, pkg.build.portable.artifactName, 'installer and portable artifacts must not overwrite each other');
   assert.equal(pkg.scripts['desktop:dev'], 'npm run build:web && electron .');
-  assert.equal(pkg.scripts['desktop:dist'], 'npm run build:web && python scripts/build-mentor-app-icons.py && electron-builder --win --x64');
+  assert.equal(pkg.scripts['desktop:dist'], 'npm run build:web && python scripts/build-mentor-app-icons.py && electron-builder --win --x64 --publish never');
   assert.ok(pkg.devDependencies.electron && pkg.devDependencies['electron-builder'], 'desktop runtime and packager must be installed as pinned development dependencies');
   console.log('PASS: desktop local server, Stockfish WASM MIME, path traversal guard, renderer isolation and Windows installer targets.');
 } finally {
