@@ -8,6 +8,8 @@ let mainWindow = null;
 let staticServer = null;
 let serverOrigin = null;
 
+app.setAppUserModelId('com.royalchess.desktop');
+
 function startLocalAppServer() {
   return new Promise((resolve, reject) => {
     const webRoot = path.join(app.getAppPath(), 'www');
