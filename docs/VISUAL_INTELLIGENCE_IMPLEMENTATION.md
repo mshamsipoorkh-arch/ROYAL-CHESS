@@ -37,3 +37,26 @@ The Windows CI workflow performs these checks and builds NSIS and Portable artif
 ## Licensing
 
 No new third-party runtime library is bundled by this implementation. It uses browser-native CSS, SVG/DOM, Web Animations-compatible CSS keyframes, MutationObserver, and localStorage APIs already available in the app's runtime.
+
+
+## MIND MIRROR — move-by-move player performance
+
+The Windows/AI arena records player-owned moves incrementally in localStorage under royal.mindmirror.v1. Each entry includes the actor, side, SAN/UCI, before/after FEN, decision time, provisional state and per-move metrics. Opponent moves are processed only as turn context; they never enter the player's scored-move list. Bluetooth sessions are explicitly excluded. Undo removes the corresponding player move from the report.
+
+For each eligible player move, the same offline Stockfish worker analyzes the position before and after the move at depth 9. The difference is converted to centipawn loss from the player's perspective and mapped to a 0–100 accuracy estimate. If the worker is not ready, the analysis times out, or the game is interrupted, the move remains explicitly provisional rather than receiving a fabricated accuracy score. Pending work and session data are saved so an interrupted game can resume when its PGN is available.
+
+The ten indicators are:
+1. Decision accuracy — based on Stockfish centipawn loss.
+2. Decision speed — measured turn time moderated by move quality; fast but poor moves are not rewarded.
+3. Planning — board-feature estimate for central control, development, castling and purposeful pawn progress.
+4. Planning strength — engine search depth and whether the played move matched the best move found.
+5. Analysis/problem solving — quality combined with tactical features.
+6. Purposefulness — board-feature estimate of development, central control and tactical intent.
+7. Foresight — search depth and best-move alignment.
+8. Risk management — centipawn loss and king-safety state.
+9. Adaptability — response features such as escaping check and answering the opponent's preceding pressure.
+10. Consistency/pattern recognition — consistency estimate from the player's analyzed move-quality sequence.
+
+Only accuracy is a direct engine-based move-quality estimate. Several other indicators are transparent chess-behavior proxies, not validated psychological measurements or a measure of general intelligence. The dashboard shows move counts and keeps unanalysed moves provisional. It includes a move trend, per-move report and saved-game selector. All information stays on the device.
+
+The engine analysis adds two depth-9 searches per eligible player move and can increase response time on low-powered PCs. A real Windows-device performance test remains required before release. The regression checks are run by the Windows workflow through npm run test:mind-mirror and npm run test:academy-move-ownership.
