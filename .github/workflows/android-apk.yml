@@ -17,6 +17,7 @@ on:
       - 'royal-premium-board.css'
       - 'royal-emerald-design-upgrade.css'
       - 'royal-customization-gallery.css'
+      - 'royal-mobile-interface.css'
       - 'manifest.json'
       - 'assets/**'
       - 'engine/**'
