@@ -18,7 +18,8 @@
     "desktop:dist": "npm run build:web && electron-builder --win nsis portable --x64 --publish never",
     "test:desktop": "node scripts/test-desktop.mjs",
     "test:historical-play": "node scripts/test-historical-play.mjs && node --check historical-play.js && node --check app.js && node --check hall-of-champions.js",
-    "test:visual-intelligence": "node scripts/test-visual-intelligence.mjs && node --check royal-intelligence.js && node --check app.js"
+    "test:visual-intelligence": "node scripts/test-visual-intelligence.mjs && node --check royal-intelligence.js && node --check app.js",
+    "test:academy-move-ownership": "node scripts/test-academy-move-ownership.mjs"
   },
   "dependencies": {},
   "devDependencies": {
