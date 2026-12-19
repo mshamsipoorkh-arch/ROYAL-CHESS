@@ -51,7 +51,7 @@ async function createMainWindow() {
     if (!url.startsWith(origin + '/')) event.preventDefault();
   });
   mainWindow.on('closed', () => { mainWindow = null; });
-  await mainWindow.loadURL(origin + '/index.html');
+  await mainWindow.loadURL(origin + '/index.html?platform=windows');
 }
 
 app.whenReady().then(createMainWindow).catch(error => {
