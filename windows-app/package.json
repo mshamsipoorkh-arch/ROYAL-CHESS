@@ -7,7 +7,7 @@
   "scripts": {
     "build:renderer": "esbuild src/renderer.js --bundle --platform=browser --format=iife --target=chrome120 --outfile=src/app.bundle.js",
     "start": "npm run build:renderer && electron .",
-    "test": "npm run build:renderer && node --check main/main.cjs && node --check main/preload.cjs && node --check src/features.js && node --check scripts/build-master-repertoires.cjs && node --test tests/chess-rules.test.cjs",
+    "test": "npm run build:renderer && node --check main/main.cjs && node --check main/preload.cjs && node --check src/features.js && node --check scripts/build-master-repertoires.cjs && node --test tests/chess-rules.test.cjs && node --test tests/academy-puzzles.test.cjs",
     "dist:win": "npm run build:renderer && electron-builder --win"
   },
   "dependencies": {
