@@ -5,8 +5,10 @@ const {Chess}=require('chess.js');
 const root=path.join(__dirname,'..','src','assets','historical-games');
 const source=path.join(root,'source');
 const ids=['tal','karpov','capablanca','anand','polgar','fischer','kasparov','alekhine','carlsen','yifan'];
+const aliases={tal:'tal',karpov:'karpov',capablanca:'capablanca',anand:'anand',polgar:'polgar',fischer:'fischer',kasparov:'kasparov',alekhine:'alekhine',carlsen:'carlsen',yifan:'houyifan'};
+const normalize=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'');
 const files={tal:'Tal.pgn',karpov:'Karpov.pgn',capablanca:'Capablanca.pgn',anand:'Anand.pgn',polgar:'PolgarJ.pgn',fischer:'Fischer.pgn',kasparov:'Kasparov.pgn',alekhine:'Alekhine.pgn',carlsen:'Carlsen.pgn',yifan:'Hou.pgn'};
-const out={schema:1,source:'PGN Mentor player collections; move-only extraction; annotations and comments are not retained.',generatedAt:new Date().toISOString(),masters:{}};
+const out={schema:1,source:'PGN Mentor player collections; move-only extraction; comments and annotations are not retained.',generatedAt:new Date().toISOString(),masters:{}};
 function parseGames(text){return text.replace(/^\uFEFF/,'').replace(/\r/g,'').split(/(?=^\[Event\s)/m).filter(x=>/^\[Event\s/m.test(x));}
 for(const id of ids){
  const file=path.join(source,files[id]);
@@ -22,10 +24,15 @@ for(const id of ids){
    const headers=chess.getHeaders();
    const moves=chess.history({verbose:true});
    if(!moves.length)continue;
+   const alias=normalize(aliases[id]);
+   const white=normalize(headers.White),black=normalize(headers.Black);
+   const masterColor=white.includes(alias)?'w':black.includes(alias)?'b':null;
+   if(!masterColor)continue;
    parsed++;
    const sans=moves.map(m=>m.san);
-   games.push({event:headers.Event||'',site:headers.Site||'',date:headers.Date||'',round:headers.Round||'',white:headers.White||'',black:headers.Black||'',result:headers.Result||'*',sans});
+   games.push({event:headers.Event||'',site:headers.Site||'',date:headers.Date||'',round:headers.Round||'',white:headers.White||'',black:headers.Black||'',masterColor,result:headers.Result||'*',sans});
    for(const m of moves){
+    if(m.color!==masterColor)continue;
     const fen=m.before.split(' ').slice(0,4).join(' ');
     const uci=m.from+m.to+(m.promotion||'');
     const old=positions.get(fen)||new Map();

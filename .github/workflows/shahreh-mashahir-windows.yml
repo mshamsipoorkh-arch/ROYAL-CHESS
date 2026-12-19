@@ -143,6 +143,32 @@ jobs:
           Bozorgmehr statue — Anoushirvan, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Bozorgmehr.png
           Omar Khayyam portrait art is an original vector interpretation created for this project.
           '@ | Set-Content -Encoding UTF8 (Join-Path $dir 'CREDITS.txt')
+      - name: Fetch and compile historical master PGN repertoires
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path (Get-Location) 'src/assets/historical-games/source'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          $players = @('Tal','Karpov','Capablanca','Anand','PolgarJ','Fischer','Kasparov','Alekhine','Carlsen','Hou')
+          foreach ($player in $players) {
+            $zip = Join-Path $env:RUNNER_TEMP ($player + '.zip')
+            $extract = Join-Path $env:RUNNER_TEMP ('pgn-' + $player)
+            Invoke-WebRequest -Uri ('https://www.pgnmentor.com/players/' + $player + '.zip') -OutFile $zip
+            Expand-Archive -Path $zip -DestinationPath $extract -Force
+            $pgn = Get-ChildItem -Path $extract -Recurse -Filter '*.pgn' | Select-Object -First 1
+            if (-not $pgn) { throw "PGN file missing for $player" }
+            Copy-Item $pgn.FullName (Join-Path $dir ($player + '.pgn')) -Force
+          }
+          @'
+          Historical game move data source:
+          PGN Mentor player collections, accessed during build. Downloaded player files:
+          Tal, Karpov, Capablanca, Anand, PolgarJ (Judit Polgar), Fischer, Kasparov, Alekhine, Carlsen, Hou (Hou Yifan).
+          https://www.pgnmentor.com/files.html
+          Only headers and moves made by the named master are extracted. Comments, annotations and variations are not retained in the derived repertoire.
+          For each position, the most frequent legal historical continuation is preferred; Stockfish 19 Full is the fallback.
+          '@ | Set-Content -Encoding UTF8 (Join-Path (Split-Path $dir -Parent) 'PGN-SOURCES.txt')
+          node scripts/build-master-repertoires.cjs
+          Remove-Item $dir -Recurse -Force
       - name: Verify source and chess rules
         run: npm test
       - name: Build Windows installer and portable
