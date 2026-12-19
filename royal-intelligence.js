@@ -20,7 +20,7 @@
   function savePrefs(){try{localStorage.setItem('royal.intelligence.preferences',JSON.stringify(prefs))}catch(_){}}
   function readStore(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return {current:x.current||null,records:Array.isArray(x.records)?x.records:[]}}catch(_){return {current:null,records:[]}}}
   let store=readStore();
-  if(store.current){session=store.current;const last=session.moves?.[session.moves.length-1];if(last&&last.provisional)pending={gameId:session.id,moveId:last.id,beforeFen:last.beforeFen,afterFen:last.afterFen,uci:last.uci};}
+  if(store.current){session=store.current;const last=session.moves?.[session.moves.length-1];if(last&&last.provisional)pending={gameId:session.id,moveId:last.id,beforeFen:last.beforeFen,afterFen:last.afterFen,uci:last.uci,mode:session.mode||'ai'};}
   function persist(){try{store.current=session;localStorage.setItem(KEY,JSON.stringify(store));}catch(e){console.warn('MIND MIRROR local save failed',e);}}
   function clamp(n){return Math.max(0,Math.min(100,Math.round(n)));}
   function material(fen){const board=(String(fen||'').split(' ')[0]||'').split('/'),v={p:1,n:3,b:3,r:5,q:9,k:0};let score=0;for(const row of board)for(const ch of row)if(/[pnbrqk]/i.test(ch)){const n=v[ch.toLowerCase()]||0;score+=ch===ch.toUpperCase()?n:-n;}return score;}
@@ -89,14 +89,14 @@
       if(move.gameOver)finishGame(move.outcome||'draw',move.pgn||'');
       return;
     }
-    if(move.actor!=='player'||(session&&session.mode==='bluetooth')||(session&&move.color!==session.playerColor))return;
+    if(move.actor!=='player'||(session&&move.color!==session.playerColor))return;
     if(!session)beginGame(move.color,'ai');
     if(session.playerColor!==move.color)return;
     const elapsedMs=Math.max(0,Math.min(3600000,Date.now()-turnStartedAt));
     const entry={id:session.moves.length+1,ply:session.moves.length+1,actor:'player',color:move.color,san:move.san,from:move.from,to:move.to,uci:move.from+move.to+(move.promotion||''),capture:!!move.capture,promotion:move.promotion||'',beforeFen:move.beforeFen,afterFen:move.afterFen,elapsedMs,features:null,accuracy:null,lossCp:null,depth:null,bestMove:'',metrics:null,provisional:true,createdAt:new Date().toISOString()};
     entry.features=moveFeatures({...move,beforeFen:entry.beforeFen,afterFen:entry.afterFen});
     entry.metrics=calcMetrics(entry);
-    session.moves.push(entry);pending={gameId:session.id,moveId:entry.id,beforeFen:entry.beforeFen,afterFen:entry.afterFen,uci:entry.uci};
+    session.moves.push(entry);pending={gameId:session.id,moveId:entry.id,beforeFen:entry.beforeFen,afterFen:entry.afterFen,uci:entry.uci,mode:session.mode||'ai'};
     turnStartedAt=Date.now();persist();renderPanel();
     if(prefs.coach){const note=feedbackFor(move);if(note)announce(note);else if(moveCounter%4===0){const lines=personas[prefs.persona].reactions;announce(lines[moveCounter%lines.length]);}}
     if(move.gameOver)finishGame(move.outcome||'draw',move.pgn||'');
@@ -113,7 +113,7 @@
     return '';
   }
   function hasPendingEvaluation(){return !!(pending&&session&&pending.gameId===session.id);}
-  function takePendingEvaluation(){if(!hasPendingEvaluation())return null;const item=pending;pending=null;persist();return item;}
+  function takePendingEvaluation(){if(!hasPendingEvaluation())return null;const item={...pending,mode:session?.mode||'ai'};pending=null;persist();return item;}
   function completeEvaluation(result){
     if(!session||!result)return;
     const entry=session.moves.find(x=>x.id===result.moveId);if(!entry)return;
