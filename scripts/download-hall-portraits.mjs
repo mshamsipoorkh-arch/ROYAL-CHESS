@@ -16,10 +16,39 @@ const portraits = {
 };
 const out = join(process.cwd(), 'assets', 'hall-of-fame');
 await mkdir(out, { recursive: true });
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function downloadPortrait(id, source) {
+  let lastError;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    // Wikimedia may temporarily rate-limit parallel CI jobs. Respect Retry-After
+    // and back off rather than failing every platform build on a transient 429.
+    if (attempt > 0) await wait(Math.min(30000, 1500 * (2 ** (attempt - 1))) + Math.floor(Math.random() * 900));
+    try {
+      const response = await fetch(source.url, {
+        headers: {
+          'User-Agent': 'ROYAL-CHESS-build/1.0 (offline asset packaging; licensed portrait attribution in CREDITS_AND_LICENSES.md)',
+          'Accept': 'image/jpeg,image/*;q=0.9,*/*;q=0.1'
+        }
+      });
+      if (response.status === 429 || response.status >= 500) {
+        const retryAfter = Number(response.headers.get('retry-after'));
+        lastError = new Error('HTTP ' + response.status);
+        if (attempt < 5 && Number.isFinite(retryAfter) && retryAfter > 0) {
+          await wait(Math.min(60000, retryAfter * 1000));
+        }
+        continue;
+      }
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return Buffer.from(await response.arrayBuffer());
+    } catch (error) {
+      lastError = error;
+      if (attempt === 5) break;
+    }
+  }
+  throw new Error('Could not download Hall of Fame portrait ' + id + ' after retries: ' + (lastError?.message || 'unknown network error'));
+}
 for (const [id, source] of Object.entries(portraits)) {
-  const response = await fetch(source.url, { headers: { 'User-Agent': 'ROYAL-CHESS-build/1.0 (offline asset packaging)' } });
-  if (!response.ok) throw new Error('Could not download Hall of Fame portrait ' + id + ': HTTP ' + response.status);
-  const bytes = Buffer.from(await response.arrayBuffer());
+  const bytes = await downloadPortrait(id, source);
   if (bytes.length < 10000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new Error('Invalid JPEG portrait downloaded for ' + id);
   await writeFile(join(out, id + '.jpg'), bytes);
   console.log('Prepared Hall of Fame portrait:', id, bytes.length, 'bytes');
