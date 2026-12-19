@@ -43,8 +43,8 @@ jobs:
           $source = Join-Path $env:RUNNER_TEMP 'stockfish-19-source.zip'
           Invoke-WebRequest -Uri 'https://github.com/official-stockfish/Stockfish/archive/refs/tags/sf_19.zip' -OutFile $source
           Copy-Item $source 'licenses/Stockfish-19-Corresponding-Source.zip' -Force
-          & (Join-Path (Get-Location) 'engine/stockfish.exe') --help 2>&1 | Out-Null
-          if ($LASTEXITCODE -ne 0) { throw 'Stockfish binary smoke test failed' }
+          $smoke = "uci`nisready`nquit" | & (Join-Path (Get-Location) 'engine/stockfish.exe') 2>&1 | Out-String
+          if ($smoke -notmatch 'uciok' -or $smoke -notmatch 'readyok') { throw "Stockfish UCI smoke test failed: $smoke" }
       - name: Verify source and chess rules
         run: npm test
       - name: Build Windows installer and portable
