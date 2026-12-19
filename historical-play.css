@@ -1,0 +1,33 @@
+
+/* Historical Masters experience */
+.historical-overlay,.historical-replay-overlay{position:fixed;inset:0;z-index:240;background:#020b08eF;backdrop-filter:blur(14px);display:grid;place-items:center;padding:18px;overflow:auto}
+.historical-overlay[hidden],.historical-replay-overlay[hidden]{display:none}
+.historical-panel,.historical-replay-panel{position:relative;width:min(940px,100%);max-height:min(92dvh,1000px);overflow:auto;border:1px solid #d5b66b;border-radius:22px;padding:24px;background:radial-gradient(ellipse at 50% 0%,#d1ad5b18,transparent 55%),linear-gradient(145deg,#123b2b,#06170f);color:#f5e9c9;box-shadow:0 28px 80px #000c,inset 0 0 0 4px #d4b35a12}
+.historical-close{position:absolute;top:12px;inset-inline-end:14px;width:36px;height:36px;border:1px solid #c5a45b;border-radius:50%;background:#081b14;color:#f5df9e;font-size:25px;cursor:pointer}
+.historical-eyebrow{font:10px Georgia,serif;letter-spacing:2px;color:#d9b866;text-align:center}
+.historical-panel h2,.historical-replay-panel h3{text-align:center;color:#f2d58d;margin:9px 40px 5px}
+.historical-intro{text-align:center;color:#d7cba9;font-size:13px}
+.historical-stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}
+.historical-stats span{border:1px solid #b9964e88;border-radius:30px;padding:6px 12px;color:#f0d99b;font-size:11px;background:#071a12}
+.historical-import{display:grid;gap:9px;padding:14px;border:1px solid #c5a45b55;border-radius:14px;background:#04150f88}
+.historical-import label{font-size:12px;color:#f0d99b}
+.historical-import input{display:block;margin-top:8px;max-width:100%;font-size:12px}
+.historical-import textarea{width:100%;resize:vertical;min-height:86px;padding:10px;border:1px solid #9a7a3d;border-radius:9px;background:#06170f;color:#f5e9c9;font:12px/1.8 monospace}
+.historical-import button,.historical-game-row button,.historical-replay-controls button{border:1px solid #d1b165;border-radius:9px;padding:9px 13px;background:linear-gradient(130deg,#b38a3e,#6e5429);color:#fff7dc;font:inherit;font-size:12px;cursor:pointer}
+.historical-import small,.historical-footnote{font-size:10px;line-height:1.8;color:#b9c9b9}
+.historical-list{display:grid;gap:8px;margin-top:14px}
+.historical-game-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center;padding:12px;border:1px solid #9b7a3e66;border-radius:12px;background:#0b261b}
+.historical-game-row b{font-size:13px}.historical-game-row small{grid-column:1;color:#bfcbb9;font-size:10px}
+.historical-game-row button{grid-column:2;grid-row:1/3}
+.historical-empty{text-align:center;color:#d8c99e;padding:20px;border:1px dashed #b8944d;border-radius:12px;font-size:12px}
+.historical-footnote{margin-top:14px}
+.historical-replay-panel{width:min(650px,100%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.historical-board{width:min(72vw,440px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:5px solid #c5a45b;border-radius:5px;overflow:hidden;box-shadow:0 12px 30px #0009}
+.historical-square{display:grid;place-items:center;font-style:normal}.historical-square.light{background:#e8d9b5}.historical-square.dark{background:#567d61}
+.historical-square i{font-style:normal;font-size:clamp(20px,5vw,39px);line-height:1;text-shadow:0 1px 2px #0004}
+.historical-square .white-piece{color:#fffdf0}.historical-square .black-piece{color:#18251e}
+.historical-move-label{font-size:12px;color:#f2d58d}
+.historical-replay-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.historical-san-list{max-height:100px;overflow:auto;width:100%;text-align:center;direction:ltr;color:#cbd6c3;font:11px/2 monospace}
+.legend-detail-actions .legend-history-btn,.legend-detail-actions .legend-imitation-btn{border:1px solid #d5b66b;background:linear-gradient(130deg,#174a34,#0a2419);color:#f4dfaa}
+@media(max-width:620px){.historical-panel{padding:18px 12px}.historical-game-row{grid-template-columns:1fr}.historical-game-row button{grid-column:1;grid-row:auto}.historical-game-row small{grid-column:1}.historical-board{width:min(88vw,400px)}}
