@@ -6,7 +6,7 @@ on:
     branches: [main]
   workflow_dispatch:
 concurrency:
-  group: royal-chess-windows-${{ github.event.pull_request.head.ref || github.ref }}
+  group: royal-chess-windows-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 permissions:
   contents: read
