@@ -138,3 +138,9 @@ assert.ok(removedModuleTokens.every(token=>!(html+app+build+sw+enhancements).inc
 const homeVisualCss=await read('royal-emerald-reference.css');
 assert.ok(homeVisualCss.includes('royal-emerald-scene.svg')&&sw.includes('./assets/royal-emerald-scene.svg'),'the portrait palace artwork is bundled and precached beneath the live home controls');
 assert.ok(html.includes('royal-emerald-reference.css?v=emerald-layout-09')&&sw.includes('royal-emerald-reference.css?v=emerald-layout-09'),'home background stylesheet and offline cache versions match');
+
+const androidWorkflow=await read('.github/workflows/android-apk.yml');
+assert.equal(JSON.parse(manifest).orientation,'any','PWA must allow portrait and landscape layouts');
+assert.ok(androidWorkflow.includes('android:largeScreens="true"')&&androidWorkflow.includes('android:xlargeScreens="true"'),'Android package must be installable on tablets and large screens');
+assert.ok(androidWorkflow.includes('ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR')&&!androidWorkflow.includes('SCREEN_ORIENTATION_PORTRAIT'),'Android activity must follow all supported device orientations');
+console.log('PASS: Android phone/tablet screen support and full-sensor orientation.');
