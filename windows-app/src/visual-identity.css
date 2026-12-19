@@ -1,0 +1,68 @@
+/* SHATRANJ-E MASAHIR — dedicated royal visual identity */
+:root{color-scheme:dark;--bg:#050b19;--panel:#0b1730;--panel2:#102348;--line:rgba(193,163,103,.34);--gold:#c8a86a;--gold2:#f0d9a0;--muted:#a1aec4;--text:#f4f0e7;--navy:#071329;--blue:#163b70;--lapis:#24569a}
+html,body{background:#050b19;color:var(--text)}
+.app-shell{background:radial-gradient(ellipse at 68% 7%,#173b6b 0%,#0b1c3b 35%,#071329 68%,#040916 100%)}
+.rail{background:linear-gradient(180deg,#071329f2,#030815f5);border-left:1px solid #c8a86a44;box-shadow:-12px 0 42px #0005}
+.brand-mark{border-color:#e0c58a;border-radius:12px;background:linear-gradient(145deg,#244c80,#08152c);box-shadow:0 0 30px #4c80c855,inset 0 0 18px #e0c58a20}
+.rail-btn{border-radius:10px;color:#9aaac3}.rail-btn:hover,.rail-btn.active{color:#fff0c8;background:linear-gradient(135deg,#d9b66c35,#1e4a83);border-color:#d7b87588;box-shadow:0 5px 22px #0005,inset 0 0 14px #d9b66c12}
+.topbar{background:linear-gradient(90deg,#071329df,#10264bdf);border-bottom-color:#c8a86a55;box-shadow:0 8px 26px #0003}
+.offline-dot,.status-pill i{background:#80c5ed;box-shadow:0 0 12px #80c5ed99}
+.view{scrollbar-color:#42618c transparent}
+.hero{height:clamp(390px,48vh,540px);border:1px solid #d5b87588;border-radius:3px;background:radial-gradient(ellipse at 25% 50%,#244e83 0%,#102b54 30%,#091a36 67%,#061127 100%);box-shadow:0 30px 90px #0008,inset 0 0 90px #7bb9ff0a}
+.hero:before{content:"";position:absolute;inset:12px;border:1px solid #d4b77744;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 118px,#d8bd7c09 119px 120px),linear-gradient(0deg,#02081755,transparent 45%,#8bb9e509)}
+.hero:after{background:repeating-linear-gradient(135deg,transparent 0 58px,#ffffff05 59px 60px),radial-gradient(ellipse at 78% 50%,#6aa8ee17,transparent 42%)}
+.hero h1{font-family:Georgia,"Segoe UI",serif;text-shadow:0 5px 28px #0008}.hero h1 em{color:#f3d99b}
+.hero-copy p{color:#c1cde0}.hero-art{left:5%;width:43%}.halo{border-color:#e1c27a55}.halo-one{width:360px;box-shadow:0 0 90px #6aa9ed2b,inset 0 0 70px #c9a65a18}.halo-two{width:275px}.hero-crown{color:#e5ca8c;text-shadow:0 15px 40px #000b,0 0 65px #8dbfff66}.hero-orbit{background:linear-gradient(145deg,#1d477b,#08172f);border-color:#d6b66e99;box-shadow:0 12px 35px #0008}
+.primary-btn{border:1px solid #ffdfa0;background:linear-gradient(135deg,#f0d99c 0%,#c9a45f 48%,#8f6c37 100%);color:#101a2d;border-radius:3px;padding:13px 27px;font-weight:750;letter-spacing:.1px;box-shadow:0 9px 26px #0005,inset 0 1px #fff8,inset 0 -3px 8px #60451d55;transition:transform .18s,filter .18s,box-shadow .18s}
+.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.09);box-shadow:0 14px 34px #0007,0 0 22px #d8b66c33,inset 0 1px #fff9}
+.primary-btn:active,.feature-card:active,.tool-btn:active{transform:translateY(1px);filter:brightness(.94)}
+.quiet-btn{color:#d5e0f0}.quiet-btn:hover{color:#f5dca0}
+.section-heading h2,.page-heading h1{color:#f2e7cd;text-shadow:0 3px 16px #0008}
+.feature-card{border:1px solid #b99a5c55;background:linear-gradient(145deg,#17345b,#0a1934 72%);box-shadow:0 12px 35px #0004,inset 0 1px #ffffff0a;min-height:188px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.feature-card:after{border-color:#e0c27a20;box-shadow:0 0 0 18px #8bb9ff09,0 0 0 38px #d6b66c08}
+.feature-card:hover{transform:translateY(-5px);border-color:#e6c77e;background:linear-gradient(145deg,#244b7b,#0d1d3b);box-shadow:0 18px 42px #0007,0 0 24px #d4b36b19}
+.feature-icon{color:#e2c47e;text-shadow:0 5px 18px #0008}
+.feature-card strong{color:#f3e7cc}.feature-card small{color:#aebdd4}
+.page-heading p,.section-note{color:#a7b6ce}.eyebrow,.eyebrow.small{color:#e0c17a}
+.status-pill,.side-card,.match-panel,.board-stage,.empty-stage{border-color:#b99a5c55;background:linear-gradient(145deg,#10264a,#09172f)}
+.board-stage{background:radial-gradient(ellipse at center,#1b4778,#07152d 74%)}
+.match-panel{background:linear-gradient(145deg,#10264a,#08152b)}
+.select-look,.choice,.tool-btn,.engine-settings select{background:#10264a;border-color:#b99a5c55;color:#e5e9f2}
+.choice.selected,.tool-btn:hover{border-color:#e4c47b;color:#f4dca3;background:#d7b56b20}
+.game-layout .board-frame{box-shadow:0 24px 70px #0009;border-color:#f0d99c;background:linear-gradient(145deg,#f0d99c,#9b7840)}
+.player-strip{background:linear-gradient(90deg,#142c50,#09172e);border-color:#b99a5c55}
+.clock{background:#061127;color:#c5d6ef;border-color:#506d98}
+.active-clock{color:#f0d99e;border-color:#d9b66c;box-shadow:0 0 16px #d9b66c30}
+.side-card{background:linear-gradient(145deg,#122b50,#09172f);box-shadow:0 10px 28px #0003}
+.side-card h2{color:#f0d99e}.side-card p,.feature-checks{color:#a9b8ce}
+.engine-status{background:#07162e;color:#b5d5ef;border-color:#80b8e544}
+.offline-tag{color:#9ed4f3;border-color:#80b8e555}
+.empty-stage{background:radial-gradient(ellipse at center,#1a3e6c,#08162f 75%)}
+.empty-stage>span{color:#e4c47e}
+.home-footer{color:#8193ae}.home-footer span:first-child{color:#e2c47e}
+/* Grand Hall — architectural stage and ten individual royal thrones */
+.hall-scene{position:relative;isolation:isolate;min-height:650px;overflow:hidden;padding:32px 34px 28px;border:1px solid #e0c27a99;background:radial-gradient(ellipse at 50% 12%,#35669b 0%,#17365f 27%,#0b1d3d 57%,#050d20 100%);box-shadow:0 28px 80px #0009,inset 0 0 90px #0008}
+.hall-scene:before{content:"";position:absolute;z-index:-1;inset:12px;border:1px solid #e2c47a77;background:repeating-linear-gradient(90deg,transparent 0 9.7%,#d7b76b0b 9.8% 10%),linear-gradient(90deg,#02091888,transparent 18% 82%,#02091888);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.hall-scene:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 30%,#8ec8ff22,transparent 40%),linear-gradient(0deg,#020716aa,transparent 50%);pointer-events:none}
+.hall-ceiling{height:78px;margin:-32px -34px 20px;display:grid;place-items:center;background:linear-gradient(180deg,#050c1b,#17345a 75%,transparent);border-bottom:1px solid #d8b96f55}
+.hall-ceiling span{font:11px Georgia,serif;letter-spacing:5px;color:#e9d39c;text-shadow:0 2px 15px #8dc4ff}
+.hall-title{text-align:center;margin:0 auto 26px}.hall-title h2{font-size:30px;font-weight:500;letter-spacing:1px;color:#f4e3b8;text-shadow:0 3px 18px #000b;margin:5px 0}.hall-title p{font-size:12px;color:#c1d0e4;margin:0}
+.hall-arch{position:absolute;z-index:-1;left:50%;top:94px;transform:translateX(-50%);width:min(720px,70%);height:390px;border:13px double #d6b87577;border-bottom:0;border-radius:360px 360px 0 0;box-shadow:0 0 0 10px #102a4b88,0 0 70px #83b9f02b,inset 0 0 65px #91c9ff16}
+.hall-arch:before,.hall-arch:after{content:"";position:absolute;top:0;bottom:0;width:10px;background:linear-gradient(90deg,#70552e,#f0d99a,#8a6a37);box-shadow:0 0 20px #0008}.hall-arch:before{left:28px}.hall-arch:after{right:28px}
+.hall-court{position:relative;display:grid;grid-template-columns:1fr minmax(210px,250px) 1fr;gap:22px;align-items:end;min-height:390px}
+.throne-wing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:end}
+.throne{position:relative;min-height:170px;padding:13px 8px 12px;text-align:center;border:1px solid #d5b87588;background:linear-gradient(180deg,#244b78,#112747 50%,#07162d);box-shadow:0 12px 28px #0009,inset 0 0 20px #d5b87512;clip-path:polygon(8% 0,20% 0,25% 10%,75% 10%,80% 0,92% 0,100% 100%,0 100%)}
+.throne:before{content:"";position:absolute;inset:7px;border:1px solid #e3c77e55;pointer-events:none}
+.throne .portrait-mark{width:64px;height:64px;margin:4px auto 9px;border-radius:50%;display:grid;place-items:center;border:2px solid #e3c47c;background:radial-gradient(circle at 35% 25%,#6f91b4,#132b4b 70%);font:32px Georgia,serif;color:#f2dfae;box-shadow:0 0 20px #0008}
+.throne strong{display:block;color:#f3dfae;font-size:12px;font-weight:600}.throne small{display:block;margin-top:5px;color:#aebed4;font-size:9px}
+.throne-center{min-height:300px;display:flex;flex-direction:column;justify-content:end;align-items:center;text-align:center;padding:22px 12px 16px;border:1px solid #e8cb85;background:linear-gradient(180deg,#315b89,#10284a 65%,#07152b);box-shadow:0 0 50px #7cb9f033,0 20px 45px #000a;position:relative}
+.throne-center:before{content:"";position:absolute;inset:8px;border:1px solid #e8cb8580;pointer-events:none}
+.angry-robot{font-size:100px;line-height:1.15;color:#d9e7f7;text-shadow:0 8px 24px #000,0 0 35px #78bfff99;filter:drop-shadow(0 0 12px #8ec7ff55)}
+.throne-center h3{margin:8px 0 3px;color:#f5dda1;font-size:17px}.throne-center p{font-size:10px;color:#c1d1e5;margin:0}
+.hall-floor{height:42px;margin:15px -34px -28px;background:repeating-conic-gradient(from 45deg,#9a7b4a 0 25%,#243c5c 0 50%) 50%/42px 42px;border-top:2px solid #d6b875;border-bottom:1px solid #d6b875;box-shadow:0 -8px 24px #0006}
+.hall-caption{text-align:center;margin:22px 0 0;color:#aabbd2;font-size:10px;letter-spacing:.5px}
+.academy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.academy-mentor{position:relative;min-height:185px;padding:23px;border:1px solid #c9aa6a77;background:linear-gradient(145deg,#18375e,#0a1934);box-shadow:0 14px 32px #0005,inset 0 1px #ffffff0a;overflow:hidden}
+.academy-mentor:after{content:"";position:absolute;left:-32px;bottom:-55px;width:150px;height:150px;border:1px solid #e0c27a33;border-radius:50%;box-shadow:0 0 0 16px #e0c27a0a,0 0 0 34px #e0c27a08}
+.mentor-era{font:10px Georgia,serif;letter-spacing:2px;color:#e1c47d}.academy-mentor h3{font-size:22px;font-weight:500;color:#f2dfb6;margin:15px 0 5px}.academy-mentor p{max-width:330px;font-size:11px;line-height:2;color:#b5c5dc;margin:0}.mentor-mark{position:absolute;left:22px;top:20px;font:45px Georgia,serif;color:#e0c27a88}
+@media(max-width:1250px){.hall-scene{padding:24px 20px}.hall-court{grid-template-columns:1fr minmax(180px,210px) 1fr;gap:12px}.throne-wing{gap:9px}.throne{min-height:150px}.academy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
