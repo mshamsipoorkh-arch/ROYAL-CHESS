@@ -44,6 +44,6 @@ window.royalMentorFace=(person,mood='calm',className='mentor-face',label='')=>{
  const path=mentor.moods[mood]||mentor.portrait;
  const safeClass=String(className).replace(/[^a-zA-Z0-9 _-]/g,'');
  const safeLabel=String(label||person||'استاد').replace(/[&<>"]/g,'');
- return '<span class="'+safeClass+'" role="img" aria-label="'+safeLabel+'" style="background-image:url('+base+path+');background-size:cover;background-position:center;background-repeat:no-repeat"></span>';
+ return '<img class="'+safeClass+'" src="'+base+path+'" alt="'+safeLabel+'" loading="eager" decoding="async">';
 };
 })();
