@@ -108,21 +108,22 @@ jobs:
           $dir = Join-Path (Get-Location) 'src/assets/portraits'
           New-Item -ItemType Directory -Force -Path $dir | Out-Null
           $portraits = @(
-            @{ name='tal'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Mikhail_Tal_1962.jpg/960px-Mikhail_Tal_1962.jpg' },
-            @{ name='karpov'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Anatoly_Karpov_in_1993.jpg/500px-Anatoly_Karpov_in_1993.jpg' },
+            @{ name='tal'; url='https://upload.wikimedia.org/wikipedia/commons/4/4e/Mikhail_Tal_1962.jpg' },
+            @{ name='karpov'; url='https://upload.wikimedia.org/wikipedia/commons/0/0b/Anatoly_Karpov_in_1993.jpg' },
             @{ name='capablanca'; url='https://upload.wikimedia.org/wikipedia/commons/2/24/Jos%C3%A9_Ra%C3%BAl_Capablanca_1931.jpg' },
-            @{ name='anand'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Viswanathan_Anand.jpg/683px-Viswanathan_Anand.jpg' },
-            @{ name='polgar'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Judit_Polgar.jpg/960px-Judit_Polgar.jpg' },
-            @{ name='fischer'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Bobby_Fischer_1972.jpg/960px-Bobby_Fischer_1972.jpg' },
+            @{ name='anand'; url='https://upload.wikimedia.org/wikipedia/commons/9/91/Viswanathan_Anand.jpg' },
+            @{ name='polgar'; url='https://upload.wikimedia.org/wikipedia/commons/2/29/Judit_Polgar.jpg' },
+            @{ name='fischer'; url='https://upload.wikimedia.org/wikipedia/commons/3/34/Bobby_Fischer_1972.jpg' },
             @{ name='kasparov'; url='https://upload.wikimedia.org/wikipedia/commons/8/8d/Garry_Kasparov.jpg' },
             @{ name='alekhine'; url='https://upload.wikimedia.org/wikipedia/commons/7/71/Alexander_Alekhine.jpg' },
             @{ name='carlsen'; url='https://upload.wikimedia.org/wikipedia/commons/0/0d/Carlsen_Magnus.jpg' },
-            @{ name='yifan'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/HouYifan.jpg/675px-HouYifan.jpg' }
+            @{ name='yifan'; url='https://upload.wikimedia.org/wikipedia/commons/0/07/HouYifan.jpg' }
           )
           Invoke-WebRequest -Uri 'https://upload.wikimedia.org/wikipedia/commons/7/70/Bozorgmehr.png' -OutFile (Join-Path $dir 'bozorgmehr.png') -Headers @{ 'User-Agent'='Shatranj-e-Masahir/1.0' }
           $bigmehrBytes = [System.IO.File]::ReadAllBytes((Join-Path $dir 'bozorgmehr.png'))
           if ($bigmehrBytes.Length -lt 5000 -or $bigmehrBytes[0] -ne 0x89 -or $bigmehrBytes[1] -ne 0x50) { throw 'Invalid Bozorgmehr PNG portrait' }
           foreach ($p in $portraits) {
+            Write-Host "Downloading portrait $($p.name)"
             $target = Join-Path $dir ($p.name + '.jpg')
             Invoke-WebRequest -Uri $p.url -OutFile $target -Headers @{ 'User-Agent'='Shatranj-e-Masahir/1.0' }
             $bytes = [System.IO.File]::ReadAllBytes($target)
