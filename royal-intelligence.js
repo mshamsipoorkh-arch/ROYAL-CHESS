@@ -126,26 +126,29 @@
   function announce(message){if(!statusNode||!statusNode.isConnected)mount();if(statusNode)statusNode.textContent=message;}
   function mountDashboard(){
     if(modal&&modal.isConnected)return;
-    modal=document.createElement('section');modal.className='rc-mm-modal';modal.hidden=true;modal.innerHTML='<div class="rc-mm-dialog" role="dialog" aria-modal="true" aria-labelledby="rcMmTitle"><button class="rc-mm-close" type="button" aria-label="بستن">×</button><header><span>ROYAL CHESS · MIND MIRROR</span><h2 id="rcMmTitle">سطح و هوش شطرنجی من</h2><p>شاخص‌های عملکرد از حرکت‌های ثبت‌شدهٔ خودت استخراج می‌شوند؛ این اعداد آزمون روان‌شناختی یا سنجش هوش عمومی نیستند.</p></header><div class="rc-mm-summary" id="rcMmSummary"></div><div class="rc-mm-metrics" id="rcMmMetrics"></div><section class="rc-mm-trend"><h3>روند کیفیت حرکت‌ها</h3><div id="rcMmChart"></div></section><section class="rc-mm-moves"><h3>گزارش حرکت‌به‌حرکت</h3><div id="rcMmMoves"></div></section></div>';
+    modal=document.createElement('section');modal.className='rc-mm-modal';modal.hidden=true;modal.innerHTML='<div class="rc-mm-dialog" role="dialog" aria-modal="true" aria-labelledby="rcMmTitle"><button class="rc-mm-close" type="button" aria-label="بستن">×</button><header><span>ROYAL CHESS · MIND MIRROR</span><h2 id="rcMmTitle">سطح و هوش شطرنجی من</h2><p>شاخص‌های عملکرد از حرکت‌های ثبت‌شدهٔ خودت استخراج می‌شوند؛ این اعداد آزمون روان‌شناختی یا سنجش هوش عمومی نیستند.</p></header><div class="rc-mm-summary" id="rcMmSummary"></div><div class="rc-mm-metrics" id="rcMmMetrics"></div><section class="rc-mm-trend"><h3>روند کیفیت حرکت‌ها</h3><div id="rcMmChart"></div></section><section class="rc-mm-moves"><h3>گزارش حرکت‌به‌حرکت</h3><div id="rcMmMoves"></div></section><section class="rc-mm-moves"><h3>بازی‌های ذخیره‌شده</h3><div id="rcMmGames"></div></section></div>';
     document.body.appendChild(modal);modal.querySelector('.rc-mm-close').addEventListener('click',()=>modal.hidden=true);modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true;});
   }
   function openDashboard(){mountDashboard();renderDashboard();modal.hidden=false;}
-  function renderDashboard(){
+  function renderDashboard(selected=null){
     if(!modal||!modal.isConnected)return;
-    const all=[...(session?.moves||[])],history=store.records[0]?.moves||[],moves=all.length?all:history,metrics={};for(const [key] of METRICS)metrics[key]=average(moves.map(x=>x.metrics?.[key]));
+    const games=[...(session?.moves?.length?[session]:[]),...store.records].filter((g,i,arr)=>g&&g.moves&&arr.findIndex(x=>x.id===g.id)===i);
+    const source=selected||((session?.moves?.length)?session:games[0]||null),moves=source?.moves||[],metrics={};for(const [key] of METRICS)metrics[key]=average(moves.map(x=>x.metrics?.[key]));
     const rated=moves.filter(x=>Number.isFinite(x.accuracy)),overall=average(rated.map(x=>x.accuracy));
     const summary=modal.querySelector('#rcMmSummary');summary.innerHTML='<div><b>'+(overall===null?'—':overall.toFixed(0)+'/100')+'</b><span>دقت میانگین تحلیل‌شده</span></div><div><b>'+moves.length.toLocaleString('fa-IR')+'</b><span>حرکت بازیکن</span></div><div><b>'+rated.length.toLocaleString('fa-IR')+'</b><span>حرکت تحلیل‌شده</span></div>';
     const metricNode=modal.querySelector('#rcMmMetrics');metricNode.innerHTML=METRICS.map(([key,label])=>{const value=metrics[key];return '<div class="rc-mm-metric"><span>'+label+'</span><b>'+(value===null?'در انتظار داده':Math.round(value)+'/100')+'</b><i><em style="width:'+(value===null?0:value)+'%"></em></i></div>';}).join('');
     const values=moves.map(x=>x.accuracy).filter(Number.isFinite),chart=modal.querySelector('#rcMmChart');
     if(values.length>1){const w=640,h=110,pts=values.map((v,i)=>(i/(values.length-1)*w)+','+(h-v/100*h)).join(' ');chart.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="روند دقت حرکت‌ها"><polyline points="'+pts+'" fill="none" stroke="#d8b76c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';}else chart.textContent=values.length?'برای رسم روند به حرکت‌های بیشتری نیاز است.':'هنوز حرکت تحلیل‌شده‌ای ثبت نشده است.';
     const list=modal.querySelector('#rcMmMoves');list.innerHTML=moves.length?moves.map(m=>'<div class="rc-mm-move"><span>'+m.id+'. '+m.san+'</span><b>'+(m.accuracy===null?'در انتظار تحلیل':m.accuracy+'/100')+'</b><small>'+(m.provisional?'موقت':'عمق '+(m.depth||'—'))+'</small></div>').join(''):'هنوز بازی‌ای ثبت نشده است.';
+    const gamesNode=modal.querySelector('#rcMmGames');gamesNode.innerHTML=games.length?games.map((g,i)=>'<button type="button" class="rc-mm-game" data-game-index="'+i+'"><span>'+new Date(g.startedAt||g.finishedAt||Date.now()).toLocaleString('fa-IR')+'</span><b>'+(g.moves?.length||0)+' حرکت</b><small>'+(g.status==='interrupted'?'ناتمام':g.outcome==='win'?'پیروزی':g.outcome==='loss'?'شکست':g.outcome==='draw'?'مساوی':'در جریان')+'</small></button>').join(''):'هنوز بازی ذخیره‌شده‌ای وجود ندارد.';
+    gamesNode.querySelectorAll('[data-game-index]').forEach(button=>button.addEventListener('click',()=>renderDashboard(games[Number(button.dataset.gameIndex)])));
   }
   function renderPanel(){
     if(!panel||!panel.isConnected)return;
     const moves=session?.moves||[],rated=moves.filter(x=>Number.isFinite(x.accuracy));
     panel.querySelector('#rcMmLive').textContent=moves.length+' حرکت تو · '+rated.length+' تحلیل‌شده';
     panel.querySelector('#rcMmAccuracy').textContent=rated.length?Math.round(average(rated.map(x=>x.accuracy)))+'/100':'—';
-    panel.querySelector('#rcMmProgress').textContent=moves.length?'آخرین حرکت '+(moves[moves.length-1].provisional?'در انتظار تحلیل موتور':'تحلیل شد'):'پس از نخستین حرکت تو آغاز می‌شود.';
+    const last=moves[moves.length-1];panel.querySelector('#rcMmProgress').textContent=last?'آخرین حرکت '+last.san+' · '+(last.accuracy===null?'موقت / در انتظار تحلیل':last.accuracy+'/100'):'پس از نخستین حرکت تو آغاز می‌شود.';
   }
   function mount(){
     const menu=document.querySelector('.royal-main-menu');
