@@ -113,6 +113,8 @@ assert.ok(academyWorker.includes('stockfish-18-lite-single.js')&&academyWorker.i
 assert.ok(!academyWorker.includes('engine/runtime/stockfish.js'),'Academy worker must not share the main engine');
 assert.ok(islandController.includes("setoption name UCI_LimitStrength value true")&&!islandController.includes("setoption name UCI_LimitStrength value false"),'all story matches must keep UCI strength limiting enabled');
 assert.ok(islandController.includes("game.pgn()")&&islandController.includes("saveComplete(resultKey)"),'completed story matches must save the real PGN and island progress');
+assert.ok(islandController.includes("if(!move||move.color!=='w')return;"),'only the human White move can enter story move grading; Black AI replies are never graded as player moves');
+assert.ok(islandController.includes("const afterPlayerScore=Number.isFinite(a.afterScore)?-a.afterScore:null;"),'post-move engine scores are normalized back to the human player perspective');
 assert.ok(!islandController.includes('puzzleId'),'story islands must not depend on single-position puzzle IDs');
 assert.equal((islandController.match(/^\[/gm)||[]).length,60,'island curriculum must contain exactly 20 authored stages for each mentor');
 assert.ok(islandController.includes("function levelFor(island,n){return 20}"),'every full story match must use exactly level 20');
