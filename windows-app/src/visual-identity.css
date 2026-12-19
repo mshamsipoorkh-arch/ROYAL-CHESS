@@ -133,3 +133,8 @@ button:disabled{opacity:.42;filter:saturate(.55);cursor:not-allowed;transform:no
 .angry-robot{display:block;width:min(100%,190px);height:205px;object-fit:contain;position:relative;filter:drop-shadow(0 10px 12px #000b) drop-shadow(0 0 18px #83caff88)}
 .throne-center{overflow:hidden}
 .throne-center:after{content:"";position:absolute;bottom:0;left:8%;right:8%;height:3px;background:linear-gradient(90deg,transparent,#f3d99b,transparent)}
+
+.academy-triad{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1180px;margin:0 auto;align-items:stretch}
+.academy-triad .academy-mentor{min-height:250px;display:flex;flex-direction:column;justify-content:flex-end}
+@media(max-width:900px){.academy-triad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.academy-triad{grid-template-columns:1fr}}
