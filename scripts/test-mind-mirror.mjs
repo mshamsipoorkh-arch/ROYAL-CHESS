@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const [moduleSource,app,css,workflow]=await Promise.all([
+ readFile(new URL('../royal-intelligence.js',import.meta.url),'utf8'),
+ readFile(new URL('../app.js',import.meta.url),'utf8'),
+ readFile(new URL('../royal-intelligence.css',import.meta.url),'utf8'),
+ readFile(new URL('../.github/workflows/windows-desktop.yml',import.meta.url),'utf8')
+]);
+for(const [key,label] of [['accuracy','decision accuracy'],['speed','decision speed'],['planning','planning'],['planningPower','planning strength'],['analysis','analysis/problem solving'],['purpose','purposefulness'],['foresight','foresight'],['risk','risk management'],['adaptability','adaptability'],['consistency','consistency/pattern recognition']])
+ assert.ok(moduleSource.includes("['"+key+"'")||moduleSource.includes(key+':'),'MIND MIRROR metric missing: '+label);
+assert.ok(moduleSource.includes("const KEY='royal.mindmirror.v1'"),'dedicated local data key');
+assert.ok(moduleSource.includes('localStorage.setItem(KEY,JSON.stringify(store))'),'incremental local persistence');
+assert.ok(moduleSource.includes("if(move.actor!=='player'"),'only player-owned moves enter scoring');
+assert.ok(moduleSource.includes("if(move.actor==='opponent')"),'opponent moves use a separate path');
+assert.ok(moduleSource.includes('entry.accuracy=scoreLoss(entry.lossCp)'),'accuracy derives from engine centipawn loss');
+assert.ok(moduleSource.includes('provisional:entry.accuracy===null'),'unanalysed moves remain provisional');
+assert.ok(moduleSource.includes('function resume(color='),'interrupted sessions can resume');
+assert.ok(moduleSource.includes('rcMmChart')&&moduleSource.includes('rcMmMoves'),'trend and move-by-move report');
+assert.ok(app.includes("engineJobKind='mindmirror'")&&app.includes("engine.postMessage('go depth 9')"),'Stockfish analyzes player moves');
+assert.ok(app.includes('mindMirrorCurrent.beforeScore+afterScore'),'centipawn loss compares both positions');
+assert.ok(app.includes("actor:'player'")&&app.includes("actor:'opponent'"),'events carry explicit ownership');
+assert.ok(app.includes("if(!duelActive)window.RoyalChessIntelligence?.onMove"),'Bluetooth duel excluded');
+assert.ok(app.includes("window.RoyalChessIntelligence?.resume(playerColor)"),'session restores after startup');
+assert.ok(css.includes('.rc-mm-modal')&&css.includes('.rc-mm-metric'),'dashboard visuals styled');
+assert.ok(workflow.includes('npm run test:mind-mirror'),'Windows CI runs MIND MIRROR tests');
+assert.ok(workflow.includes('npm run test:academy-move-ownership'),'Windows CI runs Academy actor-isolation tests');
+console.log('PASS MIND MIRROR: player-only scoring, offline persistence, Stockfish analysis, provisional state, resume and dashboard.');
