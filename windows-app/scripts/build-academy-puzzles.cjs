@@ -17,9 +17,9 @@ function accept(row){
  try{
   const game=new Chess(fen),first=uci.shift();
   if(!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(first))return;
-  game.move({from:first.slice(0,2),to:first.slice(2,4),promotion:first[4]||'q'});
+  if(!game.move({from:first.slice(0,2),to:first.slice(2,4),promotion:first[4]||'q'}))throw Error('illegal opponent move');
   const puzzleFen=game.fen(),solution=[];
-  for(const u of uci){if(!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(u))throw Error('uci');game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});solution.push(u);}
+  for(const u of uci){if(!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(u))throw Error('uci');if(!game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}))throw Error('illegal solution move');solution.push(u);}
   if(!solution.length)return;
   selected.set(id,{id,fen:puzzleFen,moves:solution,rating,themes:tags,category:theme[0],categoryFa:theme[1],source:gameUrl||'https://lichess.org/training/'+id});
   counts[theme[0]]++;
