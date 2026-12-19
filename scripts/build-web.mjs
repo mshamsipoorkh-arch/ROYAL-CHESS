@@ -13,7 +13,7 @@ const out = join(root, 'www');
 // Always rebuild from a clean output directory so removed engine versions cannot survive in stale bundles.
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'royal-premium-board.css', 'royal-emerald-design-upgrade.css', 'royal-customization-gallery.css', 'royal-ux-polish.css', 'hall-of-champions.css', 'hall-of-champions.js', 'royal-mobile-interface.css', 'hall-sovereign-mobile.css', 'legend-personality.css', 'legend-personality.js', 'app.js', 'royal-enhancements.js', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md', 'CREDITS_AND_LICENSES.md']) {
+for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', 'royal-premium-board.css', 'royal-emerald-design-upgrade.css', 'royal-customization-gallery.css', 'royal-ux-polish.css', 'hall-of-champions.css', 'hall-of-champions.js', 'historical-play.css', 'historical-play.js', 'royal-mobile-interface.css', 'hall-sovereign-mobile.css', 'legend-personality.css', 'legend-personality.js', 'app.js', 'royal-enhancements.js', 'academy.js', 'manifest.json', 'sw.js', 'PUZZLE_DATA_NOTICE.md', 'CREDITS_AND_LICENSES.md']) {
   await cp(join(root, file), join(out, file));
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
