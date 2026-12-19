@@ -6,12 +6,9 @@
   "main": "main/main.cjs",
   "scripts": {
     "build:renderer": "esbuild src/renderer.js --bundle --platform=browser --format=iife --target=chrome120 --outfile=src/app.bundle.js",
-    "prestart": "npm run build:renderer",
-    "start": "electron .",
-    "pretest": "npm run build:renderer",
-    "test": "node --check main/main.cjs && node --check main/preload.cjs && node --test tests/chess-rules.test.cjs",
-    "pre-dist:win": "npm run build:renderer",
-    "dist:win": "electron-builder --win"
+    "start": "npm run build:renderer && electron .",
+    "test": "npm run build:renderer && node --check main/main.cjs && node --check main/preload.cjs && node --test tests/chess-rules.test.cjs",
+    "dist:win": "npm run build:renderer && electron-builder --win"
   },
   "dependencies": {
     "chess.js": "1.4.0"
