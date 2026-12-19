@@ -1,4 +1,4 @@
-# SHAHRE MASHAHIR — Windows Desktop
+# SHATRANJ-E MASHAHIR — CHESS LEGENDS (Windows Desktop)
 
 این پوشه محل پیاده‌سازی مستقل نسخهٔ ویندوز «شطرنج مشاهیر» است.
 
