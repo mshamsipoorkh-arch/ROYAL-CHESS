@@ -635,3 +635,18 @@ body:before{
  .view#lessonView .piece{font-size:clamp(30px,10.2vw,49px)}
  .view#lessonView .board-actions{gap:7px}
 }
+
+
+/* Cinematic illustrated island surfaces and real mentor expression images. */
+.atlas-island:before{background-size:cover;background-position:center;background-repeat:no-repeat;filter:saturate(1.12) contrast(1.06)}
+.atlas-arman:before{background-image:linear-gradient(180deg,#0b1c1766,#071a16bb),url("./assets/scenes/office.svg")}
+.atlas-azar:before{background-image:linear-gradient(180deg,#1d111766,#1a0b13bb),url("./assets/scenes/home.svg")}
+.atlas-radman:before{background-image:linear-gradient(180deg,#14221b66,#071712bb),url("./assets/scenes/workshop.svg")}
+.atlas-island-scene{filter:drop-shadow(0 3px 7px #07130f)}
+.atlas-island:focus-visible{outline:3px solid #f3d992;outline-offset:5px}
+.mentor-face{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:inherit;background:none!important}
+.story-pop-character .island-dialog-face{object-fit:contain;object-position:center bottom}
+.mentor-reaction-face .mentor-face{width:100%;height:100%;object-fit:cover}
+.story-pop-stage{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+.story-pop-stage:before{opacity:.42}
+@media(max-width:600px){.atlas-island:before{inset:10px 0 26px}.atlas-island-scene{height:94px}}
