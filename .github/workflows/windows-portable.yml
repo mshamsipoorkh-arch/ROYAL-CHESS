@@ -35,6 +35,12 @@ jobs:
           node-version: 24
       - name: Install pinned application and desktop dependencies
         run: npm install --no-audit --no-fund
+      - name: Set up Python for the native Windows icon
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Windows icon tooling
+        run: python -m pip install --upgrade Pillow
       - name: Verify desktop server and packaging configuration
         run: npm run test:desktop
       - name: Build Windows installer and portable executable
