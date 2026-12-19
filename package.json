@@ -2,7 +2,7 @@
   "name": "royal-chess",
   "version": "1.0.0",
   "private": true,
-  "description": "Persian ad-free phone-first ROYAL CHESS Android application",
+  "description": "Persian ad-free ROYAL CHESS for Android, tablets and Windows desktop",
   "scripts": {
     "build:web": "node scripts/build-web.mjs",
     "test:engine": "node scripts/test-engine.mjs",
@@ -11,7 +11,10 @@
     "test:academy-standalone": "node scripts/extract-mentor-assets.mjs && node scripts/build-legend-puzzles.mjs && node scripts/test-academy-standalone.mjs",
     "test:home": "node --check app.js && node scripts/test-home.mjs",
     "test:bluetooth": "node --check scripts/install-android-bluetooth.mjs && node scripts/test-bluetooth-installer.mjs",
-    "test:academy-browser": "node scripts/test-academy-worker-browser.mjs"
+    "test:academy-browser": "node scripts/test-academy-worker-browser.mjs",
+    "desktop:dev": "npm run build:web && electron .",
+    "desktop:dist": "npm run build:web && electron-builder --win --x64",
+    "test:desktop": "node scripts/test-desktop.mjs"
   },
   "dependencies": {},
   "devDependencies": {
@@ -20,6 +23,47 @@
     "@capacitor/core": "7.4.3",
     "chess.js": "0.10.3",
     "stockfish": "19.0.2",
-    "stockfish18": "npm:stockfish@18.0.8"
+    "stockfish18": "npm:stockfish@18.0.8",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.1"
+  },
+  "main": "desktop/main.cjs",
+  "build": {
+    "appId": "com.royalchess.desktop",
+    "productName": "ROYAL CHESS",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**/*",
+      "www/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "ROYAL-CHESS-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "ROYAL-CHESS-${version}-portable-${arch}.${ext}"
+    }
   }
 }
