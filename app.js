@@ -73,7 +73,7 @@
             uci=window.RoyalChessIntelligence.selectMove(engineCandidates.filter(Boolean),game)||uci;
           }
           clearEngineSearchTimer();engineRecoveryAttempts=0;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';
-          if(completedJob==='cancelled'){applyEngineDifficulty();if(enginePending&&engineReady){enginePending=false;requestEngineMove();}return;}
+          if(completedJob==='cancelled'){if(mindMirrorTimer){clearTimeout(mindMirrorTimer);mindMirrorTimer=null;}mindMirrorCurrent=null;engineThinking=false;applyEngineDifficulty();if(enginePending&&engineReady){enginePending=false;requestEngineMove();}return;}
           if(completedJob==='analysis'){
             if(!analysisRunning||!analysisCurrent){runNextAnalysisPosition();return;}
             if(analysisCurrent.phase==='before'){
@@ -103,7 +103,7 @@
             const lossCp=Number.isFinite(mindMirrorCurrent.beforeScore)&&Number.isFinite(afterScore)?Math.max(0,Math.round((mindMirrorCurrent.beforeScore+afterScore)*100)):null;
             const result={moveId:mindMirrorCurrent.task.moveId,lossCp,depth:mindMirrorCurrent.depth,bestMove:mindMirrorCurrent.bestMove};
             if(mindMirrorTimer){clearTimeout(mindMirrorTimer);mindMirrorTimer=null;}
-            window.RoyalChessIntelligence?.completeEvaluation(result);mindMirrorCurrent=null;engineJobKind='idle';configuredEngineSkill=null;applyEngineDifficulty();requestEngineMove();return;
+            window.RoyalChessIntelligence?.completeEvaluation(result);mindMirrorCurrent=null;engineThinking=false;engineJobKind='idle';configuredEngineSkill=null;applyEngineDifficulty();requestEngineMove();return;
           }
           if(completedJob!=='move'||searchEpoch!==gameEpoch)return;
           playEngineMove(uci);
@@ -390,16 +390,19 @@
   function startMindMirrorEvaluation(){
     const intelligence=window.RoyalChessIntelligence;if(!intelligence?.hasPendingEvaluation?.()||!engine||!engineReady||engineJobKind!=='idle')return false;
     const task=intelligence.takePendingEvaluation();if(!task)return false;
-    mindMirrorCurrent={task,phase:'before',phaseScore:null,beforeScore:null,bestMove:'',depth:0};engineJobKind='mindmirror';engineDepth.textContent='تحلیل حرکت تو';
+    mindMirrorCurrent={task,phase:'before',phaseScore:null,beforeScore:null,bestMove:'',depth:0};engineJobKind='mindmirror';engineThinking=true;engineDepth.textContent='تحلیل حرکت تو';status('در حال تحلیل کیفیت حرکت تو با Stockfish…',true);
     engine.postMessage('setoption name UCI_LimitStrength value false');engine.postMessage('setoption name Skill Level value 20');engine.postMessage('setoption name MultiPV value 1');
     engine.postMessage('position fen '+task.beforeFen);engine.postMessage('go depth 9');
     if(mindMirrorTimer)clearTimeout(mindMirrorTimer);
-    mindMirrorTimer=window.setTimeout(()=>{if(engineJobKind!=='mindmirror'||!mindMirrorCurrent)return;engine.postMessage('stop');engineJobKind='idle';window.RoyalChessIntelligence?.completeEvaluation({moveId:mindMirrorCurrent.task.moveId,lossCp:null,depth:mindMirrorCurrent.depth,bestMove:mindMirrorCurrent.bestMove});mindMirrorCurrent=null;mindMirrorTimer=null;configuredEngineSkill=null;applyEngineDifficulty();requestEngineMove();},18000);
+    mindMirrorTimer=window.setTimeout(()=>{if(engineJobKind!=='mindmirror'||!mindMirrorCurrent)return;engine.postMessage('stop');engineJobKind='idle';engineThinking=false;window.RoyalChessIntelligence?.completeEvaluation({moveId:mindMirrorCurrent.task.moveId,lossCp:null,depth:mindMirrorCurrent.depth,bestMove:mindMirrorCurrent.bestMove});mindMirrorCurrent=null;mindMirrorTimer=null;configuredEngineSkill=null;applyEngineDifficulty();requestEngineMove();},18000);
     return true;
   }
   function requestEngineMove(){
     if(duelActive||!game||game.turn()===playerColor||game.game_over())return;
-    if(window.RoyalChessIntelligence?.hasPendingEvaluation?.()&&startMindMirrorEvaluation())return;
+    if(window.RoyalChessIntelligence?.hasPendingEvaluation?.()){
+      if(engine&&engineReady&&startMindMirrorEvaluation())return;
+      if(!engine||!engineReady)window.RoyalChessIntelligence.takePendingEvaluation();
+    }
     if(activeLegendProfile?.historicalMode&&typeof window.RoyalChessHistoricalOpponentMove==='function'){const historic=window.RoyalChessHistoricalOpponentMove(game.fen(),activeLegendProfile.id);if(historic){status((window.RoyalChessHistoricalLastEvidence==='exact'?'حرکت مستند تاریخی · ':'الگوبرداری از موقعیت مشابه · ')+activeLegendProfile.fa,true);engineDepth.textContent=window.RoyalChessHistoricalLastEvidence==='exact'?'حرکت از بازی ثبت‌شده':'حرکت مشابه تاریخی';playEngineMove(historic);return;}}
     if(engineJobKind!=='idle'){enginePending=true;status('در انتظار پایان فکر قبلی هوش مصنوعی…');return;}
     searchEpoch=gameEpoch;
