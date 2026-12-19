@@ -129,3 +129,7 @@ button:disabled{opacity:.42;filter:saturate(.55);cursor:not-allowed;transform:no
 .side-card,.empty-stage{border-radius:3px}
 @media(max-width:1250px){.hall-court{grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:12px}.throne-wing{gap:9px}.throne{min-height:174px}.throne .portrait-mark{width:58px;height:58px}.hall-scene{padding-left:22px;padding-right:22px}}
 @media(max-width:980px){.hall-court{grid-template-columns:1fr}.throne-center{grid-row:1}.throne-wing{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+.angry-robot{display:block;width:min(100%,190px);height:205px;object-fit:contain;position:relative;filter:drop-shadow(0 10px 12px #000b) drop-shadow(0 0 18px #83caff88)}
+.throne-center{overflow:hidden}
+.throne-center:after{content:"";position:absolute;bottom:0;left:8%;right:8%;height:3px;background:linear-gradient(90deg,transparent,#f3d99b,transparent)}
