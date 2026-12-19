@@ -240,7 +240,7 @@ function onHumanMoveDialogue(move){
  const mood=event==='check'?'surprised':event?'focused':elapsed<2600?'quick':(count%6===0?'milestone':(count%4===0?'focused':'thinking'));
  mentorLastSpokeAt=count;
  const opening=event==='check'?'کیش دادی؛ حرکتت را با خط اصلی و پاسخ‌های اجباری می‌سنجم.':event==='capture'?'مهره‌ای گرفتی؛ حالا ارزش این تعویض را با ادامهٔ دقیق مقایسه می‌کنم.':event==='promotion'?'پیاده را به آخر رساندی؛ انتخابت را از نظر تحلیل بررسی می‌کنم.':event==='castle'?'قلعه رفتی؛ اثر این تصمیم را روی امنیت شاه و هماهنگی رخ‌ها می‌سنجم.':'حرکتت ثبت شد؛ قبل از پاسخ حریف، کیفیتش را با خط پیشنهادی مقایسه می‌کنم.';
- storyCoachReact(mood,opening);
+ storyCoachReact(mood,opening,event);
  return event;
 }
 function scoreFromInfo(line){
