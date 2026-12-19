@@ -583,3 +583,25 @@ body:before{
   .mentor-card.is-active,.mentor-speech:after{animation:none}
   .mentor-card:after{transition:none}
 }
+
+
+/* Illustrated story environments: distinct offline scenes for each life chapter. */
+.story-pop-stage.scene-home,
+.story-pop-stage.scene-school,
+.story-pop-stage.scene-academy,
+.story-pop-stage.scene-office,
+.story-pop-stage.scene-workshop,
+.story-pop-stage.scene-tournament{
+ background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+}
+.story-pop-stage.scene-home{background-image:linear-gradient(180deg,#0b171322 0%,#0b171344 58%,#0b1713a8 100%),url("./assets/scenes/home.svg")!important}
+.story-pop-stage.scene-school{background-image:linear-gradient(180deg,#0b171322 0%,#0b171344 58%,#0b1713a8 100%),url("./assets/scenes/school.svg")!important}
+.story-pop-stage.scene-academy{background-image:linear-gradient(180deg,#0b171322 0%,#0b171344 58%,#0b1713a8 100%),url("./assets/scenes/academy.svg")!important}
+.story-pop-stage.scene-office{background-image:linear-gradient(180deg,#0b171322 0%,#0b171344 58%,#0b1713a8 100%),url("./assets/scenes/office.svg")!important}
+.story-pop-stage.scene-workshop{background-image:linear-gradient(180deg,#0b171322 0%,#0b171344 58%,#0b1713a8 100%),url("./assets/scenes/workshop.svg")!important}
+.story-pop-stage.scene-tournament{background-image:linear-gradient(180deg,#0b171322 0%,#0b171344 58%,#0b1713a8 100%),url("./assets/scenes/tournament.svg")!important}
+.story-pop-stage:after{opacity:.22!important}
+@media(max-width:600px){
+ .story-pop-stage{background-position:center!important}
+ .story-pop-stage:before{background:linear-gradient(180deg,#07130b22 0%,#07130b44 55%,#07130bbd 100%)!important}
+}
