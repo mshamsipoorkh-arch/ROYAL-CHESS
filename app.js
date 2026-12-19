@@ -8,6 +8,7 @@
   let game=null,selected=null,legal=[],flipped=false,lastMove=null;
   let playerColor=localStorage.getItem('royal.color')==='b'?'b':'w';
   let engine=null,engineReady=false,engineThinking=false,enginePending=false,gameEpoch=0,searchEpoch=-1,engineJobKind='idle',engineSearchTimer=null,engineInitTimer=null,engineRecoveryAttempts=0,engineAwaitingSearchReady=false,queuedEngineFen=null,configuredEngineSkill=null,engineOptionsDirty=false;
+  let engineCandidates=[],engineCandidateDepth=0;
   let reviewPosition=null,reviewMoves=[],reviewIndex=0,analysisQueue=[],analysisRunning=false,analysisCurrent=null,analysisResults=[],analysisTimer=null;
   let skill=Number(localStorage.getItem('royal.level')||(localStorage.getItem('royal.skill')?((Number(localStorage.getItem('royal.skill'))-1)*5+1):1));if(!Number.isInteger(skill)||skill<1||skill>100)skill=36;let savePrefs=localStorage.getItem('royal.save')!=='false';
   function readSavedSkill(){const value=Number(localStorage.getItem('royal.level'));return Number.isInteger(value)&&value>=1&&value<=100?value:null;}
@@ -40,7 +41,20 @@
         if(line==='uciok'){engine.postMessage('setoption name Threads value 1');engine.postMessage('setoption name Hash value 32');configuredEngineSkill=null;applyEngineDifficulty();engine.postMessage('isready');return;}
         if(line==='readyok'){engineOptionsDirty=false;if(engineInitTimer){clearTimeout(engineInitTimer);engineInitTimer=null;}engineReady=true;status('هوش مصنوعی آماده است',true);if(engineAwaitingSearchReady){engineAwaitingSearchReady=false;startQueuedEngineSearch();return;}if(enginePending){enginePending=false;requestEngineMove();}if($('analysisModal')&&!$('analysisModal').hidden&&!analysisRunning)startEngineReview();return;}
         if(line.startsWith('info ')){
-          const depth=line.match(/\bdepth (\d+)/),cp=line.match(/\bscore cp (-?\d+)/),mate=line.match(/\bscore mate (-?\d+)/);
+          if(engineJobKind==='move'){
+            const d=line.match(/\\bdepth (\\d+)/),mp=line.match(/\\bmultipv (\\d+)/);
+            const cpScore=line.match(/\\bscore cp (-?\\d+)/),mateScore=line.match(/\\bscore mate (-?\\d+)/);
+            const pvLine=line.match(/\\bpv ([a-h][1-8][a-h][1-8][qrbn]?)/);
+            if(d&&mp&&(cpScore||mateScore)&&pvLine){
+              const depthValue=Number(d[1]),index=Number(mp[1]);
+              if(depthValue>engineCandidateDepth){engineCandidateDepth=depthValue;engineCandidates=[];}
+              if(depthValue===engineCandidateDepth&&index>=1&&index<=3){
+                const score=cpScore?Number(cpScore[1]):Math.sign(Number(mateScore[1]))*10000;
+                engineCandidates[index-1]={uci:pvLine[1],score,depth:depthValue};
+              }
+            }
+          }
+          const depth=line.match(/\\bdepth (\\d+)/),cp=line.match(/\\bscore cp (-?\\d+)/),mate=line.match(/\\bscore mate (-?\\d+)/);
           if(depth&&engineThinking){status('هوش مصنوعی در حال فکر · عمق '+depth[1],true);engineDepth.textContent='عمق '+depth[1];}
           if(cp||mate){const scoreSign=game.turn()==='w'?1:-1;const numeric=cp?Number(cp[1])/100*scoreSign:(Number(mate[1])>0?10*scoreSign:-10*scoreSign);evaluationText.textContent=mate?'#'+mate[1]:(numeric>0?'+':'')+numeric.toFixed(2);evaluationFill.style.width=(Math.max(3,Math.min(97,50+numeric*5)))+'%';}
           if(analysisRunning&&analysisCurrent&&(cp||mate)){analysisCurrent.phaseScore=cp?Number(cp[1])/100:(Number(mate[1])>0?20:-20);}
@@ -49,7 +63,10 @@
           return;
         }
         if(line.startsWith('bestmove ')){
-          const uci=line.split(/\s+/)[1],completedJob=engineJobKind;
+          let uci=line.split(/\\s+/)[1];const completedJob=engineJobKind;
+          if(completedJob==='move'&&engineCandidates.length&&window.RoyalChessIntelligence?.selectMove){
+            uci=window.RoyalChessIntelligence.selectMove(engineCandidates.filter(Boolean),game)||uci;
+          }
           clearEngineSearchTimer();engineRecoveryAttempts=0;engineAwaitingSearchReady=false;queuedEngineFen=null;engineJobKind='idle';
           if(completedJob==='cancelled'){applyEngineDifficulty();if(enginePending&&engineReady){enginePending=false;requestEngineMove();}return;}
           if(completedJob==='analysis'){
@@ -365,6 +382,8 @@
     }
     if(!engine||!engineReady){enginePending=true;status('در انتظار آماده‌شدن هوش مصنوعی…');return;}
     applyEngineDifficulty();
+    engineCandidates=[];engineCandidateDepth=0;
+    engine.postMessage('setoption name MultiPV value 3');engineOptionsDirty=true;
     engineThinking=true;engineJobKind='move';queuedEngineFen=game.fen();
     status('ربات خشمگین در حال فکرکردن',true);
     // UCI options need a readiness barrier only when the selected difficulty changes.
