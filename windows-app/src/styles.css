@@ -80,3 +80,15 @@
 :root[data-piece-theme="amethyst"] .white-piece{color:#f0dcff;text-shadow:0 2px 3px #512c70}:root[data-piece-theme="amethyst"] .black-piece{color:#43225e;text-shadow:0 1px 2px #f6e8ff}
 :root[data-piece-theme="mono"] .white-piece{color:#fff;text-shadow:0 2px 3px #000}:root[data-piece-theme="mono"] .black-piece{color:#000;text-shadow:0 1px 2px #fff}
 @media(max-width:1250px){.theme-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.settings-layout{grid-template-columns:minmax(0,1fr)}.settings-general{grid-column:auto}}
+
+/* Each board preview shows its own palette, not the currently selected palette. */
+.swatch-classic{--sw-light:#e5d8b8;--sw-dark:#668064}
+.swatch-emerald{--sw-light:#e6d7ae;--sw-dark:#37684d}
+.swatch-walnut{--sw-light:#e6c99a;--sw-dark:#765039}
+.swatch-ocean{--sw-light:#e3e7e9;--sw-dark:#426b86}
+.swatch-ivory{--sw-light:#f0e5cf;--sw-dark:#b49a73}
+.swatch-slate{--sw-light:#cdd4db;--sw-dark:#52606d}
+.swatch-rose{--sw-light:#f4dce0;--sw-dark:#8b5260}
+.swatch-violet{--sw-light:#e8def5;--sw-dark:#5b4b78}
+.swatch-sand{--sw-light:#f2dfb6;--sw-dark:#b17e4b}
+.swatch-midnight{--sw-light:#d2d7df;--sw-dark:#273447}
