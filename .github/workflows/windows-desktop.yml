@@ -1,0 +1,43 @@
+name: Build ROYAL CHESS Windows
+on:
+  push:
+    branches: [windows-offline-premium]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: windows-offline-premium
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Verify desktop shell
+        run: npm run test:desktop
+      - name: Build offline application bundle
+        run: npm run build:web
+      - name: Verify bundled Windows assets
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'www/desktop/windows.css')) { throw 'Windows presentation stylesheet missing' }
+          if (!(Test-Path 'www/engine/runtime/stockfish.js')) { throw 'Stockfish worker missing' }
+          if (!(Test-Path 'www/engine/runtime/stockfish.wasm')) { throw 'Stockfish WASM missing' }
+          if (!(Test-Path 'www/THIRD_PARTY_STOCKFISH_GPL-3.0.txt')) { throw 'Stockfish GPL text missing' }
+          if (!(Test-Path 'www/academy-standalone/index.html')) { throw 'Offline Academy missing' }
+      - name: Build Windows installer and portable executable
+        run: npm run desktop:dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ROYAL-CHESS-WINDOWS-x64
+          path: |
+            dist/windows/*.exe
+            dist/windows/*.blockmap
+            dist/windows/latest.yml
+          if-no-files-found: error
+          retention-days: 30
