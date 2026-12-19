@@ -26,7 +26,7 @@ assert.ok(moduleSource.includes('rcMmChart')&&moduleSource.includes('rcMmMoves')
 assert.ok(app.includes("engineJobKind='mindmirror'")&&app.includes("engine.postMessage('go depth 9')"),'Stockfish analyzes player moves');
 assert.ok(app.includes('mindMirrorCurrent.beforeScore+afterScore'),'centipawn loss compares both positions');
 assert.ok(app.includes("actor:'player'")&&app.includes("actor:'opponent'"),'events carry explicit ownership');
-assert.ok(app.includes("if(!duelActive)window.RoyalChessIntelligence?.onMove"),'Bluetooth duel excluded');
+assert.ok(app.includes("if(duelActive)startMindMirrorEvaluation()"),'Bluetooth local-player moves receive their own analysis');
 assert.ok(app.includes("window.RoyalChessIntelligence?.resume(playerColor)"),'session restores after startup');
 assert.ok(css.includes('.rc-mm-modal')&&css.includes('.rc-mm-metric'),'dashboard visuals styled');
 assert.ok(workflow.includes('npm run test:mind-mirror'),'Windows CI runs MIND MIRROR tests');
