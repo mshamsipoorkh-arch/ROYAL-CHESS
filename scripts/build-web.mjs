@@ -15,6 +15,8 @@ for (const file of ['index.html', 'styles.css', 'royal-emerald-reference.css', '
   await cp(join(root, file), join(out, file));
 }
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
+await mkdir(join(out, 'desktop'), { recursive: true });
+await cp(join(root, 'desktop/windows.css'), join(out, 'desktop/windows.css'));
 await cp(join(root, 'puzzles'), join(out, 'puzzles'), { recursive: true });
 await cp(join(root, 'academy'), join(out, 'academy'), { recursive: true });
 await cp(join(root, 'academy-standalone'), join(out, 'academy-standalone'), { recursive: true });
