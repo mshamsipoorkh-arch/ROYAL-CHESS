@@ -25,6 +25,8 @@ assert.ok(app.includes("onNewGame(color,'bluetooth')"),'Bluetooth starts its own
 assert.ok(app.includes("window.RoyalChessIntelligence?.onMove({actor:'player'")&&app.includes("window.RoyalChessIntelligence?.onMove({actor:'opponent'"),'Bluetooth events identify local player and remote opponent separately');
 assert.ok(app.includes("if(duelActive)startMindMirrorEvaluation()"),'local Bluetooth moves are analyzed without triggering an AI reply');
 assert.ok(moduleSource.includes('rcMmChart')&&moduleSource.includes('rcMmMoves'),'trend and move-by-move report');
+assert.ok(moduleSource.includes('rcMmLiveMetrics')&&moduleSource.includes('METRICS.map'),'all ten indicators are displayed during the match');
+assert.ok(moduleSource.includes('cumulativeMetrics')&&moduleSource.includes('cumulativeAccuracy'),'cumulative metric snapshots are stored per move');
 assert.ok(app.includes("engineJobKind='mindmirror'")&&app.includes("engine.postMessage('go depth 9')"),'Stockfish analyzes player moves');
 assert.ok(app.includes('mindMirrorCurrent.beforeScore+afterScore'),'centipawn loss compares both positions');
 assert.ok(app.includes("actor:'player'")&&app.includes("actor:'opponent'"),'events carry explicit ownership');
