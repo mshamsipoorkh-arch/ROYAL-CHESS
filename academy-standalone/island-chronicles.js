@@ -432,13 +432,20 @@ function academyEdgeBack(){
  return false;
 }
 window.RoyalAcademyHandleBack=academyEdgeBack;
-document.addEventListener('touchstart',e=>{if(!e.touches||e.touches.length!==1)return;const t=e.touches[0];edgeTouch={x:t.clientX,y:t.clientY,w:window.innerWidth}}, {passive:true});
+let edgeBackConsumed=false;
+document.addEventListener('touchstart',e=>{edgeBackConsumed=false;if(!e.touches||e.touches.length!==1)return;const t=e.touches[0];edgeTouch={x:t.clientX,y:t.clientY,w:window.innerWidth,active:t.clientX<28||t.clientX>window.innerWidth-28}}, {passive:true});
+document.addEventListener('touchmove',e=>{
+ if(!edgeTouch||!edgeTouch.active||!e.touches||e.touches.length!==1)return;
+ const t=e.touches[0],dx=t.clientX-edgeTouch.x,dy=t.clientY-edgeTouch.y;
+ if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.25){edgeTouch.claimed=true;if(e.cancelable)e.preventDefault()}
+},{passive:false});
 document.addEventListener('touchend',e=>{
  if(!edgeTouch||!e.changedTouches||!e.changedTouches.length)return;
  const t=e.changedTouches[0],dx=t.clientX-edgeTouch.x,dy=t.clientY-edgeTouch.y;
- const fromLeft=edgeTouch.x<42&&dx>76,fromRight=edgeTouch.x>edgeTouch.w-42&&dx< -76;
- edgeTouch=null;if((!fromLeft&&!fromRight)||Math.abs(dy)>70)return;
- academyEdgeBack();
+ const fromLeft=edgeTouch.x<28&&dx>88,fromRight=edgeTouch.x>edgeTouch.w-28&&dx< -88;
+ const claimed=edgeTouch.claimed;edgeTouch=null;
+ if(edgeBackConsumed||(!fromLeft&&!fromRight)||Math.abs(dy)>65)return;
+ if(claimed){edgeBackConsumed=true;academyEdgeBack()}
 },{passive:true});
 document.addEventListener('touchcancel',()=>{edgeTouch=null},{passive:true});
 window.addEventListener('popstate',academyEdgeBack);
