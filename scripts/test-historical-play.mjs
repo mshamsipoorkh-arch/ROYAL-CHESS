@@ -14,6 +14,8 @@ assert.ok(html.includes('historical-play.css')&&html.includes('historical-play.j
 assert.ok(hall.includes('legend-history-btn')&&hall.includes('legend-imitation-btn'),'historical actions missing from champion detail');
 assert.ok(app.includes('RoyalChessHistoricalOpponentMove')&&app.includes('RoyalChessHistoricalCompare'),'arena is not connected to historical move provider');
 assert.ok(engine.includes('indexedDB.open')&&engine.includes('getAll'),'large PGN archive must use IndexedDB');
+assert.ok(engine.includes('await archiveReady')&&engine.includes('archiveReady=loadArchiveStore()'),'archive loading must complete before importing or indexing games');
+assert.ok(engine.includes('https://www.pgnmentor.com/files.html'),'in-app PGN source index link missing');
 assert.ok(engine.includes('load_pgn')&&engine.includes('history({verbose:true})'),'PGN parsing/replay support missing');
 assert.ok(engine.includes('positionSimilarity')&&engine.includes("evidence='similar'"),'similar-position imitation missing');
 assert.ok(engine.includes('startReplay')&&engine.includes('renderReplay'),'historical replay controls missing');
