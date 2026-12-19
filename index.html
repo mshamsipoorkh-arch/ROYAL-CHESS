@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b2118">
-  <meta name="description" content="ROYAL CHESS؛ شطرنج فارسی و آفلاین با آکادمی، تالار مشاهیر و میدان قهرمانان">
+  <meta name="description" content="ROYAL CHESS؛ شطرنج فارسی و آفلاین با آکادمی و بازی دونفره">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -17,10 +17,7 @@
   <link rel="stylesheet" href="./royal-emerald-design-upgrade.css?v=1">
   <link rel="stylesheet" href="./royal-customization-gallery.css?v=1">
   <link rel="stylesheet" href="./royal-ux-polish.css?v=1">
-  <link rel="stylesheet" href="./hall-of-champions.css?v=independent-portraits-06">
-  <link rel="stylesheet" href="./legend-personality.css?v=offline-portrait-atlas-02">
   <link rel="stylesheet" href="./royal-mobile-interface.css?v=palace-scene-03">
-  <link rel="stylesheet" href="./hall-sovereign-mobile.css?v=sovereign-01">
   <title>ROYAL CHESS | شطرنج سلطنتی</title>
 <style>
 .academy-screen{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:#071914;min-height:100dvh}
@@ -60,7 +57,6 @@ body.academy-active{overflow:hidden}
       <div class="home-menu royal-main-menu">
         <button type="button" class="home-card royal-action" id="enterArena" aria-label="شروع بازی با هوش مصنوعی"><span class="home-card-icon" aria-hidden="true">♟</span><span class="home-card-copy"><b>بازی با هوش مصنوعی</b><small>بازی تک‌نفره · هوش مصنوعی آفلاین</small></span><span class="home-card-arrow" aria-hidden="true">‹</span></button>
         <button type="button" class="home-card royal-action" id="openBluetoothDuel"><span class="home-card-icon">♞</span><span class="home-card-copy"><b>دوئل بلوتوث</b><small>بازی دونفرهٔ آفلاین با دو گوشی</small></span><span class="home-card-arrow">‹</span></button>
-        <button type="button" class="home-card royal-action champions-home-card" id="openChampionsHall" aria-label="ورود به تالار مشاهیر"><span class="home-card-icon" aria-hidden="true">♛</span><span class="home-card-copy"><b>تالار مشاهیر</b><small>۹ استاد بزرگ جهان · ربات خشمگین</small></span><span class="home-card-arrow" aria-hidden="true">‹</span></button>
         <button type="button" class="home-card royal-action academy-home-card" id="openAcademy" aria-label="ورود به آکادمی شطرنج"><span class="home-card-icon">♛</span><span class="home-card-copy"><b>آکادمی شطرنج</b><small>آموزش تاکتیک‌ها · معماهای واقعی · پیشرفت شخصی</small></span><span class="home-card-arrow">‹</span></button>
         <button type="button" class="home-card royal-action" id="openHistory"><span class="home-card-icon">♜</span><span class="home-card-copy"><b>سوابق و تحلیل بازی‌ها</b><small>بازی‌های ذخیره‌شده و مرور حرکت‌ها</small></span><span class="home-card-arrow">‹</span></button>
         <button type="button" class="home-card royal-action" id="settingsOpenTile"><span class="home-card-icon">⚙</span><span class="home-card-copy"><b>تنظیمات</b><small>قدرت حریف، صفحه، مهره‌ها و صدا</small></span><span class="home-card-arrow">‹</span></button>
@@ -86,7 +82,6 @@ body.academy-active{overflow:hidden}
           <li><b>هوش مصنوعی شطرنج:</b> <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2" target="_blank" rel="noopener noreferrer">Stockfish.js 19.0.2 Full Single</a> برای بازی اصلی و <a href="https://github.com/nmrugg/stockfish.js/tree/v18.0.8" target="_blank" rel="noopener noreferrer">Stockfish.js 18.0.8 Lite</a> در بخش داستانی آکادمی؛ بر پایهٔ پروژهٔ <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noopener noreferrer">Stockfish</a> و با مجوز GPL-3.0. سپاس از توسعه‌دهندگان و جامعهٔ مشارکت‌کنندگان این پروژه.</li>
           <li><b>طرح مهره‌های کلاسیک استاونتون:</b> اثر پایهٔ Chess Mérida از Armando Hernández Marroquín (۱۹۹۸)، از طریق مجموعهٔ chess_merida_unicode؛ نسخهٔ مورد استفاده از پروژهٔ <a href="https://github.com/slate-chess/chessmen" target="_blank" rel="noopener noreferrer">chessmen / Slate Chess</a> اقتباس شده و با مجوز Unlicense منتشر شده است.</li>
           <li><b>داده‌های معماهای شطرنج:</b> پایگاه معماهای <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener noreferrer">Lichess</a> با مجوز CC0؛ همچنین نمونهٔ گزینش‌شدهٔ <a href="https://huggingface.co/datasets/manoletre/chess-puzzles-1k" target="_blank" rel="noopener noreferrer">manoletre/chess-puzzles-1k</a> با مجوز CC0. بستهٔ آغازین ۳۰۰ معما نیز از نمونه‌دادهٔ پروژهٔ <a href="https://github.com/refaustria/daisychess" target="_blank" rel="noopener noreferrer">daisychess</a> تهیه شده است.</li>
-          <li><b>چهره‌های تالار مشاهیر:</b> تصویرسازی‌های برداری اختصاصی و آفلاین در فایل assets/legend-portraits.svg؛ در تالار از عکس‌های تاریخی یا تصاویر واقعی استادان استفاده نمی‌شود.</li>
         </ul>
         <p class="about-note">بخش‌های اختصاصی رابط کاربری، ساختار بازی، روایت‌ها و محتوای آموزشی رویال چس برای این پروژه طراحی و توسعه یافته‌اند؛ در این مسیر از ChatGPT به‌عنوان دستیار هوش مصنوعی برای ایده‌پردازی، نگارش و کمک فنی استفاده شده است. مجوز هر اثر یا کتابخانهٔ ثالث تابع شرایط ناشر و پدیدآورندهٔ همان اثر است.</p>
       </section>
@@ -100,7 +95,6 @@ body.academy-active{overflow:hidden}
           <li><b>Chess AI:</b> <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2" target="_blank" rel="noopener noreferrer">Stockfish.js 19.0.2 Full Single</a> for the main game and <a href="https://github.com/nmrugg/stockfish.js/tree/v18.0.8" target="_blank" rel="noopener noreferrer">Stockfish.js 18.0.8 Lite</a> in Academy story matches; based on <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noopener noreferrer">Stockfish</a>, licensed under GPL-3.0. We thank its developers and contributors.</li>
           <li><b>Classic Staunton piece artwork:</b> based on Chess Mérida by Armando Hernández Marroquín (1998), via chess_merida_unicode; the version used is adapted from <a href="https://github.com/slate-chess/chessmen" target="_blank" rel="noopener noreferrer">chessmen / Slate Chess</a> and released under the Unlicense.</li>
           <li><b>Chess puzzle data:</b> the <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener noreferrer">Lichess puzzle database</a> (CC0), plus a selected sample from <a href="https://huggingface.co/datasets/manoletre/chess-puzzles-1k" target="_blank" rel="noopener noreferrer">manoletre/chess-puzzles-1k</a> (CC0). The 300-puzzle starter sample is sourced from the <a href="https://github.com/refaustria/daisychess" target="_blank" rel="noopener noreferrer">daisychess</a> project.</li>
-          <li><b>Hall of Fame faces:</b> original offline vector illustrations in assets/legend-portraits.svg. The Hall does not use historical photographs or real-person photo assets.</li>
         </ul>
         <p class="about-note">The project-specific interface, game structure, stories and learning content were created for ROYAL CHESS. ChatGPT was used as an AI assistant for ideation, writing and technical development. Each third-party work or library remains subject to its own creator's and publisher's licence terms.</p>
       </section>
@@ -112,30 +106,6 @@ body.academy-active{overflow:hidden}
 </main>
 
 
-
-<!-- Arena of Legends: independent Hall of Champions -->
-<main id="championsHall" class="champions-hall" hidden aria-hidden="true">
-  <div class="champions-shell">
-    <header class="champions-topbar">
-      <button type="button" id="championsHome" class="champions-home" aria-label="بازگشت به خانه">⌂</button>
-      <div class="champions-brand"><span>♛</span><b>ROYAL CHESS</b></div>
-      <div class="champions-hall-stats"><span class="hall-stat"><b>🏆</b><strong>100</strong></span><span class="hall-stat"><b>🏅</b><strong>12</strong></span></div>
-      <button type="button" id="championsSettings" class="champions-settings" aria-label="تنظیمات">⚙</button>
-    </header>
-    <section class="champions-hero">
-      <div class="champions-title-crown">♛</div>
-      <h1>تالار مشاهیر</h1>
-      <div class="champions-ribbon">با بزرگان شطرنج جهان روبه‌رو شو</div>
-    </section>
-    <div class="champions-layout">
-      <section class="champions-arena" aria-label="انتخاب قهرمان">
-        <div id="championsGrid" class="champions-grid"></div>
-      </section>
-      <aside id="championDetail" class="champion-detail" aria-live="polite"></aside>
-    </div>
-
-  </div>
-</main>
 
 <!-- Integrated full-screen tactical academy -->
 <main id="academyScreen" class="academy-screen" hidden aria-hidden="true">
@@ -248,8 +218,6 @@ body.academy-active{overflow:hidden}
 <script src="./assets/royal-chess/classic-staunton.js"></script>
 <script src="./assets/royal-chess/piece-families.js"></script>
 <script src="./app.js"></script>
-<script src="./legend-personality.js"></script>
 <script src="./royal-enhancements.js"></script>
-<script src="./hall-of-champions.js"></script>
 </body>
 </html>
