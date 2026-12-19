@@ -26,8 +26,8 @@
     "chess.js": "0.10.3",
     "stockfish": "19.0.2",
     "stockfish18": "npm:stockfish@18.0.8",
-    "electron": "35.7.5",
-    "electron-builder": "26.0.12"
+    "electron": "45.8.2",
+    "electron-builder": "26.18.1"
   },
   "main": "desktop/main.cjs",
   "build": {
