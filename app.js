@@ -354,7 +354,7 @@
   }
   function requestEngineMove(){
     if(duelActive||!game||game.turn()===playerColor||game.game_over())return;
-    if(activeLegendProfile?.historicalMode&&typeof window.RoyalChessHistoricalOpponentMove==='function'){const historic=window.RoyalChessHistoricalOpponentMove(game.fen(),activeLegendProfile.id);if(historic){status('حرکت مستند تاریخی · '+activeLegendProfile.fa,true);engineDepth.textContent='حرکت از آرشیو تاریخی';playEngineMove(historic);return;}}
+    if(activeLegendProfile?.historicalMode&&typeof window.RoyalChessHistoricalOpponentMove==='function'){const historic=window.RoyalChessHistoricalOpponentMove(game.fen(),activeLegendProfile.id);if(historic){status((window.RoyalChessHistoricalLastEvidence==='exact'?'حرکت مستند تاریخی · ':'الگوبرداری از موقعیت مشابه · ')+activeLegendProfile.fa,true);engineDepth.textContent=window.RoyalChessHistoricalLastEvidence==='exact'?'حرکت از بازی ثبت‌شده':'حرکت مشابه تاریخی';playEngineMove(historic);return;}}
     if(engineJobKind!=='idle'){enginePending=true;status('در انتظار پایان فکر قبلی هوش مصنوعی…');return;}
     searchEpoch=gameEpoch;
     const chance=weakMoveChance();
