@@ -23,6 +23,8 @@ jobs:
         run: npm run test:historical-play
       - name: Verify visual and behavioral intelligence
         run: npm run test:visual-intelligence
+      - name: Verify Academy player/opponent move ownership
+        run: npm run test:academy-move-ownership
       - name: Verify desktop shell
         run: npm run test:desktop
       - name: Build offline application bundle
