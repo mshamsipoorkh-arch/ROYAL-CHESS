@@ -42,7 +42,17 @@ try {
   assert.equal(pkg.main, 'desktop/main.cjs');
   assert.ok(pkg.build.win.target.some(x => x.target === 'nsis'));
   assert.ok(pkg.build.win.target.some(x => x.target === 'portable'));
-  console.log('PASS: desktop local server, Stockfish WASM MIME, path traversal guard, renderer isolation and Windows installer targets.');
+  assert.equal(pkg.scripts['desktop:dev'], 'npm run build:web && electron .');
+  assert.equal(pkg.scripts['desktop:dist'], 'npm run build:web && electron-builder --win nsis portable --x64');
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const build = await readFile(new URL('../scripts/build-web.mjs', import.meta.url), 'utf8');
+  const windowsCss = await readFile(new URL('../desktop/windows.css', import.meta.url), 'utf8');
+  assert.ok(main.includes("index.html?platform=windows"), 'Windows launch selects the Windows-only presentation');
+  assert.ok(html.includes("get('platform')==='windows'") && html.includes('./desktop/windows.css'));
+  assert.ok(build.includes("desktop/windows.css"), 'Windows presentation stylesheet is copied into the offline web bundle');
+  assert.ok(windowsCss.includes('#openBluetoothDuel') && windowsCss.includes('#bluetoothModal'));
+  assert.ok(windowsCss.includes('کاملاً آفلاین'), 'Windows home screen identifies the offline edition');
+  console.log('PASS: desktop local server, Stockfish WASM MIME, path traversal guard, renderer isolation, offline Windows packaging targets and Windows-only premium UI.');
 } finally {
   if (server) await new Promise(resolve => server.close(resolve));
   await rm(root, { recursive: true, force: true });
