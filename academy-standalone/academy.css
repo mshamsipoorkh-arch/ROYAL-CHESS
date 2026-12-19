@@ -240,8 +240,8 @@ footer{color:#b89c8e;border-top-color:#e8d4b51a}
 .atlas-island:before{content:"";position:absolute;inset:14px 0 30px;border:2px solid #e5d19a99;border-radius:47% 53% 42% 58% / 51% 42% 58% 49%;background:linear-gradient(145deg,#e8d9a51c,#0d302b42);box-shadow:inset 0 0 24px #fff2,0 0 0 7px #d5bc7020,0 14px 28px #020e12aa;backdrop-filter:blur(1px);transform:rotate(-7deg);transition:transform .25s,filter .25s}
 .atlas-island:hover:before{transform:rotate(-3deg) scale(1.05);filter:brightness(1.15)}
 .atlas-arman{top:8%;left:5%}.atlas-azar{top:27%;left:35%}.atlas-radman{top:8%;right:4%}
-.atlas-burgundy:before{background:radial-gradient(ellipse at 50% 34%,#e0c49a 0 5%,#c18a78 6% 20%,#96515c 47%,#603443 72%,#3b2530 100%)}
-.atlas-ivory:before{background:radial-gradient(ellipse at 50% 34%,#f1e4be 0 5%,#b5ad8b 6% 20%,#858d73 47%,#566b5c 72%,#35483f 100%)}
+.atlas-burgundy:before{background:linear-gradient(145deg,#8c384c38,#3b192f62)}
+.atlas-ivory:before{background:linear-gradient(145deg,#d9d0ad30,#52685c62)}
 .atlas-island>*{position:relative;z-index:1}.atlas-island-number{font:700 10px Georgia;letter-spacing:.18em;color:#f2d995}
 .atlas-island-scene{position:relative;display:block;width:100%;height:112px}
 .atlas-island-scene b{position:absolute;left:50%;top:20px;transform:translateX(-50%);font-size:62px;color:#fff0c8;text-shadow:0 5px 12px #17261d}
