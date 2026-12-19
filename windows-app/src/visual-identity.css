@@ -77,3 +77,55 @@ button:disabled{opacity:.42;filter:saturate(.55);cursor:not-allowed;transform:no
 .academy-mentor:hover{transform:translateY(-4px);border-color:#ecd08b;box-shadow:0 20px 38px #0008,0 0 22px #80baff20}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:980px){.hall-court{grid-template-columns:1fr;max-width:760px;margin:auto}.throne-center{grid-row:1;min-height:230px}.throne-wing{grid-template-columns:repeat(5,minmax(0,1fr))}.throne{min-height:145px}.throne .portrait-mark{width:48px;height:48px;font-size:25px}.academy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* 0.2.2 — lapis palace refinement */
+:root{--bg:#040a18;--panel:#0a1730;--panel2:#11294e;--gold:#d8b875;--gold2:#f5e1ad;--muted:#aabbd2;--text:#f6f1e6}
+.app-shell{background:radial-gradient(ellipse at 56% 0%,#234f83 0%,#102b53 30%,#07162f 64%,#030815 100%)}
+.workspace{background-image:radial-gradient(ellipse at 85% 22%,#5d91c20b,transparent 35%),radial-gradient(ellipse at 12% 90%,#d9b66b08,transparent 34%)}
+.rail{backdrop-filter:blur(16px);border-left-color:#e4c77c66}
+.brand-mark{position:relative;overflow:hidden}.brand-mark:after{content:"";position:absolute;inset:4px;border:1px solid #f3dfa477;border-radius:9px;pointer-events:none}
+.topbar{backdrop-filter:blur(14px)}
+.hero{isolation:isolate;border-width:2px;background-image:url("./assets/lapis-royal-texture.svg"),radial-gradient(ellipse at 23% 48%,#315f94,#102b54 38%,#07162f 100%);background-size:cover;background-position:center}
+.hero:before{inset:14px;border:1px solid #efd99b66;box-shadow:inset 0 0 45px #9dcaff0b}
+.hero-copy{width:58%}.hero h1{font-size:clamp(42px,3.2vw,58px);line-height:1.48}
+.hero-art{filter:drop-shadow(0 18px 30px #0008)}
+.hero-crown{font-size:clamp(160px,14vw,220px)}
+.primary-btn{position:relative;overflow:hidden}.primary-btn:before{content:"";position:absolute;top:-50%;bottom:-50%;left:-55%;width:30%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#fff8,transparent);transition:left .45s}
+.primary-btn:hover:before{left:130%}
+.quiet-btn,.tool-btn,.rail-btn{transition:all .2s ease}
+.feature-card{position:relative;isolation:isolate;overflow:hidden;border-radius:2px;min-height:202px;padding:24px 25px}
+.feature-card:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,transparent 35%,#9dcaff0b 100%);opacity:.7}
+.feature-card:after{width:118px;height:118px;left:-42px;bottom:-48px}
+.feature-number{color:#c4d2e7}
+.page-heading{padding-bottom:18px;border-bottom:1px solid #d5b87535;margin-bottom:24px}
+.page-heading h1{font-size:34px;letter-spacing:.3px}
+.hall-scene{background-image:url("./assets/lapis-royal-texture.svg"),radial-gradient(ellipse at 50% 10%,#3b6b9b,#16345d 30%,#07152d 75%);background-size:cover;background-position:center;min-height:700px}
+.hall-scene:before{inset:13px;border:2px solid #e1c47b66;box-shadow:inset 0 0 65px #02081799}
+.hall-ceiling{height:92px;background:linear-gradient(180deg,#030918,#15345c 75%,transparent);position:relative}
+.hall-ceiling:before,.hall-ceiling:after{content:"";position:absolute;bottom:0;width:24%;height:1px;background:linear-gradient(90deg,transparent,#f1d99a,transparent)}
+.hall-ceiling:before{left:7%}.hall-ceiling:after{right:7%}
+.hall-title{position:relative;padding:15px 0 18px}.hall-title:after{content:"";display:block;width:220px;height:1px;margin:17px auto 0;background:linear-gradient(90deg,transparent,#e6c77e,transparent)}
+.hall-court{min-height:420px;grid-template-columns:minmax(0,1fr) 260px minmax(0,1fr);gap:26px}
+.throne-wing{gap:17px;align-content:end}
+.throne{min-height:188px;padding:18px 10px 15px;background:linear-gradient(180deg,#315d8b 0%,#1a3b66 38%,#0b1c39 100%);border:1px solid #e4c77c;box-shadow:0 18px 34px #000b,inset 0 0 22px #9dcaff12,0 0 0 3px #8a6c3b55;clip-path:none;border-radius:7px 7px 2px 2px}
+.throne:after{content:"";position:absolute;top:0;left:8%;right:8%;height:9px;background:linear-gradient(90deg,#806039,#f4d99b,#806039);box-shadow:0 2px 12px #0008}
+.throne:before{inset:8px;border:1px solid #f0d99a55}
+.seat-rank{display:block;color:#d9c38f;font:8px Georgia,serif;letter-spacing:1.5px;margin:1px 0 7px}
+.throne .portrait-mark{width:70px;height:70px;border-radius:5px;border:2px solid #e9cd83;background:linear-gradient(145deg,#527aa5,#102746);box-shadow:0 8px 18px #0009,0 0 0 4px #d6b66c20}
+.throne strong{font-size:12px;color:#ffebbf}
+.throne small{color:#c2d2e7}
+.throne-center{min-height:340px;border-width:2px;background:linear-gradient(180deg,#3b6b9a,#193b66 55%,#091a35);box-shadow:0 0 0 5px #d8b87522,0 0 65px #83b9f044,0 22px 48px #000b}
+.center-insignia{position:absolute;top:18px;color:#f1d99b;font:9px Georgia,serif;letter-spacing:2px}
+.robot-aura{position:absolute;top:48px;width:175px;height:175px;border-radius:50%;background:radial-gradient(circle,#9ed4ff2c,transparent 68%);box-shadow:0 0 55px #86caff30}
+.angry-robot{position:relative;font-size:clamp(90px,7vw,122px);filter:drop-shadow(0 9px 10px #000a) drop-shadow(0 0 18px #8ec7ff88)}
+.hall-caption{font-size:11px;color:#d1d9e5}
+.hall-floor{height:52px;background:repeating-conic-gradient(from 45deg,#c1a06a 0 25%,#263e60 0 50%) 50%/52px 52px}
+.academy-grid{gap:20px}
+.academy-mentor{min-height:205px;border-radius:3px;padding:25px 26px;background-image:linear-gradient(145deg,#1d416c,#0a1934 78%);border-color:#d6b87577;box-shadow:0 16px 36px #0006,inset 0 1px #fff1}
+.academy-mentor:before{content:"";position:absolute;inset:8px;border:1px solid #d9bd7a2c;pointer-events:none}
+.academy-mentor h3{font-size:24px}.academy-mentor p{font-size:12px;line-height:2.05}
+.mentor-mark{font-size:52px;color:#f0d18a55}
+.side-card,.empty-stage{border-radius:3px}
+@media(max-width:1250px){.hall-court{grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:12px}.throne-wing{gap:9px}.throne{min-height:174px}.throne .portrait-mark{width:58px;height:58px}.hall-scene{padding-left:22px;padding-right:22px}}
+@media(max-width:980px){.hall-court{grid-template-columns:1fr}.throne-center{grid-row:1}.throne-wing{grid-template-columns:repeat(5,minmax(0,1fr))}}
