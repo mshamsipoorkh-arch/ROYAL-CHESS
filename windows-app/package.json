@@ -1,0 +1,35 @@
+{
+  "name": "shatranj-mashahir",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shatranj-e Mashahir — an offline Windows chess club and historical chess experience",
+  "main": "main/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "test": "node --check main/main.cjs && node --check main/preload.cjs && node --check src/app.js"
+  },
+  "devDependencies": {
+    "electron": "35.7.5",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "ir.shatranj.mashahir",
+    "productName": "شطرنج مشاهیر",
+    "asar": true,
+    "directories": { "output": "release" },
+    "files": ["main/**/*", "src/**/*", "package.json"],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
