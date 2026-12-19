@@ -72,6 +72,13 @@
           "Stockfish-19-Corresponding-Source.zip",
           "chess.js-LICENSE.txt"
         ]
+      },
+      {
+        "from": ".",
+        "to": "licenses",
+        "filter": [
+          "THIRD_PARTY_NOTICES.md"
+        ]
       }
     ]
   }
