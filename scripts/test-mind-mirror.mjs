@@ -57,6 +57,7 @@ api.completeEvaluation({moveId:1,lossCp:25,depth:9,bestMove:'e2e4'});
 saved=JSON.parse(memory.get('royal.mindmirror.v1'));
 assert.ok(saved.current.moves[0].accuracy>=0&&saved.current.moves[0].accuracy<=100,'engine analysis produces a bounded accuracy score');
 assert.equal(saved.current.moves[0].provisional,false,'analyzed move is no longer provisional');
+assert.ok(saved.current.moves[0].cumulativeMetrics&&Number.isFinite(saved.current.moves[0].cumulativeAccuracy),'cumulative scores are stored with the move');
 api.undoLastPlayerMove();
 saved=JSON.parse(memory.get('royal.mindmirror.v1'));
 assert.equal(saved.current.moves.length,0,'undo removes the corresponding player move');
