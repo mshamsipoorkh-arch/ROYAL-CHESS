@@ -20,7 +20,7 @@
   function savePrefs(){try{localStorage.setItem('royal.intelligence.preferences',JSON.stringify(prefs))}catch(_){}}
   function readStore(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return {current:x.current||null,records:Array.isArray(x.records)?x.records:[]}}catch(_){return {current:null,records:[]}}}
   let store=readStore();
-  if(store.current){session=store.current;pending=null;}
+  if(store.current){session=store.current;const last=session.moves?.[session.moves.length-1];if(last&&last.provisional)pending={gameId:session.id,moveId:last.id,beforeFen:last.beforeFen,afterFen:last.afterFen,uci:last.uci};}
   function persist(){try{store.current=session;localStorage.setItem(KEY,JSON.stringify(store));}catch(e){console.warn('MIND MIRROR local save failed',e);}}
   function clamp(n){return Math.max(0,Math.min(100,Math.round(n)));}
   function material(fen){const board=(String(fen||'').split(' ')[0]||'').split('/'),v={p:1,n:3,b:3,r:5,q:9,k:0};let score=0;for(const row of board)for(const ch of row)if(/[pnbrqk]/i.test(ch)){const n=v[ch.toLowerCase()]||0;score+=ch===ch.toUpperCase()?n:-n;}return score;}
@@ -148,6 +148,8 @@
     panel.querySelector('#rcMmProgress').textContent=moves.length?'آخرین حرکت '+(moves[moves.length-1].provisional?'در انتظار تحلیل موتور':'تحلیل شد'):'پس از نخستین حرکت تو آغاز می‌شود.';
   }
   function mount(){
+    const menu=document.querySelector('.royal-main-menu');
+    if(menu&&!document.getElementById('openMindMirror')){const b=document.createElement('button');b.type='button';b.id='openMindMirror';b.className='home-card royal-action';b.innerHTML='<span class="home-card-icon">◈</span><span class="home-card-copy"><b>سطح و هوش شطرنجی من</b><small>گزارش ده شاخص · تحلیل حرکت‌به‌حرکت</small></span><span class="home-card-arrow">‹</span>';b.addEventListener('click',openDashboard);const history=menu.querySelector('#openHistory');menu.insertBefore(b,history||null);}
     if(!panel||!panel.isConnected){
       const arena=document.getElementById('arena'),turn=arena&&arena.querySelector('.turn-row');if(!arena||!turn)return;
       panel=document.createElement('section');panel.className='rc-intel-panel';panel.setAttribute('aria-label','هوش رفتاری و MIND MIRROR');
@@ -161,8 +163,6 @@
       panel.querySelector('#rcIntelMotion').addEventListener('change',e=>{prefs.animations=e.target.checked;savePrefs();announce(prefs.animations?'جلوه‌های حرکتی روشن شد.':'جلوه‌های حرکتی خاموش شد.');});
       panel.querySelector('#rcMmOpen').addEventListener('click',openDashboard);
     }
-    const menu=document.querySelector('.royal-main-menu');
-    if(menu&&!document.getElementById('openMindMirror')){const b=document.createElement('button');b.type='button';b.id='openMindMirror';b.className='home-card royal-action';b.innerHTML='<span class="home-card-icon">◈</span><span class="home-card-copy"><b>سطح و هوش شطرنجی من</b><small>گزارش ده شاخص · تحلیل حرکت‌به‌حرکت</small></span><span class="home-card-arrow">‹</span>';b.addEventListener('click',openDashboard);const history=menu.querySelector('#openHistory');menu.insertBefore(b,history||null);}
     renderPanel();
   }
   function selectMove(candidates,game){
