@@ -120,6 +120,13 @@ jobs:
         run: node scripts/install-android-bluetooth.mjs
       - name: Sync Android assets
         run: npx cap sync android
+      - name: Verify generated Android tablet and orientation settings
+        run: |
+          grep -q 'android:largeScreens="true"' android/app/src/main/AndroidManifest.xml
+          grep -q 'android:xlargeScreens="true"' android/app/src/main/AndroidManifest.xml
+          grep -q 'SCREEN_ORIENTATION_FULL_SENSOR' android/app/src/main/java/com/royalchess/app/MainActivity.java
+          ! grep -q 'android:largeScreens="false"' android/app/src/main/AndroidManifest.xml
+          ! grep -q 'SCREEN_ORIENTATION_PORTRAIT' android/app/src/main/java/com/royalchess/app/MainActivity.java
 
       - name: Set up Python for approved mentor launcher icon
         uses: actions/setup-python@v5
