@@ -21,7 +21,7 @@
   function weakMoveChance(){return skill>=41?0:Math.max(.04,.88-((skill-1)/39)*.84);}
   function engineThinkTime(){return Math.round(220+skill*14);}
   function applyEngineDifficulty(){
-    if(!engine||configuredEngineSkill===skill)return;
+    if(!engine||configuredEngineSkill===skill||engineJobKind==='mindmirror')return;
     engine.postMessage('setoption name Skill Level value '+engineSkill());
     engine.postMessage('setoption name UCI_LimitStrength value '+(skill>=41?'true':'false'));
     if(skill>=41)engine.postMessage('setoption name UCI_Elo value '+engineElo());
