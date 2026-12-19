@@ -9,7 +9,7 @@
     "prestart": "npm run build:renderer",
     "start": "electron .",
     "pretest": "npm run build:renderer",
-    "test": "node --test tests/chess-rules.test.cjs",
+    "test": "node --check main/main.cjs && node --check main/preload.cjs && node --test tests/chess-rules.test.cjs",
     "pre-dist:win": "npm run build:renderer",
     "dist:win": "electron-builder --win"
   },
