@@ -49,6 +49,9 @@ try {
   assert.notEqual(pkg.build.nsis.artifactName, pkg.build.portable.artifactName, 'installer and portable artifacts must not overwrite each other');
   assert.equal(pkg.scripts['desktop:dev'], 'npm run build:web && electron .');
   assert.equal(pkg.scripts['desktop:dist'], 'npm run build:web && python scripts/build-mentor-app-icons.py && electron-builder --win --x64 --publish never');
+  const workflow = await readFile(new URL('../.github/workflows/windows-portable.yml', import.meta.url), 'utf8');
+  assert.ok(workflow.includes('dist/*-setup-x64.exe') && workflow.includes('dist/*-portable-x64.exe'), 'only the installer and portable executable are uploaded, not the temporary uninstaller helper');
+  assert.ok(!workflow.includes('path: dist/*.exe'), 'Windows artifact upload must exclude temporary executable helpers');
   assert.ok(pkg.devDependencies.electron && pkg.devDependencies['electron-builder'], 'desktop runtime and packager must be installed as pinned development dependencies');
   console.log('PASS: desktop local server, Stockfish WASM MIME, path traversal guard, renderer isolation and Windows installer targets.');
 } finally {
