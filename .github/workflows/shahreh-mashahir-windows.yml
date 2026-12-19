@@ -185,6 +185,43 @@ jobs:
           '@ | Set-Content -Encoding UTF8 (Join-Path (Split-Path $dir -Parent) 'PGN-SOURCES.txt')
           node scripts/build-master-repertoires.cjs
           Remove-Item $dir -Recurse -Force
+      - name: Build offline academy puzzles and install licensed SVG piece sets
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          choco install zstandard -y --no-progress
+          $archive = Join-Path $env:RUNNER_TEMP 'lichess-puzzles.csv.zst'
+          $csv = Join-Path $env:RUNNER_TEMP 'lichess-puzzles.csv'
+          Invoke-WebRequest -Uri 'https://database.lichess.org/lichess_db_puzzle.csv.zst' -OutFile $archive
+          zstd -d --force $archive -o $csv
+          node scripts/build-academy-puzzles.cjs $csv src/assets/academy/puzzles.json
+          Remove-Item $archive,$csv -Force
+          $packDir = Join-Path $env:RUNNER_TEMP 'chesshere-pack'
+          New-Item -ItemType Directory -Force -Path $packDir | Out-Null
+          npm pack @chesshere/chessboard --pack-destination $packDir
+          $tar = Get-ChildItem $packDir -Filter '*.tgz' | Select-Object -First 1
+          if (-not $tar) { throw 'Licensed chess piece package archive missing' }
+          $extract = Join-Path $env:RUNNER_TEMP 'chesshere-extract'
+          New-Item -ItemType Directory -Force -Path $extract | Out-Null
+          tar -xzf $tar.FullName -C $extract
+          $package = Join-Path $extract 'package'
+          $pieceRoot = Join-Path $package 'dist/pieces'
+          if (-not (Test-Path $pieceRoot)) { $pieceRoot = Join-Path $package 'pieces' }
+          $target = Join-Path (Get-Location) 'src/assets/pieces'
+          New-Item -ItemType Directory -Force -Path $target | Out-Null
+          $sets = @('cburnett','celtic','chessnut','fantasy','firi','flat-cc0','font-awesome','kiwen-suwi','livius','material-design','rhosgfx','spatial')
+          foreach ($set in $sets) {
+            $source = Join-Path $pieceRoot $set
+            if (-not (Test-Path $source)) { throw "SVG piece set missing: $set" }
+            $files = Get-ChildItem $source -Filter '*.svg'
+            if ($files.Count -ne 12) { throw "Expected 12 SVG pieces in $set, got $($files.Count)" }
+            Copy-Item $source (Join-Path $target $set) -Recurse -Force
+          }
+          $notices = Join-Path $package 'pieces/THIRD_PARTY_NOTICES.txt'
+          if (-not (Test-Path $notices)) { $notices = Join-Path $package 'dist/pieces/THIRD_PARTY_NOTICES.txt' }
+          if (Test-Path $notices) { Copy-Item $notices 'licenses/CHESS-PIECE-ATTRIBUTION.txt' -Force }
+          $licenses = Join-Path $package 'pieces/LICENSES'
+          if (Test-Path $licenses) { Copy-Item $licenses 'licenses/CHESS-PIECE-LICENSES' -Recurse -Force }
       - name: Verify source and chess rules
         run: npm test
       - name: Build Windows installer and portable
