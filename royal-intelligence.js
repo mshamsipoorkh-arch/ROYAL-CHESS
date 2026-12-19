@@ -86,7 +86,7 @@
       if(move.gameOver)finishGame(move.outcome||'draw',move.pgn||'');
       return;
     }
-    if(move.actor!=='player'||(session&&move.color!==session.playerColor))return;
+    if(move.actor!=='player'||(session&&session.mode==='bluetooth')||(session&&move.color!==session.playerColor))return;
     if(!session)beginGame(move.color,'ai');
     if(session.playerColor!==move.color)return;
     const elapsedMs=Math.max(0,Math.min(3600000,Date.now()-turnStartedAt));
@@ -117,6 +117,11 @@
     entry.depth=Number(result.depth)||null;entry.bestMove=String(result.bestMove||'');entry.lossCp=Number.isFinite(result.lossCp)?Math.max(0,result.lossCp):null;
     entry.accuracy=scoreLoss(entry.lossCp);entry.provisional=entry.accuracy===null;entry.metrics=calcMetrics(entry);
     entry.analysisAt=new Date().toISOString();persist();renderPanel();renderDashboard();
+  }
+  function undoLastPlayerMove(){
+    if(!session||!session.moves?.length)return;
+    if(session.finishedAt){store.records=store.records.filter(x=>x.id!==session.id);session.finishedAt=null;session.status='in-progress';delete session.outcome;}
+    const removed=session.moves.pop();if(pending&&pending.moveId===removed.id)pending=null;persist();renderPanel();renderDashboard();
   }
   function finishGame(outcome='draw',pgn=''){
     if(!session||session.finishedAt)return;
@@ -188,5 +193,5 @@
   const observer=new MutationObserver(()=>{if(!panel||!panel.isConnected)mount();});
   function start(){const color=localStorage.getItem('royal.color')==='b'?'b':'w';if(session?.moves?.length&&!localStorage.getItem('royal.pgn')){session.status='interrupted';session.finishedAt=new Date().toISOString();store.records.unshift(session);store.records=store.records.slice(0,100);session=null;pending=null;persist();}resume(color);mount();const arena=document.getElementById('arena');if(arena)observer.observe(arena,{childList:true,subtree:true});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-  window.RoyalChessIntelligence={onMove,onNewGame,resume,selectMove,getPreferences,hasPendingEvaluation,takePendingEvaluation,completeEvaluation,finishGame,openDashboard};
+  window.RoyalChessIntelligence={onMove,onNewGame,resume,selectMove,getPreferences,hasPendingEvaluation,takePendingEvaluation,completeEvaluation,finishGame,undoLastPlayerMove,openDashboard};
 })();
