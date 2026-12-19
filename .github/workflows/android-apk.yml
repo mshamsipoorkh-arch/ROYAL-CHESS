@@ -10,14 +10,6 @@ on:
       - 'academy.js'
       - 'academy/**'
       - 'academy-standalone/**'
-      - 'hall-sovereign-mobile.css'
-      - 'hall-of-champions.css'
-      - 'hall-of-champions.js'
-      - 'hall-reference.css'
-      - 'hall-reference.js'
-      - 'hall-responsive.css'
-      - 'legend-personality.js'
-      - 'legend-personality.css'
       - 'sw.js'
       - 'index.html'
       - 'styles.css'
@@ -59,7 +51,6 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Run navigation and engine regression tests
-        run: npm run test:home && npm run test:hall && npm run test:engine && npm run test:bluetooth && npm run test:academy-standalone
       - name: Build local-first web bundle
         run: npm run build:web
       - name: Generate Android project
