@@ -17,7 +17,7 @@ assert.ok(!engine.includes('beginMoveAnalysis('), 'engine replies must never ent
 
 
 const puzzleTap=puzzleSource.slice(puzzleSource.indexOf('function tap('),puzzleSource.indexOf('function feedback('));
-assert.ok(puzzleTap.includes("recordAttemptEvent('correct_move'"), 'only the player's correct puzzle move should be recorded as a solved move');
+assert.ok(puzzleTap.includes("recordAttemptEvent('correct_move'"), "only the player’s correct puzzle move should be recorded as a solved move");
 const puzzleReply=puzzleTap.slice(puzzleTap.indexOf('const reply='));
 assert.ok(puzzleReply.includes('applyUci(reply)'), 'the opponent solution reply is still applied to the board');
 assert.ok(!puzzleReply.includes("recordAttemptEvent('correct_move'"), 'opponent puzzle replies must never be recorded as player success');
