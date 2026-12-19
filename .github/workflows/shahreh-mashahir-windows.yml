@@ -219,9 +219,14 @@ jobs:
           }
           $notices = Join-Path $package 'pieces/THIRD_PARTY_NOTICES.txt'
           if (-not (Test-Path $notices)) { $notices = Join-Path $package 'dist/pieces/THIRD_PARTY_NOTICES.txt' }
-          if (Test-Path $notices) { Copy-Item $notices 'licenses/CHESS-PIECE-ATTRIBUTION.txt' -Force }
+          if (-not (Test-Path $notices)) { throw 'SVG piece attribution notices missing from package' }
+          Copy-Item $notices 'licenses/CHESS-PIECE-ATTRIBUTION.txt' -Force
           $licenses = Join-Path $package 'pieces/LICENSES'
-          if (Test-Path $licenses) { Copy-Item $licenses 'licenses/CHESS-PIECE-LICENSES' -Recurse -Force }
+          if (-not (Test-Path $licenses)) { $licenses = Join-Path $package 'dist/pieces/LICENSES' }
+          if (-not (Test-Path $licenses)) { throw 'SVG piece license texts missing from package' }
+          Copy-Item $licenses 'licenses/CHESS-PIECE-LICENSES' -Recurse -Force
+          $packageInfo = Get-Content (Join-Path $package 'package.json') -Raw | ConvertFrom-Json
+          ('@chesshere/chessboard version ' + $packageInfo.version) | Set-Content -Encoding UTF8 'licenses/CHESS-PIECE-PACKAGE-VERSION.txt'
       - name: Verify source and chess rules
         run: npm test
       - name: Build Windows installer and portable
