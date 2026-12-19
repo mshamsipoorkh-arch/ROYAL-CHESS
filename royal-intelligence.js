@@ -41,13 +41,13 @@
     try{if(typeof window.Chess!=='function')return false;const probe=new window.Chess();return probe.load(fen)&&probe.in_check();}catch(_){return false;}
   }
   function feedbackFor(move){
-    const delta=material(move.afterFen)-material(move.beforeFen);
+    const delta=material(move.afterFen)-material(move.beforeFen);\n    const ownDelta=move.color==='b'?-delta:delta;
     if(move.san&&move.san.includes('#'))return 'مات! پایان درخشانی بود؛ الگوی حمله‌ات را در تاریخچه نگه دار.';
     if(move.san&&move.san.includes('+'))return 'کیش دادی؛ حالا بررسی کن آیا پس از پاسخ شاه، تهدید دیگری هم باقی می‌ماند.';
     if(move.promotion)return 'ترفیع پیاده انجام شد؛ از برتری مهره‌ای تازه‌ات برای ساختن تهدید استفاده کن.';
     if(move.capture){
       if(delta>0)return 'گرفتن موفقی بود؛ پس از هر تعویض، امنیت شاه و مهره‌های置مانده را دوباره بررسی کن.';
-      if(delta<0)return 'این تعویض ممکن است از نظر ارزش مهره‌ها به زیانت باشد؛ امکان پس‌گرفتن را بررسی کن.';
+      if(ownDelta<0)return 'این تعویض ممکن است از نظر ارزش مهره‌ها به زیانت باشد؛ امکان پس‌گرفتن را بررسی کن.';
       return 'تعویض انجام شد؛ ببین کدام مهرهٔ تو پس از این مبادله فعال‌تر می‌شود.';
     }
     const target=(move.to||'')[0],rank=Number((move.to||'')[1]);
