@@ -25,12 +25,28 @@
     "appId": "ir.shatranj.mashahir",
     "productName": "شطرنج مشاهیر",
     "asar": true,
-    "directories": { "output": "release" },
-    "files": ["main/**/*", "src/**/*", "package.json"],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main/**/*",
+      "src/**/*",
+      "package.json"
+    ],
     "win": {
       "target": [
-        { "target": "nsis", "arch": ["x64"] },
-        { "target": "portable", "arch": ["x64"] }
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
       ]
     },
     "nsis": {
@@ -38,6 +54,24 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
-    }
+    },
+    "extraResources": [
+      {
+        "from": "engine",
+        "to": "engine",
+        "filter": [
+          "stockfish.exe"
+        ]
+      },
+      {
+        "from": "licenses",
+        "to": "licenses",
+        "filter": [
+          "Stockfish-Copying.txt",
+          "Stockfish-AUTHORS",
+          "Stockfish-19-Corresponding-Source.zip"
+        ]
+      }
+    ]
   }
 }
