@@ -186,7 +186,7 @@
   function resume(color='w'){if(!session||session.status!=='in-progress')beginGame(color,'ai');else{session.playerColor=color;turnStartedAt=Date.now();persist();}mount();}
   function getPreferences(){return {...prefs};}
   const observer=new MutationObserver(()=>{if(!panel||!panel.isConnected)mount();});
-  function start(){mount();const arena=document.getElementById('arena');if(arena)observer.observe(arena,{childList:true,subtree:true});}
+  function start(){const color=localStorage.getItem('royal.color')==='b'?'b':'w';if(session?.moves?.length&&!localStorage.getItem('royal.pgn')){session.status='interrupted';session.finishedAt=new Date().toISOString();store.records.unshift(session);store.records=store.records.slice(0,100);session=null;pending=null;persist();}resume(color);mount();const arena=document.getElementById('arena');if(arena)observer.observe(arena,{childList:true,subtree:true});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
   window.RoyalChessIntelligence={onMove,onNewGame,resume,selectMove,getPreferences,hasPendingEvaluation,takePendingEvaluation,completeEvaluation,finishGame,openDashboard};
 })();
