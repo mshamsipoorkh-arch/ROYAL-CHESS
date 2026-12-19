@@ -103,7 +103,7 @@
             const lossCp=Number.isFinite(mindMirrorCurrent.beforeScore)&&Number.isFinite(afterScore)?Math.max(0,Math.round((mindMirrorCurrent.beforeScore+afterScore)*100)):null;
             const result={moveId:mindMirrorCurrent.task.moveId,lossCp,depth:mindMirrorCurrent.depth,bestMove:mindMirrorCurrent.bestMove};
             if(mindMirrorTimer){clearTimeout(mindMirrorTimer);mindMirrorTimer=null;}
-            const mode=mindMirrorCurrent.task.mode;window.RoyalChessIntelligence?.completeEvaluation(result);mindMirrorCurrent=null;engineThinking=false;engineJobKind='idle';configuredEngineSkill=null;applyEngineDifficulty();if(mode==='bluetooth'){if(window.RoyalChessIntelligence?.hasPendingEvaluation?.())startMindMirrorEvaluation();}else requestEngineMove();return;
+            const mode=mindMirrorCurrent.task.mode;window.RoyalChessIntelligence?.completeEvaluation(result);mindMirrorCurrent=null;engineThinking=false;engineJobKind='idle';configuredEngineSkill=null;applyEngineDifficulty();if(window.RoyalChessIntelligence?.hasPendingEvaluation?.()&&(mode==='bluetooth'||game?.game_over()))startMindMirrorEvaluation();else if(mode!=='bluetooth')requestEngineMove();return;
           }
           if(completedJob!=='move'||searchEpoch!==gameEpoch)return;
           playEngineMove(uci);
@@ -394,7 +394,7 @@
     engine.postMessage('setoption name UCI_LimitStrength value false');engine.postMessage('setoption name Skill Level value 20');engine.postMessage('setoption name MultiPV value 1');
     engine.postMessage('position fen '+task.beforeFen);engine.postMessage('go depth 9');
     if(mindMirrorTimer)clearTimeout(mindMirrorTimer);
-    mindMirrorTimer=window.setTimeout(()=>{if(engineJobKind!=='mindmirror'||!mindMirrorCurrent)return;engine.postMessage('stop');engineJobKind='idle';engineThinking=false;const mode=mindMirrorCurrent.task.mode;window.RoyalChessIntelligence?.completeEvaluation({moveId:mindMirrorCurrent.task.moveId,lossCp:null,depth:mindMirrorCurrent.depth,bestMove:mindMirrorCurrent.bestMove});mindMirrorCurrent=null;mindMirrorTimer=null;configuredEngineSkill=null;applyEngineDifficulty();if(mode==='bluetooth'){if(window.RoyalChessIntelligence?.hasPendingEvaluation?.())startMindMirrorEvaluation();}else requestEngineMove();},18000);
+    mindMirrorTimer=window.setTimeout(()=>{if(engineJobKind!=='mindmirror'||!mindMirrorCurrent)return;engine.postMessage('stop');engineJobKind='idle';engineThinking=false;const mode=mindMirrorCurrent.task.mode;window.RoyalChessIntelligence?.completeEvaluation({moveId:mindMirrorCurrent.task.moveId,lossCp:null,depth:mindMirrorCurrent.depth,bestMove:mindMirrorCurrent.bestMove});mindMirrorCurrent=null;mindMirrorTimer=null;configuredEngineSkill=null;applyEngineDifficulty();if(window.RoyalChessIntelligence?.hasPendingEvaluation?.()&&(mode==='bluetooth'||game?.game_over()))startMindMirrorEvaluation();else if(mode!=='bluetooth')requestEngineMove();},18000);
     return true;
   }
   function requestEngineMove(){
