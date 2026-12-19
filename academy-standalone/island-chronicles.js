@@ -240,7 +240,7 @@ function onHumanMoveDialogue(move){
  const mood=event==='check'?'surprised':event?'focused':elapsed<2600?'quick':(count%6===0?'milestone':(count%4===0?'focused':'thinking'));
  mentorLastSpokeAt=count;
  const opening=event==='check'?'کیش دادی؛ حرکتت را با خط اصلی و پاسخ‌های اجباری می‌سنجم.':event==='capture'?'مهره‌ای گرفتی؛ حالا ارزش این تعویض را با ادامهٔ دقیق مقایسه می‌کنم.':event==='promotion'?'پیاده را به آخر رساندی؛ انتخابت را از نظر تحلیل بررسی می‌کنم.':event==='castle'?'قلعه رفتی؛ اثر این تصمیم را روی امنیت شاه و هماهنگی رخ‌ها می‌سنجم.':'حرکتت ثبت شد؛ قبل از پاسخ حریف، کیفیتش را با خط پیشنهادی مقایسه می‌کنم.';
- storyCoachReact(mood,opening);
+ storyCoachReact(mood,opening,event);
  return event;
 }
 function scoreFromInfo(line){
@@ -432,13 +432,22 @@ function academyEdgeBack(){
  return false;
 }
 window.RoyalAcademyHandleBack=academyEdgeBack;
-document.addEventListener('touchstart',e=>{if(!e.touches||e.touches.length!==1)return;const t=e.touches[0];edgeTouch={x:t.clientX,y:t.clientY,w:window.innerWidth}}, {passive:true});
+// Capacitor MainActivity calls this exact bridge name for Android system/edge-back gestures.
+window.RoyalChessHandleBack=academyEdgeBack;
+let edgeBackConsumed=false;
+document.addEventListener('touchstart',e=>{edgeBackConsumed=false;if(!e.touches||e.touches.length!==1)return;const t=e.touches[0];edgeTouch={x:t.clientX,y:t.clientY,w:window.innerWidth,active:t.clientX<44||t.clientX>window.innerWidth-44}}, {passive:true});
+document.addEventListener('touchmove',e=>{
+ if(!edgeTouch||!edgeTouch.active||!e.touches||e.touches.length!==1)return;
+ const t=e.touches[0],dx=t.clientX-edgeTouch.x,dy=t.clientY-edgeTouch.y;
+ if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.25){edgeTouch.claimed=true;if(e.cancelable)e.preventDefault()}
+},{passive:false});
 document.addEventListener('touchend',e=>{
  if(!edgeTouch||!e.changedTouches||!e.changedTouches.length)return;
  const t=e.changedTouches[0],dx=t.clientX-edgeTouch.x,dy=t.clientY-edgeTouch.y;
- const fromLeft=edgeTouch.x<42&&dx>76,fromRight=edgeTouch.x>edgeTouch.w-42&&dx< -76;
- edgeTouch=null;if((!fromLeft&&!fromRight)||Math.abs(dy)>70)return;
- academyEdgeBack();
+ const fromLeft=edgeTouch.x<44&&dx>72,fromRight=edgeTouch.x>edgeTouch.w-44&&dx< -72;
+ const claimed=edgeTouch.claimed;edgeTouch=null;
+ if(edgeBackConsumed||(!fromLeft&&!fromRight)||Math.abs(dy)>75)return;
+ edgeBackConsumed=true;academyEdgeBack();
 },{passive:true});
 document.addEventListener('touchcancel',()=>{edgeTouch=null},{passive:true});
 window.addEventListener('popstate',academyEdgeBack);

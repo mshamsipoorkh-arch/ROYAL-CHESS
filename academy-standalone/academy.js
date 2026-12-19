@@ -180,7 +180,7 @@ function tap(sq){
  if(expectedIndex>=puzzles[index].solution.length){finish();return}
  feedback('خوب دیدی. حریف پاسخ داد: '+replyMove.san+'؛ حالا ادامه را محاسبه کن.','');$('mentorSpeech').textContent=mentorLine('correct');paintMentorMood('correct');
 }
-function feedback(msg,type){$('feedback').className='feedback '+(type||'');$('feedback').textContent=msg;const mentorKind=type==='good'?'correct':type==='bad'?'wrong':'correct';$('mentorSpeech').textContent=mentorLine(mentorKind);const mood=type==='bad'?(mistakes>1?'reflective':'surprised'):MENTOR_MOODS[mentorKind];paintMentorMood(mentorKind,mood);if(type==='bad'&&window.ROYAL_MENTOR_REACTION)window.ROYAL_MENTOR_REACTION(activeMentor,'wrong',$('mentorSpeech').textContent,mood)}
+function feedback(msg,type){$('feedback').className='feedback '+(type||'');$('feedback').textContent=msg;const mentorKind=type==='good'?'correct':type==='bad'?'wrong':'correct';$('mentorSpeech').textContent=mentorLine(mentorKind);const mood=type==='bad'?(mistakes>1?'reflective':'surprised'):MENTOR_MOODS[mentorKind];paintMentorMood(mentorKind,mood);if(window.ROYAL_MENTOR_REACTION&&type!=='good'){const reactionKind=type==='bad'?'wrong':'correct';window.ROYAL_MENTOR_REACTION(activeMentor,reactionKind,$('mentorSpeech').textContent,mood)}}
 function finish(){
  const clean=mistakes===0&&hintStage===0&&!showingSolution;recordAttemptEvent('completed',{clean,solutionPlies:puzzles[index].solution.length});if(pack?.id==='arman-story'&&window.ROYAL_ACADEMY_STORY_COMPLETE)window.ROYAL_ACADEMY_STORY_COMPLETE();
  solved.add(puzzles[index].id);if(clean)cleanSolved.add(puzzles[index].id);save();$('lessonProgress').textContent=puzzles.filter(x=>solved.has(x.id)).length+' / '+puzzles.length;
@@ -191,7 +191,7 @@ function finish(){
 }
 function hint(){
  const line=puzzles[index].solution;if(expectedIndex>=line.length)return;
- hintStage=Math.min(2,hintStage+1);recordAttemptEvent('hint_used',{stage:hintStage});$('mentorSpeech').textContent=mentorLine('hint');paintMentorMood('hint');const current=line[expectedIndex],from=current.slice(0,2),to=current.slice(2,4);
+ hintStage=Math.min(2,hintStage+1);recordAttemptEvent('hint_used',{stage:hintStage});$('mentorSpeech').textContent=mentorLine('hint');paintMentorMood('hint');if(window.ROYAL_MENTOR_REACTION)window.ROYAL_MENTOR_REACTION(activeMentor,'hint',$('mentorSpeech').textContent,'thinking');const current=line[expectedIndex],from=current.slice(0,2),to=current.slice(2,4);
  $('hintBox').hidden=false;$('hintBox').textContent=hintStage===1?'راهنمایی اول: مهرهٔ درست را پیدا کن؛ از خانهٔ '+from+' شروع می‌شود.':'راهنمایی دوم: مهره را از '+from+' به '+to+' ببر.';
  draw(hintStage===1?[from]:[from,to]);
 }

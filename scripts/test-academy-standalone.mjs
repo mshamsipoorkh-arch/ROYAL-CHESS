@@ -39,6 +39,23 @@ for(const mentor of ['strategist','tactician','endgame'])assert.ok(academyHtml.i
 for(const name of ['آرمان','آذر','رادمان'])assert.ok(academyHtml.includes(name),'missing mentor identity '+name);
 assert.ok(academyHtml.includes('id="mentorSpeech"')&&!academyHtml.includes('lessonMentorSpeak'),'lesson must provide live text dialogue without voice controls');
 assert.ok(academyCss.includes('.mentor-roster')&&academyCss.includes('.mentor-speech'),'three mentors must have dedicated responsive presentation');
+assert.ok(academyCss.includes('ROYAL ACADEMY — a living place')&&academyCss.includes('academyMentorBreath'),'Academy must ship the cinematic backdrop and animated mentor presence');
+assert.ok(academyCss.includes('.mentor-reaction.is-correct')&&academyCss.includes('.mentor-reaction.is-hint'),'mentor reactions must have distinct visual states');
+assert.ok(academyController.includes("window.ROYAL_MENTOR_REACTION(activeMentor,'hint'"),'mentor must visibly react when a hint is requested');
+assert.ok(academyController.includes("const reactionKind=type==='bad'?'wrong':'correct'"),'mentor must visibly react to both correct and incorrect moves');
+const storySceneNames=['home','school','academy','office','workshop','tournament'];
+for(const scene of storySceneNames){
+ const scenePath=new URL('../academy-standalone/assets/scenes/'+scene+'.svg',import.meta.url);
+ const sceneSvg=await readFile(scenePath,'utf8');
+ assert.ok(sceneSvg.includes('<svg')&&sceneSvg.includes('viewBox'),'missing valid illustrated story scene '+scene);
+ assert.ok(academyCss.includes('./assets/scenes/'+scene+'.svg'),'Academy story scene is not wired into the visual layer: '+scene);
+}
+const mobileVisuals=await readFile(new URL('../royal-mobile-interface.css',import.meta.url),'utf8');
+assert.ok(mobileVisuals.includes('CINEMATIC ANDROID ARENA')&&mobileVisuals.includes('royal-emerald-scene.svg'),'Android chess arena must use the royal palace backdrop');
+const shell=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+for(const scene of storySceneNames)assert.ok(shell.includes(`'./academy-standalone/assets/scenes/${scene}.svg'`),'story scene must be precached for offline Android use: '+scene);
+assert.ok(shell.includes("'./academy-standalone/mentor-reactions.js'"),'mentor reaction layer must be precached for offline Academy use');
+
 assert.ok(academyController.includes('function setMentor(')&&academyController.includes('function mentorLine('),'mentor switching and contextual text dialogue must be wired');
 assert.ok(!academyController.includes('speechSynthesis'),'Academy mentor experience must remain text-first');
 assert.ok(academyController.includes("const ATTEMPT_STORE='royal.academy.attempts.v1'"),'Academy must use a versioned append-only attempt evidence store');
@@ -74,6 +91,10 @@ console.log('PASS standalone academy: '+data.packs.length+' foundation packs, '+
 assert.ok(academyController.includes('function mentorPortrait('), 'Mentor portraits are rendered through the original mentor asset helper');
 const islandChronicles=await readFile(new URL('../academy-standalone/island-chronicles.js',import.meta.url),'utf8');
 assert.ok(islandChronicles.includes('window.RoyalAcademyHandleBack=academyEdgeBack'), 'Academy exposes a nested back handler to the Android host');
+assert.ok(islandChronicles.includes('window.RoyalChessHandleBack=academyEdgeBack'), 'Android native back bridge must be callable inside the Academy iframe as well as the host page');
+const appSource=await readFile(new URL('../app.js',import.meta.url),'utf8');
+assert.ok(appSource.includes('window.RoyalChessHandleBack=')&&appSource.includes('contentWindow?.RoyalAcademyHandleBack'),'Android native back must be forwarded from the host page into the Academy iframe');
+assert.ok(islandChronicles.includes('t.clientX<44')&&islandChronicles.includes('dx>72'),'Academy edge swipe must use a reachable touch zone and threshold');
 assert.ok(islandChronicles.includes("if(home&&!home.hidden)return false"), 'Academy home delegates back to the host instead of trapping the user');
 assert.ok(islandChronicles.includes("if(match&&!match.hidden)"), 'Academy back handler supports active story matches and match result screens');
 const mentorAssets=await readFile(new URL('../academy-standalone/mentor-assets.js',import.meta.url),'utf8');
@@ -119,6 +140,7 @@ assert.ok(!islandController.includes('puzzleId'),'story islands must not depend 
 assert.equal((islandController.match(/^\[/gm)||[]).length,60,'island curriculum must contain exactly 20 authored stages for each mentor');
 assert.ok(islandController.includes("function levelFor(island,n){return 20}"),'every full story match must use exactly level 20');
 assert.ok(islandController.includes('function storyMood(')&&islandController.includes('function splitStoryBeats('),'story chapters must render as short staged dialogue beats with contextual emotion mapping');
+assert.ok(islandController.includes('storyCoachReact(mood,opening,event)'),'story mentor dialogue must use the detected chess event (check, capture, promotion or castling), not only a generic mood');
 assert.ok(islandController.includes('function firstPersonStory(')&&islandController.includes('splitStoryBeats(firstPersonStory(storyText),3)'),'each mentor must narrate their own chapter in first person');
 assert.ok(islandController.includes('آن روزها دلم عروسک می‌خواست')&&islandController.includes('نخستین مسابقه‌ام را بردم')&&islandController.includes('یک سال بعد دوباره به فینال رسیدم'),'Azar’s 20-stage story must be authored in natural first person, not mechanically conjugated');
 assert.ok(islandController.includes('روزهای کارگاه')&&islandController.includes('هشت ساعت خواب و استراحت')&&islandController.includes('هر روز فقط یک ساعت')&&islandController.includes('پشت در ماندم')&&islandController.includes('آکادمی باید خانهٔ همه باشد'),'Radman’s complete 20-stage story must preserve his worker background, daily study, exclusion and inclusive academy arc');
@@ -145,7 +167,7 @@ assert.ok(islandController.includes("prior==='win'"),'Azar story must branch if 
 assert.ok(islandController.includes("class=\"atlas-island atlas-'+i.id+' atlas-'+i.tone+'\""),'island hub must render as an illustrated world atlas, not generic cards');
 assert.ok(islandController.includes("class=\"life-route\"")&&islandController.includes("class=\"route-stop"),'each character life must render as a connected journey map');
 assert.ok(islandController.includes("حریف مقابل در حال فکر کردن است")&&!islandController.includes("موتور در حال محاسبه است"),'story match UI must use narrative opponent language');
-assert.ok(islandController.includes("document.addEventListener('touchend'")&&islandController.includes('edgeTouch.x<42')&&islandController.includes('edgeTouch.x>edgeTouch.w-42'),'edge-swipe back navigation must be supported from both screen edges');
+assert.ok(islandController.includes("document.addEventListener('touchend'")&&islandController.includes('edgeTouch.x<44')&&islandController.includes('edgeTouch.x>edgeTouch.w-44'),'edge-swipe back navigation must be supported from both screen edges');
 assert.ok(islandController.includes("function showMentorPopup(")&&islandController.includes("showMentorPopup(mood,line)"),'story matches must show portrait-led contextual mentor dialogue');
 assert.ok(islandController.includes("setTimeout(()=>{")&&islandController.includes("worker.onmessageerror")&&islandController.includes("new URL('./engine/stockfish-18-lite-single.js',document.baseURI)"),'Academy engine must use the direct browser worker with bounded startup diagnostics');
 assert.ok(islandController.includes("story&&!story.hidden")&&islandController.includes("lesson&&!lesson.hidden")&&islandController.includes("legend&&!legend.hidden"),'edge-swipe back must cover story, lesson and Legend pages');

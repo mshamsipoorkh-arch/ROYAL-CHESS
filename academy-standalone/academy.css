@@ -231,17 +231,17 @@ footer{color:#b89c8e;border-top-color:#e8d4b51a}
 .mentor-face{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:inherit}
 .mentor-portrait.portrait-fallback{background:radial-gradient(circle at 50% 34%,#d9c18e 0 18%,transparent 19%),radial-gradient(ellipse at 50% 100%,#263d34 0 44%,transparent 45%),linear-gradient(145deg,#536b58,#182c27)}
 .mentor-portrait.portrait-fallback:after{content:"";position:absolute;inset:0;border:1px solid #e6ca8c66;border-radius:inherit;box-shadow:inset 0 0 18px #0005}
-.living-atlas{position:relative;min-height:510px;margin-top:24px;padding:48px 24px 70px;overflow:hidden;border:1px solid #d5b66d66;border-radius:34px;background:radial-gradient(ellipse at 50% 48%,#1d6b55 0,#0e4539 36%,#092c27 69%,#071c1a 100%);box-shadow:inset 0 0 70px #0007,0 25px 65px #0005}
+.living-atlas{position:relative;min-height:510px;margin-top:24px;padding:48px 24px 70px;overflow:hidden;border:1px solid #d5b66d88;border-radius:34px;background:linear-gradient(180deg,#061c20a8,#071d20a8),url('./assets/scenes/atlas-map.svg') center/cover no-repeat,#082a2b;box-shadow:inset 0 0 70px #0007,0 25px 65px #0005}
 .living-atlas:before{content:"";position:absolute;inset:0;opacity:.22;background-image:linear-gradient(#c9b27622 1px,transparent 1px),linear-gradient(90deg,#c9b27622 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(ellipse,#000 20%,transparent 82%)}
 .living-atlas:after{content:"";position:absolute;inset:18px;border:1px solid #d7bd7540;border-radius:26px;pointer-events:none}
 .atlas-compass{position:absolute;top:24px;left:34px;color:#e8d39c;text-align:center;font:700 12px Georgia;line-height:1.3;z-index:2}
 .atlas-route{position:absolute;left:18%;right:18%;top:48%;height:2px;border-top:2px dashed #e2c47a88;transform:rotate(-9deg);filter:drop-shadow(0 0 7px #e2c47a)}
 .atlas-island{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:30%;min-height:250px;padding:16px 10px;border:0;background:transparent;color:#f5e8c7;cursor:pointer;font:inherit;text-align:center;filter:drop-shadow(0 15px 16px #0008)}
-.atlas-island:before{content:"";position:absolute;inset:14px 0 30px;border:2px solid #d6bd7a99;border-radius:47% 53% 42% 58% / 51% 42% 58% 49%;background:radial-gradient(ellipse at 50% 34%,#d8c18c 0 5%,#8caa7d 6% 20%,#427e65 47%,#205442 72%,#153c34 100%);box-shadow:inset 0 8px 18px #fff3,inset 0 -18px 22px #061e19aa,0 0 0 8px #d5bc7020;transform:rotate(-7deg);transition:transform .25s,filter .25s}
+.atlas-island:before{content:"";position:absolute;inset:14px 0 30px;border:2px solid #e5d19a99;border-radius:47% 53% 42% 58% / 51% 42% 58% 49%;background:linear-gradient(145deg,#e8d9a51c,#0d302b42);box-shadow:inset 0 0 24px #fff2,0 0 0 7px #d5bc7020,0 14px 28px #020e12aa;backdrop-filter:blur(1px);transform:rotate(-7deg);transition:transform .25s,filter .25s}
 .atlas-island:hover:before{transform:rotate(-3deg) scale(1.05);filter:brightness(1.15)}
 .atlas-arman{top:8%;left:5%}.atlas-azar{top:27%;left:35%}.atlas-radman{top:8%;right:4%}
-.atlas-burgundy:before{background:radial-gradient(ellipse at 50% 34%,#e0c49a 0 5%,#c18a78 6% 20%,#96515c 47%,#603443 72%,#3b2530 100%)}
-.atlas-ivory:before{background:radial-gradient(ellipse at 50% 34%,#f1e4be 0 5%,#b5ad8b 6% 20%,#858d73 47%,#566b5c 72%,#35483f 100%)}
+.atlas-burgundy:before{background:linear-gradient(145deg,#8c384c38,#3b192f62)}
+.atlas-ivory:before{background:linear-gradient(145deg,#d9d0ad30,#52685c62)}
 .atlas-island>*{position:relative;z-index:1}.atlas-island-number{font:700 10px Georgia;letter-spacing:.18em;color:#f2d995}
 .atlas-island-scene{position:relative;display:block;width:100%;height:112px}
 .atlas-island-scene b{position:absolute;left:50%;top:20px;transform:translateX(-50%);font-size:62px;color:#fff0c8;text-shadow:0 5px 12px #17261d}
@@ -479,3 +479,183 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .story-move-analysis[data-quality="اشتباه"],.story-move-analysis[data-quality="اشتباه فاحش"]{border-color:#c77d70;background:linear-gradient(145deg,#382522f5,#251c1bf5)}
 .story-move-analysis[data-quality="بهترین حرکت"],.story-move-analysis[data-quality="عالی"]{border-color:#a9c58a}
 @media(max-width:600px){.story-move-analysis{padding:12px;margin:10px 0}.story-move-analysis p{font-size:11px}}
+
+
+/* ROYAL ACADEMY — a living place, not a flat lesson list */
+body{
+  background:linear-gradient(180deg,rgba(4,17,13,.80),rgba(5,18,14,.91)),
+    url("../assets/royal-emerald-scene.svg") center 35%/cover fixed,#061b18!important;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 8%,rgba(46,125,83,.20),transparent 48%),
+    linear-gradient(90deg,rgba(0,0,0,.24),transparent 20%,transparent 80%,rgba(0,0,0,.24));
+}
+.shell{position:relative;z-index:1}
+.academy-masthead,.mentor-lounge,.story-entry,.legend-gate,.board-panel,.coach-panel{
+  box-shadow:0 20px 52px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.07);
+}
+.pack-card{
+  min-height:178px;border-color:rgba(222,190,115,.34);
+  background:linear-gradient(145deg,rgba(26,69,49,.96),rgba(7,28,20,.98));
+  box-shadow:0 13px 30px #0006,inset 0 1px #fff2;
+}
+.pack-card:before{
+  content:"";position:absolute;inset:7px;border:1px solid rgba(226,194,119,.15);
+  border-radius:13px;pointer-events:none;
+}
+.pack-card:active,.story-entry-btn:active,.story-stage-btn:active,.legend-enter:active,.legend-trial-btn:active,
+.primary-btn:active,.soft-btn:active,.back-btn:active{transform:translateY(2px) scale(.99);filter:brightness(1.12)}
+.pack-card:focus-visible,.mentor-card:focus-visible,.story-entry-btn:focus-visible,
+.story-stage-btn:focus-visible,.legend-enter:focus-visible,.legend-trial-btn:focus-visible,
+.primary-btn:focus-visible,.soft-btn:focus-visible,.back-btn:focus-visible{
+  outline:2px solid #fff0b7;outline-offset:3px;
+}
+.mentor-card{position:relative;overflow:hidden;min-height:118px}
+.mentor-card:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(110deg,transparent 15%,rgba(255,232,174,.12) 48%,transparent 78%);
+  transform:translateX(-100%);transition:opacity .2s,transform .6s;
+}
+.mentor-card:hover:after,.mentor-card.is-active:after{opacity:1;transform:translateX(100%)}
+.mentor-portrait,.mentor-welcome-icon,.coach-avatar{transition:box-shadow .25s,filter .25s}
+.mentor-portrait .mentor-face,.mentor-welcome-icon .mentor-face,.coach-avatar .mentor-face{
+  display:block;width:100%;height:100%;background-size:300% 600%;
+  transform-origin:50% 80%;transition:filter .25s,transform .25s;
+}
+.mentor-portrait[data-mood="smiling"] .mentor-face,
+.mentor-welcome-icon[data-mood="smiling"] .mentor-face,
+.coach-avatar[data-mood="smiling"] .mentor-face{filter:brightness(1.08) saturate(1.12)}
+.mentor-portrait[data-mood="focused"] .mentor-face,
+.mentor-welcome-icon[data-mood="focused"] .mentor-face,
+.coach-avatar[data-mood="focused"] .mentor-face{filter:contrast(1.12) saturate(.94);transform:scale(1.035)}
+.mentor-portrait[data-mood="thinking"] .mentor-face,
+.mentor-welcome-icon[data-mood="thinking"] .mentor-face,
+.coach-avatar[data-mood="thinking"] .mentor-face{filter:saturate(.82) brightness(.96)}
+.mentor-portrait[data-mood="surprised"] .mentor-face,
+.mentor-welcome-icon[data-mood="surprised"] .mentor-face,
+.coach-avatar[data-mood="surprised"] .mentor-face{filter:brightness(1.10) contrast(1.04)}
+.mentor-portrait[data-mood="reflective"] .mentor-face,
+.mentor-welcome-icon[data-mood="reflective"] .mentor-face,
+.coach-avatar[data-mood="reflective"] .mentor-face{filter:saturate(.72) brightness(.94)}
+.mentor-portrait[data-mood="victory"] .mentor-face,
+.mentor-welcome-icon[data-mood="victory"] .mentor-face,
+.coach-avatar[data-mood="victory"] .mentor-face{filter:brightness(1.12) saturate(1.18);transform:scale(1.045)}
+.mentor-card.is-active .mentor-portrait{animation:academyMentorBreath 3.8s ease-in-out infinite}
+.mentor-welcome{border-color:#e4c77b66;box-shadow:inset 0 1px #fff1,0 8px 22px #0004}
+.mentor-speech{position:relative;overflow:hidden;border:1px solid #d7b66a55;border-right:3px solid #e6c879}
+.mentor-speech:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,231,173,.06),transparent);
+  transform:translateX(-100%);animation:academySpeechSheen 7s ease-in-out infinite;
+}
+.mentor-reaction{
+  border-width:1px;border-color:#f0d58b;
+  background:linear-gradient(135deg,rgba(64,20,32,.98),rgba(13,44,30,.98) 72%);
+}
+.mentor-reaction-face{box-shadow:0 0 0 3px #d7b66a20,0 10px 25px #0008}
+.mentor-reaction.is-correct{border-color:#9fcf9e}
+.mentor-reaction.is-hint{border-color:#d9bd72}
+.mentor-reaction.is-wrong{border-color:#d88b79}
+.mentor-reaction.is-finish{border-color:#f3d78b;box-shadow:0 0 0 3px #e6c87922,0 20px 65px #000c}
+.primary-btn,.story-entry-btn,.story-stage-btn,.legend-enter,.legend-trial-btn{
+  min-height:46px;border:1px solid #f0d58b;
+  background:linear-gradient(135deg,#f0d995 0%,#c49b4e 52%,#9a7134 100%);
+  box-shadow:0 8px 18px #0005,inset 0 1px #fff9;
+  transition:transform .16s,filter .16s,box-shadow .16s;
+}
+.soft-btn{
+  min-height:44px;border:1px solid #d6b66d88;
+  background:linear-gradient(145deg,#254a34,#10271b);color:#f0dfb3;
+  box-shadow:0 5px 13px #0004,inset 0 1px #fff2;
+  transition:transform .16s,filter .16s,border-color .16s;
+}
+.soft-btn:hover{border-color:#f0d58b;filter:brightness(1.12)}
+.back-btn{min-height:42px;padding:9px 13px;border:1px solid #d7b66a66;border-radius:11px;background:#10291e;color:#f1d997}
+@keyframes academyMentorBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes academySpeechSheen{0%,70%,100%{transform:translateX(-100%)}85%{transform:translateX(100%)}}
+@media(max-width:760px){
+  .mentor-card{min-height:104px}
+  .pack-card{min-height:154px}
+  .mentor-reaction{top:auto;bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  .mentor-card.is-active,.mentor-speech:after{animation:none}
+  .mentor-card:after{transition:none}
+}
+
+
+/* Illustrated story environments: distinct offline scenes for each life chapter. */
+.story-pop-stage.scene-home,
+.story-pop-stage.scene-school,
+.story-pop-stage.scene-academy,
+.story-pop-stage.scene-office,
+.story-pop-stage.scene-workshop,
+.story-pop-stage.scene-tournament{
+ background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+}
+.story-pop-stage.scene-home{background-image:linear-gradient(180deg,#0b171322 0%,#0b171344 58%,#0b1713a8 100%),url("./assets/scenes/home.svg")!important}
+.story-pop-stage.scene-school{background-image:linear-gradient(180deg,#0b171322 0%,#0b171344 58%,#0b1713a8 100%),url("./assets/scenes/school.svg")!important}
+.story-pop-stage.scene-academy{background-image:linear-gradient(180deg,#0b171322 0%,#0b171344 58%,#0b1713a8 100%),url("./assets/scenes/academy.svg")!important}
+.story-pop-stage.scene-office{background-image:linear-gradient(180deg,#0b171322 0%,#0b171344 58%,#0b1713a8 100%),url("./assets/scenes/office.svg")!important}
+.story-pop-stage.scene-workshop{background-image:linear-gradient(180deg,#0b171322 0%,#0b171344 58%,#0b1713a8 100%),url("./assets/scenes/workshop.svg")!important}
+.story-pop-stage.scene-tournament{background-image:linear-gradient(180deg,#0b171322 0%,#0b171344 58%,#0b1713a8 100%),url("./assets/scenes/tournament.svg")!important}
+.story-pop-stage:after{opacity:.22!important}
+@media(max-width:600px){
+ .story-pop-stage{background-position:center!important}
+ .story-pop-stage:before{background:linear-gradient(180deg,#07130b22 0%,#07130b44 55%,#07130bbd 100%)!important}
+}
+
+/* Academy lesson redesign: chessboard first, mentor only in contextual pop-ups. */
+.lessonView .workspace,.view#lessonView .workspace{display:block!important;max-width:760px;margin:0 auto}
+.view#lessonView .board-panel{width:100%;max-width:760px;margin:0 auto;padding:clamp(10px,2.4vw,20px)}
+.view#lessonView .board-frame{width:min(100%,680px);max-width:680px;margin:0 auto;padding:8px}
+.view#lessonView .chess-board{width:100%;aspect-ratio:1}
+.view#lessonView .piece{font-size:clamp(31px,8.2vw,66px)}
+.view#lessonView .coach-panel{display:none!important}
+.view#lessonView .board-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.view#lessonView .board-actions .soft-btn,.view#lessonView .board-actions .academy-next{min-height:46px;font-size:12px}
+.view#lessonView .academy-next{grid-column:1/-1}
+.view#lessonView .board-bottom{font-size:11px;gap:8px;flex-wrap:wrap}
+.view#lessonView .board-panel:before{opacity:.04}
+.mentor-reaction{z-index:10020;max-width:min(520px,calc(100vw - 24px));}
+.mentor-reaction-face{width:76px;height:88px;flex:0 0 76px;overflow:hidden;border-radius:14px}
+.mentor-reaction-face .mentor-face{display:block;width:100%;height:100%;background-size:cover!important;background-position:center 25%!important}
+.mentor-reaction-copy p{line-height:1.9}
+.mentor-reaction-close{min-width:34px;min-height:34px}
+.view#lessonView .mentor-portrait .mentor-face,
+.view#lessonView .coach-avatar .mentor-face,
+.mentor-roster .mentor-face{background-size:cover!important;background-position:center 25%!important;filter:none!important;transform:none!important}
+.view#lessonView .mentor-card.is-active .mentor-portrait{animation:none}
+@media(max-width:600px){
+ .view#lessonView .shell{padding:10px 8px 26px}
+ .view#lessonView .lesson-head{margin-bottom:10px}
+ .view#lessonView .board-panel{padding:8px;border-radius:12px}
+ .view#lessonView .board-frame{padding:5px}
+ .view#lessonView .piece{font-size:clamp(30px,10.2vw,49px)}
+ .view#lessonView .board-actions{gap:7px}
+}
+
+
+/* Cinematic illustrated island surfaces and real mentor expression images. */
+.atlas-island:before{background-size:cover;background-position:center;background-repeat:no-repeat;filter:saturate(1.12) contrast(1.06)}
+.atlas-arman:before{background-image:linear-gradient(180deg,#0b1c1766,#071a16bb),url("./assets/scenes/office.svg")}
+.atlas-azar:before{background-image:linear-gradient(180deg,#1d111766,#1a0b13bb),url("./assets/scenes/home.svg")}
+.atlas-radman:before{background-image:linear-gradient(180deg,#14221b66,#071712bb),url("./assets/scenes/workshop.svg")}
+.atlas-island-scene{filter:drop-shadow(0 3px 7px #07130f)}
+.atlas-island:focus-visible{outline:3px solid #f3d992;outline-offset:5px}
+.mentor-face{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:inherit;background:none!important}
+.story-pop-character .island-dialog-face{object-fit:contain;object-position:center bottom}
+.mentor-reaction-face .mentor-face{width:100%;height:100%;object-fit:cover}
+.story-pop-stage{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+.story-pop-stage:before{opacity:.42}
+@media(max-width:600px){.atlas-island:before{inset:10px 0 26px}.atlas-island-scene{height:94px}}
+
+/* Keep horizontal edge gestures available to the Academy router while preserving vertical scroll. */
+#legendaryIslandsView,.legendary-islands-view,.story-match-view,.island-dialog{
+  touch-action:pan-y;
+  overscroll-behavior-x:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
