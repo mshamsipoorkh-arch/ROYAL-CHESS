@@ -1,62 +1,78 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><title>Academy worker smoke test</title>
+<html lang="en"><meta charset="utf-8"><title>ROYAL CHESS browser engine smoke test</title>
 <script src="../vendor/chess.js"></script>
 <script>
-window.__academyWorkerSmoke = new Promise((resolve) => {
-  let worker, timer, buffer = '', ready = false, replies = 0;
-  const game = new Chess();
-  const finish = (ok, detail) => {
-    clearTimeout(timer);
-    if (worker) worker.terminate();
-    resolve({ ok, replies, detail });
-  };
-  const send = (command) => worker.postMessage(command);
-  const search = () => {
-    send('position fen ' + game.fen());
-    send('go movetime 250');
-  };
-  try {
-    worker = new Worker('./engine/stockfish-18-lite-single.js', { type: 'classic' });
-  } catch (error) {
-    return finish(false, 'Worker construction failed: ' + error.message);
-  }
-  timer = setTimeout(() => finish(false, 'No four legal UCI replies within 45 seconds.'), 45000);
-  worker.onerror = (event) => {
-    event.preventDefault();
-    finish(false, 'Worker error: ' + (event.message || 'unknown') + ' at ' + (event.filename || '') + ':' + (event.lineno || 0));
-  };
-  worker.onmessage = (event) => {
-    buffer += String(event.data || '') + '\n';
-    const lines = buffer.split(/\r?\n/);
-    buffer = lines.pop() || '';
-    for (const raw of lines) {
-      const line = raw.trim();
-      if (line === 'uciok') {
-        send('setoption name Threads value 1');
-        send('setoption name Hash value 16');
-        send('setoption name UCI_LimitStrength value true');
-        send('setoption name UCI_Elo value 1320');
-        send('isready');
-      } else if (line === 'readyok' && !ready) {
-        ready = true;
-        const opening = game.move('e4');
-        if (!opening) return finish(false, 'Could not play test opening move.');
-        search();
-      } else if (line.startsWith('bestmove ')) {
-        const uci = line.split(/\s+/)[1];
-        if (!uci || uci === '(none)') return finish(false, 'Engine returned no move.');
-        const move = game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || 'q' });
-        if (!move) return finish(false, 'Illegal engine move: ' + uci);
-        replies += 1;
-        if (replies >= 4) return finish(true, 'uciok, readyok and four legal browser-worker moves.');
-        const choices = game.moves({ verbose: true });
-        if (!choices.length) return finish(false, 'No legal player reply available.');
-        const next = choices[0];
-        game.move({ from: next.from, to: next.to, promotion: next.promotion || 'q' });
-        search();
-      }
+async function smokeWorker(path, label, limitStrength) {
+  return await new Promise((resolve) => {
+    let worker, timer, buffer = '', ready = false, replies = 0;
+    const game = new Chess();
+    const finish = (ok, detail) => {
+      clearTimeout(timer);
+      if (worker) worker.terminate();
+      resolve({ ok, replies, detail, label });
+    };
+    const send = (command) => worker.postMessage(command);
+    const search = () => {
+      send('position fen ' + game.fen());
+      send('go movetime 250');
+    };
+    try {
+      worker = new Worker(path, { type: 'classic' });
+    } catch (error) {
+      return finish(false, 'Worker construction failed: ' + error.message);
     }
+    timer = setTimeout(() => finish(false, 'No four legal UCI replies within 45 seconds.'), 45000);
+    worker.onerror = (event) => {
+      event.preventDefault();
+      finish(false, 'Worker error: ' + (event.message || 'unknown') + ' at ' + (event.filename || '') + ':' + (event.lineno || 0));
+    };
+    worker.onmessage = (event) => {
+      buffer += String(event.data || '') + '\n';
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() || '';
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (line === 'uciok') {
+          send('setoption name Threads value 1');
+          send('setoption name Hash value 32');
+          send('setoption name MultiPV value 1');
+          if (limitStrength) {
+            send('setoption name UCI_LimitStrength value true');
+            send('setoption name UCI_Elo value 1320');
+          }
+          send('isready');
+        } else if (line === 'readyok' && !ready) {
+          ready = true;
+          const opening = game.move('e4');
+          if (!opening) return finish(false, 'Could not play test opening move.');
+          search();
+        } else if (line.startsWith('bestmove ')) {
+          const uci = line.split(/\s+/)[1];
+          if (!uci || uci === '(none)') return finish(false, 'Engine returned no move.');
+          const move = game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || 'q' });
+          if (!move) return finish(false, 'Illegal engine move: ' + uci);
+          replies += 1;
+          if (replies >= 4) return finish(true, 'uciok, readyok and four legal browser-worker moves.');
+          const choices = game.moves({ verbose: true });
+          if (!choices.length) return finish(false, 'No legal player reply available.');
+          const next = choices[0];
+          game.move({ from: next.from, to: next.to, promotion: next.promotion || 'q' });
+          search();
+        }
+      }
+    };
+    send('uci');
+  });
+}
+window.__academyWorkerSmoke = (async () => {
+  const academy = await smokeWorker('./engine/stockfish-18-lite-single.js', 'academy-stockfish-18-lite', true);
+  if (!academy.ok) return { ok: false, academyReplies: academy.replies, mainReplies: 0, detail: academy.detail };
+  const main = await smokeWorker('../engine/runtime/stockfish.js', 'main-stockfish-19-full', false);
+  return {
+    ok: academy.ok && main.ok,
+    academyReplies: academy.replies,
+    mainReplies: main.replies,
+    detail: 'Academy Stockfish 18 Lite and main Stockfish 19 Full each completed four legal replies in real browser workers.'
   };
-  send('uci');
-});
+})();
 </script></html>
