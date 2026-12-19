@@ -10,6 +10,7 @@ for(const [key,label] of [['accuracy','decision accuracy'],['speed','decision sp
  assert.ok(moduleSource.includes("['"+key+"'")||moduleSource.includes(key+':'),'MIND MIRROR metric missing: '+label);
 assert.ok(moduleSource.includes("const KEY='royal.mindmirror.v1'"),'dedicated local data key');
 assert.ok(moduleSource.includes('localStorage.setItem(KEY,JSON.stringify(store))'),'incremental local persistence');
+assert.ok(moduleSource.includes('pending.push(')&&moduleSource.includes('pending.shift()'),'all provisional moves are queued and analyzed in order');
 assert.ok(moduleSource.includes("if(move.actor!=='player'"),'only player-owned moves enter scoring');
 assert.ok(moduleSource.includes("if(move.actor==='opponent')"),'opponent moves use a separate path');
 assert.ok(moduleSource.includes('entry.accuracy=scoreLoss(entry.lossCp)'),'accuracy derives from engine centipawn loss');
