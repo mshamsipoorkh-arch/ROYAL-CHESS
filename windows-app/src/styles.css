@@ -92,3 +92,15 @@
 .swatch-violet{--sw-light:#e8def5;--sw-dark:#5b4b78}
 .swatch-sand{--sw-light:#f2dfb6;--sw-dark:#b17e4b}
 .swatch-midnight{--sw-light:#d2d7df;--sw-dark:#273447}
+
+/* Higher-specificity per-card palette previews override the selected board theme. */
+.settings-layout .board-swatch.swatch-classic{--sw-light:#e5d8b8;--sw-dark:#668064}
+.settings-layout .board-swatch.swatch-emerald{--sw-light:#e6d7ae;--sw-dark:#37684d}
+.settings-layout .board-swatch.swatch-walnut{--sw-light:#e6c99a;--sw-dark:#765039}
+.settings-layout .board-swatch.swatch-ocean{--sw-light:#e3e7e9;--sw-dark:#426b86}
+.settings-layout .board-swatch.swatch-ivory{--sw-light:#f0e5cf;--sw-dark:#b49a73}
+.settings-layout .board-swatch.swatch-slate{--sw-light:#cdd4db;--sw-dark:#52606d}
+.settings-layout .board-swatch.swatch-rose{--sw-light:#f4dce0;--sw-dark:#8b5260}
+.settings-layout .board-swatch.swatch-violet{--sw-light:#e8def5;--sw-dark:#5b4b78}
+.settings-layout .board-swatch.swatch-sand{--sw-light:#f2dfb6;--sw-dark:#b17e4b}
+.settings-layout .board-swatch.swatch-midnight{--sw-light:#d2d7df;--sw-dark:#273447}
