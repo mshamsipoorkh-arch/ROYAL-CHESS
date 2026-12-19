@@ -308,3 +308,20 @@ body.champions-active{overflow:hidden}
    Images are loaded from their original Commons file pages and cached by the service worker
    after the first successful online load. Replace with locally bundled commissioned art later. */
 .champions-hall .legend-portrait[class*="portrait-"],.champions-hall .legend-detail-portrait[class*="portrait-"],.champions-intro .intro-portrait[class*="portrait-"]{background-color:#172c21!important;filter:saturate(.9) contrast(1.04);}
+
+
+/* v80: real archival photography for all nine Hall of Fame champions.
+   Photos are downloaded into the app bundle at build time, so the gallery works offline. */
+.champions-hall .legend-portrait[style*="--champion-photo"],
+.champions-hall .legend-detail-portrait[style*="--champion-photo"]{
+  background-image:var(--champion-photo)!important;
+  background-size:cover!important;
+  background-position:center 24%!important;
+  background-repeat:no-repeat!important;
+  filter:saturate(.94) contrast(1.05);
+}
+.champions-hall .legend-portrait[style*="--champion-photo"]::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 58%,rgba(4,17,11,.22));
+}
+.champions-hall .legend-detail-portrait[style*="--champion-photo"]{background-position:center 22%!important}
