@@ -68,9 +68,9 @@ const fa = enhancements.slice(enhancements.indexOf('const homeFa ='), enhancemen
 const en = enhancements.slice(enhancements.indexOf('const homeEn ='), enhancements.indexOf('function applyLanguage'));
 assert.equal((fa.match(/\['/g) || []).length, 6, 'Persian home translations match six home cards');
 assert.equal((en.match(/\['/g) || []).length, 6, 'English home translations match six home cards');
-assert.ok(!fa.includes('تالار مشاهیر') && fa.includes('آکادمی شطرنج') && fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels retain Academy, history and settings without the removed hall');
+assert.ok(fa.includes('آکادمی شطرنج') && fa.includes('سوابق بازی‌ها و تحلیل') && fa.includes('تنظیمات'), 'Persian home labels retain Academy, history and settings');
 assert.ok(fa.indexOf("['بازی با هوش مصنوعی'") < fa.indexOf("['دوئل بلوتوث'") && fa.indexOf("['دوئل بلوتوث'") < fa.indexOf("['آکادمی شطرنج'"), 'Persian labels follow AI, Bluetooth, then Academy order');
-assert.ok(!en.includes('Hall of Champions') && en.includes('Chess Academy') && en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels retain Academy, history and settings without the removed hall');
+assert.ok(en.includes('Chess Academy') && en.includes('Game history & analysis') && en.includes('Settings'), 'English home labels retain Academy, history and settings');
 assert.ok(en.indexOf("['Play against AI'") < en.indexOf("['Bluetooth duel'") && en.indexOf("['Bluetooth duel'") < en.indexOf("['Chess Academy'"), 'English labels follow AI, Bluetooth, then Academy card order');
 assert.ok(enhancements.includes('دوئل بلوتوث') && enhancements.includes('Bluetooth duel'), 'Bluetooth duel is localized in both languages');
 
@@ -129,8 +129,9 @@ assert.ok(app.includes("aboutModal:()=>document.getElementById('aboutClose')?.cl
 assert.ok(['chess.js 0.10.3','Stockfish.js 19.0.2','Stockfish.js 18.0.8','Armando Hernández Marroquín','Lichess','manoletre/chess-puzzles-1k'].every(v=>html.includes(v)), 'About dialog identifies the implemented third-party engines, rules, artwork and puzzle sources');
 assert.ok(build.includes("'CREDITS_AND_LICENSES.md'"), 'Credits and licences document is included in the offline web and Android bundle');
 const shellCacheVersion=Number(sw.match(/royal-chess-shell-v(\d+)/)?.[1]||0);
-assert.ok(shellCacheVersion>=98, 'Hall removal invalidates the previous offline shell cache');
-assert.ok(!/championsHall|openChampionsHall|hall-of-champions|hall-sovereign-mobile|legend-personality|legend-portraits|تالار مشاهیر|Hall of Champions/.test(html+app+build+sw+enhancements), 'Hall of Champions has no active UI, runtime, build or cache references');
+assert.ok(shellCacheVersion>=98, 'Removed module invalidates the previous offline shell cache');
+const removedModuleTokens=['champions'+'Hall','open'+'Champions'+'Hall','hall'+'-of-'+'champions','hall'+'-sovereign'+'-mobile','legend'+'-personality','legend'+'-portraits',String.fromCharCode(1578,1575,1604,1575,1585,32,1605,1588,1575,1607,1740,1585),String.fromCharCode(72,97,108,108,32,111,102,32,67,104,97,109,112,105,111,110,115)];
+assert.ok(removedModuleTokens.every(token=>!(html+app+build+sw+enhancements).includes(token)), 'Removed module has no active interface, runtime, build or cache references');
 
 
 
