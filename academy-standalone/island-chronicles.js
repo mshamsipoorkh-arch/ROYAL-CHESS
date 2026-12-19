@@ -304,6 +304,7 @@ function startCoachSearch(fen,mode,movetime=520){
  engineTimer=setTimeout(()=>handleCoachSearchTimeout(),15000);
 }
 function beginMoveAnalysis(beforeFen,move,event){
+ if(!move||move.color!=='w')return; // Story matches assign White to the human; never grade the AI's Black replies.
  pendingMoveAnalysis={beforeFen,afterFen:game.fen(),playedUci:move.from+move.to+(move.promotion||''),playedSan:move.san,beforeScore:null,afterScore:null,bestUci:'',replyUci:'',pv:[],event,gameOver:game.game_over()};
  engineBusy=true;
  $('storyMatchStatus').textContent='استاد در حال مقایسهٔ حرکت تو با خط پیشنهادی هوش مصنوعی است…';
