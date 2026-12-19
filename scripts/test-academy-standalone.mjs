@@ -43,6 +43,13 @@ assert.ok(academyCss.includes('ROYAL ACADEMY — a living place')&&academyCss.in
 assert.ok(academyCss.includes('.mentor-reaction.is-correct')&&academyCss.includes('.mentor-reaction.is-hint'),'mentor reactions must have distinct visual states');
 assert.ok(academyController.includes("window.ROYAL_MENTOR_REACTION(activeMentor,'hint'"),'mentor must visibly react when a hint is requested');
 assert.ok(academyController.includes("const reactionKind=type==='bad'?'wrong':'correct'"),'mentor must visibly react to both correct and incorrect moves');
+const storySceneNames=['home','school','academy','office','workshop','tournament'];
+for(const scene of storySceneNames){
+ const scenePath=new URL('../academy-standalone/assets/scenes/'+scene+'.svg',import.meta.url);
+ const sceneSvg=await readFile(scenePath,'utf8');
+ assert.ok(sceneSvg.includes('<svg')&&sceneSvg.includes('viewBox'),'missing valid illustrated story scene '+scene);
+ assert.ok(academyCss.includes('./assets/scenes/'+scene+'.svg'),'Academy story scene is not wired into the visual layer: '+scene);
+}
 const mobileVisuals=await readFile(new URL('../royal-mobile-interface.css',import.meta.url),'utf8');
 assert.ok(mobileVisuals.includes('CINEMATIC ANDROID ARENA')&&mobileVisuals.includes('royal-emerald-scene.svg'),'Android chess arena must use the royal palace backdrop');
 const shell=await readFile(new URL('../sw.js',import.meta.url),'utf8');
