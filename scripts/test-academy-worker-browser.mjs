@@ -6,9 +6,9 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { createStaticServer } from '../desktop/static-server.cjs';
 
-const require = createRequire(import.meta.url);
-const electronBinary = require('electron');
 const root = process.cwd();
+const requireWindowsApp = createRequire(path.join(root, 'windows-app', 'package.json'));
+const electronBinary = requireWindowsApp('electron');
 const webRoot = path.join(root, 'www');
 const fixturePath = path.join(webRoot, 'academy-standalone', 'worker-smoke.html');
 const fixture = await readFile(new URL('./academy-worker-smoke.html', import.meta.url), 'utf8');
@@ -33,8 +33,7 @@ try {
   });
   const url = 'http://127.0.0.1:' + server.address().port + '/academy-standalone/worker-smoke.html';
   const env = { ...process.env, ROYAL_CHESS_SMOKE_URL: url, ELECTRON_DISABLE_SANDBOX: '1' };
-  const command = process.env.CI ? 'xvfb-run' : 'xvfb-run';
-  child = spawn(command, ['-a', electronBinary, '--no-sandbox', tempApp], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+  child = spawn('xvfb-run', ['-a', electronBinary, '--no-sandbox', tempApp], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   let stdout = '', stderr = '';
   child.stdout.setEncoding('utf8');
   child.stderr.setEncoding('utf8');
