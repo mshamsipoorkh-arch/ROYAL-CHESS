@@ -2,7 +2,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('mashahirDesktop',Object.freeze({
  platform:process.platform,
- version:process.env.npm_package_version||'0.2.0',
+ version:process.env.npm_package_version||'0.2.1',
  engine:Object.freeze({
   start:()=>ipcRenderer.invoke('engine:start'),
   configure:options=>ipcRenderer.invoke('engine:configure',options),
