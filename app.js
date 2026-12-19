@@ -388,9 +388,8 @@
     armEngineSearchWatchdog(searchEpoch);
   }
   function startMindMirrorEvaluation(){
-    const intelligence=window.RoyalChessIntelligence;if(!intelligence?.hasPendingEvaluation?.())return false;
+    const intelligence=window.RoyalChessIntelligence;if(!intelligence?.hasPendingEvaluation?.()||!engine||!engineReady||engineJobKind!=='idle')return false;
     const task=intelligence.takePendingEvaluation();if(!task)return false;
-    if(!engine||!engineReady||engineJobKind!=='idle')return false;
     mindMirrorCurrent={task,phase:'before',phaseScore:null,beforeScore:null,bestMove:'',depth:0};engineJobKind='mindmirror';engineDepth.textContent='تحلیل حرکت تو';
     engine.postMessage('setoption name UCI_LimitStrength value false');engine.postMessage('setoption name Skill Level value 20');engine.postMessage('setoption name MultiPV value 1');
     engine.postMessage('position fen '+task.beforeFen);engine.postMessage('go depth 9');
@@ -420,7 +419,7 @@
     if(engineOptionsDirty){engineAwaitingSearchReady=true;engine.postMessage('isready');armEngineSearchWatchdog(searchEpoch);}
     else{engineAwaitingSearchReady=false;startQueuedEngineSearch();}
   }
-  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to,color:last.color,san:last.san};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();}
+  function init(){if(!window.Chess){message.textContent='کتابخانه قوانین شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.';status('کتابخانه شطرنج در دسترس نیست');return;}game=new Chess();const saved=localStorage.getItem('royal.pgn');if(saved){try{if(game.load_pgn(saved)){const history=game.history({verbose:true});if(history.length){const last=history[history.length-1];lastMove={from:last.from,to:last.to,color:last.color,san:last.san};}}}catch(e){localStorage.removeItem('royal.pgn');}}$('difficulty').value=String(skill);$('difficultyLabel').textContent='سطح '+skill+' از ۱۰۰ · '+levelTitle(skill);render();window.RoyalChessIntelligence?.resume(playerColor);}
   function squareName(r,c){return files[c]+(8-r);}
   function renderMoveHistory(){
     if(!moveHistoryEl||!game)return;
