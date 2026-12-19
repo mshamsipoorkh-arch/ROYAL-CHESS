@@ -23,6 +23,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Install Windows app Electron for Chromium smoke test
+        run: npm install --prefix windows-app --no-audit --no-fund
       - name: Validate Academy assets and curriculum
         run: npm run test:academy-standalone
       - name: Build exact offline browser bundle
