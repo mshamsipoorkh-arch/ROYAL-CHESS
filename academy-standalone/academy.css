@@ -605,3 +605,33 @@ body:before{
  .story-pop-stage{background-position:center!important}
  .story-pop-stage:before{background:linear-gradient(180deg,#07130b22 0%,#07130b44 55%,#07130bbd 100%)!important}
 }
+
+/* Academy lesson redesign: chessboard first, mentor only in contextual pop-ups. */
+.lessonView .workspace,.view#lessonView .workspace{display:block!important;max-width:760px;margin:0 auto}
+.view#lessonView .board-panel{width:100%;max-width:760px;margin:0 auto;padding:clamp(10px,2.4vw,20px)}
+.view#lessonView .board-frame{width:min(100%,680px);max-width:680px;margin:0 auto;padding:8px}
+.view#lessonView .chess-board{width:100%;aspect-ratio:1}
+.view#lessonView .piece{font-size:clamp(31px,8.2vw,66px)}
+.view#lessonView .coach-panel{display:none!important}
+.view#lessonView .board-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.view#lessonView .board-actions .soft-btn,.view#lessonView .board-actions .academy-next{min-height:46px;font-size:12px}
+.view#lessonView .academy-next{grid-column:1/-1}
+.view#lessonView .board-bottom{font-size:11px;gap:8px;flex-wrap:wrap}
+.view#lessonView .board-panel:before{opacity:.04}
+.mentor-reaction{z-index:10020;max-width:min(520px,calc(100vw - 24px));}
+.mentor-reaction-face{width:76px;height:88px;flex:0 0 76px;overflow:hidden;border-radius:14px}
+.mentor-reaction-face .mentor-face{display:block;width:100%;height:100%;background-size:cover!important;background-position:center 25%!important}
+.mentor-reaction-copy p{line-height:1.9}
+.mentor-reaction-close{min-width:34px;min-height:34px}
+.view#lessonView .mentor-portrait .mentor-face,
+.view#lessonView .coach-avatar .mentor-face,
+.mentor-roster .mentor-face{background-size:cover!important;background-position:center 25%!important;filter:none!important;transform:none!important}
+.view#lessonView .mentor-card.is-active .mentor-portrait{animation:none}
+@media(max-width:600px){
+ .view#lessonView .shell{padding:10px 8px 26px}
+ .view#lessonView .lesson-head{margin-bottom:10px}
+ .view#lessonView .board-panel{padding:8px;border-radius:12px}
+ .view#lessonView .board-frame{padding:5px}
+ .view#lessonView .piece{font-size:clamp(30px,10.2vw,49px)}
+ .view#lessonView .board-actions{gap:7px}
+}
