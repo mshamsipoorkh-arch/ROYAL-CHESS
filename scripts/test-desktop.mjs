@@ -38,6 +38,7 @@ try {
   assert.match(main, /contextIsolation:\s*true/);
   assert.match(main, /sandbox:\s*true/);
   assert.match(main, /127\.0\.0\.1/);
+  assert.match(main, /mainWindow\.maximize\(\)/, 'Windows desktop opens maximized for the full desktop layout');
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(pkg.main, 'desktop/main.cjs');
   assert.ok(pkg.build.win.target.some(x => x.target === 'nsis'));
