@@ -24,7 +24,7 @@ ipcMain.handle('engine:start',()=>{
  if(engine&&!engine.killed)return {started:true};
  const p=enginePaths();
  if(!fs.existsSync(p.exe)){sendEngineStatus('missing','فایل هوش مصنوعی محلی پیدا نشد.');return {started:false,reason:'missing'};}
- engine=spawn(p.exe,[],{cwd:p.dir,windowsHide:true,stdio:['pipe','pipe','pipe']});engineBuffer='';
+ engine=spawn(p.exe,[],{cwd:p.dir,windowsHide:true,stdio:['pipe','pipe','pipe']});engineBuffer='';engine.stdin.on('error',err=>sendEngineStatus('error',err.message));
  engine.stdout.setEncoding('utf8');engine.stdout.on('data',chunk=>{engineBuffer+=chunk;const lines=engineBuffer.split(/\r?\n/);engineBuffer=lines.pop()||'';for(const line of lines){if(mainWindow&&!mainWindow.isDestroyed())mainWindow.webContents.send('engine:line',line);if(line==='uciok')sendEngineStatus('ready','Stockfish 19 آماده است.');}});
  engine.stderr.setEncoding('utf8');engine.stderr.on('data',chunk=>sendEngineStatus('diagnostic',chunk.trim()));
  engine.on('error',err=>{sendEngineStatus('error',err.message);engine=null;});
