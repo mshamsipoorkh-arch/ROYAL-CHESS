@@ -98,6 +98,12 @@ jobs:
         run: npm run test:academy-standalone
       - name: Validate navigation, distinct Academy positions and tablet layout
         run: npm run test:home
+      - name: Validate Android Bluetooth plugin installation
+        run: npm run test:bluetooth
+      - name: Install virtual display for real Chromium worker test
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+      - name: Test real Academy Stockfish browser worker
+        run: npm run test:academy-browser
       - name: Validate all 300 offline puzzle solutions
         run: |
           node <<'NODE'
