@@ -41,6 +41,9 @@
   function calcMetrics(entry){
     const f=entry.features,quality=entry.accuracy,loss=entry.lossCp;
     const prev=session.moves.filter(x=>x.accuracy!==null&&Number.isFinite(x.accuracy)).map(x=>x.accuracy);
+    const motifKeys=session.moves.map(x=>[x.features?.center?'C':'',x.features?.development?'D':'',x.features?.castle?'K':'',x.features?.tactical?'T':'',x.features?.pawnAdvance?'P':'',x.features?.relieved?'R':''].join(''));
+    const motifCounts=new Map();motifKeys.forEach(k=>motifCounts.set(k,(motifCounts.get(k)||0)+1));
+    const repeatedMotifRate=motifKeys.length?motifKeys.filter(k=>(motifCounts.get(k)||0)>1).length/motifKeys.length*100:0;
     const metrics={
       accuracy:quality,
       speed:quality===null?null:clamp(quality*(.72+.28*Math.max(0,1-Math.abs(Math.log2(Math.max(1000,entry.elapsedMs)/15000))/5))),
@@ -51,7 +54,7 @@
       foresight:entry.depth?clamp(30+Math.min(40,entry.depth*3)+(entry.bestMove===entry.uci?25:0)+(quality===null?0:quality*.05)):null,
       risk:loss===null?null:clamp(100-Math.min(100,loss/4)-(inCheck(entry.afterFen)?28:0)),
       adaptability:clamp(42+(f.relieved?28:0)+(lastOpponentMove?.check?18:0)+(f.tactical?8:0)+(quality===null?0:quality*.04)),
-      consistency:prev.length<2?null:clamp(100-Math.min(100,Math.sqrt(average(prev.map(v=>(v-average(prev))**2)))*2.1))
+      consistency:prev.length<2?null:clamp((100-Math.min(100,Math.sqrt(average(prev.map(v=>(v-average(prev))**2)))*2.1))*.75+repeatedMotifRate*.25)
     };
     return metrics;
   }
