@@ -50,7 +50,6 @@ jobs:
         run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Run navigation and engine regression tests
       - name: Build local-first web bundle
         run: npm run build:web
       - name: Generate Android project
