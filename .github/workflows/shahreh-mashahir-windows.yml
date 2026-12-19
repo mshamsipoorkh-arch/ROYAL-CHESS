@@ -119,6 +119,9 @@ jobs:
             @{ name='carlsen'; url='https://upload.wikimedia.org/wikipedia/commons/0/0d/Carlsen_Magnus.jpg' },
             @{ name='yifan'; url='https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/HouYifan.jpg/675px-HouYifan.jpg' }
           )
+          Invoke-WebRequest -Uri 'https://upload.wikimedia.org/wikipedia/commons/7/70/Bozorgmehr.png' -OutFile (Join-Path $dir 'bozorgmehr.png') -Headers @{ 'User-Agent'='Shatranj-e-Masahir/1.0' }
+          $bigmehrBytes = [System.IO.File]::ReadAllBytes((Join-Path $dir 'bozorgmehr.png'))
+          if ($bigmehrBytes.Length -lt 5000 -or $bigmehrBytes[0] -ne 0x89 -or $bigmehrBytes[1] -ne 0x50) { throw 'Invalid Bozorgmehr PNG portrait' }
           foreach ($p in $portraits) {
             $target = Join-Path $dir ($p.name + '.jpg')
             Invoke-WebRequest -Uri $p.url -OutFile $target -Headers @{ 'User-Agent'='Shatranj-e-Masahir/1.0' }
@@ -137,6 +140,8 @@ jobs:
           Alexander Alekhine — public domain: https://commons.wikimedia.org/wiki/File:Alexander_Alekhine.jpg
           Magnus Carlsen — Paweł Suwarski, public domain: https://commons.wikimedia.org/wiki/File:Carlsen_Magnus.jpg
           Hou Yifan — karpidis, CC BY 2.0: https://commons.wikimedia.org/wiki/File:HouYifan.jpg
+          Bozorgmehr statue — Anoushirvan, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Bozorgmehr.png
+          Omar Khayyam portrait art is an original vector interpretation created for this project.
           '@ | Set-Content -Encoding UTF8 (Join-Path $dir 'CREDITS.txt')
       - name: Verify source and chess rules
         run: npm test
