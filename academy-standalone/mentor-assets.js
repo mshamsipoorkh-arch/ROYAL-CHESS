@@ -1,6 +1,7 @@
 /* Royal Chess approved mentor art pack: three portraits and six distinct expressions per mentor. */
 (()=>{'use strict';
 const base='./assets/mentors/approved-pack/';
+const assetVersion='20261219-mentor-expressions-v2';
 const people={
  arman:{
   portrait:'arman/portrait.png',
@@ -44,6 +45,6 @@ window.royalMentorFace=(person,mood='calm',className='mentor-face',label='')=>{
  const path=mentor.moods[mood]||mentor.portrait;
  const safeClass=String(className).replace(/[^a-zA-Z0-9 _-]/g,'');
  const safeLabel=String(label||person||'استاد').replace(/[&<>"]/g,'');
- return '<img class="'+safeClass+'" src="'+base+path+'" alt="'+safeLabel+'" loading="eager" decoding="async">';
+ return '<img class="'+safeClass+' mood-'+String(mood).replace(/[^a-z]/g,'')+'" data-mentor="'+String(person).replace(/[^a-z]/g,'')+'" data-mood="'+String(mood).replace(/[^a-z]/g,'')+'" src="'+base+path+'?v='+assetVersion+'" alt="'+safeLabel+'" loading="eager" decoding="async">';
 };
 })();
