@@ -41,7 +41,7 @@
   function calcMetrics(entry){
     const f=entry.features,quality=entry.accuracy,loss=entry.lossCp;
     const prev=session.moves.filter(x=>x.accuracy!==null&&Number.isFinite(x.accuracy)).map(x=>x.accuracy);
-    const motifKeys=session.moves.map(x=>[x.features?.center?'C':'',x.features?.development?'D':'',x.features?.castle?'K':'',x.features?.tactical?'T':'',x.features?.pawnAdvance?'P':'',x.features?.relieved?'R':''].join(''));
+    const motifKeys=session.moves.map(x=>[x.features?.center?'C':'',x.features?.development?'D':'',x.features?.castle?'K':'',x.features?.tactical?'T':'',x.features?.pawnAdvance?'P':'',x.features?.relieved?'R':''].join('')).filter(Boolean);
     const motifCounts=new Map();motifKeys.forEach(k=>motifCounts.set(k,(motifCounts.get(k)||0)+1));
     const repeatedMotifRate=motifKeys.length?motifKeys.filter(k=>(motifCounts.get(k)||0)>1).length/motifKeys.length*100:0;
     const metrics={
