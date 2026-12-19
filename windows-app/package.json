@@ -70,7 +70,8 @@
           "chess.js-LICENSE.txt",
           "THIRD_PARTY_NOTICES.md",
           "CHESS-PIECE-ATTRIBUTION.txt",
-          "CHESS-PIECE-LICENSES/**/*"
+          "CHESS-PIECE-LICENSES/**/*",
+          "CHESS-PIECE-PACKAGE-VERSION.txt"
         ]
       }
     ]
