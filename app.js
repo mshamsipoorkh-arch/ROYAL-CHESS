@@ -482,7 +482,8 @@
   $('historyModal').addEventListener('click',e=>{if(e.target===$('historyModal'))closeHistory();});
   const boardThemeIds=['classic','emerald','midnight','walnut','marble','sapphire','ruby','amethyst','obsidian'];
   const pieceThemeIds=['classic-staunton','neo-classic','royal-ornate','unicode','royal-gold','ivory-marble','obsidian','neon','glass'];
-  $('boardStyle').value=boardThemeIds.includes(localStorage.getItem('royal.boardStyle'))?(localStorage.getItem('royal.boardStyle')||'classic'):'classic';
+  const defaultBoardTheme=document.documentElement.dataset.platform==='windows'?'emerald':'classic';
+  $('boardStyle').value=boardThemeIds.includes(localStorage.getItem('royal.boardStyle'))?(localStorage.getItem('royal.boardStyle')||defaultBoardTheme):defaultBoardTheme;
   const storedPieceStyle=localStorage.getItem('royal.pieceStyle')||'classic-staunton';
   const pieceStyleAliases={classic:'classic-staunton',soft:'classic-staunton',dramatic:'classic-staunton','royal-gold':'classic-staunton','ivory-marble':'classic-staunton',obsidian:'classic-staunton',neon:'classic-staunton',glass:'classic-staunton'};
   $('pieceStyle').value=pieceThemeIds.includes(storedPieceStyle)?storedPieceStyle:(pieceStyleAliases[storedPieceStyle]||'classic-staunton');
