@@ -70,13 +70,7 @@
           "Stockfish-Copying.txt",
           "Stockfish-AUTHORS",
           "Stockfish-19-Corresponding-Source.zip",
-          "chess.js-LICENSE.txt"
-        ]
-      },
-      {
-        "from": ".",
-        "to": "licenses",
-        "filter": [
+          "chess.js-LICENSE.txt",
           "THIRD_PARTY_NOTICES.md"
         ]
       }
