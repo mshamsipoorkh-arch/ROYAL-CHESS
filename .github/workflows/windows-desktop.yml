@@ -25,6 +25,8 @@ jobs:
         run: npm run test:visual-intelligence
       - name: Verify Academy player/opponent move ownership
         run: npm run test:academy-move-ownership
+      - name: Verify MIND MIRROR player-only scoring and persistence
+        run: npm run test:mind-mirror
       - name: Verify desktop shell
         run: npm run test:desktop
       - name: Build offline application bundle
