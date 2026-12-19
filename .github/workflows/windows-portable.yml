@@ -18,6 +18,9 @@ on:
       - 'royal-enhancements.js'
       - 'scripts/build-web.mjs'
       - 'styles.css'
+      - 'sw.js'
+      - 'scripts/**'
+      - '.github/workflows/windows-portable.yml'
 permissions:
   contents: read
 jobs:
