@@ -41,7 +41,7 @@ No new third-party runtime library is bundled by this implementation. It uses br
 
 ## MIND MIRROR — move-by-move player performance
 
-The Windows/AI arena records player-owned moves incrementally in localStorage under royal.mindmirror.v1. Each entry includes the actor, side, SAN/UCI, before/after FEN, decision time, provisional state and per-move metrics. Opponent moves are processed only as turn context; they never enter the player's scored-move list. Bluetooth sessions are explicitly excluded. Undo removes the corresponding player move from the report.
+The Windows/AI arena records player-owned moves incrementally in localStorage under royal.mindmirror.v1. Each entry includes the actor, side, SAN/UCI, before/after FEN, decision time, provisional state and per-move metrics. Opponent moves are processed only as turn context; they never enter the player's scored-move list. Bluetooth Duel is stored as a separate match type: only the local player's moves are scored, while the remote player's moves remain opponent context. Undo removes the corresponding player move from the report.
 
 For each eligible player move, the same offline Stockfish worker analyzes the position before and after the move at depth 9. The difference is converted to centipawn loss from the player's perspective and mapped to a 0–100 accuracy estimate. If the worker is not ready, the analysis times out, or the game is interrupted, the move remains explicitly provisional rather than receiving a fabricated accuracy score. Pending work and session data are saved so an interrupted game can resume when its PGN is available.
 
