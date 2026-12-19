@@ -59,6 +59,10 @@
     return metrics;
   }
   function aggregate(){const out={};for(const [key] of METRICS)out[key]=average((session?.moves||[]).map(m=>m.metrics?.[key]));return out;}
+  function refreshCumulative(){
+    if(!session)return;const values={};for(const [key] of METRICS)values[key]=[];const accuracies=[];
+    for(const move of session.moves){move.cumulativeMetrics={};for(const [key] of METRICS){if(Number.isFinite(move.metrics?.[key]))values[key].push(move.metrics[key]);move.cumulativeMetrics[key]=average(values[key]);}if(Number.isFinite(move.accuracy))accuracies.push(move.accuracy);move.cumulativeAccuracy=average(accuracies);}
+  }
   function currentGameId(){return session?.id||'';}
   function beginGame(color='w',mode='ai'){
     if(session&&session.moves?.length&&!session.finishedAt){
@@ -96,7 +100,7 @@
     const entry={id:session.moves.length+1,ply:session.moves.length+1,actor:'player',color:move.color,san:move.san,from:move.from,to:move.to,uci:move.from+move.to+(move.promotion||''),capture:!!move.capture,promotion:move.promotion||'',beforeFen:move.beforeFen,afterFen:move.afterFen,elapsedMs,features:null,accuracy:null,lossCp:null,depth:null,bestMove:'',metrics:null,provisional:true,createdAt:new Date().toISOString()};
     entry.features=moveFeatures({...move,beforeFen:entry.beforeFen,afterFen:entry.afterFen});
     entry.metrics=calcMetrics(entry);
-    session.moves.push(entry);pending.push({gameId:session.id,moveId:entry.id,beforeFen:entry.beforeFen,afterFen:entry.afterFen,uci:entry.uci,mode:session.mode||'ai'});
+    session.moves.push(entry);refreshCumulative();pending.push({gameId:session.id,moveId:entry.id,beforeFen:entry.beforeFen,afterFen:entry.afterFen,uci:entry.uci,mode:session.mode||'ai'});
     turnStartedAt=Date.now();persist();renderPanel();
     if(prefs.coach){const note=feedbackFor(move);if(note)announce(note);else if(moveCounter%4===0){const lines=personas[prefs.persona].reactions;announce(lines[moveCounter%lines.length]);}}
     if(move.gameOver)finishGame(move.outcome||'draw',move.pgn||'');
@@ -118,13 +122,13 @@
     if(!session||!result)return;
     const entry=session.moves.find(x=>x.id===result.moveId);if(!entry)return;
     entry.depth=Number(result.depth)||null;entry.bestMove=String(result.bestMove||'');entry.lossCp=Number.isFinite(result.lossCp)?Math.max(0,result.lossCp):null;
-    entry.accuracy=scoreLoss(entry.lossCp);entry.provisional=entry.accuracy===null;entry.metrics=calcMetrics(entry);
+    entry.accuracy=scoreLoss(entry.lossCp);entry.provisional=entry.accuracy===null;entry.metrics=calcMetrics(entry);refreshCumulative();
     entry.analysisAt=new Date().toISOString();persist();renderPanel();renderDashboard();
   }
   function undoLastPlayerMove(){
     if(!session||!session.moves?.length)return;
     if(session.finishedAt){store.records=store.records.filter(x=>x.id!==session.id);session.finishedAt=null;session.status='in-progress';delete session.outcome;}
-    const removed=session.moves.pop();pending=pending.filter(item=>item.moveId!==removed.id);persist();renderPanel();renderDashboard();
+    const removed=session.moves.pop();refreshCumulative();pending=pending.filter(item=>item.moveId!==removed.id);persist();renderPanel();renderDashboard();
   }
   function finishGame(outcome='draw',pgn=''){
     if(!session||session.finishedAt)return;
@@ -147,7 +151,7 @@
     const metricNode=modal.querySelector('#rcMmMetrics');metricNode.innerHTML=METRICS.map(([key,label])=>{const value=metrics[key];return '<div class="rc-mm-metric"><span>'+label+'</span><b>'+(value===null?'در انتظار داده':Math.round(value)+'/100')+'</b><i><em style="width:'+(value===null?0:value)+'%"></em></i></div>';}).join('');
     const values=moves.map(x=>x.accuracy).filter(Number.isFinite),chart=modal.querySelector('#rcMmChart');
     if(values.length>1){const w=640,h=110,pts=values.map((v,i)=>(i/(values.length-1)*w)+','+(h-v/100*h)).join(' ');chart.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="روند دقت حرکت‌ها"><polyline points="'+pts+'" fill="none" stroke="#d8b76c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';}else chart.textContent=values.length?'برای رسم روند به حرکت‌های بیشتری نیاز است.':'هنوز حرکت تحلیل‌شده‌ای ثبت نشده است.';
-    const list=modal.querySelector('#rcMmMoves');list.innerHTML=moves.length?moves.map(m=>'<div class="rc-mm-move"><span>'+m.id+'. '+m.san+'</span><b>'+(m.accuracy===null?'در انتظار تحلیل':m.accuracy+'/100')+'</b><small>'+(m.provisional?'موقت':'عمق '+(m.depth||'—'))+'</small></div>').join(''):'هنوز بازی‌ای ثبت نشده است.';
+    const list=modal.querySelector('#rcMmMoves');list.innerHTML=moves.length?moves.map(m=>'<div class="rc-mm-move"><span>'+m.id+'. '+m.san+'</span><b>'+(m.accuracy===null?'در انتظار تحلیل':m.accuracy+'/100')+'</b><small>'+(m.cumulativeAccuracy===null||m.cumulativeAccuracy===undefined?'تجمعی —':'تجمعی '+Math.round(m.cumulativeAccuracy)+'/100')+' · '+(m.provisional?'موقت':'عمق '+(m.depth||'—'))+'</small></div>').join(''):'هنوز بازی‌ای ثبت نشده است.';
     const gamesNode=modal.querySelector('#rcMmGames');gamesNode.innerHTML=games.length?games.map((g,i)=>'<button type="button" class="rc-mm-game" data-game-index="'+i+'"><span>'+new Date(g.startedAt||g.finishedAt||Date.now()).toLocaleString('fa-IR')+'</span><b>'+(g.moves?.length||0)+' حرکت</b><small>'+(g.mode==='bluetooth'?'دوئل بلوتوث · ':'بازی با هوش مصنوعی · ')+(g.status==='interrupted'?'ناتمام':g.outcome==='win'?'پیروزی':g.outcome==='loss'?'شکست':g.outcome==='draw'?'مساوی':'در جریان')+'</small></button>').join(''):'هنوز بازی ذخیره‌شده‌ای وجود ندارد.';
     gamesNode.querySelectorAll('[data-game-index]').forEach(button=>button.addEventListener('click',()=>renderDashboard(games[Number(button.dataset.gameIndex)])));
   }
@@ -156,7 +160,7 @@
     const moves=session?.moves||[],rated=moves.filter(x=>Number.isFinite(x.accuracy));
     panel.querySelector('#rcMmLive').textContent=moves.length+' حرکت تو · '+rated.length+' تحلیل‌شده';
     panel.querySelector('#rcMmAccuracy').textContent=rated.length?Math.round(average(rated.map(x=>x.accuracy)))+'/100':'—';
-    const last=moves[moves.length-1];panel.querySelector('#rcMmProgress').textContent=last?'آخرین حرکت '+last.san+' · '+(last.accuracy===null?'موقت / در انتظار تحلیل':last.accuracy+'/100'):'پس از نخستین حرکت تو آغاز می‌شود.';
+    const last=moves[moves.length-1];panel.querySelector('#rcMmProgress').textContent=last?'آخرین حرکت '+last.san+' · '+(last.accuracy===null?'موقت / در انتظار تحلیل':last.accuracy+'/100')+' · میانگین تجمعی '+(last.cumulativeAccuracy===null?'—':Math.round(last.cumulativeAccuracy)+'/100'):'پس از نخستین حرکت تو آغاز می‌شود.';
   }
   function mount(){
     const menu=document.querySelector('.royal-main-menu');
