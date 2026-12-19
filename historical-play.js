@@ -36,7 +36,7 @@ const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const fenKey=fen=>String(fen).split(/\s+/).slice(0,4).join(' ');
 function boardCells(fen){const out=[];String(fen).split(/\s+/)[0].split('/').forEach(row=>{for(const ch of row){if(/[1-8]/.test(ch)){for(let i=0;i<Number(ch);i++)out.push('.');}else out.push(ch);}});return out;}
 function materialKey(fen){const cells=boardCells(fen),counts={};cells.forEach(p=>{if(p!=='.')counts[p]=(counts[p]||0)+1;});return String(fen).split(/\s+/)[1]+'|'+Object.keys(counts).sort().map(k=>k+counts[k]).join('')+'|'+(String(fen).split(/\s+/)[2]||'-');}
-function positionSimilarity(a,b){const x=boardCells(a),y=boardCells(b);if(x.length!==64||y.length!==64)return 0;let same=0,total=0;for(let i=0;i<64;i++){if(x[i]!=='.'||y[i]!=='.')total++;if(x[i]===y[i])same++;}return total?same/total:0;}
+function positionSimilarity(a,b){const x=boardCells(a),y=boardCells(b);if(x.length!==64||y.length!==64)return 0;let same=0,total=0;for(let i=0;i<64;i++){if(x[i]!=='.'||y[i]!=='.')total++;if(x[i]===y[i]&&x[i]!=='.')same++;}return total?same/total:0;}
 function readStore(){return archiveStore;}
 async function writeStore(data){try{const db=await archiveDb();await new Promise((resolve,reject)=>{const tx=db.transaction('archives','readwrite'),store=tx.objectStore('archives');Object.keys(data).forEach(id=>store.put({id,pgn:data[id]}));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});return true;}catch(e){console.error('Could not save historical PGN archive',e);return false;}}
 function splitPgn(text){
@@ -83,7 +83,7 @@ function chooseHistoricalMove(fen,id){
  if(!candidates.length){
   const pool=(similarIndex.get(materialKey(fen))||[]).filter(c=>c.id===id);
   const current=new Chess(fen);
-  candidates=pool.map(c=>({c,similarity:positionSimilarity(fen,c.fen)})).filter(x=>x.similarity>=.78&&current.move({from:x.c.uci.slice(0,2),to:x.c.uci.slice(2,4),promotion:x.c.uci[4]||'q'})).map(x=>{current.undo();return {...x.c,similarity:x.similarity};});
+  candidates=pool.map(c=>{const similarity=positionSimilarity(fen,c.fen);if(similarity<.78)return null;const probe=new Chess(fen),legal=probe.move({from:c.uci.slice(0,2),to:c.uci.slice(2,4),promotion:c.uci[4]||'q'});return legal?{...c,similarity}:null;}).filter(Boolean);
   if(!candidates.length){window.RoyalChessHistoricalLastEvidence='engine-fallback';return null;}
   evidence='similar';
  }
