@@ -28,11 +28,14 @@ const style={
 };
 const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
 const $=id=>document.getElementById(id);
-let overlay=null,replay=null,replayIndex=0,replayGame=null,replayMoves=[],activeProfile=null,positionIndex=new Map(),indexedGames=[];
+let overlay=null,replay=null,replayIndex=0,replayGame=null,replayMoves=[],activeProfile=null,positionIndex=new Map(),indexedGames=[],archiveStore={};
+let archiveDbPromise=null;
+function archiveDb(){if(!('indexedDB'in window))return Promise.reject(new Error('IndexedDB unavailable'));if(!archiveDbPromise)archiveDbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open('royal-historical-archive',1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('archives'))db.createObjectStore('archives',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});return archiveDbPromise;}
+async function loadArchiveStore(){try{const db=await archiveDb();const rows=await new Promise((resolve,reject)=>{const tx=db.transaction('archives','readonly'),req=tx.objectStore('archives').getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);});rows.forEach(row=>archiveStore[row.id]=row.pgn||'');}catch(e){console.warn('Historical archive storage unavailable',e);}}
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const fenKey=fen=>String(fen).split(/\s+/).slice(0,4).join(' ');
-function readStore(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(_){return {};}}
-function writeStore(data){try{localStorage.setItem(KEY,JSON.stringify(data));return true;}catch(_){return false;}}
+function readStore(){return archiveStore;}
+async function writeStore(data){try{const db=await archiveDb();await new Promise((resolve,reject)=>{const tx=db.transaction('archives','readwrite'),store=tx.objectStore('archives');Object.keys(data).forEach(id=>store.put({id,pgn:data[id]}));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});return true;}catch(e){console.error('Could not save historical PGN archive',e);return false;}}
 function splitPgn(text){
  const clean=String(text||'').replace(/^\uFEFF/,'').trim();
  if(!clean)return [];
@@ -108,24 +111,25 @@ function ensureOverlay(){
  });
  return overlay;
 }
-function importPgn(){
+async function importPgn(){
  const chunks=splitPgn($('historicalPaste').value);
  if(!chunks.length){alert('PGN معتبر پیدا نشد. فایل باید شامل نام بازیکنان و حرکات بازی باشد.');return;}
  const store=readStore(),id=activeProfile.id,existing=splitPgn(store[id]||'');
  const known=new Set(existing);
  const fresh=chunks.filter(x=>!known.has(x));
  store[id]=[...existing,...fresh].join('\n\n');
- if(!writeStore(store)){alert('فضای ذخیره‌سازی مرورگر کافی نیست. فایل کوچک‌تری انتخاب کن.');return;}
+ if(!await writeStore(store)){alert('ذخیرهٔ آرشیو آفلاین ناموفق بود. فضای دستگاه یا دسترسی ذخیره‌سازی را بررسی کن.');return;}
+ Object.keys(store).forEach(key=>archiveStore[key]=store[key]);
  $('historicalPaste').value='';$('historicalFile').value='';
  buildIndex();renderArchive();
 }
 function renderArchive(){
  const id=activeProfile.id,store=readStore(),gameCount=splitPgn(store[id]||'').length;
  const games=indexedGames.filter(g=>g.id===id);
- overlay.querySelector('.historical-intro').textContent='آرشیو اختصاصی '+profileLabel(id)+' · بازی‌های واقعی و قابل بازبینی';
+ overlay.querySelector('.historical-intro').innerHTML='آرشیو اختصاصی '+profileLabel(id)+' · بازی‌های واقعی و قابل بازبینی · <a href="https://www.pgnmentor.com/files.html" target="_blank" rel="noopener noreferrer">دریافت مجموعه‌های PGN</a>';
  overlay.querySelector('.historical-stats').innerHTML='<span>'+gameCount+' بازی واردشده</span><span>'+games.length+' بازی شناسایی‌شده</span><span>'+games.reduce((n,g)=>n+g.masterMoves.length,0)+' موقعیت تصمیم استاد</span>';
  const list=$('historicalList');list.replaceChildren();
- if(!games.length){const empty=document.createElement('p');empty.className='historical-empty';empty.textContent='هنوز بازی‌ای برای این استاد وارد نشده است. فایل PGN معتبر او را از آرشیو شخصی یا منبعی با مجوز مناسب اضافه کن.';list.appendChild(empty);return;}
+ if(!games.length){const empty=document.createElement('p');empty.className='historical-empty';empty.textContent='هنوز بازی‌ای برای این استاد وارد نشده است. از فهرست بازی‌های PGN Mentor یا یک منبع دارای مجوز، فایل PGN را دریافت و در همین پنجره وارد کن.';list.appendChild(empty);return;}
  games.forEach((g,i)=>{
   const row=document.createElement('article');row.className='historical-game-row';
   const h=g.headers,white=h.White||'سفید',black=h.Black||'سیاه';
@@ -163,4 +167,5 @@ function renderReplay(){
 }
 window.RoyalChessOpenHistoricalArchive=openArchive;
 window.RoyalChessHistoricalImportAvailable=true;
+loadArchiveStore().then(()=>{buildIndex();if(overlay&&!overlay.hidden&&activeProfile)renderArchive();});
 })();
