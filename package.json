@@ -11,7 +11,7 @@
     "test:academy-standalone": "node scripts/extract-mentor-assets.mjs && node scripts/build-legend-puzzles.mjs && node scripts/test-academy-standalone.mjs",
     "test:home": "node --check app.js && node scripts/test-home.mjs",
     "test:bluetooth": "node --check scripts/install-android-bluetooth.mjs && node scripts/test-bluetooth-installer.mjs",
-    "test:academy-browser": "node scripts/test-academy-worker-browser.mjs",
+    "test:academy-browser": "node scripts/test-academy-worker-browser.mjs"
   },
   "dependencies": {},
   "devDependencies": {
