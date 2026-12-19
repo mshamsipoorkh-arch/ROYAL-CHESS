@@ -51,13 +51,17 @@ jobs:
       - name: Verify Windows artifacts
         shell: pwsh
         run: |
-          $files = Get-ChildItem dist -Filter *.exe
-          if ($files.Count -lt 2) { throw "Expected NSIS installer and portable executable; found $($files.Count) EXE files." }
-          $files | ForEach-Object { Write-Host "$($_.Name) $($_.Length) bytes" }
+          $installer = @(Get-ChildItem dist -File -Filter '*-setup-x64.exe')
+          $portable = @(Get-ChildItem dist -File -Filter '*-portable-x64.exe')
+          if ($installer.Count -ne 1) { throw "Expected exactly one NSIS setup executable; found $($installer.Count)." }
+          if ($portable.Count -ne 1) { throw "Expected exactly one portable executable; found $($portable.Count)." }
+          @($installer + $portable) | ForEach-Object { Write-Host "$($_.Name) $($_.Length) bytes" }
       - name: Upload Windows installer and portable executable
         uses: actions/upload-artifact@v4
         with:
           name: ROYAL-CHESS-Windows-x64
-          path: dist/*.exe
+          path: |
+            dist/*-setup-x64.exe
+            dist/*-portable-x64.exe
           if-no-files-found: error
           retention-days: 30
