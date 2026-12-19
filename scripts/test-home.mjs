@@ -136,8 +136,11 @@ assert.ok(removedModuleTokens.every(token=>!(html+app+build+sw+enhancements).inc
 
 
 const homeVisualCss=await read('royal-emerald-reference.css');
+const mobileInterfaceCss=await read('royal-mobile-interface.css');
 assert.ok(homeVisualCss.includes('royal-emerald-scene.svg')&&sw.includes('./assets/royal-emerald-scene.svg'),'the portrait palace artwork is bundled and precached beneath the live home controls');
 assert.ok(html.includes('royal-emerald-reference.css?v=emerald-layout-09')&&sw.includes('royal-emerald-reference.css?v=emerald-layout-09'),'home background stylesheet and offline cache versions match');
+assert.ok(homeVisualCss.includes('min-width:701px')&&homeVisualCss.includes('orientation:portrait'),'home layout has a dedicated tablet-portrait composition');
+assert.ok(homeVisualCss.includes('orientation:landscape')&&mobileInterfaceCss.includes('orientation:landscape'),'home and game layouts provide explicit landscape adaptations');
 
 const androidWorkflow=await read('.github/workflows/android-apk.yml');
 assert.equal(JSON.parse(manifest).orientation,'any','PWA must allow portrait and landscape layouts');
