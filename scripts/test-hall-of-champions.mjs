@@ -21,7 +21,7 @@ assert.ok(portraits.includes('<svg')&&portraits.includes('FISCHER')&&portraits.i
 assert.equal(manifest.orientation,'portrait');
 assert.ok(workflow.includes('SCREEN_ORIENTATION_PORTRAIT')&&!workflow.includes('setLandscape'));
 assert.ok(js.includes('window.RoyalChessStartLegend')&&js.includes('function renderGrid()')&&js.includes('function renderDetail()'));
-assert.ok(sw.includes('hall-sovereign-mobile.css')&&sw.includes('royal-chess-shell-v100')&&!sw.includes('legend-portraits.webp'));
+assert.ok(sw.includes('hall-sovereign-mobile.css')&&sw.includes('royal-chess-shell-v103')&&!sw.includes('legend-portraits.webp'));
 assert.ok(builder.includes('hall-sovereign-mobile.css'));
 assert.ok(js.includes('--champion-photo:url(./assets/hall-of-fame/'));
 assert.ok(builder.includes("download-hall-portraits.mjs"));
