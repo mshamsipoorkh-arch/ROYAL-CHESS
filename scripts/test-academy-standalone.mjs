@@ -91,6 +91,7 @@ console.log('PASS standalone academy: '+data.packs.length+' foundation packs, '+
 assert.ok(academyController.includes('function mentorPortrait('), 'Mentor portraits are rendered through the original mentor asset helper');
 const islandChronicles=await readFile(new URL('../academy-standalone/island-chronicles.js',import.meta.url),'utf8');
 assert.ok(islandChronicles.includes('window.RoyalAcademyHandleBack=academyEdgeBack'), 'Academy exposes a nested back handler to the Android host');
+assert.ok(islandChronicles.includes('window.RoyalChessHandleBack=academyEdgeBack'), 'Android native back bridge must be callable inside the Academy iframe as well as the host page');
 const appSource=await readFile(new URL('../app.js',import.meta.url),'utf8');
 assert.ok(appSource.includes('window.RoyalChessHandleBack=')&&appSource.includes('contentWindow?.RoyalAcademyHandleBack'),'Android native back must be forwarded from the host page into the Academy iframe');
 assert.ok(islandChronicles.includes('t.clientX<44')&&islandChronicles.includes('dx>72'),'Academy edge swipe must use a reachable touch zone and threshold');
