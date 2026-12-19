@@ -14,7 +14,7 @@ The end user does not need Node.js, npm, a browser, or an internet connection. T
 
 ## Local-only runtime
 
-The desktop shell serves the packaged `www` folder through a loopback-only HTTP listener bound to `127.0.0.1`. This is an internal file-serving bridge on the same PC, not an external server, account, cloud service or internet dependency. The app blocks navigation away from its local origin. External HTTPS links are handed to the user's default browser only when deliberately clicked.
+The desktop shell serves the packaged `www` folder through a loopback-only HTTP listener bound to `127.0.0.1:47831`. The port remains stable between launches so local history and preferences stay attached to the same application origin. This is an internal file-serving bridge on the same PC, not an external server, account, cloud service or internet dependency. The app blocks navigation away from its local origin. External HTTPS links are handed to the user's default browser only when deliberately clicked.
 
 ## Windows product scope
 
