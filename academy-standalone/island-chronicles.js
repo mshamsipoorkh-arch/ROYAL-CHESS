@@ -432,6 +432,8 @@ function academyEdgeBack(){
  return false;
 }
 window.RoyalAcademyHandleBack=academyEdgeBack;
+// Capacitor MainActivity calls this exact bridge name for Android system/edge-back gestures.
+window.RoyalChessHandleBack=academyEdgeBack;
 let edgeBackConsumed=false;
 document.addEventListener('touchstart',e=>{edgeBackConsumed=false;if(!e.touches||e.touches.length!==1)return;const t=e.touches[0];edgeTouch={x:t.clientX,y:t.clientY,w:window.innerWidth,active:t.clientX<44||t.clientX>window.innerWidth-44}}, {passive:true});
 document.addEventListener('touchmove',e=>{
