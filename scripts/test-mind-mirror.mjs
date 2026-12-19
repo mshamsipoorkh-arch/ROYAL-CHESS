@@ -16,9 +16,12 @@ assert.ok(moduleSource.includes('entry.accuracy=scoreLoss(entry.lossCp)'),'accur
 assert.ok(moduleSource.includes('provisional:entry.accuracy===null'),'unanalysed moves remain provisional');
 assert.ok(moduleSource.includes('function resume(color='),'interrupted sessions can resume');
 assert.ok(moduleSource.includes('function undoLastPlayerMove()'),'undo removes the player move from the report');
-assert.ok(moduleSource.includes("session.mode==='bluetooth'"),'Bluetooth games are never scored as AI matches');
+assert.ok(moduleSource.includes("session?.mode==='bluetooth'"),'Bluetooth games are stored as a separate match type');
 assert.ok(app.includes('undoLastPlayerMove()'),'board undo updates the MIND MIRROR move log');
 assert.ok(app.includes("if(duelActive){localStorage.removeItem('royal.pgn');return;}"),'Bluetooth PGNs are not resumed as AI matches');
+assert.ok(app.includes("onNewGame(color,'bluetooth')"),'Bluetooth starts its own MIND MIRROR session');
+assert.ok(app.includes("window.RoyalChessIntelligence?.onMove({actor:'player'")&&app.includes("window.RoyalChessIntelligence?.onMove({actor:'opponent'"),'Bluetooth events identify local player and remote opponent separately');
+assert.ok(app.includes("if(duelActive)startMindMirrorEvaluation()"),'local Bluetooth moves are analyzed without triggering an AI reply');
 assert.ok(moduleSource.includes('rcMmChart')&&moduleSource.includes('rcMmMoves'),'trend and move-by-move report');
 assert.ok(app.includes("engineJobKind='mindmirror'")&&app.includes("engine.postMessage('go depth 9')"),'Stockfish analyzes player moves');
 assert.ok(app.includes('mindMirrorCurrent.beforeScore+afterScore'),'centipawn loss compares both positions');
