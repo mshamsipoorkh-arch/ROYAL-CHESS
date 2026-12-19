@@ -17,7 +17,7 @@
     "desktop:dev": "npm run build:web && electron .",
     "desktop:dist": "npm run build:web && electron-builder --win nsis portable --x64",
     "test:desktop": "node scripts/test-desktop.mjs",
-    "test:historical-play": "node --check historical-play.js && node --check app.js && node --check hall-of-champions.js"
+    "test:historical-play": "node scripts/test-historical-play.mjs && node --check historical-play.js && node --check app.js && node --check hall-of-champions.js"
   },
   "dependencies": {},
   "devDependencies": {
