@@ -42,6 +42,9 @@ try {
   assert.equal(pkg.main, 'desktop/main.cjs');
   assert.ok(pkg.build.win.target.some(x => x.target === 'nsis'));
   assert.ok(pkg.build.win.target.some(x => x.target === 'portable'));
+  assert.equal(pkg.scripts['desktop:dev'], 'npm run build:web && electron .');
+  assert.equal(pkg.scripts['desktop:dist'], 'npm run build:web && electron-builder --win --x64');
+  assert.ok(pkg.devDependencies.electron && pkg.devDependencies['electron-builder'], 'desktop runtime and packager must be installed as pinned development dependencies');
   console.log('PASS: desktop local server, Stockfish WASM MIME, path traversal guard, renderer isolation and Windows installer targets.');
 } finally {
   if (server) await new Promise(resolve => server.close(resolve));
