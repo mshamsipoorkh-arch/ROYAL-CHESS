@@ -42,6 +42,10 @@ async function createMainWindow() {
     }
   });
 
+  // Keep the embedded app strictly local. Deliberately opened HTTPS links are handed to the system browser below.
+  mainWindow.webContents.session.webRequest.onBeforeRequest({ urls: ['<all_urls>'] }, (details, callback) => {
+    callback({ cancel: !details.url.startsWith(origin + '/') });
+  });
   mainWindow.once('ready-to-show', () => mainWindow && mainWindow.show());
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https:\/\//i.test(url)) shell.openExternal(url);
