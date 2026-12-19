@@ -1,0 +1,51 @@
+name: Build ROYAL CHESS Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'academy.js'
+      - 'academy/**'
+      - 'academy-standalone/**'
+      - 'assets/**'
+      - 'desktop/**'
+      - 'engine/**'
+      - 'index.html'
+      - 'manifest.json'
+      - 'package.json'
+      - 'royal-*.css'
+      - 'royal-enhancements.js'
+      - 'scripts/build-web.mjs'
+      - 'styles.css'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install pinned application and desktop dependencies
+        run: npm install --no-audit --no-fund
+      - name: Verify desktop server and packaging configuration
+        run: npm run test:desktop
+      - name: Build Windows installer and portable executable
+        run: npm run desktop:dist
+      - name: Verify Windows artifacts
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem dist -Filter *.exe
+          if ($files.Count -lt 2) { throw "Expected NSIS installer and portable executable; found $($files.Count) EXE files." }
+          $files | ForEach-Object { Write-Host "$($_.Name) $($_.Length) bytes" }
+      - name: Upload Windows installer and portable executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROYAL-CHESS-Windows-x64
+          path: dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
