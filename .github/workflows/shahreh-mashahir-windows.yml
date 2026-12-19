@@ -3,6 +3,11 @@ name: Shatranj-e Mashahir Windows
 
 on:
   push:
+    branches: [shahreh-mashahir-windows, shahreh-mashahir-windows-v2]
+    paths:
+      - 'windows-app/**'
+      - '.github/workflows/shahreh-mashahir-windows.yml'
+  pull_request:
     branches: [shahreh-mashahir-windows]
     paths:
       - 'windows-app/**'
@@ -40,7 +45,11 @@ jobs:
           if ($actual -ne $expected) { throw "Stockfish archive checksum mismatch: $actual" }
           $extract = Join-Path $env:RUNNER_TEMP 'stockfish-19'
           Expand-Archive -Path $archive -DestinationPath $extract -Force
-          $binary = Get-ChildItem -Path $extract -Recurse -Filter '*.exe' | Select-Object -First 1
+          $allBinaries = Get-ChildItem -Path $extract -Recurse -Filter '*.exe'
+          $binary = $allBinaries | Where-Object { $_.Name -match 'avx2' } | Select-Object -First 1
+          if (-not $binary) { $binary = $allBinaries | Where-Object { $_.Name -match 'bmi2' } | Select-Object -First 1 }
+          if (-not $binary) { $binary = $allBinaries | Where-Object { $_.Name -match 'sse41' } | Select-Object -First 1 }
+          if (-not $binary) { $binary = $allBinaries | Select-Object -First 1 }
           if (-not $binary) { throw 'Stockfish executable missing from official archive' }
           Copy-Item $binary.FullName (Join-Path (Get-Location) 'engine/stockfish.exe') -Force
           Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/official-stockfish/Stockfish/sf_19/Copying.txt' -OutFile 'licenses/Stockfish-Copying.txt'
