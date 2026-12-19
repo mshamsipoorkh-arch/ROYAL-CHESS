@@ -28,12 +28,15 @@ const style={
 };
 const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
 const $=id=>document.getElementById(id);
-let overlay=null,replay=null,replayIndex=0,replayGame=null,replayMoves=[],activeProfile=null,positionIndex=new Map(),indexedGames=[],archiveStore={};
+let overlay=null,replay=null,replayIndex=0,replayGame=null,replayMoves=[],activeProfile=null,positionIndex=new Map(),similarIndex=new Map(),indexedGames=[],archiveStore={},archiveReady=Promise.resolve();
 let archiveDbPromise=null;
 function archiveDb(){if(!('indexedDB'in window))return Promise.reject(new Error('IndexedDB unavailable'));if(!archiveDbPromise)archiveDbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open('royal-historical-archive',1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('archives'))db.createObjectStore('archives',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});return archiveDbPromise;}
 async function loadArchiveStore(){try{const db=await archiveDb();const rows=await new Promise((resolve,reject)=>{const tx=db.transaction('archives','readonly'),req=tx.objectStore('archives').getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);});rows.forEach(row=>archiveStore[row.id]=row.pgn||'');}catch(e){console.warn('Historical archive storage unavailable',e);}}
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const fenKey=fen=>String(fen).split(/\s+/).slice(0,4).join(' ');
+function boardCells(fen){const out=[];String(fen).split(/\s+/)[0].split('/').forEach(row=>{for(const ch of row){if(/[1-8]/.test(ch)){for(let i=0;i<Number(ch);i++)out.push('.');}else out.push(ch);}});return out;}
+function materialKey(fen){const cells=boardCells(fen),counts={};cells.forEach(p=>{if(p!=='.')counts[p]=(counts[p]||0)+1;});return String(fen).split(/\s+/)[1]+'|'+Object.keys(counts).sort().map(k=>k+counts[k]).join('')+'|'+(String(fen).split(/\s+/)[2]||'-');}
+function positionSimilarity(a,b){const x=boardCells(a),y=boardCells(b);if(x.length!==64||y.length!==64)return 0;let same=0,total=0;for(let i=0;i<64;i++){if(x[i]!=='.'||y[i]!=='.')total++;if(x[i]===y[i])same++;}return total?same/total:0;}
 function readStore(){return archiveStore;}
 async function writeStore(data){try{const db=await archiveDb();await new Promise((resolve,reject)=>{const tx=db.transaction('archives','readwrite'),store=tx.objectStore('archives');Object.keys(data).forEach(id=>store.put({id,pgn:data[id]}));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});return true;}catch(e){console.error('Could not save historical PGN archive',e);return false;}}
 function splitPgn(text){
@@ -48,7 +51,7 @@ function playerSide(headers,id){
  if(matches(white))return 'w';if(matches(black))return 'b';return null;
 }
 function buildIndex(){
- positionIndex=new Map();indexedGames=[];
+ positionIndex=new Map();similarIndex=new Map();indexedGames=[];
  const store=readStore();
  Object.keys(aliases).forEach(id=>{
   splitPgn(store[id]||'').forEach((pgn,n)=>{
@@ -60,9 +63,9 @@ function buildIndex(){
    moves.forEach((m,ply)=>{
     const before=cursor.fen();
     if(m.color===side){
-     const item={id,side,uci:m.from+m.to+(m.promotion||''),san:m.san,fen:before,gameIndex:indexedGames.length,ply};
+     const item={id,side,uci:m.from+m.to+(m.promotion||''),san:m.san,fen:before,material:materialKey(before),gameIndex:indexedGames.length,ply};
      const key=fenKey(before);if(!positionIndex.has(key))positionIndex.set(key,[]);
-     positionIndex.get(key).push(item);items.push(item);
+     positionIndex.get(key).push(item);if(!similarIndex.has(item.material))similarIndex.set(item.material,[]);similarIndex.get(item.material).push(item);items.push(item);
     }
     cursor.move({from:m.from,to:m.to,promotion:m.promotion||'q'});
    });
@@ -76,17 +79,26 @@ function getCandidates(fen,id){
  return list.filter(x=>x.id===id);
 }
 function chooseHistoricalMove(fen,id){
- const candidates=getCandidates(fen,id);if(!candidates.length)return null;
+ let candidates=getCandidates(fen,id),evidence='exact';
+ if(!candidates.length){
+  const pool=(similarIndex.get(materialKey(fen))||[]).filter(c=>c.id===id);
+  const current=new Chess(fen);
+  candidates=pool.map(c=>({c,similarity:positionSimilarity(fen,c.fen)})).filter(x=>x.similarity>=.78&&current.move({from:x.c.uci.slice(0,2),to:x.c.uci.slice(2,4),promotion:x.c.uci[4]||'q'})).map(x=>{current.undo();return {...x.c,similarity:x.similarity};});
+  if(!candidates.length){window.RoyalChessHistoricalLastEvidence='engine-fallback';return null;}
+  evidence='similar';
+ }
  const weights=style[id]||style.fischer;
  const ranked=candidates.map(c=>{
   const san=c.san||'',capture=san.includes('x'),check=/[+#]/.test(san),center=/[cdef][34]|[cdef][56]/.test(c.uci);
   let score=1;
   if(capture)score*=weights.capture;if(check)score*=weights.check;if(center)score*=weights.center;
   if(!capture&&!check)score*=weights.quiet;
+  if(c.similarity)score*=c.similarity;
   return {c,score};
  });
  ranked.sort((a,b)=>b.score-a.score);
  const best=ranked[0].score,top=ranked.filter(x=>x.score>=best*.94);
+ window.RoyalChessHistoricalLastEvidence=evidence;
  return top[Math.floor(Math.random()*top.length)].c.uci;
 }
 function compareMove(fen,id,uci){
@@ -112,6 +124,7 @@ function ensureOverlay(){
  return overlay;
 }
 async function importPgn(){
+ await archiveReady;
  const chunks=splitPgn($('historicalPaste').value);
  if(!chunks.length){alert('PGN معتبر پیدا نشد. فایل باید شامل نام بازیکنان و حرکات بازی باشد.');return;}
  const store=readStore(),id=activeProfile.id,existing=splitPgn(store[id]||'');
@@ -139,8 +152,8 @@ function renderArchive(){
   row.append(title,meta,replayBtn);list.appendChild(row);
  });
 }
-function openArchive(profile){
- activeProfile=profile;ensureOverlay();buildIndex();renderArchive();overlay.hidden=false;
+async function openArchive(profile){
+ activeProfile=profile;ensureOverlay();await archiveReady;buildIndex();renderArchive();overlay.hidden=false;
 }
 function boardHtml(fen){
  const parts=fen.split(' '),rows=parts[0].split('/');let html='';
@@ -167,5 +180,5 @@ function renderReplay(){
 }
 window.RoyalChessOpenHistoricalArchive=openArchive;
 window.RoyalChessHistoricalImportAvailable=true;
-loadArchiveStore().then(()=>{buildIndex();if(overlay&&!overlay.hidden&&activeProfile)renderArchive();});
+archiveReady=loadArchiveStore().then(()=>{buildIndex();if(overlay&&!overlay.hidden&&activeProfile)renderArchive();});
 })();
