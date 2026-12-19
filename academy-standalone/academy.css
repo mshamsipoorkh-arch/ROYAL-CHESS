@@ -650,3 +650,12 @@ body:before{
 .story-pop-stage{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
 .story-pop-stage:before{opacity:.42}
 @media(max-width:600px){.atlas-island:before{inset:10px 0 26px}.atlas-island-scene{height:94px}}
+
+/* Keep horizontal edge gestures available to the Academy router while preserving vertical scroll. */
+#legendaryIslandsView,.legendary-islands-view,.story-match-view,.island-dialog{
+  touch-action:pan-y;
+  overscroll-behavior-x:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
