@@ -147,3 +147,5 @@ assert.equal(JSON.parse(manifest).orientation,'any','PWA must allow portrait and
 assert.ok(androidWorkflow.includes('android:largeScreens="true"')&&androidWorkflow.includes('android:xlargeScreens="true"'),'Android package must be installable on tablets and large screens');
 assert.ok(androidWorkflow.includes('ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR')&&!androidWorkflow.includes('SCREEN_ORIENTATION_PORTRAIT'),'Android activity must follow all supported device orientations');
 console.log('PASS: Android phone/tablet screen support and full-sensor orientation.');
+
+assert.ok(app.includes("analysisCurrent.phase==='after'?analysisCurrent.after:analysisCurrent.before")&&app.includes('evaluationFen.split(/\\s+/)[1]'),'analysis evaluation must use the side to move in the historical position, not the final game turn');
