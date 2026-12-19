@@ -479,3 +479,107 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .story-move-analysis[data-quality="اشتباه"],.story-move-analysis[data-quality="اشتباه فاحش"]{border-color:#c77d70;background:linear-gradient(145deg,#382522f5,#251c1bf5)}
 .story-move-analysis[data-quality="بهترین حرکت"],.story-move-analysis[data-quality="عالی"]{border-color:#a9c58a}
 @media(max-width:600px){.story-move-analysis{padding:12px;margin:10px 0}.story-move-analysis p{font-size:11px}}
+
+
+/* ROYAL ACADEMY — a living place, not a flat lesson list */
+body{
+  background:linear-gradient(180deg,rgba(4,17,13,.80),rgba(5,18,14,.91)),
+    url("../assets/royal-emerald-scene.svg") center 35%/cover fixed,#061b18!important;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 8%,rgba(46,125,83,.20),transparent 48%),
+    linear-gradient(90deg,rgba(0,0,0,.24),transparent 20%,transparent 80%,rgba(0,0,0,.24));
+}
+.shell{position:relative;z-index:1}
+.academy-masthead,.mentor-lounge,.story-entry,.legend-gate,.board-panel,.coach-panel{
+  box-shadow:0 20px 52px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.07);
+}
+.pack-card{
+  min-height:178px;border-color:rgba(222,190,115,.34);
+  background:linear-gradient(145deg,rgba(26,69,49,.96),rgba(7,28,20,.98));
+  box-shadow:0 13px 30px #0006,inset 0 1px #fff2;
+}
+.pack-card:before{
+  content:"";position:absolute;inset:7px;border:1px solid rgba(226,194,119,.15);
+  border-radius:13px;pointer-events:none;
+}
+.pack-card:active,.story-entry-btn:active,.story-stage-btn:active,.legend-enter:active,.legend-trial-btn:active,
+.primary-btn:active,.soft-btn:active,.back-btn:active{transform:translateY(2px) scale(.99);filter:brightness(1.12)}
+.pack-card:focus-visible,.mentor-card:focus-visible,.story-entry-btn:focus-visible,
+.story-stage-btn:focus-visible,.legend-enter:focus-visible,.legend-trial-btn:focus-visible,
+.primary-btn:focus-visible,.soft-btn:focus-visible,.back-btn:focus-visible{
+  outline:2px solid #fff0b7;outline-offset:3px;
+}
+.mentor-card{position:relative;overflow:hidden;min-height:118px}
+.mentor-card:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(110deg,transparent 15%,rgba(255,232,174,.12) 48%,transparent 78%);
+  transform:translateX(-100%);transition:opacity .2s,transform .6s;
+}
+.mentor-card:hover:after,.mentor-card.is-active:after{opacity:1;transform:translateX(100%)}
+.mentor-portrait,.mentor-welcome-icon,.coach-avatar{transition:box-shadow .25s,filter .25s}
+.mentor-portrait .mentor-face,.mentor-welcome-icon .mentor-face,.coach-avatar .mentor-face{
+  display:block;width:100%;height:100%;background-size:300% 600%;
+  transform-origin:50% 80%;transition:filter .25s,transform .25s;
+}
+.mentor-portrait[data-mood="smiling"] .mentor-face,
+.mentor-welcome-icon[data-mood="smiling"] .mentor-face,
+.coach-avatar[data-mood="smiling"] .mentor-face{filter:brightness(1.08) saturate(1.12)}
+.mentor-portrait[data-mood="focused"] .mentor-face,
+.mentor-welcome-icon[data-mood="focused"] .mentor-face,
+.coach-avatar[data-mood="focused"] .mentor-face{filter:contrast(1.12) saturate(.94);transform:scale(1.035)}
+.mentor-portrait[data-mood="thinking"] .mentor-face,
+.mentor-welcome-icon[data-mood="thinking"] .mentor-face,
+.coach-avatar[data-mood="thinking"] .mentor-face{filter:saturate(.82) brightness(.96)}
+.mentor-portrait[data-mood="surprised"] .mentor-face,
+.mentor-welcome-icon[data-mood="surprised"] .mentor-face,
+.coach-avatar[data-mood="surprised"] .mentor-face{filter:brightness(1.10) contrast(1.04)}
+.mentor-portrait[data-mood="reflective"] .mentor-face,
+.mentor-welcome-icon[data-mood="reflective"] .mentor-face,
+.coach-avatar[data-mood="reflective"] .mentor-face{filter:saturate(.72) brightness(.94)}
+.mentor-portrait[data-mood="victory"] .mentor-face,
+.mentor-welcome-icon[data-mood="victory"] .mentor-face,
+.coach-avatar[data-mood="victory"] .mentor-face{filter:brightness(1.12) saturate(1.18);transform:scale(1.045)}
+.mentor-card.is-active .mentor-portrait{animation:academyMentorBreath 3.8s ease-in-out infinite}
+.mentor-welcome{border-color:#e4c77b66;box-shadow:inset 0 1px #fff1,0 8px 22px #0004}
+.mentor-speech{position:relative;overflow:hidden;border:1px solid #d7b66a55;border-right:3px solid #e6c879}
+.mentor-speech:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,231,173,.06),transparent);
+  transform:translateX(-100%);animation:academySpeechSheen 7s ease-in-out infinite;
+}
+.mentor-reaction{
+  border-width:1px;border-color:#f0d58b;
+  background:linear-gradient(135deg,rgba(64,20,32,.98),rgba(13,44,30,.98) 72%);
+}
+.mentor-reaction-face{box-shadow:0 0 0 3px #d7b66a20,0 10px 25px #0008}
+.mentor-reaction.is-correct{border-color:#9fcf9e}
+.mentor-reaction.is-hint{border-color:#d9bd72}
+.mentor-reaction.is-wrong{border-color:#d88b79}
+.mentor-reaction.is-finish{border-color:#f3d78b;box-shadow:0 0 0 3px #e6c87922,0 20px 65px #000c}
+.primary-btn,.story-entry-btn,.story-stage-btn,.legend-enter,.legend-trial-btn{
+  min-height:46px;border:1px solid #f0d58b;
+  background:linear-gradient(135deg,#f0d995 0%,#c49b4e 52%,#9a7134 100%);
+  box-shadow:0 8px 18px #0005,inset 0 1px #fff9;
+  transition:transform .16s,filter .16s,box-shadow .16s;
+}
+.soft-btn{
+  min-height:44px;border:1px solid #d6b66d88;
+  background:linear-gradient(145deg,#254a34,#10271b);color:#f0dfb3;
+  box-shadow:0 5px 13px #0004,inset 0 1px #fff2;
+  transition:transform .16s,filter .16s,border-color .16s;
+}
+.soft-btn:hover{border-color:#f0d58b;filter:brightness(1.12)}
+.back-btn{min-height:42px;padding:9px 13px;border:1px solid #d7b66a66;border-radius:11px;background:#10291e;color:#f1d997}
+@keyframes academyMentorBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes academySpeechSheen{0%,70%,100%{transform:translateX(-100%)}85%{transform:translateX(100%)}}
+@media(max-width:760px){
+  .mentor-card{min-height:104px}
+  .pack-card{min-height:154px}
+  .mentor-reaction{top:auto;bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  .mentor-card.is-active,.mentor-speech:after{animation:none}
+  .mentor-card:after{transition:none}
+}
