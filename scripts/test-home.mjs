@@ -149,3 +149,5 @@ assert.ok(androidWorkflow.includes('ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR'
 console.log('PASS: Android phone/tablet screen support and full-sensor orientation.');
 
 assert.ok(app.includes("analysisCurrent.phase==='after'?analysisCurrent.after:analysisCurrent.before")&&app.includes('evaluationFen.split(/\\s+/)[1]'),'analysis evaluation must use the side to move in the historical position, not the final game turn');
+
+assert.ok(!html.includes('نسخهٔ پایدار'),'the app must not claim stable release status before real-device release gates pass');
