@@ -1,26 +1,6 @@
 name: Build ROYAL CHESS Windows
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'app.js'
-      - 'academy.js'
-      - 'academy/**'
-      - 'academy-standalone/**'
-      - 'assets/**'
-      - 'desktop/**'
-      - 'engine/**'
-      - 'index.html'
-      - 'manifest.json'
-      - 'package.json'
-      - 'royal-*.css'
-      - 'royal-enhancements.js'
-      - 'scripts/build-web.mjs'
-      - 'styles.css'
-      - 'sw.js'
-      - 'scripts/**'
-      - '.github/workflows/windows-portable.yml'
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
