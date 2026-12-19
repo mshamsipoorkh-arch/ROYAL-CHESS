@@ -9,7 +9,7 @@ function enginePaths(){
  return {dir,exe:path.join(dir,'stockfish.exe')};
 }
 function stopEngine(){
- if(engine){try{engine.stdin.write('quit\n');}catch{};try{engine.kill();}catch{};engine=null;engineBuffer='';}
+ if(engine){const previous=engine;engine=null;engineBuffer='';try{previous.removeAllListeners('exit');previous.stdin.write('quit\n');}catch{};try{previous.kill();}catch{};}
 }
 function sendEngineStatus(status,detail=''){if(mainWindow&&!mainWindow.isDestroyed())mainWindow.webContents.send('engine:status',{status,detail});}
 function createWindow(){
