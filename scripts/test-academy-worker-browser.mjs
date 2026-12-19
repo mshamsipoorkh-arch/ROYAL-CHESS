@@ -49,8 +49,10 @@ try {
     child.once('exit', code => { clearTimeout(timer); resolve(code); });
   });
   assert.equal(exitCode, 0, 'Electron browser smoke failed.\\n' + stdout + '\\n' + stderr);
-  assert.match(stdout + stderr, /ACADEMY_WORKER_SMOKE_PASS/, 'Chromium did not report a passing Stockfish worker handshake.');
-  console.log('PASS real Chromium Web Worker: Stockfish 18 UCI handshake and four consecutive legal replies.');
+  assert.match(stdout + stderr, /ACADEMY_WORKER_SMOKE_PASS/, 'Chromium did not report a passing browser-worker handshake.');
+  assert.match(stdout + stderr, /\"academyReplies\":4/, 'Academy Stockfish 18 Lite did not complete four legal browser-worker replies.');
+  assert.match(stdout + stderr, /\"mainReplies\":4/, 'Main Stockfish 19 Full did not complete four legal browser-worker replies.');
+  console.log('PASS real Chromium Web Workers: Stockfish 19 Full and Academy Stockfish 18 Lite each returned four consecutive legal moves.');
 } finally {
   if (child && child.exitCode === null) child.kill('SIGKILL');
   if (server) await new Promise(resolve => server.close(resolve));
