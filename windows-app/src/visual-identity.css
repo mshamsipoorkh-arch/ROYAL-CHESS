@@ -177,3 +177,10 @@ body[data-coordinates="off"] .rank-coordinate,body[data-coordinates="off"] .file
 .academy-mentor h3{position:relative;z-index:1}
 .academy-mentor p{position:relative;z-index:1}
 @media(max-width:620px){.academy-mentor{padding-left:150px}.mentor-portrait{width:112px;height:145px}}
+
+/* The Hall guardian uses the approved serious emerald-armored warrior artwork. */
+.throne-center{background:radial-gradient(ellipse at 50% 12%,#1c6544 0%,#0d3424 54%,#06180f 100%);border-color:#e8cb85;box-shadow:0 0 52px #2bce7a22,0 20px 45px #000a}
+.throne-center:before{border-color:#e8cb8580}
+.robot-aura{background:radial-gradient(circle,#37e68b38,transparent 68%);box-shadow:0 0 58px #39e18c30}
+.angry-robot{display:block;width:clamp(150px,12vw,210px);height:auto;max-height:215px;object-fit:contain;border:1px solid #d6b66c55;border-radius:20px;box-shadow:0 12px 28px #0009,0 0 0 5px #d6b66c18;filter:drop-shadow(0 8px 12px #000a) drop-shadow(0 0 17px #28c87966)}
+.throne-center h3{color:#f5dda1}.throne-center p{color:#b7d1bf}
