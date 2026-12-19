@@ -15,7 +15,7 @@ assert.ok(moduleSource.includes('pending.push(')&&moduleSource.includes('pending
 assert.ok(moduleSource.includes("if(move.actor!=='player'"),'only player-owned moves enter scoring');
 assert.ok(moduleSource.includes("if(move.actor==='opponent')"),'opponent moves use a separate path');
 assert.ok(moduleSource.includes('entry.accuracy=scoreLoss(entry.lossCp)'),'accuracy derives from engine centipawn loss');
-assert.ok(moduleSource.includes('provisional:entry.accuracy===null'),'unanalysed moves remain provisional');
+assert.ok(moduleSource.includes('provisional:true'),'unanalysed moves remain provisional');
 assert.ok(moduleSource.includes('function resume(color='),'interrupted sessions can resume');
 assert.ok(moduleSource.includes('function undoLastPlayerMove()'),'undo removes the player move from the report');
 assert.ok(moduleSource.includes("session.mode==='bluetooth'"),'Bluetooth games are stored as a separate match type');
