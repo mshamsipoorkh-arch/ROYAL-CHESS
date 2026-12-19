@@ -1,6 +1,14 @@
 'use strict';
-const { contextBridge } = require('electron');
-contextBridge.exposeInMainWorld('mashahirDesktop', Object.freeze({
-  platform: process.platform,
-  version: process.env.npm_package_version || '0.1.0'
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('mashahirDesktop',Object.freeze({
+ platform:process.platform,
+ version:process.env.npm_package_version||'0.2.0',
+ engine:Object.freeze({
+  start:()=>ipcRenderer.invoke('engine:start'),
+  configure:options=>ipcRenderer.invoke('engine:configure',options),
+  search:position=>ipcRenderer.invoke('engine:search',position),
+  stop:()=>ipcRenderer.invoke('engine:stop'),
+  onLine:callback=>{if(typeof callback!=='function')return()=>{};const listener=(_,line)=>callback(line);ipcRenderer.on('engine:line',listener);return()=>ipcRenderer.removeListener('engine:line',listener);},
+  onStatus:callback=>{if(typeof callback!=='function')return()=>{};const listener=(_,status)=>callback(status);ipcRenderer.on('engine:status',listener);return()=>ipcRenderer.removeListener('engine:status',listener);}
+ })
 }));
