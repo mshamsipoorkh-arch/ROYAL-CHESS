@@ -68,7 +68,9 @@
           "Stockfish-AUTHORS",
           "Stockfish-19-Corresponding-Source.zip",
           "chess.js-LICENSE.txt",
-          "THIRD_PARTY_NOTICES.md"
+          "THIRD_PARTY_NOTICES.md",
+          "CHESS-PIECE-ATTRIBUTION.txt",
+          "CHESS-PIECE-LICENSES/**/*"
         ]
       }
     ]
