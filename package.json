@@ -53,14 +53,14 @@
             "x64"
           ]
         }
-      ],
-      "artifactName": "ROYAL-CHESS-${version}-${arch}.${ext}"
+      ]
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "artifactName": "ROYAL-CHESS-${version}-setup-${arch}.${ext}"
     },
     "portable": {
       "artifactName": "ROYAL-CHESS-${version}-portable-${arch}.${ext}"
