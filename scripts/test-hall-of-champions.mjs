@@ -23,7 +23,7 @@ assert.ok(workflow.includes('SCREEN_ORIENTATION_PORTRAIT')&&!workflow.includes('
 assert.ok(js.includes('window.RoyalChessStartLegend')&&js.includes('function renderGrid()')&&js.includes('function renderDetail()'));
 assert.ok(sw.includes('hall-sovereign-mobile.css')&&sw.includes('royal-chess-shell-v100')&&!sw.includes('legend-portraits.webp'));
 assert.ok(builder.includes('hall-sovereign-mobile.css'));
-assert.ok(js.includes('./assets/hall-of-fame/'+p.id+'.jpg') || js.includes('./assets/hall-of-fame/'+selected.id+'.jpg'));
+assert.ok(js.includes('--champion-photo:url(./assets/hall-of-fame/'));
 assert.ok(builder.includes("download-hall-portraits.mjs"));
 assert.ok(sw.includes("'./assets/hall-of-fame/fischer.jpg'")&&sw.includes("'./assets/hall-of-fame/polgar.jpg'"));
 console.log('Premium portrait Hall, bundled archival photography, navigation, and fixed portrait orientation verified.');
