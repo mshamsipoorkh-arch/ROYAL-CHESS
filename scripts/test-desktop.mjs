@@ -47,7 +47,7 @@ try {
   assert.ok(pkg.build.win.target.some(x => x.target === 'nsis'));
   assert.ok(pkg.build.win.target.some(x => x.target === 'portable'));
   assert.equal(pkg.scripts['desktop:dev'], 'npm run build:web && electron .');
-  assert.equal(pkg.scripts['desktop:dist'], 'npm run build:web && electron-builder --win nsis portable --x64');
+  assert.equal(pkg.scripts['desktop:dist'], 'npm run build:web && electron-builder --win nsis portable --x64 --publish never');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const build = await readFile(new URL('../scripts/build-web.mjs', import.meta.url), 'utf8');
   const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
