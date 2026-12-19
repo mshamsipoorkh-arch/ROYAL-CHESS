@@ -53,6 +53,7 @@ for(const scene of storySceneNames){
 const mobileVisuals=await readFile(new URL('../royal-mobile-interface.css',import.meta.url),'utf8');
 assert.ok(mobileVisuals.includes('CINEMATIC ANDROID ARENA')&&mobileVisuals.includes('royal-emerald-scene.svg'),'Android chess arena must use the royal palace backdrop');
 const shell=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+for(const scene of storySceneNames)assert.ok(shell.includes(`'./academy-standalone/assets/scenes/${scene}.svg'`),'story scene must be precached for offline Android use: '+scene);
 assert.ok(shell.includes("'./academy-standalone/mentor-reactions.js'"),'mentor reaction layer must be precached for offline Academy use');
 
 assert.ok(academyController.includes('function setMentor(')&&academyController.includes('function mentorLine('),'mentor switching and contextual text dialogue must be wired');
