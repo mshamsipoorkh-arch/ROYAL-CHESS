@@ -156,3 +156,13 @@ body[data-motion="off"] *,body[data-motion="off"] *:before,body[data-motion="off
 @media(max-width:700px){.settings-grid{grid-template-columns:1fr}.master-dialog{grid-template-columns:1fr;padding:22px}.master-dialog-art{min-height:150px;font-size:80px}}
 
 body[data-coordinates="off"] .rank-coordinate,body[data-coordinates="off"] .file-coordinate{display:none}
+
+/* Individual full-window royal environments for desktop sections */
+.view:not(#view-home){position:relative;isolation:isolate;background-image:url("./assets/lapis-royal-texture.svg"),radial-gradient(ellipse at 82% 4%,#2b56842b,transparent 42%),linear-gradient(145deg,#0b1c39 0%,#07142c 48%,#040a18 100%);background-size:cover,cover,cover;background-position:center;background-attachment:fixed}
+#view-play{background-image:url("./assets/lapis-royal-texture.svg"),radial-gradient(ellipse at 18% 24%,#285d9630,transparent 44%),linear-gradient(145deg,#10294c,#06132b 70%,#030916)}
+#view-club{background-image:url("./assets/lapis-royal-texture.svg"),radial-gradient(ellipse at 50% 12%,#3972a933,transparent 50%),linear-gradient(155deg,#102d56,#07152f 65%,#030916)}
+#view-hall{background-image:url("./assets/lapis-royal-texture.svg"),radial-gradient(ellipse at 50% 0%,#d4b36b16,transparent 45%),linear-gradient(145deg,#11284a,#06132b 72%,#030916)}
+#view-study{background-image:url("./assets/lapis-royal-texture.svg"),radial-gradient(ellipse at 50% 0%,#4a75a933,transparent 48%),linear-gradient(145deg,#142c50,#08162f 70%,#030916)}
+#view-archive{background-image:url("./assets/lapis-royal-texture.svg"),radial-gradient(ellipse at 80% 10%,#b58d4020,transparent 45%),linear-gradient(145deg,#142744,#07142b 70%,#030916)}
+#view-settings{background-image:url("./assets/lapis-royal-texture.svg"),radial-gradient(ellipse at 12% 0%,#3b6ea52a,transparent 48%),linear-gradient(145deg,#102747,#07142b 70%,#030916)}
+.view:not(#view-home)>*{position:relative}
