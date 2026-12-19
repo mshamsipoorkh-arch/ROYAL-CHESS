@@ -116,18 +116,33 @@ jobs:
             @{ name='fischer'; url='https://upload.wikimedia.org/wikipedia/commons/3/34/Bobby_Fischer_1972.jpg' },
             @{ name='kasparov'; url='https://upload.wikimedia.org/wikipedia/commons/8/8d/Garry_Kasparov.jpg' },
             @{ name='alekhine'; url='https://upload.wikimedia.org/wikipedia/commons/7/71/Alexander_Alekhine.jpg' },
-            @{ name='carlsen'; url='https://upload.wikimedia.org/wikipedia/commons/0/0d/Carlsen_Magnus.jpg' },
-            @{ name='yifan'; url='https://upload.wikimedia.org/wikipedia/commons/0/07/HouYifan.jpg' }
+            @{ name='carlsen'; url='https://upload.wikimedia.org/wikipedia/commons/e/ee/CarlsenMagnus.jpg' },
+            @{ name='yifan'; url='https://upload.wikimedia.org/wikipedia/commons/6/6b/HouYifan13b.jpg' }
           )
           Invoke-WebRequest -Uri 'https://upload.wikimedia.org/wikipedia/commons/7/70/Bozorgmehr.png' -OutFile (Join-Path $dir 'bozorgmehr.png') -Headers @{ 'User-Agent'='Shatranj-e-Masahir/1.0' }
           $bigmehrBytes = [System.IO.File]::ReadAllBytes((Join-Path $dir 'bozorgmehr.png'))
           if ($bigmehrBytes.Length -lt 5000 -or $bigmehrBytes[0] -ne 0x89 -or $bigmehrBytes[1] -ne 0x50) { throw 'Invalid Bozorgmehr PNG portrait' }
+          Start-Sleep -Seconds 8
           foreach ($p in $portraits) {
             Write-Host "Downloading portrait $($p.name)"
             $target = Join-Path $dir ($p.name + '.jpg')
-            Invoke-WebRequest -Uri $p.url -OutFile $target -Headers @{ 'User-Agent'='Shatranj-e-Masahir/1.0' }
+            $downloaded = $false
+            for ($attempt = 1; $attempt -le 5; $attempt++) {
+              try {
+                Invoke-WebRequest -Uri $p.url -OutFile $target -Headers @{ 'User-Agent'='Shatranj-e-Masahir/1.0' }
+                $downloaded = $true
+                break
+              } catch {
+                if ($attempt -eq 5) { throw }
+                $delay = $attempt * 15
+                Write-Host "Wikimedia throttled the request; retrying $($p.name) in $delay seconds."
+                Start-Sleep -Seconds $delay
+              }
+            }
+            if (-not $downloaded) { throw "Portrait download failed: $($p.name)" }
             $bytes = [System.IO.File]::ReadAllBytes($target)
             if ($bytes.Length -lt 5000 -or $bytes[0] -ne 0xFF -or $bytes[1] -ne 0xD8) { throw "Invalid JPEG portrait: $($p.name)" }
+            Start-Sleep -Seconds 8
           }
           @'
           Portrait photo credits and licenses (Wikimedia Commons):
@@ -139,8 +154,8 @@ jobs:
           Bobby Fischer — Bert Verhoeff / Anefo, CC0 1.0: https://commons.wikimedia.org/wiki/File:Bobby_Fischer_1972.jpg
           Garry Kasparov — author-released public domain: https://commons.wikimedia.org/wiki/File:Garry_Kasparov.jpg
           Alexander Alekhine — public domain: https://commons.wikimedia.org/wiki/File:Alexander_Alekhine.jpg
-          Magnus Carlsen — Paweł Suwarski, public domain: https://commons.wikimedia.org/wiki/File:Carlsen_Magnus.jpg
-          Hou Yifan — karpidis, CC BY 2.0: https://commons.wikimedia.org/wiki/File:HouYifan.jpg
+          Magnus Carlsen — Sergey Rassokha, CC BY-SA 3.0 / GFDL 1.2+: https://commons.wikimedia.org/wiki/File:CarlsenMagnus.jpg
+          Hou Yifan — Stefan64, CC BY-SA 3.0 / GFDL 1.2+: https://commons.wikimedia.org/wiki/File:HouYifan13b.jpg
           Bozorgmehr statue — Anoushirvan, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Bozorgmehr.png
           Omar Khayyam portrait art is an original vector interpretation created for this project.
           '@ | Set-Content -Encoding UTF8 (Join-Path $dir 'CREDITS.txt')
