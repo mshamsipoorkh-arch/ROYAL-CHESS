@@ -19,6 +19,9 @@ opaque = Image.new("RGBA", (512, 512), (8, 43, 37, 255))
 opaque.alpha_composite(square)
 square = opaque
 square.save(SOURCE, format="PNG", optimize=True)
+# Reuse the same approved royal queen artwork for the native Windows executable icon.
+WINDOWS_ICON = ROOT / "assets" / "royal-chess.ico"
+square.save(WINDOWS_ICON, format="ICO", sizes=[(256, 256), (128, 128), (64, 64), (48, 48), (32, 32), (16, 16)])
 android_web_icon = ROOT / "android" / "app" / "src" / "main" / "assets" / "public" / "assets" / "app-icon.png"
 if android_web_icon.parent.exists():
     shutil.copy2(SOURCE, android_web_icon)
