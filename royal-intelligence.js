@@ -79,9 +79,56 @@
       else announce(persona.opponent+' حرکتش را انجام داد.');
     }
   }
+  function selectMove(candidates,game){
+    if(!Array.isArray(candidates)||!candidates.length||!game||typeof game.moves!=='function')return '';
+    const legal=game.moves({verbose:true}),byUci=new Map(legal.map(move=>[move.from+move.to+(move.promotion||''),move]));
+    const persona=personas[prefs.persona]?prefs.persona:'strategist';
+    const scored=[];
+    for(const candidate of candidates){
+      const move=byUci.get(candidate&&candidate.uci);
+      if(!move||!Number.isFinite(Number(candidate.score)))continue;
+      let bonus=0;
+      const center=['c3','d3','e3','f3','c4','d4','e4','f4','c5','d5','e5','f5','c6','d6','e6','f6'];
+      const isCenter=center.includes(move.to);
+      const isCastle=move.flags&&(move.flags.includes('k')||move.flags.includes('q'));
+      const isDevelopment=(move.piece==='n'||move.piece==='b')&&((move.color==='w'&&move.from[1]==='1')||(move.color==='b'&&move.from[1]==='8'));
+      const probe=new window.Chess(game.fen());
+      const played=probe.move({from:move.from,to:move.to,promotion:move.promotion||'q'});
+      const givesCheck=!!(played&&/[+#]/.test(played.san));
+      if(persona==='attacker'){
+        if(givesCheck)bonus+=0.48;
+        if(move.captured)bonus+=0.16;
+        if(move.promotion)bonus+=0.35;
+        if(isCenter)bonus+=0.08;
+      }else if(persona==='strategist'){
+        if(isCenter)bonus+=0.24;
+        if(isCastle)bonus+=0.22;
+        if(isDevelopment)bonus+=0.13;
+        if(move.captured)bonus+=0.04;
+      }else if(persona==='teacher'){
+        if(isCenter)bonus+=0.12;
+        if(isCastle)bonus+=0.12;
+        if(givesCheck)bonus+=0.08;
+        if(move.captured)bonus+=0.03;
+      }else if(persona==='rival'){
+        if(givesCheck)bonus+=0.16;
+        if(move.captured)bonus+=0.10;
+        if(isCenter)bonus+=0.10;
+        bonus+=(Math.random()-0.5)*0.12;
+      }
+      scored.push({uci:candidate.uci,total:Number(candidate.score)/100+bonus,raw:Number(candidate.score)/100});
+    }
+    if(!scored.length)return '';
+    scored.sort((x,y)=>y.total-x.total);
+    if(persona==='rival'){
+      const nearBest=scored.filter(item=>scored[0].total-item.total<=0.22);
+      return nearBest[Math.floor(Math.random()*nearBest.length)].uci;
+    }
+    return scored[0].uci;
+  }
   function onNewGame(){mount();moveCounter=0;announce('بازی تازه آغاز شد؛ '+(personas[prefs.persona]||personas.strategist).opponent+' آماده است.');}
   const observer=new MutationObserver(()=>{if(!panel||!panel.isConnected)mount();});
   function start(){mount();const arena=document.getElementById('arena');if(arena)observer.observe(arena,{childList:true,subtree:true});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-  window.RoyalChessIntelligence={onMove,onNewGame,getPreferences:()=>({...prefs})};
+  window.RoyalChessIntelligence={onMove,onNewGame,selectMove,getPreferences:()=>({...prefs})};
 })();
