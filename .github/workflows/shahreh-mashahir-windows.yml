@@ -196,17 +196,17 @@ jobs:
           zstd -d --force $archive -o $csv
           node scripts/build-academy-puzzles.cjs $csv src/assets/academy/puzzles.json
           Remove-Item $archive,$csv -Force
-          $packDir = Join-Path $env:RUNNER_TEMP 'chesshere-pack'
-          New-Item -ItemType Directory -Force -Path $packDir | Out-Null
-          npm pack @chesshere/chessboard --pack-destination $packDir
-          $tar = Get-ChildItem $packDir -Filter '*.tgz' | Select-Object -First 1
-          if (-not $tar) { throw 'Licensed chess piece package archive missing' }
-          $extract = Join-Path $env:RUNNER_TEMP 'chesshere-extract'
-          New-Item -ItemType Directory -Force -Path $extract | Out-Null
-          tar -xzf $tar.FullName -C $extract
-          $package = Join-Path $extract 'package'
-          $pieceRoot = Join-Path $package 'dist/pieces'
-          if (-not (Test-Path $pieceRoot)) { $pieceRoot = Join-Path $package 'pieces' }
+
+          # Fetch a pinned, public GitHub source archive. The npm package name
+          # exists in the source metadata but is not published to npm.
+          $sourceCommit = '2d46c2046f46995131ec46a9dc49e64b548b3ab2'
+          $sourceZip = Join-Path $env:RUNNER_TEMP 'chesshere-board-source.zip'
+          $extract = Join-Path $env:RUNNER_TEMP 'chesshere-board-source'
+          Invoke-WebRequest -Uri ("https://github.com/chesshere-com/chessboard/archive/" + $sourceCommit + ".zip") -OutFile $sourceZip
+          Expand-Archive -Path $sourceZip -DestinationPath $extract -Force
+          $repoRoot = Get-ChildItem $extract -Directory | Select-Object -First 1
+          if (-not $repoRoot) { throw 'Chess piece source archive did not extract' }
+          $pieceRoot = Join-Path $repoRoot.FullName 'pieces'
           $target = Join-Path (Get-Location) 'src/assets/pieces'
           New-Item -ItemType Directory -Force -Path $target | Out-Null
           $sets = @('cburnett','celtic','chessnut','fantasy','firi','flat-cc0','font-awesome','kiwen-suwi','livius','material-design','rhosgfx','spatial')
@@ -215,18 +215,19 @@ jobs:
             if (-not (Test-Path $source)) { throw "SVG piece set missing: $set" }
             $files = Get-ChildItem $source -Filter '*.svg'
             if ($files.Count -ne 12) { throw "Expected 12 SVG pieces in $set, got $($files.Count)" }
+            foreach ($piece in @('wK','wQ','wR','wB','wN','wP','bK','bQ','bR','bB','bN','bP')) {
+              if (-not (Test-Path (Join-Path $source ($piece + '.svg')))) { throw "Missing $piece.svg in $set" }
+            }
             Copy-Item $source (Join-Path $target $set) -Recurse -Force
           }
-          $notices = Join-Path $package 'pieces/THIRD_PARTY_NOTICES.txt'
-          if (-not (Test-Path $notices)) { $notices = Join-Path $package 'dist/pieces/THIRD_PARTY_NOTICES.txt' }
-          if (-not (Test-Path $notices)) { throw 'SVG piece attribution notices missing from package' }
+          $notices = Join-Path $pieceRoot 'THIRD_PARTY_NOTICES.txt'
+          $licenses = Join-Path $pieceRoot 'LICENSES'
+          if (-not (Test-Path $notices)) { throw 'SVG piece attribution notices missing from source' }
+          if (-not (Test-Path $licenses)) { throw 'SVG piece license texts missing from source' }
           Copy-Item $notices 'licenses/CHESS-PIECE-ATTRIBUTION.txt' -Force
-          $licenses = Join-Path $package 'pieces/LICENSES'
-          if (-not (Test-Path $licenses)) { $licenses = Join-Path $package 'dist/pieces/LICENSES' }
-          if (-not (Test-Path $licenses)) { throw 'SVG piece license texts missing from package' }
           Copy-Item $licenses 'licenses/CHESS-PIECE-LICENSES' -Recurse -Force
-          $packageInfo = Get-Content (Join-Path $package 'package.json') -Raw | ConvertFrom-Json
-          ('@chesshere/chessboard version ' + $packageInfo.version) | Set-Content -Encoding UTF8 'licenses/CHESS-PIECE-PACKAGE-VERSION.txt'
+          $packageInfo = Get-Content (Join-Path $repoRoot.FullName 'package.json') -Raw | ConvertFrom-Json
+          ("ChessHere chessboard source " + $sourceCommit + "; package metadata version " + $packageInfo.version) | Set-Content -Encoding UTF8 'licenses/CHESS-PIECE-PACKAGE-VERSION.txt'
       - name: Verify source and chess rules
         run: npm test
       - name: Build Windows installer and portable
