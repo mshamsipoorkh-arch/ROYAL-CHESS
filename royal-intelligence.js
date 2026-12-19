@@ -15,12 +15,12 @@
     rival:{label:'رقیب رقابتی',opponent:'رقیب سرسخت',reactions:['این موقعیت هنوز باز است؛ تمرکزت را حفظ کن.','یک حرکت خوب کافی نیست؛ باید ادامه‌اش را هم پیدا کنی.','بازی را با عجله واگذار نکن؛ تهدیدهای حریف را بشمار.']}
   };
   const defaults={persona:'strategist',coach:true,animations:true};
-  let prefs=readPrefs(),panel=null,statusNode=null,modal=null,moveCounter=0,session=null,pending=null,turnStartedAt=Date.now(),lastOpponentMove=null;
+  let prefs=readPrefs(),panel=null,statusNode=null,modal=null,moveCounter=0,session=null,pending=[],turnStartedAt=Date.now(),lastOpponentMove=null;
   function readPrefs(){try{return {...defaults,...JSON.parse(localStorage.getItem('royal.intelligence.preferences')||'{}')}}catch(_){return {...defaults}}}
   function savePrefs(){try{localStorage.setItem('royal.intelligence.preferences',JSON.stringify(prefs))}catch(_){}}
   function readStore(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return {current:x.current||null,records:Array.isArray(x.records)?x.records:[]}}catch(_){return {current:null,records:[]}}}
   let store=readStore();
-  if(store.current){session=store.current;const last=session.moves?.[session.moves.length-1];if(last&&last.provisional)pending={gameId:session.id,moveId:last.id,beforeFen:last.beforeFen,afterFen:last.afterFen,uci:last.uci,mode:session.mode||'ai'};}
+  if(store.current){session=store.current;pending=(session.moves||[]).filter(m=>m.provisional&&!m.analysisAt).map(m=>({gameId:session.id,moveId:m.id,beforeFen:m.beforeFen,afterFen:m.afterFen,uci:m.uci,mode:session.mode||'ai'}));}
   function persist(){try{store.current=session;localStorage.setItem(KEY,JSON.stringify(store));}catch(e){console.warn('MIND MIRROR local save failed',e);}}
   function clamp(n){return Math.max(0,Math.min(100,Math.round(n)));}
   function material(fen){const board=(String(fen||'').split(' ')[0]||'').split('/'),v={p:1,n:3,b:3,r:5,q:9,k:0};let score=0;for(const row of board)for(const ch of row)if(/[pnbrqk]/i.test(ch)){const n=v[ch.toLowerCase()]||0;score+=ch===ch.toUpperCase()?n:-n;}return score;}
@@ -65,7 +65,7 @@
       session.status='interrupted';session.finishedAt=new Date().toISOString();store.records.unshift(session);store.records=store.records.slice(0,100);
     }
     session={id:'mm-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),startedAt:new Date().toISOString(),playerColor:color,mode,moves:[],status:'in-progress',finishedAt:null};
-    pending=null;moveCounter=0;lastOpponentMove=null;turnStartedAt=Date.now();persist();renderPanel();
+    pending=[];moveCounter=0;lastOpponentMove=null;turnStartedAt=Date.now();persist();renderPanel();
   }
   function onMove(move){
     if(!move||!move.afterFen)return;
@@ -96,7 +96,7 @@
     const entry={id:session.moves.length+1,ply:session.moves.length+1,actor:'player',color:move.color,san:move.san,from:move.from,to:move.to,uci:move.from+move.to+(move.promotion||''),capture:!!move.capture,promotion:move.promotion||'',beforeFen:move.beforeFen,afterFen:move.afterFen,elapsedMs,features:null,accuracy:null,lossCp:null,depth:null,bestMove:'',metrics:null,provisional:true,createdAt:new Date().toISOString()};
     entry.features=moveFeatures({...move,beforeFen:entry.beforeFen,afterFen:entry.afterFen});
     entry.metrics=calcMetrics(entry);
-    session.moves.push(entry);pending={gameId:session.id,moveId:entry.id,beforeFen:entry.beforeFen,afterFen:entry.afterFen,uci:entry.uci,mode:session.mode||'ai'};
+    session.moves.push(entry);pending.push({gameId:session.id,moveId:entry.id,beforeFen:entry.beforeFen,afterFen:entry.afterFen,uci:entry.uci,mode:session.mode||'ai'});
     turnStartedAt=Date.now();persist();renderPanel();
     if(prefs.coach){const note=feedbackFor(move);if(note)announce(note);else if(moveCounter%4===0){const lines=personas[prefs.persona].reactions;announce(lines[moveCounter%lines.length]);}}
     if(move.gameOver)finishGame(move.outcome||'draw',move.pgn||'');
@@ -112,8 +112,8 @@
     if(inCheck(move.afterFen))return 'حرکتت کیش ایجاد کرد؛ قبل از ادامه، همهٔ پاسخ‌های قانونی حریف را در نظر بگیر.';
     return '';
   }
-  function hasPendingEvaluation(){return !!(pending&&session&&pending.gameId===session.id);}
-  function takePendingEvaluation(){if(!hasPendingEvaluation())return null;const item={...pending,mode:session?.mode||'ai'};pending=null;persist();return item;}
+  function hasPendingEvaluation(){return !!(pending.length&&session&&pending[0].gameId===session.id);}
+  function takePendingEvaluation(){if(!hasPendingEvaluation())return null;const item={...pending.shift(),mode:session?.mode||'ai'};persist();return item;}
   function completeEvaluation(result){
     if(!session||!result)return;
     const entry=session.moves.find(x=>x.id===result.moveId);if(!entry)return;
@@ -124,7 +124,7 @@
   function undoLastPlayerMove(){
     if(!session||!session.moves?.length)return;
     if(session.finishedAt){store.records=store.records.filter(x=>x.id!==session.id);session.finishedAt=null;session.status='in-progress';delete session.outcome;}
-    const removed=session.moves.pop();if(pending&&pending.moveId===removed.id)pending=null;persist();renderPanel();renderDashboard();
+    const removed=session.moves.pop();pending=pending.filter(item=>item.moveId!==removed.id);persist();renderPanel();renderDashboard();
   }
   function finishGame(outcome='draw',pgn=''){
     if(!session||session.finishedAt)return;
@@ -194,7 +194,7 @@
   function resume(color='w'){if(!session||session.status!=='in-progress')beginGame(color,'ai');else{session.playerColor=color;turnStartedAt=Date.now();persist();}mount();}
   function getPreferences(){return {...prefs};}
   const observer=new MutationObserver(()=>{if(!panel||!panel.isConnected)mount();});
-  function start(){const color=localStorage.getItem('royal.color')==='b'?'b':'w';if(session?.mode==='bluetooth'||(session?.moves?.length&&!localStorage.getItem('royal.pgn'))){session.status='interrupted';session.finishedAt=new Date().toISOString();store.records.unshift(session);store.records=store.records.slice(0,100);session=null;pending=null;localStorage.removeItem('royal.pgn');persist();}resume(color);mount();const arena=document.getElementById('arena');if(arena)observer.observe(arena,{childList:true,subtree:true});}
+  function start(){const color=localStorage.getItem('royal.color')==='b'?'b':'w';if(session?.mode==='bluetooth'||(session?.moves?.length&&!localStorage.getItem('royal.pgn'))){session.status='interrupted';session.finishedAt=new Date().toISOString();store.records.unshift(session);store.records=store.records.slice(0,100);session=null;pending=[];localStorage.removeItem('royal.pgn');persist();}resume(color);mount();const arena=document.getElementById('arena');if(arena)observer.observe(arena,{childList:true,subtree:true});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
   window.RoyalChessIntelligence={onMove,onNewGame,resume,selectMove,getPreferences,hasPendingEvaluation,takePendingEvaluation,completeEvaluation,finishGame,undoLastPlayerMove,openDashboard};
 })();
