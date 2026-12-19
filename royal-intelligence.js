@@ -132,7 +132,7 @@
   function openDashboard(){mountDashboard();renderDashboard();modal.hidden=false;}
   function renderDashboard(){
     if(!modal||!modal.isConnected)return;
-    const all=[...(session?.moves||[])],history=store.records[0]?.moves||[],moves=all.length?all:history,metrics=aggregate();
+    const all=[...(session?.moves||[])],history=store.records[0]?.moves||[],moves=all.length?all:history,metrics={};for(const [key] of METRICS)metrics[key]=average(moves.map(x=>x.metrics?.[key]));
     const rated=moves.filter(x=>Number.isFinite(x.accuracy)),overall=average(rated.map(x=>x.accuracy));
     const summary=modal.querySelector('#rcMmSummary');summary.innerHTML='<div><b>'+(overall===null?'—':overall.toFixed(0)+'/100')+'</b><span>دقت میانگین تحلیل‌شده</span></div><div><b>'+moves.length.toLocaleString('fa-IR')+'</b><span>حرکت بازیکن</span></div><div><b>'+rated.length.toLocaleString('fa-IR')+'</b><span>حرکت تحلیل‌شده</span></div>';
     const metricNode=modal.querySelector('#rcMmMetrics');metricNode.innerHTML=METRICS.map(([key,label])=>{const value=metrics[key];return '<div class="rc-mm-metric"><span>'+label+'</span><b>'+(value===null?'در انتظار داده':Math.round(value)+'/100')+'</b><i><em style="width:'+(value===null?0:value)+'%"></em></i></div>';}).join('');
@@ -180,9 +180,10 @@
     return scored[0].uci;
   }
   function onNewGame(color='w',mode='ai'){beginGame(color,mode);announce('بازی تازه آغاز شد؛ '+(personas[prefs.persona]||personas.strategist).opponent+' آماده است.');}
+  function resume(color='w'){if(!session||session.status!=='in-progress')beginGame(color,'ai');else{session.playerColor=color;turnStartedAt=Date.now();persist();}mount();}
   function getPreferences(){return {...prefs};}
   const observer=new MutationObserver(()=>{if(!panel||!panel.isConnected)mount();});
   function start(){mount();const arena=document.getElementById('arena');if(arena)observer.observe(arena,{childList:true,subtree:true});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-  window.RoyalChessIntelligence={onMove,onNewGame,selectMove,getPreferences,hasPendingEvaluation,takePendingEvaluation,completeEvaluation,finishGame,openDashboard};
+  window.RoyalChessIntelligence={onMove,onNewGame,resume,selectMove,getPreferences,hasPendingEvaluation,takePendingEvaluation,completeEvaluation,finishGame,openDashboard};
 })();
