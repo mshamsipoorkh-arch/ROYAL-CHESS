@@ -12,7 +12,6 @@
 ## تصاویر و طراحی مهره‌ها
 
 - **Classic Staunton** — طرح پایه برگرفته از Chess Mérida اثر Armando Hernández Marroquín (1998)، از طریق chess_merida_unicode؛ نسخهٔ مورد استفاده از پروژهٔ chessmen متعلق به Slate Chess اقتباس شده است. مجوز اعلام‌شده: Unlicense. منبع: https://github.com/slate-chess/chessmen
-- **چهره‌های تالار مشاهیر** — تصویرسازی‌های برداری اختصاصی و آفلاین در `assets/legend-portraits.svg`؛ تالار از عکس‌های تاریخی یا تصاویر واقعی استادان استفاده نمی‌کند.
 
 ## داده‌های آموزشی و معماها
 
