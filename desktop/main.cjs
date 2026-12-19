@@ -44,7 +44,7 @@ async function createMainWindow() {
     }
   });
 
-  mainWindow.once('ready-to-show', () => mainWindow && mainWindow.show());
+  mainWindow.once('ready-to-show', () => { if (!mainWindow) return; mainWindow.maximize(); mainWindow.show(); });
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https:\/\//i.test(url)) shell.openExternal(url);
     return { action: 'deny' };
