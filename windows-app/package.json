@@ -69,7 +69,8 @@
         "filter": [
           "Stockfish-Copying.txt",
           "Stockfish-AUTHORS",
-          "Stockfish-19-Corresponding-Source.zip"
+          "Stockfish-19-Corresponding-Source.zip",
+          "chess.js-LICENSE.txt"
         ]
       }
     ]
