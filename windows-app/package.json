@@ -1,6 +1,6 @@
 {
   "name": "shatranj-mashahir",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Shatranj-e Mashahir — an offline Windows chess club and historical chess experience",
   "main": "main/main.cjs",
