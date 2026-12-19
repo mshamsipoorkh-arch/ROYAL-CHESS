@@ -55,7 +55,7 @@ jobs:
         run: npm run build:web
       - name: Generate Android project
         run: npx cap add android
-      - name: Restrict install target to phone-sized Android screens
+      - name: Enable phone, tablet and large-screen support
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -63,7 +63,7 @@ jobs:
           s = p.read_text()
           marker = '<manifest xmlns:android="http://schemas.android.com/apk/res/android">'
           if marker not in s: raise SystemExit('Android manifest root not found')
-          s = s.replace(marker, marker + '\\n    <supports-screens android:smallScreens="true" android:normalScreens="true" android:largeScreens="false" android:xlargeScreens="false" />', 1)
+          s = s.replace(marker, marker + '\n    <supports-screens android:smallScreens="true" android:normalScreens="true" android:largeScreens="true" android:xlargeScreens="true" />', 1)
           p.write_text(s)
           PY
       - name: Set Android application version
@@ -88,7 +88,7 @@ jobs:
             @Override
             protected void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
-              setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+              setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
               getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
                 @Override
                 public void handleOnBackPressed() {
