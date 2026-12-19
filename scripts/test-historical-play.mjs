@@ -20,7 +20,7 @@ assert.ok(engine.includes('load_pgn')&&engine.includes('history({verbose:true})'
 assert.ok(engine.includes('positionSimilarity')&&engine.includes("evidence='similar'"),'similar-position imitation missing');
 assert.ok(engine.includes('startReplay')&&engine.includes('renderReplay'),'historical replay controls missing');
 assert.ok(css.includes('.historical-board')&&css.includes('.historical-import'),'premium replay/import styles missing');
-assert.ok(sw.includes("'./historical-play.js'")&&sw.includes("'./historical-play.css?v=1'")&&sw.includes('royal-chess-shell-v102'),'historical assets not precached in current cache');
+assert.ok(sw.includes("'./historical-play.js'")&&sw.includes("'./historical-play.css?v=1'")&&sw.includes('royal-chess-shell-v103'),'historical assets not precached in current cache');
 assert.ok(builder.includes("'historical-play.css', 'historical-play.js'"),'offline build does not copy historical assets');
 assert.ok(docs.includes('redistribution')&&docs.includes('PGN Mentor'),'data-source/licence caveat missing');
 console.log('Historical Hall: all nine profiles, PGN import, IndexedDB, replay, imitation provider, offline precache and build wiring verified.');
