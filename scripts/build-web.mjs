@@ -5,6 +5,8 @@ import { join } from 'node:path';
 // The full multi-motif Legend curriculum is generated and bundled before any app assets are copied.
 await import('./extract-mentor-assets.mjs');
 await import('./build-legend-puzzles.mjs');
+// Fetch the licensed historical champion portraits before copying assets into the offline bundle.
+await import('./download-hall-portraits.mjs');
 
 const root = process.cwd();
 const out = join(root, 'www');
