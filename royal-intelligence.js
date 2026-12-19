@@ -41,7 +41,8 @@
     try{if(typeof window.Chess!=='function')return false;const probe=new window.Chess();return probe.load(fen)&&probe.in_check();}catch(_){return false;}
   }
   function feedbackFor(move){
-    const delta=material(move.afterFen)-material(move.beforeFen);\n    const ownDelta=move.color==='b'?-delta:delta;
+    const delta=material(move.afterFen)-material(move.beforeFen);
+    const ownDelta=move.color==='b'?-delta:delta;
     if(move.san&&move.san.includes('#'))return 'مات! پایان درخشانی بود؛ الگوی حمله‌ات را در تاریخچه نگه دار.';
     if(move.san&&move.san.includes('+'))return 'کیش دادی؛ حالا بررسی کن آیا پس از پاسخ شاه، تهدید دیگری هم باقی می‌ماند.';
     if(move.promotion)return 'ترفیع پیاده انجام شد؛ از برتری مهره‌ای تازه‌ات برای ساختن تهدید استفاده کن.';
