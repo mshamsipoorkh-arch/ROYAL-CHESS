@@ -112,7 +112,7 @@ if (!localEngineFiles.every(file => sw.includes(file))) {
   throw new Error('Service worker must precache the direct Stockfish worker and matching WASM files');
 }
 // Verify that the exact source files—not stale or previously generated variants—land in www.
-const mirroredFiles = ['index.html','styles.css','hall-sovereign-mobile.css','royal-emerald-reference.css','royal-premium-board.css','royal-emerald-design-upgrade.css','royal-customization-gallery.css','app.js','royal-enhancements.js','academy.js'];
+const mirroredFiles = ['historical-play.js','historical-play.css','index.html','styles.css','hall-sovereign-mobile.css','royal-emerald-reference.css','royal-premium-board.css','royal-emerald-design-upgrade.css','royal-customization-gallery.css','app.js','royal-enhancements.js','academy.js'];
 for (const file of mirroredFiles) {
   const source = await readFile(join(root, file));
   const bundled = await readFile(join(out, file));
@@ -141,5 +141,7 @@ if (!bundledHtml.includes('id="openAcademy"') || !bundledHtml.includes('id="acad
 if (!bundledHtml.includes('id="historyModal"') || !bundledHtml.includes('id="enterArena"')) {
   throw new Error('Required home navigation controls are missing from the built bundle');
 }
+if (!bundledHtml.includes('historical-play.js') || !bundledHtml.includes('historical-play.css')) throw new Error('Historical Hall assets are not linked in the offline app shell');
+if (!bundledSw.includes("'./historical-play.js'") || !bundledSw.includes("'./historical-play.css?v=1'")) throw new Error('Historical Hall assets are not precached for offline use');
 console.log('Verified Android/web source copies and matching stylesheet cache version.');
 console.log('Built local-first web bundle in ./www');
