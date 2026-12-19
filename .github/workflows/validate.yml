@@ -120,6 +120,8 @@ jobs:
           }
           console.log('Validated ' + checked + ' legal puzzle lines.');
           NODE
+      - name: Validate Windows desktop shell and packaging configuration
+        run: npm run test:desktop
       - name: Validate manifest JSON
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8'))"
       - name: Package ready-to-upload web bundle
