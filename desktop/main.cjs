@@ -13,7 +13,7 @@ function startLocalAppServer() {
     const webRoot = path.join(app.getAppPath(), 'www');
     staticServer = createStaticServer(webRoot);
     staticServer.once('error', reject);
-    staticServer.listen(0, '127.0.0.1', () => {
+    staticServer.listen(47831, '127.0.0.1', () => {
       const address = staticServer.address();
       serverOrigin = 'http://127.0.0.1:' + address.port;
       resolve(serverOrigin);
