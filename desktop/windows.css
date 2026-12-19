@@ -24,3 +24,35 @@ html[data-platform="windows"] .landing-footer{border-top-color:#c5a45b2b;color:#
 html[data-platform="windows"] .feature-dialog{background:linear-gradient(145deg,#123b2b,#071b13);border:1px solid #c5a45b66;color:#eadbb5;box-shadow:0 24px 70px #000b}
 @media(max-width:850px){html[data-platform="windows"] .royal-home-stage{padding:28px 20px}html[data-platform="windows"] .royal-main-menu{grid-template-columns:1fr}}
 @media(max-width:620px){html[data-platform="windows"] .royal-main-menu{grid-template-columns:1fr}}
+
+/* Windows chess arena: carved emerald stone, warm ivory squares and restrained gold metal. */
+html[data-platform="windows"] .game-screen{min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#174b35 0%,#0b2b1d 48%,#06170f 100%);color:#eadbb5}
+html[data-platform="windows"] .arena-topbar,html[data-platform="windows"] .champions-topbar{background:linear-gradient(100deg,#071a12,#16432f 48%,#071a12);border-bottom:1px solid #c5a45b55;box-shadow:0 8px 26px #0006}
+html[data-platform="windows"] .arena-brand,html[data-platform="windows"] .champions-brand{color:#f0d99b;text-shadow:0 2px 14px #d4ae5a44}
+html[data-platform="windows"] .arena-back,html[data-platform="windows"] .champions-home,html[data-platform="windows"] .champions-settings,html[data-platform="windows"] .arena-settings{border:1px solid #c5a45b66;background:linear-gradient(145deg,#174a34,#092619);color:#f0d99b;box-shadow:inset 0 1px #ffffff18,0 5px 14px #0005}
+html[data-platform="windows"] .arena-layout{max-width:1120px;margin:20px auto 12px;padding:20px;border:1px solid #c5a45b38;border-radius:24px;background:linear-gradient(145deg,#0d3021eF,#071b13f5);box-shadow:0 24px 70px #0008,inset 0 1px #ffffff10}
+html[data-platform="windows"] .player-strip{border:1px solid #c5a45b44;border-radius:14px;background:linear-gradient(110deg,#17432f,#0a2419);box-shadow:0 8px 20px #0005,inset 0 1px #ffffff12;color:#f0e2bf}
+html[data-platform="windows"] .player-info small{color:#b7c8b7}
+html[data-platform="windows"] .rating{color:#dfc27b}
+html[data-platform="windows"] .board-frame{padding:13px;border:2px solid #c7a45d;border-radius:17px;background:linear-gradient(145deg,#d2b66f,#73572c 18%,#132c20 19%,#071a12 82%,#b58e47);box-shadow:0 18px 40px #0009,0 0 0 1px #f4dc9b66,inset 0 0 0 2px #f2d99455}
+html[data-platform="windows"] #board{border:2px solid #d5b66e;border-radius:5px;box-shadow:0 5px 18px #0008}
+html[data-platform="windows"] #board.theme-emerald .square.light{background:linear-gradient(135deg,#e4e0c8,#c5d0b4)}
+html[data-platform="windows"] #board.theme-emerald .square.dark{background:linear-gradient(135deg,#52785b,#284b37)}
+html[data-platform="windows"] #board .piece svg{filter:drop-shadow(0 2px 2px #0008)}
+html[data-platform="windows"] .board-coords{color:#e8d39b;text-shadow:0 1px 3px #000}
+html[data-platform="windows"] .turn-row,html[data-platform="windows"] .position-status,html[data-platform="windows"] .move-history,html[data-platform="windows"] .engine-insight{border:1px solid #c5a45b3d;border-radius:13px;background:linear-gradient(120deg,#143d2b,#092419);color:#eadbb5;box-shadow:0 7px 18px #0004}
+html[data-platform="windows"] .position-status small,html[data-platform="windows"] .move-history summary small,html[data-platform="windows"] .engine-insight summary small{color:#b7c9b8}
+html[data-platform="windows"] .game-controls .control-btn{border:1px solid #c7a65e88;border-radius:12px;background:linear-gradient(145deg,#1b563a,#0a291b);color:#f1dfb1;box-shadow:inset 0 1px #ffffff18,0 6px 15px #0006;transition:transform .16s,border-color .16s,box-shadow .16s}
+html[data-platform="windows"] .game-controls .control-btn:hover{transform:translateY(-2px);border-color:#f1d88e;box-shadow:0 10px 22px #0007,0 0 18px #d1ad5a22}
+html[data-platform="windows"] .arena-bottom-note{color:#c8b783}
+html[data-platform="windows"] .settings-modal,html[data-platform="windows"] .analysis-dialog,html[data-platform="windows"] .feature-dialog{background:linear-gradient(145deg,#123b2b,#071b13);border:1px solid #c5a45b77;color:#eadbb5;box-shadow:0 24px 70px #000b}
+html[data-platform="windows"] .settings-modal label{color:#e6d3a4}
+html[data-platform="windows"] .settings-modal select,html[data-platform="windows"] .settings-modal input{border:1px solid #c5a45b66;background:#071c13;color:#f0e2bf}
+html[data-platform="windows"] .champions-hall{background:radial-gradient(ellipse at 50% 18%,#1b563b,#092519 58%,#04120c);color:#f0e2bf}
+html[data-platform="windows"] .champions-shell{background:linear-gradient(145deg,#0d3021dd,#06170fee);border:1px solid #c5a45b44;border-radius:24px;box-shadow:0 28px 80px #0009}
+html[data-platform="windows"] .champions-hero h1{color:#f1d995;text-shadow:0 4px 24px #d2a84a55}
+html[data-platform="windows"] .champions-ribbon{color:#d8c28e}
+html[data-platform="windows"] .champions-arena,html[data-platform="windows"] .champion-detail{border-color:#c5a45b55;background:linear-gradient(145deg,#123b2a,#071b13);box-shadow:0 12px 30px #0006}
+html[data-platform="windows"] .legend-champion-card{border-color:#c5a45b;background:linear-gradient(180deg,#1b563b,#0b261a 76%,#06150e);box-shadow:0 12px 24px #0008,inset 0 0 0 2px #e0bf6a18}
+html[data-platform="windows"] .legend-champion-card[aria-pressed=true]{border-color:#ffe29a;box-shadow:0 0 0 2px #d9b45e55,0 15px 32px #0009,0 0 24px #d9b45e30}
+html[data-platform="windows"] .legend-info-panel{background:linear-gradient(145deg,#123b2b,#071b13);border:1px solid #c5a45b77;color:#eadbb5}
