@@ -1,4 +1,5 @@
 name: Shatranj-e Mashahir Windows
+# Rebuild Windows packages against the latest verified branch revision.
 
 on:
   push:
