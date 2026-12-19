@@ -39,6 +39,15 @@ for(const mentor of ['strategist','tactician','endgame'])assert.ok(academyHtml.i
 for(const name of ['آرمان','آذر','رادمان'])assert.ok(academyHtml.includes(name),'missing mentor identity '+name);
 assert.ok(academyHtml.includes('id="mentorSpeech"')&&!academyHtml.includes('lessonMentorSpeak'),'lesson must provide live text dialogue without voice controls');
 assert.ok(academyCss.includes('.mentor-roster')&&academyCss.includes('.mentor-speech'),'three mentors must have dedicated responsive presentation');
+assert.ok(academyCss.includes('ROYAL ACADEMY — a living place')&&academyCss.includes('academyMentorBreath'),'Academy must ship the cinematic backdrop and animated mentor presence');
+assert.ok(academyCss.includes('.mentor-reaction.is-correct')&&academyCss.includes('.mentor-reaction.is-hint'),'mentor reactions must have distinct visual states');
+assert.ok(academyController.includes("window.ROYAL_MENTOR_REACTION(activeMentor,'hint'"),'mentor must visibly react when a hint is requested');
+assert.ok(academyController.includes("const reactionKind=type==='bad'?'wrong':'correct'"),'mentor must visibly react to both correct and incorrect moves');
+const mobileVisuals=await readFile(new URL('../royal-mobile-interface.css',import.meta.url),'utf8');
+assert.ok(mobileVisuals.includes('CINEMATIC ANDROID ARENA')&&mobileVisuals.includes('royal-emerald-scene.svg'),'Android chess arena must use the royal palace backdrop');
+const shell=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+assert.ok(shell.includes("'./academy-standalone/mentor-reactions.js'"),'mentor reaction layer must be precached for offline Academy use');
+
 assert.ok(academyController.includes('function setMentor(')&&academyController.includes('function mentorLine('),'mentor switching and contextual text dialogue must be wired');
 assert.ok(!academyController.includes('speechSynthesis'),'Academy mentor experience must remain text-first');
 assert.ok(academyController.includes("const ATTEMPT_STORE='royal.academy.attempts.v1'"),'Academy must use a versioned append-only attempt evidence store');
