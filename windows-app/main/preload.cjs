@@ -2,6 +2,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('mashahirDesktop',Object.freeze({
  platform:process.platform,
+ masters:Object.freeze({findMove:(id,fen)=>ipcRenderer.invoke('masters:find-move',{id,fen})}),
  version:process.env.npm_package_version||'0.2.1',
  engine:Object.freeze({
   start:()=>ipcRenderer.invoke('engine:start'),

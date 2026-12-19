@@ -45,6 +45,20 @@ ipcMain.handle('engine:search',(_,payload={})=>{
 });
 ipcMain.handle('engine:stop',()=>{if(engine){try{engine.stdin.write('stop\n');}catch{};stopEngine();}return {ok:true};});
 app.whenReady().then(createWindow).catch(error=>{console.error('Shatranj-e Mashahir startup failed:',error);app.quit();});
+let historicalRepertoires=null;
+function getHistoricalRepertoires(){
+ if(historicalRepertoires)return historicalRepertoires;
+ const file=path.join(app.getAppPath(),'src','assets','historical-games','repertoires.json');
+ if(!fs.existsSync(file))return null;
+ try{historicalRepertoires=JSON.parse(fs.readFileSync(file,'utf8'));return historicalRepertoires;}catch{return null;}
+}
+ipcMain.handle('masters:find-move',(_,payload={})=>{
+ const id=String(payload.id||''),fen=String(payload.fen||'');
+ if(!/^(tal|karpov|capablanca|anand|polgar|fischer|kasparov|alekhine|carlsen|yifan)$/.test(id)||fen.length>120||/[\\r\\n]/.test(fen))return {ok:false};
+ const data=getHistoricalRepertoires(),key=fen.split(' ').slice(0,4).join(' ');
+ const item=data?.masters?.[id]?.positions?.[key];
+ return item?{ok:true,move:item.move,count:item.count,alternatives:item.alternatives}:{ok:false};
+});
 app.on('activate',()=>{if(BrowserWindow.getAllWindows().length===0)createWindow();});
 app.on('before-quit',stopEngine);
 app.on('window-all-closed',()=>{if(process.platform!=='darwin')app.quit();});

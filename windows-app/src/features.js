@@ -27,5 +27,5 @@
  let selected=null;
  document.querySelectorAll('.throne').forEach((el,i)=>{const p=people[i];el.tabIndex=0;el.setAttribute('role','button');el.addEventListener('click',()=>{selected=p;$('md-portrait').src='./assets/portraits/'+p[0]+'.jpg';$('md-portrait').alt='پرترهٔ '+p[1];$('md-name').textContent=p[1];$('md-title').textContent=p[2];$('md-years').textContent='دورهٔ زندگی: '+p[3];$('md-style').textContent='سبک شاخص: '+p[4];$('md-bio').textContent=p[7];backdrop.hidden=false})});
  backdrop.querySelector('.master-close').onclick=()=>backdrop.hidden=true;backdrop.onclick=e=>{if(e.target===backdrop)backdrop.hidden=true};
- $('md-play').onclick=()=>{if(!selected)return;localStorage.setItem('mashahirOpponent',JSON.stringify({name:selected[1],skill:selected[5],depth:selected[6]}));$('engine-skill').value=selected[5];$('engine-depth').value=selected[6];backdrop.hidden=true;document.querySelector('[data-view="play"]').click();$('new-game').click()};
+ $('md-play').onclick=()=>{if(!selected)return;localStorage.setItem('mashahirOpponent',JSON.stringify({id:selected[0],name:selected[1],skill:selected[5],depth:selected[6]}));$('engine-skill').value=selected[5];$('engine-depth').value=selected[6];backdrop.hidden=true;document.querySelector('[data-view="play"]').click();$('new-game').click()};
 })();
